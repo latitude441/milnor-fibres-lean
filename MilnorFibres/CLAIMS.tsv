@@ -47,7 +47,7 @@ Section 4.1	eq:arc eq:circle	text of the section: (4.1), (4.2) and the same rela
 6.11	thm:counts	theorem	MilnorFibres.PeriodicPoints.subgroup_counts	-	proved	none	-
 6.12 (before)	eq:reverse	text	MilnorFibres.ReversibleFamilies.family_regular MilnorFibres.ReversibleFamilies.sigma_family	-	proved	none	-
 6.12	lem:family	lemma	ITRETRACT.gen_lift ITRETRACT.Fam.lift ITRETRACT.family_lift_unique	-	proved	none	-
-6.13	thm:iterates	theorem	ITRETRACT.iterates	-	proved	none	-
+6.13	thm:iterates	theorem	ITRETRACT.iterates	-	proved	none; see also MilnorFibres.IteratesJoint.iterates_joint (row 6.13 (after)), which gives also the good form and the retraction in the coordinates of the simple roots	-
 6.13 (after)	-	text	MilnorFibres.IterateComplex.iterate_complex MilnorFibres.IteratesJoint.iterates_joint MilnorFibres.PreimageOfSphere.preimage_one MilnorFibres.PeriodicPoints.periodic_points	-	proved	none	-
 7.1	thm:oddexc	theorem	PLZ1M.main_thm PLUF.odd_level MilnorFibres.OddUniform.odd_uniform	-	proved	none	-
 7.2	lem:stages	lemma	Z3Stage.lem_stages	-	proved	none	-

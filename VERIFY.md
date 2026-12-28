@@ -1723,6 +1723,8 @@ The definitions of the project that the statements name; Section 3 has their tex
 
 Status: proved.
 
+See also `MilnorFibres.IteratesJoint.iterates_joint` (entry "6.13 (after)" in `VERIFY-OTHER.md`). It is the first sentence after the theorem, `Z_r` is `W × μ_D'`-homotopy equivalent to the complex of level `m'`, and it gives also the good form and the retraction of Theorem 6.13 in the coordinates of the simple roots.
+
 **3. Exact Lean statements**, printed by Lean.
 
 ```lean
@@ -2163,6 +2165,8 @@ theorem LV1.RetractLevelOne.retract_families (m : ℕ) :
 
 The theorem is for odd `m ≥ 3` and the types of Theorem 8.1. It says also that a good form and both actions of the rotation exist. The complex is the library model: its vertices are the coloured almost positive roots.
 
+All odd `m`, `m = 1` included, is covered by `LV1.RetractLevelOne.retract_families`.
+
 The definitions of the project that the statements name; Section 3 has their text and the definitions behind them. Everything else is from Mathlib.
 
 - [`PLF5.UNIT_SDRODD`](#def-plf5-unit-sdrodd): The proposition that `PLF5.unit_sdrodd` proves.
@@ -2226,7 +2230,7 @@ theorem K1.LevelOneForms.level_one_types {B W : Type} [Fintype B] [DecidableEq B
 
 **4. The principal definitions.** What the statements say, and each difference from the print that a reading found (from `CORRESPONDENCE.md`):
 
-
+The Lean statement says more than the print in its first clause: the real structure of level one exists and is unique (the unique real flat functions), and there is an invariant form of degree `h + 2` with positive real part on `Σ(W)` without `0` (Theorem 8.1 at `m = 1`). The second clause, `MilnorFibres.LevelOneFree.Main χ`, is the printed theorem; the types enter through `PLZ1S.OddType`, that is, by their Gram matrices on the node set `Fin n` with the standard numbering.
 
 The definitions of the project that the statements name; Section 3 has their text and the definitions behind them. Everything else is from Mathlib.
 
@@ -8125,7 +8129,7 @@ e0a4931b57f5f7b90b40a8402ccb65e71f8b4f8b  lakefile.toml
 da0698d092ddb2acf46b3fb10f36f3e121713bf4  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 43065810f276d124f7e5f0b387f2e8f19cb928d9  Library
-7a35e7525467e4b9ca912a5a3bcc9a0cf267f290  MilnorFibres
+07ec379607a4ee2221152d3eb4f52418196fdda7  MilnorFibres
 ```
 
 These hashes do not cover this guide, `README.md` and the licences; only the commit hash covers them.
@@ -8148,7 +8152,7 @@ bash check.sh MilnorFibres
 
 The last line must be `CHECK PASS: MilnorFibres`. The script builds the paper and its library, lists the axioms of the 361 Lean names in `CLAIMS.tsv`, and compares the list with `MilnorFibres/AXIOMS.txt`.
 
-The build compiles 2,460 Lean files. From an empty build folder this took 68 minutes of wall time and 457 minutes of processor time on a busy shared Linux machine with 16 processors; the build folder has 5.4GB. Mathlib and its packages need 7.4 GB of disk and the Lean toolchain 3.1 GB. In this measurement the compiled Mathlib was a copy of the same commit. After it, only comments in the Lean files and text in `CLAIMS.tsv` outside the columns `lean` and `second_proof` changed, but for one new row whose Lean name was in the table before. `leanchecker` passed on 2,458 of the 2,461 modules. On three copied third-party files written in the `module` style (`Library/ThirdParty/AlgebraicTopology/Cohomology/UniversalCoefficient.lean`, `Library/ThirdParty/Analysis/Normed/Module/Ball.lean`, `Library/ThirdParty/CategoryTheory/ObjectProperty.lean`) it stops with a segmentation fault, also when one file is run alone. Ordinary copies of these three files, with only the `module` header words removed, pass; `replay-three.sh` makes the copies and runs the check.
+The build compiles all 2,461 Lean files of `Library/` and `MilnorFibres/`. From an empty build folder this took 68 minutes of wall time and 457 minutes of processor time on a busy shared Linux machine with 16 processors; the build folder has 5.4GB. Mathlib and its packages need 7.4 GB of disk and the Lean toolchain 3.1 GB. In this measurement the compiled Mathlib was a copy of the same commit. After it, only comments in the Lean files and text in `CLAIMS.tsv` outside the columns `lean` and `second_proof` changed, but for one new row whose Lean name was in the table before. `leanchecker` passed on 2,458 of the 2,461 modules. On three copied third-party files written in the `module` style (`Library/ThirdParty/AlgebraicTopology/Cohomology/UniversalCoefficient.lean`, `Library/ThirdParty/Analysis/Normed/Module/Ball.lean`, `Library/ThirdParty/CategoryTheory/ObjectProperty.lean`) it stops with a segmentation fault, also when one file is run alone. Ordinary copies of these three files, with only the `module` header words removed, pass; `replay-three.sh` makes the copies and runs the check.
 
 **Look at one theorem yourself.** This prints the statement and the axioms from the compiled files:
 

@@ -13,7 +13,7 @@ Every numbered theorem and corollary of the paper has a Lean theorem without a c
 - **Level one.** Some auxiliary texts are printed for every `m ≥ 1`, and their Lean theorems are for `m ≥ 2` only, or cover only a part of the case `m = 1`: the second sentence of Lemma 4.4, the relations of Section 4.1, the text of Section A.6, and the facts (F1), (F2) and (F3) of Appendix A. The sentence after Theorem 8.1 has a theorem of its own for odd `m ≥ 3` only. These are the rows with the status `proved in part`. The theorems and corollaries have all printed levels.
 - **The fan.** The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from another paper of the author, *Cluster parking functions and the doubled cluster fan*. Here Theorem 2.1 is proved for every `m ≥ 1` (`MilnorFibres.LevelOneFan.fan_level`). It is not a hypothesis. For (F1) see `PLZ5.linked_fan` (`m ≥ 2`) and `MilnorFibres.RotationArcs.xi_fan` (`m ≥ 1`, the fan only).
 - **Two proofs.** Theorems 1.1 and 7.1 have two proofs. One does not use the classification of the finite irreducible Coxeter groups, and one does for odd `m`.
-- **Not covered.** The open questions of Section 11, the credits to other papers and some connecting sentences have no Lean statement.
+- **Not covered.** The open questions of Section 11, the credits to other papers and some connecting sentences have no Lean statement. The statements of fact inside the open questions do have Lean statements: the six rows Section 11 (1), (5), (7), (8), (9) and (11) of `CLAIMS.tsv`.
 
 There is no separate short file with the main statements, and no independent comparison program was run on this repository. `VERIFY.md` prints the main statements and all definitions behind them, as Lean prints them.
 
@@ -41,7 +41,7 @@ bash check.sh MilnorFibres
 2. It asks Lean for the axioms of each of the 361 Lean names in `CLAIMS.tsv`. Only the three standard axioms `propext`, `Classical.choice` and `Quot.sound` are allowed. A `sorry` or any other axiom is a failure.
 3. It compares the result with the committed file `AXIOMS.txt`.
 
-The build compiles 2,460 Lean files. From an empty build folder this took 68 minutes of wall time and 457 minutes of processor time on a busy shared Linux machine with 16 processors; the build folder has 5.4GB. Mathlib and its packages need 7.4 GB of disk and the Lean toolchain 3.1 GB. In this measurement the compiled Mathlib was a copy of the same commit. After it, only comments in the Lean files and text in `CLAIMS.tsv` outside the columns `lean` and `second_proof` changed, but for one new row whose Lean name was in the table before. `leanchecker` passed on 2,458 of the 2,461 modules. On three copied third-party files written in the `module` style (`Library/ThirdParty/AlgebraicTopology/Cohomology/UniversalCoefficient.lean`, `Library/ThirdParty/Analysis/Normed/Module/Ball.lean`, `Library/ThirdParty/CategoryTheory/ObjectProperty.lean`) it stops with a segmentation fault, also when one file is run alone. Ordinary copies of these three files, with only the `module` header words removed, pass; `replay-three.sh` makes the copies and runs the check.
+The build compiles all 2,461 Lean files of `Library/` and `MilnorFibres/`. From an empty build folder this took 68 minutes of wall time and 457 minutes of processor time on a busy shared Linux machine with 16 processors; the build folder has 5.4GB. Mathlib and its packages need 7.4 GB of disk and the Lean toolchain 3.1 GB. In this measurement the compiled Mathlib was a copy of the same commit. After it, only comments in the Lean files and text in `CLAIMS.tsv` outside the columns `lean` and `second_proof` changed, but for one new row whose Lean name was in the table before. `leanchecker` passed on 2,458 of the 2,461 modules. On three copied third-party files written in the `module` style (`Library/ThirdParty/AlgebraicTopology/Cohomology/UniversalCoefficient.lean`, `Library/ThirdParty/Analysis/Normed/Module/Ball.lean`, `Library/ThirdParty/CategoryTheory/ObjectProperty.lean`) it stops with a segmentation fault, also when one file is run alone. Ordinary copies of these three files, with only the `module` header words removed, pass; `replay-three.sh` makes the copies and runs the check.
 
 ## Files
 
@@ -55,7 +55,7 @@ In `MilnorFibres/`:
 | `AXIOMS.txt` | the axioms of each theorem, written by `check.sh` |
 | `ShortProofs/` | 187 files with statements of the paper and proofs that follow the printed ones; the comments have the proofs in words |
 
-The names of the folders and files in `Library/`, and the prefixes of the Lean names, for example `MILROT`, `PLUF` or `K1`, are only names. The comments of most files outside the folders `ThirdParty` have the proof in words ("Hand proof") and a statement of each main theorem in words ("Fidelity").
+The names of the folders and files in `Library/`, and the prefixes of the Lean names, for example `MILROT`, `PLUF` or `K1`, are only names. The names with the prefix `LV1.` in `CLAIMS.tsv` are generated by the command `port_level` (`MilnorFibres/ShortProofs/LevelPort.lean`), so they have no `theorem` line in a file; the exceptions are `LV1.RetractLevelOne.retract_families` and `LV1.MilnorFibres.BaseLoops.qc_path_new`, which are written out. The comments of most files outside the folders `ThirdParty` have the proof in words ("Hand proof") and a statement of each main theorem in words ("Fidelity").
 
 **Results of other papers.** The proofs here use theorems of other papers of the author, so `Library/` has their proofs also. They are results of these papers:
 
@@ -63,7 +63,7 @@ The names of the folders and files in `Library/`, and the prefixes of the Lean n
 - *Cluster parking functions and the doubled cluster fan*, a preprint: Theorem 2.1 and the maximal cones in (F1).
 - The papers on realization spaces of polytopes that Section 10 cites: the constructions of polytopes there.
 
-Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved in part` (a part of the printed text, or the case `m = 1`, has no theorem in the column `lean`; the column `assumptions` says which part), `proved relative to a cited hypothesis` (all of the printed text has Lean theorems, and one or more of them have a published theorem as a named hypothesis), `definition` (a definition of the paper and its Lean form). The column `assumptions` names each such hypothesis.
+Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved in part` (a part of the printed text, or the case `m = 1`, has no theorem in the column `lean`; the column `assumptions` says which part), `proved relative to a cited hypothesis` (all of the printed text has Lean theorems, and one or more of them have a published theorem as a named hypothesis), `definition` (a definition of the paper and its Lean form). The column `assumptions` names each such hypothesis. The column `challenge` is not used: it is `-` in every row.
 
 ## Versions
 
