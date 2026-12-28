@@ -1,0 +1,135 @@
+printed	label	kind	lean	challenge	status	assumptions	second_proof
+1.1	thm:main	theorem	MilnorFibres.MainTheorem.main PLUF.odd_level MilnorFibres.OddUniform.uniform	-	proved	none; the proof of MainTheorem.main goes by the types of W for odd m, and the proof of OddUniform.uniform does not; PLUF.odd_level is the case of odd m >= 3 and the action by R	-
+1.1 (after)	-	text	MilnorFibres.FixedSetMaps.main_fixed MilnorFibres.FixedSetMaps.fixed_sets	-	proved	none	-
+1.2	thm:mainev	theorem	MilnorFibres.EvenLevels.even_levels PLDIH.dihev	-	proved	none	-
+1.2 (after)	-	text	MilnorFibres.RealQuadric.least_degree MilnorFibres.RealQuadric.sphere_retract MilnorFibres.SphereComplex.sphere_complex MilnorFibres.CoxeterSphere.coxeter_sphere	-	proved	none	-
+1.3	ex:A2	example	MilnorFibres.RankTwoComplex.complex_graph MilnorFibres.RankTwoForm.form_and_types MilnorFibres.RankTwoEuler.euler_48 MilnorFibres.RankTwoQuotient.quotient_picture MilnorFibres.RankTwoGraph.graph MilnorFibres.RankTwoDiscs.discs MilnorFibres.RankTwoEven.even_picture MilnorFibres.GenusOfSurface.genus_twentyone MilnorFibres.ClosedSurface.closed_surface MilnorFibres.ClosedSurface.smooth_curve MilnorFibres.PlaceLink.place_link MilnorFibres.PlaceLink.complex_counts MilnorFibres.TypeATwo.isRefl_iff	-	proved relative to a cited hypothesis	none, but genus_twentyone and closed_surface: the degree-genus formula for smooth plane curves: Hitchin, lecture notes Algebraic Curves (2009), Theorem 23, with Hatcher, Algebraic Topology, Example 2.36 (DegreeGenus)	-
+2.1	thm:fan	theorem	MilnorFibres.LevelOneFan.fan_level MilnorFibres.Fan.fan FUSSPL.unitProof_FUSSPL	-	proved	none; fan_level and FUSSPL.unitProof_FUSSPL are for every m >= 1, Fan.fan is for m >= 2	-
+Section 2.2	sec:complex	text of the section: the set of the [C,u] does not depend on s	MilnorFibres.FacetDescriptions.described	-	proved	none	-
+Section 2.2	sec:complex	text of the section: the number of the elements of an m-cluster, and the coordinates of a point in the fan	MilnorFibres.SmallFacts.cluster_card MilnorFibres.SmallFacts.coordinates	-	proved	none	-
+2.2	thm:fixcomplex	theorem	MilnorFibres.Fan.fixcomplex MilnorFibres.LevelOneFan.fixed_level_one	-	proved	none; the first is for m >= 2, the second for m = 1	-
+2.3	ex:rank1	example	MilnorFibres.RankOne.rank_one	-	proved	none	-
+2.4	def:good	definition	MilnorFibres.Sectors.good_form	-	definition	none	-
+2.5	lem:restrict	lemma	MilnorFibres.GoodForms.restrict	-	proved	none	-
+2.6	lem:pencil	lemma	MilnorFibres.Sectors.pencil	-	proved	none	-
+2.7	rem:gradient	remark	MilnorFibres.Gradients.good_diffeo MilnorFibres.Gradients.fix_crit MilnorFibres.Gradients.gradient_remark MilnorFibres.GradientMap.gradient_map	-	proved	none	-
+2.8	prop:wedge	proposition	MilnorFibres.GoodForms.wedge MilnorFibres.GoodForms.wedge_fix	-	proved	none	-
+2.9	rem:complex	remark	MilnorFibres.GoodForms.complex_group	-	proved	none	-
+2.10	lem:halfspace	lemma	MilnorFibres.GoodForms.halfspace MilnorFibres.FiniteType.level_cw	-	proved	none	-
+3.1	lem:sector	lemma	MilnorFibres.Sectors.sector	-	proved	none	-
+Section 3.1	sec:flat	text of the section: the system, (3.1) and (3.2)	MilnorFibres.Integrable.integrable MilnorFibres.Integrable.scalar_on_component MilnorFibres.Integrable.commutes MilnorFibres.Integrable.sum_projections MilnorFibres.Integrable.flat_function MilnorFibres.Integrable.homogeneous MilnorFibres.FlatVectors.flat_iff MilnorFibres.FlatVectors.flat_solution BOUNDM.of_flat PLZ5.euler_at PLZ5.sol_one MilnorFibres.FlatScaling.scaling MilnorFibres.FlatScaling.branch_ex MilnorFibres.RankOneFlat.rank_one_flat MilnorFibres.LocalSystem.local_system	-	proved	none	-
+3.2	lem:wall	lemma	Z3Wall.lem_wall MilnorFibres.PeriodExistence.real_form	-	proved	none	MilnorFibres.WallFunctions.wall_functions
+3.3	def:Sig	definition	MilnorFibres.Sectors.sig_sector	-	definition	none	-
+3.4	lem:Sigclosed	lemma	MilnorFibres.RealLocus.sig_closed_stable	-	proved	none	-
+3.5	thm:period	theorem	K1.Z3Per.thm_period Z3Per.thm_period MPO.period MilnorFibres.PeriodExistence.period_map	-	proved	none; K1.Z3Per.thm_period is for every m >= 1, the other three are for m >= 2	-
+3.6	def:Kper	definition	MilnorFibres.PeriodCone.period_cone	-	definition	none; for m >= 2	-
+3.7	prop:Kper	proposition	MilnorFibres.PeriodCone.period_cone LV1.MilnorFibres.PeriodCone.period_cone	-	proved	none; the theorems with the names LV1.* are for every m >= 1, the others are for m >= 2	-
+3.7	prop:Kper	part (3) of the proposition, for every m >= 1	K1.LevelOneForms.cone_sig	-	proved	none	-
+4.1	thm:criterion	theorem	MilnorFibres.CriterionPrinted.criterion_printed MilnorFibres.CriterionPrinted.criterion_all LV1.MilnorFibres.CriterionPrinted.criterion_printed LV1.MilnorFibres.CriterionPrinted.criterion_all	-	proved	none; the theorems with the names LV1.* are for every m >= 1, the others are for m >= 2	-
+Section 4.1	eq:arc eq:circle	text of the section: (4.1), (4.2) and the same relation for the cone C_1	MILROT.arc MILROT.circ CONESEP.separation CONESEP.fp_rot CONESEP.rot_split CONESEP.two_term	-	proved in part	none; the theorems but rot_split are for m >= 2, and for m = 1 the two-term formula on C_1 is MilnorFibres.RotationArcs.arc	-
+4.2	lem:retract	lemma	MilnorFibres.GoodForms.retract LV1.MilnorFibres.GoodForms.retract	-	proved	none; the theorems with the names LV1.* are for every m >= 1, the others are for m >= 2	-
+4.3	lem:hopf	lemma	MilnorFibres.GoodForms.hopf	-	proved	none	-
+4.4	lem:nearby	lemma	MilnorFibres.GoodForms.near_all MilnorFibres.GoodForms.near_pos	-	proved in part	none; near_pos is for m >= 2, and for m = 1 the second sentence has no theorem	-
+5.1	thm:exist	theorem	MilnorFibres.Existence.exists_good	-	proved	none	-
+5.2	thm:FS	theorem	MilnorFibres.Existence.singular_polynomials	-	proved	none	-
+5.3	ex:forms	example	MilnorFibres.ClassicalForms.classical_forms	-	proved	none	-
+6.1	prop:q	proposition	MilnorFibres.EvenMap.qmap_new	-	proved	none	-
+6.2	thm:even	theorem	Z2EVEN.even Z3EvPer.even_period MilnorFibres.PeriodExistence.even_exists	-	proved	none	-
+6.3	rem:Z	remark	MilnorFibres.EvenLevels.retraction_fixed	-	proved	none	-
+6.4	rem:parkingsystem	remark	QLINK.unitProof_QLINK QLINK.iso_iff_reduced MilnorFibres.EvenLevels.two_sets MilnorFibres.PeriodicPoints.periodic_points MilnorFibres.ParkingRemark.gradient_can_fail MilnorFibres.ParkingRemark.mirrors_and_complex	-	proved	none	-
+6.5	ex:A1even	example	MilnorFibres.EvenLevels.rank_one_level_two MilnorFibres.EvenLevels.rank_one_level_one MilnorFibres.EvenLevels.monodromy_odd	-	proved	none	-
+6.6	prop:conj	proposition	PLDIH.dihall MilnorFibres.PeriodExistence.conj_exists MilnorFibres.PeriodStages.stages	-	proved	none	-
+6.6 (after)	-	text	MilnorFibres.RankOneMap.rank_one_map MilnorFibres.RankOneMap.rank_one MilnorFibres.EvenConj.even_conj	-	proved	none	-
+6.7	rem:conj	remark	MilnorFibres.ConjugationExamples.real_level_sets MilnorFibres.ConjugationExamples.even_example MilnorFibres.ConjugationExamples.odd_example PLDIH.dihev	-	proved	none	-
+6.8	thm:periodic	theorem	MilnorFibres.PeriodicPoints.periodic_points	-	proved	none	-
+6.9	rem:pcf	remark	MilnorFibres.EvenMapRemarks.projective_map MilnorFibres.EvenMapRemarks.iterate_euler MilnorFibres.TypeAMap.type_a MilnorFibres.CrassMap.crass_map MilnorFibres.QuotedCycles.cycles MilnorFibres.QuotedCycles.induced_pcf MilnorFibres.QuotedCycles.postcrit_eq MilnorFibres.QuotedCycles.lift_periodic	-	proved relative to a cited hypothesis	none, but cycles, which has one hypothesis for each of the three printed cases: Le 2022, Theorem 2 of arXiv:1906.04097v2, for the cycles off the mirrors (LeOutside); Theorem 1 of the same paper for n = 3 (LePlane); and the Main Theorem of the preprint Le 2026, arXiv:2611.35828v1, which is not refereed, for all cycles and all n (LeAll)	-
+6.10	rem:multiarrangement	remark	MilnorFibres.EvenMapRemarks.line MilnorFibres.EvenMapRemarks.quasi_invariant	-	proved	none	-
+6.11	thm:counts	theorem	MilnorFibres.PeriodicPoints.subgroup_counts	-	proved	none	-
+6.12 (before)	eq:reverse	text	MilnorFibres.ReversibleFamilies.family_regular MilnorFibres.ReversibleFamilies.sigma_family	-	proved	none	-
+6.12	lem:family	lemma	ITRETRACT.gen_lift ITRETRACT.Fam.lift ITRETRACT.family_lift_unique	-	proved	none	-
+6.13	thm:iterates	theorem	ITRETRACT.iterates	-	proved	none	-
+6.13 (after)	-	text	MilnorFibres.IterateComplex.iterate_complex MilnorFibres.IteratesJoint.iterates_joint MilnorFibres.PreimageOfSphere.preimage_one MilnorFibres.PeriodicPoints.periodic_points	-	proved	none	-
+7.1	thm:oddexc	theorem	PLZ1M.main_thm PLUF.odd_level MilnorFibres.OddUniform.odd_uniform	-	proved	none	-
+7.2	lem:stages	lemma	Z3Stage.lem_stages	-	proved	none	-
+Section 7.1	sec:stages	text of the section: the embedding of the complex, closed subgroups, the scalars, and the case s = 1	MilnorFibres.FixedLine.cone_meets MilnorFibres.FixedLine.scalars MilnorFibres.FixedLine.line MilnorFibres.FixedSetLine.fixed_rays MilnorFibres.FixedSetLine.fixed_line MilnorFibres.PlaneGraph.cpf_ray MilnorFibres.PlaneGraph.sd_inj MilnorFibres.PlaneGraph.sd_surj MilnorFibres.StageEmbedding.embedding MilnorFibres.StageEmbedding.fixed_subcomplexes MilnorFibres.LineFibre.line_stage MilnorFibres.ClosedSubgroups.closed_subgroups	-	proved	none	-
+Section 7.2	sec:planes	text of the section: the plane graph and its D faces	MilnorFibres.PlaneGraph.plane_graph MilnorFibres.PlaneGraph.graph_quot MilnorFibres.PlaneGraph.face_card MilnorFibres.PlaneGraph.face_disc MilnorFibres.PeriodExistence.onezero_exists MilnorFibres.EvenDiscFaces.face_disc_even MilnorFibres.EvenDiscFaces.face_disc_even_exists MilnorFibres.PlaneGraphQuotient.lines_quotient MilnorFibres.FixedLine.scalars	-	proved relative to a cited hypothesis	none, but face_disc (the theorems for even m do not need it): SchoenfliesFaces (the faces of a connected finite graph in the sphere are open discs with closed walks as boundaries: Mohar and Thomassen, Graphs on Surfaces, 2001, Chapter 2)	-
+7.3	lem:onezero	lemma	Z3Planes.lem_onezero MilnorFibres.PeriodExistence.onezero_exists MilnorFibres.PeriodStages.stages	-	proved	none	-
+7.4	lem:special	lemma	Z3Planes.lem_special MilnorFibres.PeriodExistence.special_exists MilnorFibres.PeriodStages.stages	-	proved	none	-
+7.5	prop:plane	proposition	Z3Planes.prop_plane	-	proved	none	-
+7.6	lem:planestage	lemma	Z3Planes.lem_planestage MilnorFibres.PeriodExistence.planestage_exists MilnorFibres.PeriodStages.stages	-	proved	none	-
+7.7	lem:O1	lemma	MilnorFibres.PlaneOrbits.plane_orbits	-	proved	none	-
+7.8	lem:straighten	lemma	PLZ4.straighten	-	proved	none	-
+7.9	lem:cancel	lemma	PLUNI.cancel_target	-	proved	none	-
+7.10	prop:highstage	proposition	MilnorFibres.HighStages.high_stage	-	proved	none	-
+7.11	prop:local	proposition	MilnorFibres.HighStages.local_summand	-	proved	none	-
+7.12	lem:makeA3	lemma	MilnorFibres.SingularPoints.make_a3	-	proved	none	-
+7.13	prop:degrees	proposition	MilnorFibres.Degrees.degrees	-	proved	none	-
+7.14	lem:irred	lemma	MilnorFibres.InvariantForms.irreducible_form	-	proved	none	-
+Section 7.5	sec:forms	text of the section: the common zero of the basic invariants	CRGFIB.basic_zero	-	proved	none	-
+7.15	prop:form	proposition	MilnorFibres.InvariantForms.invariant_form	-	proved	none	-
+7.16	lem:rootset	lemma	MilnorFibres.RootSets.rootset	-	proved	none	-
+7.17	lem:fourcases	lemma	MilnorFibres.Diagrams.fourcases	-	proved	none	-
+8.1	thm:oddpos	theorem	K1.LevelOneForms.form_ex PLZ1S.oddpos_sig MilnorFibres.PeriodExistence.oddpos_exists	-	proved	none; the last one is for odd m >= 3, the other two are for every odd m >= 1	-
+8.1 (after)	-	text	MilnorFibres.OddFormula.odd_formula	-	proved in part	none; for odd m >= 3; for m = 1 no single theorem states the sentence	-
+8.2	cor:oddretract	corollary	PLF5.unit_sdrodd LV1.RetractLevelOne.retract_families	-	proved	none; LV1.RetractLevelOne.retract_families is for every odd m >= 1, the other one is for odd m >= 3	-
+8.3	lem:integrals	lemma	MilnorFibres.FlatIntegrals.integrals_A MilnorFibres.FlatIntegrals.integrals_D MilnorFibres.FlatIntegrals.integrals_loop	-	proved	none	-
+8.4	def:Pi	definition	PLZ1.PiSet	-	definition	none	-
+Section 8.1	eq:scale	text of the section: (8.1), positive scaling and signed permutations	MilnorFibres.PiSymmetry.scale MilnorFibres.PiSymmetry.pi_scale MilnorFibres.PiSymmetry.pi_signed	-	proved	none	-
+8.5	lem:Piclosed	lemma	PLZ1.PiSet_isClosed	-	proved	none	-
+8.6	lem:per	lemma	PLZ1S.per_sig PLZ1.per MilnorFibres.PeriodExistence.phases_exist MilnorFibres.IntegralPhase.integral_phases MilnorFibres.IntegralPhase.integral_phase	-	proved	none	-
+Section 8.2	eq:laurent eq:ak	text of the section: the branches and the coefficients in (8.2), (8.3), the two residues and the orders of the poles	MilnorFibres.AreaSteps.coefficients MilnorFibres.CoefficientForms.coefficient_forms MilnorFibres.BranchSeries.branch_infty MilnorFibres.BranchSeries.branch_zero MilnorFibres.BranchSeries.pole_orders PLZ1.ends_infty PLZ1.ends_zero	-	proved	none	-
+Section 8.2	eq:residues	text of the section: (8.5)	MilnorFibres.PiSymmetry.residues_real	-	proved	none	-
+8.7	lem:A0	lemma	PLZ1.lemA0	-	proved	none	-
+Section 8.2	sec:area	text of the section: the function u and its zero set	MilnorFibres.AreaSteps.height MilnorFibres.HeightGraph.height_graph	-	proved	none	-
+8.8	lem:half	lemma	MilnorFibres.HalfPlanes.half_new	-	proved	none	-
+8.9	prop:area	proposition	PLZ1.area	-	proved	none	-
+8.10	lem:square	lemma	PLZ1.square	-	proved	none	-
+8.11	prop:core	proposition	PLZ1.core	-	proved	none	-
+8.12	prop:fold	proposition	MilnorFibres.Folding.fold_new MilnorFibres.Folding.sigma_new	-	proved	none	-
+8.13	rem:fold	remark	MilnorFibres.FoldingExamples.fold_exceptional	-	proved	none	-
+9.1	rem:quotient	remark	MilnorFibres.QuotientByW.quotient_equivalence MilnorFibres.QuotientByW.face_translate MilnorFibres.QuotientByW.complex_mod_W MilnorFibres.QuotientFibre.fibre_mod_W MilnorFibres.QuotientFibre.number_of_spheres MilnorFibres.QuotientFibre.product_eq MilnorFibres.QuotientFibre.degrees_symmetric MilnorFibres.ClusterCount.number_of_lower_clusters MilnorFibres.ClusterCount.number_of_clusters MilnorFibres.SpheresAndClusters.spheres_are_clusters MilnorFibres.SpheresAndClusters.matrix_group MilnorFibres.FibreByInvariants.fibre_quotient PROJQ.projective_complement PROJQ.homeo PROJQ.rotation_quotient PROJQ.complement_equivalence PROJQ.example_s3	-	proved relative to a cited hypothesis	none, but number_of_spheres and spheres_are_clusters: Milnor 1968, Theorem 6.5 and Section 9 (MilnorBouquet) and Milnor and Orlik 1970, Theorem 1 (MilnorOrlik)	-
+9.2	prop:crg	proposition	PLZ4.prop_crg PLZ4.prop_crg_irr	-	proved relative to a cited hypothesis	part (1) none; part (2): Milnor 1968, Theorem 6.5 and Section 9 (MilnorBouquet) and Milnor and Orlik 1970, Theorem 1 (MilnorOrlik)	-
+9.3	rem:levelone	remark	MilnorFibres.LevelOneFree.level_one MilnorFibres.LevelOneRankTwo.level_one_positive MilnorFibres.LevelOneSteps.rank_two_steps MilnorFibres.LevelOneFan.good_level_one MilnorFibres.LevelOneFan.fan_level MilnorFibres.LevelOneFan.fixed_level_one MilnorFibres.PuncturedSurface.good_forms_level_one MilnorFibres.LevelOnePlaces.places MilnorFibres.EmbeddedRetract.embedded_retract MilnorFibres.EmbeddedRetract.rank_two MilnorFibres.EmbeddedRetract.first_part MilnorFibres.RotationArcs.self_cone MilnorFibres.RotationArcs.arc	-	proved	none	-
+9.4	prop:noid	proposition	LVONEID.no_form	-	proved	none	-
+9.5	thm:levelonetypes	theorem	K1.LevelOneForms.level_one_types	-	proved	none	-
+10.1	thm:shapes	theorem	CONN.main CONN.all_levels	-	proved	none	-
+10.1 (after)	-	text	MilnorFibres.TrivialActions.minus_one_fixes	-	proved	none	-
+10.2	thm:marked	theorem	CONN.subgroup_diagram CONN.nodes CONN.Small.marked_small CONN.Small.Family.marked_three	-	proved	none	-
+10.2 (after)	-	text	CONN.fibre_diagram CONN.Small.fixed_shapes	-	proved	none	-
+10.2 (after)	-	text	MilnorFibres.MarkedFaceText.second_face MilnorFibres.MarkedFaceText.second_face_one MilnorFibres.MarkedFaceText.res_comp	-	proved	none	-
+10.3	cor:parabolic	corollary	CONN.parabolic CONN.Small.parabolic_small	-	proved	none	-
+10.3 (after)	-	text	MilnorFibres.TrivialActions.parabolic_trivial	-	proved	none	-
+10.4	ex:shapesA2	example	MilnorFibres.TypeATwo.example_shapes MilnorFibres.SphereQuotient.annulus_over_sphere MilnorFibres.PuncturedSurface.surface MilnorFibres.GenusOfSurface.genus_twentyone MilnorFibres.ShapeQuotientSphere.shape_quotient MilnorFibres.ClosedSurface.closed_surface MilnorFibres.OnePolytope.one_polytope MilnorFibres.TypeATwo.isRefl_iff MilnorFibres.TypeATwo.rf_rf MilnorFibres.TypeATwo.product_of_two_reflections MilnorFibres.TypeATwo.fix_type	-	proved relative to a cited hypothesis	none, but genus_twentyone, closed_surface and the clause on the genus in one_polytope: the degree-genus formula for smooth plane curves: Hitchin, lecture notes Algebraic Curves (2009), Theorem 23, with Hatcher, Algebraic Topology, Example 2.36 (DegreeGenus)	-
+10.5	prop:kept	proposition	CONN.kept	-	proved	none	-
+10.5 (after)	-	text	MilnorFibres.MarkedFaceText.lift_quotient MilnorFibres.MarkedFaceText.lift_action	-	proved	none	-
+10.6	ex:C4	example	CONN.Quot4.effective_quotient MilnorFibres.KeptExample.example_c4	-	proved	none	-
+Section 11 (1)	sec:open-one	text of the section: a form with positive real part and convex combinations of evaluations	MilnorFibres.PositiveFormTest.positive_form_iff	-	proved	none	-
+Section 11 (5)	sec:open-free	text of the section: the character bounds the number of the free summands	MilnorFibres.FreeSummands.character_bound	-	proved	none	-
+Section 11 (7)	sec:open-iter	text of the section: the inverse images of the cells for S_3 and m = 2	MilnorFibres.CellCount.cells MilnorFibres.CountsForSThree.counts MilnorFibres.PlaceLink.complex_counts MilnorFibres.RankTwoFlat.flat_eq	-	proved	none	-
+Section 11 (8)	sec:open-skeleton	text of the section: the quadric and the cotangent bundle of the sphere	MilnorFibres.QuadricCotangent.quadric_cotangent	-	proved	none	-
+Section 11 (9)	sec:open-dih	text of the section: the good forms with real coefficients	MilnorFibres.RealGoodForms.good_forms_hypersurface MilnorFibres.RealHypersurface.hypersurface	-	proved	none	-
+Section 11 (11)	sec:open-complex	text of the section: no invariant symmetric form if the group is not real	MilnorFibres.NoSymmetricForm.no_symmetric_form	-	proved	none	-
+A.0 (signs)	eq:signs	fact	PLZ5.sign_rules PLZ5.pair_gamma PLZ5.compat_iff PLZ5.window_independent PLZ5.root_clock PLZ5.positive_times PLZ5.positive_times_shifted	-	proved	none	-
+A.0 (F1)	F1	fact	PLZ5.linked_fan	-	proved in part	none; linked_fan is for m >= 2; for every m >= 1 MilnorFibres.RotationArcs.xi_fan says that the linked pairs give the complete fan, and for m = 1 no theorem states that the cones are the maximal ones or the three formulas	-
+A.0 (F2)	F2	fact	PLZ5.linked_matrices	-	proved in part	none; for m >= 2, no theorem for m = 1	-
+A.0 (F3)	F3	fact	PLZ5.next_complement MilnorFibres.FacetDescriptions.next_facet SignRule.next_facet	-	proved in part	none; SignRule.next_facet is the last sentence, for every m >= 1, the other two are for m >= 2; so for m = 1 only the last sentence has a theorem	-
+A.0 (F4)	F4	fact	SignRule.linked_flip SignRule.sign_rule PLZ5.linked_flip	-	proved	none; the first two are for every m >= 1, PLZ5.linked_flip is for m >= 2	-
+A.2	lem:wallplace	lemma, in the proof of (F4)	SignRule.wall_place	-	proved	none	-
+A.3	lem:onesign	lemma, in the proof of (F4)	SignRule.coefficient_sign	-	proved	none	-
+A.0 (F4)	-	sentence in the proof: the complements near b	SignRule.near_next	-	proved	none	-
+A.4	lem:twowindows	lemma, in the proof of (F4)	SignRule.kernel	-	proved	none	-
+A.1	lem:normal	lemma	MilnorFibres.PeriodAppendix.normal_coordinate	-	proved	none	-
+A.5	lem:local	lemma	MilnorFibres.PeriodAppendix.local_fans AllLevels.local_fans	-	proved	none; the theorems with the names AllLevels.* are for every m >= 1, the others are for m >= 2	-
+A.6	lem:star	lemma	MilnorFibres.WindowStars.star_new MilnorFibres.PeriodAppendix.star_lemma	-	proved	none	-
+A.7	lem:clustercount	lemma	MilnorFibres.SmallFacts.cluster_card	-	proved	none; cluster_card is the first claim, and the second is the library lemma VIII11M.card_le	-
+A.8	lem:wallroot	lemma	MilnorFibres.PeriodAppendix.wall_roots AllLevels.wall_roots	-	proved	none; the theorems with the names AllLevels.* are for every m >= 1, the others are for m >= 2	-
+A.9	lem:mirror	lemma	MilnorFibres.PeriodAppendix.mirror_criterion AllLevels.mirror_criterion	-	proved	none; the theorems with the names AllLevels.* are for every m >= 1, the others are for m >= 2	-
+A.10	lem:flatchart	lemma	MilnorFibres.FlatCoordinates.flatchart_new MilnorFibres.PeriodAppendix.flat_chart AllLevels.flat_chart LV1.MilnorFibres.FlatCoordinates.flatchart_new	-	proved	none; the theorems with the names AllLevels.* and LV1.* are for every m >= 1, the others are for m >= 2	-
+Section A.6	app:sym	text of the section: shears, rotations and translations	MilnorFibres.ShearProduct.shear_product MilnorFibres.Translations.translations MilnorFibres.ShearMirrors.shears_keep MilnorFibres.ShearMirrors.rotation_group MilnorFibres.FlatSymmetries.translation_affine MilnorFibres.FlatSymmetries.rotation_continued MilnorFibres.ChartContinuation.continued_chart	-	proved in part	none; for m >= 2, no theorem for m = 1	-
+A.11	lem:tilt	lemma	MilnorFibres.PeriodAppendix.tilt_flat AllLevels.tilt_flat	-	proved	none; the theorems with the names AllLevels.* are for every m >= 1, the others are for m >= 2	-
+A.12	lem:base	lemma	MilnorFibres.BaseComplements.base_new MilnorFibres.PeriodAppendix.base_complements	-	proved	none	-
+A.13	prop:full	proposition	MilnorFibres.BaseLoops.full_loops_new MilnorFibres.BaseLoops.full_c_new MilnorFibres.BaseLoops.qc_path_new MilnorFibres.BaseLoops.loopO_new MilnorFibres.BaseLoops.loop_mono_new MilnorFibres.BaseLoops.hf_dj_new MilnorFibres.PeriodAppendix.full_period_map RealForms.full_period_map_real AllLevels.full_period_map LV1.MilnorFibres.BaseLoops.full_loops_new LV1.MilnorFibres.BaseLoops.full_c_new LV1.MilnorFibres.BaseLoops.qc_path_new LV1.MilnorFibres.BaseLoops.loopO_new LV1.MilnorFibres.BaseLoops.loop_mono_new	-	proved	none for the theorems in the column lean; the second proof has Proposition A.16 and Lemma A.17 as hypotheses and gives the period map only; the theorems with the names RealForms.* and AllLevels.* and LV1.* are for every m >= 1, the others are for m >= 2; RealForms.full_period_map_real has all of the proposition with the clause on the real flat functions	MilnorFibres.PeriodMap.period_of
+A.14	lem:proj	lemma	MilnorFibres.LoopProjection.proj_full_new MilnorFibres.LoopProjection.projW_new MilnorFibres.LoopProjection.loops_exist_new PLZ5.vertex_projection LV1.MilnorFibres.LoopProjection.proj_full_new LV1.MilnorFibres.LoopProjection.projW_new LV1.MilnorFibres.LoopProjection.loops_exist_new LV1.PLZ5.vertex_projection	-	proved	projW_new has the data of Lemma A.6 as hypotheses (LABELS, FACETS, WALLS), which star_new proves; the other two: none; the theorems with the names LV1.* are for every m >= 1, the others are for m >= 2	-
+A.15	lem:h	lemma	PLZ5.lem_h_ball PLZ5.lem_h PLZ5.height_function LV1.PLZ5.lem_h_ball LV1.PLZ5.lem_h LV1.PLZ5.height_function	-	proved	none; the theorems with the names LV1.* are for every m >= 1, the others are for m >= 2	-
+A.16	prop:mfd	proposition	PLZ5.mfd MilnorFibres.PeriodAppendix.complex_structure AllLevels.complex_structure LV1.PLZ5.mfd	-	proved	none; the theorems with the names AllLevels.* and LV1.* are for every m >= 1, the others are for m >= 2	-
+A.17	lem:Pk	lemma	PLZ5.Pk MilnorFibres.PeriodAppendix.quotient_projective AllLevels.quotient_projective LV1.PLZ5.Pk	-	proved	none; the theorems with the names AllLevels.* and LV1.* are for every m >= 1, the others are for m >= 2	-

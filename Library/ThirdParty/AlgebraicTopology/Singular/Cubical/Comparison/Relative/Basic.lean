@@ -1,0 +1,589 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Library.ThirdParty.AlgebraicTopology.Singular.Relative
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Library.ThirdParty.Algebra.Homology.ModuleCat.QuasiIso
+public import Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Invariance
+public import Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Comparison.Basic
+public import Library.ThirdParty.Compat437
+public import Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Normalized
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Library.ThirdParty.Algebra.Homology.ComplexShape.Basic
+public import Library.ThirdParty.Algebra.Homology.ModuleCat.Cokernel
+
+/-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/AlgebraicTopology/Singular/Cubical/Comparison/Relative/Basic.lean). -/
+
+public section
+
+noncomputable section
+
+open CategoryTheory Limits AlgebraicTopology TauCeti
+
+universe u
+
+namespace TopPair
+
+variable (k : Type u) [Ring k]
+
+/-- The inclusion of a subspace induces a monomorphism of normalized cubical chains. -/
+instance mono_normalizedCubicalChainComplex_map (P : TopPair.{u}) :
+    Mono ((normalizedCubicalChainComplex k).map P.map) :=
+  HomologicalComplex.mono_of_mono_f _ fun n ↦ (ModuleCat.mono_iff_injective _).2
+    (NormalizedCubicalChain.map_injective k P.map.hom P.isEmbedding_map.injective n)
+
+/-- In each degree, the inclusion of the normalized cubical chains of the subspace of a pair into
+those of the ambient space is a split monomorphism
+(`TauCeti.NormalizedCubicalChain.exists_comp_map_eq_id`). -/
+instance isSplitMono_normalizedCubicalChainComplex_map_f (P : TopPair.{u}) (n : ℕ) :
+    IsSplitMono (((normalizedCubicalChainComplex k).map P.map).f n) := by
+  obtain ⟨r, hr⟩ := NormalizedCubicalChain.exists_comp_map_eq_id k P.isEmbedding_map.injective n
+  exact .mk' ⟨ModuleCat.ofHom r, ModuleCat.hom_ext hr⟩
+
+/-- The **relative normalized cubical chain complex** of a topological pair `(X, A)`: the
+cokernel of the map of normalized cubical chains induced by the inclusion `A → X`. -/
+abbrev cubicalChainComplex (P : TopPair.{u}) : ChainComplex (ModuleCat.{u} k) ℕ :=
+  cokernel ((normalizedCubicalChainComplex k).map P.map)
+
+/-- The chains of the subspace vanish degreewise in the relative normalized cubical chains of a
+pair. -/
+@[reassoc (attr := simp)]
+theorem cubicalChainComplex_condition_f (P : TopPair.{u}) (n : ℕ) :
+    ((normalizedCubicalChainComplex k).map P.map).f n ≫
+      (cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n = 0 := by
+  simp [← HomologicalComplex.comp_f]
+
+/-- The sequence `N(A) ⟶ N(X) ⟶ N(X, A)` of normalized cubical chain complexes of a pair. -/
+abbrev cubicalChainComplexShortComplex (P : TopPair.{u}) :
+    ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
+  ShortComplex.mk _ _ (cokernel.condition ((normalizedCubicalChainComplex k).map P.map))
+
+/-- The normalized cubical chain sequence of a pair is short exact. -/
+theorem shortExact_cubicalChainComplexShortComplex (P : TopPair.{u}) :
+    (P.cubicalChainComplexShortComplex k).ShortExact :=
+  ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _))
+    (mono_normalizedCubicalChainComplex_map k P) (by dsimp; infer_instance)
+
+/-- In each degree, the normalized cubical chain sequence `0 ⟶ N(A) ⟶ N(X) ⟶ N(X, A) ⟶ 0` of a
+pair is short exact. -/
+private theorem shortExact_cubicalChainComplexShortComplex_map_eval (P : TopPair.{u}) (n : ℕ) :
+    ((P.cubicalChainComplexShortComplex k).map (HomologicalComplex.eval _ _ n)).ShortExact :=
+  (HomologicalComplex.shortExact_iff_degreewise_shortExact _).1
+    (shortExact_cubicalChainComplexShortComplex k P) n
+
+/-- The terms of the relative normalized cubical chain complex of a pair are projective: the
+chains of the subspace split off the chains of the ambient space
+(`TauCeti.NormalizedCubicalChain.exists_comp_map_eq_id`), so the relative chains are a direct
+summand of the projective chains of the ambient space. -/
+instance (P : TopPair.{u}) (n : ℕ) : Module.Projective k ((P.cubicalChainComplex k).X n) := by
+  have hS := shortExact_cubicalChainComplexShortComplex_map_eval k P n
+  obtain ⟨r, hr⟩ := NormalizedCubicalChain.exists_comp_map_eq_id k P.isEmbedding_map.injective n
+  let σ := ShortComplex.Splitting.ofExactOfRetraction _ hS.exact (ModuleCat.ofHom r)
+    (ModuleCat.hom_ext hr) hS.epi_g
+  exact Module.Projective.of_split (M := ((normalizedCubicalChainComplex k).obj P.fst).X n)
+    σ.s.hom ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n).hom
+    (congrArg ModuleCat.Hom.hom σ.s_g)
+
+/-- A normalized cubical `n`-chain `c` of the ambient space of a pair `(X, A)` **represents** the
+class `μ` of the relative cubical homology `Hₙ(X, A)` when its image in the relative chains is a
+relative cycle whose class is `μ`. -/
+def IsCubicalRepresentative (P : TopPair.{u}) {n : ℕ} (c : NormalizedCubicalChain P.fst k n)
+    (μ : (P.cubicalChainComplex k).homology n) : Prop :=
+  ∃ r : (P.cubicalChainComplex k).cycles n,
+    ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n).hom c =
+        ((P.cubicalChainComplex k).iCycles n).hom r ∧
+      ((P.cubicalChainComplex k).homologyπ n).hom r = μ
+
+variable {k} in
+theorem isCubicalRepresentative_iff {P : TopPair.{u}} {n : ℕ}
+    (c : NormalizedCubicalChain P.fst k n) (μ : (P.cubicalChainComplex k).homology n) :
+    P.IsCubicalRepresentative k c μ ↔ ∃ r : (P.cubicalChainComplex k).cycles n,
+      ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n).hom c =
+          ((P.cubicalChainComplex k).iCycles n).hom r ∧
+        ((P.cubicalChainComplex k).homologyπ n).hom r = μ :=
+  Iff.rfl
+
+/-- A linear map out of the normalized cubical `n`-chains of the ambient space of a pair which
+vanishes on the chains of the subspace, descended to the relative chains
+(`TopPair.cubicalChainComplexXDesc_π`). -/
+def cubicalChainComplexXDesc {P : TopPair.{u}} {n : ℕ} {M : Type*} [AddCommGroup M] [Module k M]
+    (g : NormalizedCubicalChain P.fst k n →ₗ[k] M)
+    (hg : g ∘ₗ NormalizedCubicalChain.map k P.map.hom n = 0) :
+    (P.cubicalChainComplex k).X n →ₗ[k] M :=
+  (LinearMap.ker ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n).hom).liftQ g
+      (fun x hx ↦ by
+        obtain ⟨y, rfl⟩ := (shortExact_cubicalChainComplexShortComplex_map_eval k P n).exact
+          |>.moduleCat_range_eq_ker.ge hx
+        exact LinearMap.congr_fun hg y) ∘ₗ
+    (LinearMap.quotKerEquivOfSurjective _
+      (HomologicalComplex.cokernel_π_f_surjective _ n)).symm.toLinearMap
+
+@[simp]
+theorem cubicalChainComplexXDesc_π {P : TopPair.{u}} {n : ℕ} {M : Type*} [AddCommGroup M]
+    [Module k M] (g : NormalizedCubicalChain P.fst k n →ₗ[k] M)
+    (hg : g ∘ₗ NormalizedCubicalChain.map k P.map.hom n = 0)
+    (x : ((normalizedCubicalChainComplex k).obj P.fst).X n) :
+    cubicalChainComplexXDesc k g hg
+        ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n x) = g x := by
+  rw [cubicalChainComplexXDesc, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearMap.quotKerEquivOfSurjective_symm_apply]
+  exact Submodule.liftQ_apply _ g x
+
+/-- The map of relative normalized cubical chains induced by a map of pairs. -/
+def cubicalChainComplexMap {P P' : TopPair.{u}} (f : P ⟶ P') :
+    P.cubicalChainComplex k ⟶ P'.cubicalChainComplex k :=
+  cokernel.map _ _ ((normalizedCubicalChainComplex k).map (Hom.snd f))
+    ((normalizedCubicalChainComplex k).map (Hom.fst f)) (by
+      rw [← Functor.map_comp, ← Functor.map_comp, Hom.w])
+
+@[reassoc (attr := simp)]
+theorem π_cubicalChainComplexMap {P P' : TopPair.{u}} (f : P ⟶ P') :
+    cokernel.π _ ≫ cubicalChainComplexMap k f =
+      (normalizedCubicalChainComplex k).map (Hom.fst f) ≫ cokernel.π _ := by
+  simp [cubicalChainComplexMap]
+
+/-- Element-wise form of `TopPair.π_cubicalChainComplexMap`: a map of pairs sends the class of a
+chain of the ambient space to the class of its push-forward along the map of ambient spaces. -/
+@[simp]
+theorem π_cubicalChainComplexMap_f_apply {P P' : TopPair.{u}} (f : P ⟶ P') (n : ℕ)
+    (x : ((normalizedCubicalChainComplex k).obj P.fst).X n) :
+    (cubicalChainComplexMap k f).f n
+        ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n x) =
+      (cokernel.π ((normalizedCubicalChainComplex k).map P'.map)).f n
+        (NormalizedCubicalChain.map k (Hom.fst f).hom n x) :=
+  ConcreteCategory.congr_hom (congrArg (fun φ ↦ φ.f n) (π_cubicalChainComplexMap k f)) x
+
+@[simp]
+theorem cubicalChainComplexMap_id (P : TopPair.{u}) :
+    cubicalChainComplexMap k (𝟙 P) = 𝟙 (P.cubicalChainComplex k) :=
+  coequalizer.hom_ext (by simp)
+
+@[simp]
+theorem cubicalChainComplexMap_comp {P P' P'' : TopPair.{u}} (f : P ⟶ P') (g : P' ⟶ P'') :
+    cubicalChainComplexMap k (f ≫ g) = cubicalChainComplexMap k f ≫ cubicalChainComplexMap k g :=
+  coequalizer.hom_ext (by simp)
+
+/-- An isomorphism of pairs induces an isomorphism of relative normalized cubical chains. -/
+instance isIso_cubicalChainComplexMap {P P' : TopPair.{u}} (f : P ⟶ P') [IsIso f] :
+    IsIso (cubicalChainComplexMap k f) :=
+  ⟨cubicalChainComplexMap k (inv f), by
+    rw [← cubicalChainComplexMap_comp, IsIso.hom_inv_id, cubicalChainComplexMap_id], by
+    rw [← cubicalChainComplexMap_comp, IsIso.inv_hom_id, cubicalChainComplexMap_id]⟩
+
+/-- A singular cube of the ambient space of `P`, as a relative normalized cubical chain of `P`. -/
+def cubicalChainOfCube {P : TopPair.{u}} {m : ℕ} (c : SingularCube P.fst m) :
+    (P.cubicalChainComplex k).X m :=
+  (cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f m
+    ((normalizedCubicalChainComplexXEquiv P.fst m).symm (NormalizedCubicalChain.ofCube P.fst k c))
+
+theorem cubicalChainOfCube_def {P : TopPair.{u}} {m : ℕ} (c : SingularCube P.fst m) :
+    cubicalChainOfCube k c =
+      (cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f m
+        ((normalizedCubicalChainComplexXEquiv P.fst m).symm
+          (NormalizedCubicalChain.ofCube P.fst k c)) :=
+  (rfl)
+
+/-- A degenerate cube vanishes as a relative chain. -/
+@[simp]
+theorem cubicalChainOfCube_eq_zero {P : TopPair.{u}} {m : ℕ} {c : SingularCube P.fst m}
+    (hc : SingularCube.IsDegenerate c) : cubicalChainOfCube k c = 0 := by
+  rw [cubicalChainOfCube_def, normalizedCubicalChainComplexXEquiv_symm_apply,
+    NormalizedCubicalChain.ofCube_eq_zero k hc]
+  exact map_zero ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f m).hom
+
+/-- A cube of the subspace vanishes as a relative chain. -/
+@[simp]
+theorem cubicalChainOfCube_map_comp_eq_zero {P : TopPair.{u}} {m : ℕ} (c : SingularCube P.snd m) :
+    cubicalChainOfCube k (P.map.hom.comp c) = 0 := by
+  rw [cubicalChainOfCube_def, normalizedCubicalChainComplexXEquiv_symm_apply,
+    ← NormalizedCubicalChain.map_ofCube, ← normalizedCubicalChainComplex_map_f_apply]
+  exact congr(ModuleCat.Hom.hom $(cubicalChainComplex_condition_f k P m) _)
+
+/-- The relative boundary of a cube is the signed sum of the relative chains of its faces. -/
+theorem d_cubicalChainOfCube_eq_sum {P : TopPair.{u}} {m : ℕ} (c : SingularCube P.fst (m + 1)) :
+    (P.cubicalChainComplex k).d (m + 1) m (cubicalChainOfCube k c) =
+      ∑ i : Fin (m + 1), (-1 : k) ^ (i : ℕ) •
+        (cubicalChainOfCube k (SingularCube.face i 0 c) -
+          cubicalChainOfCube k (SingularCube.face i 1 c)) := by
+  rw [cubicalChainOfCube_def, HomologicalComplex.Hom.comm_apply]
+  simp only [cubicalChainOfCube_def, ← map_sub, ← map_smul, ← map_sum]
+  congr 1
+  apply (normalizedCubicalChainComplexXEquiv P.fst m).injective
+  rw [normalizedCubicalChainComplexXEquiv_d_apply, LinearEquiv.apply_symm_apply,
+    LinearEquiv.apply_symm_apply, NormalizedCubicalChain.boundary_ofCube]
+
+variable {k} in
+/-- Two linear maps out of the relative normalized cubical `n`-chains of a pair agree if they agree
+on the relative chain of every cube. -/
+@[ext]
+theorem cubicalChainComplexX_linearMap_ext {P : TopPair.{u}} {n : ℕ} {M : Type*} [AddCommGroup M]
+    [Module k M] {f₁ f₂ : (P.cubicalChainComplex k).X n →ₗ[k] M}
+    (h : ∀ c : SingularCube P.fst n, f₁ (cubicalChainOfCube k c) = f₂ (cubicalChainOfCube k c)) :
+    f₁ = f₂ := by
+  have h' : f₁ ∘ₗ ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n).hom ∘ₗ
+        (normalizedCubicalChainComplexXEquiv P.fst n).symm.toLinearMap =
+      f₂ ∘ₗ ((cokernel.π ((normalizedCubicalChainComplex k).map P.map)).f n).hom ∘ₗ
+        (normalizedCubicalChainComplexXEquiv P.fst n).symm.toLinearMap :=
+    NormalizedCubicalChain.linearMap_ext fun c ↦ h c
+  refine LinearMap.ext fun x ↦ ?_
+  obtain ⟨y, rfl⟩ := HomologicalComplex.cokernel_π_f_surjective _ n x
+  obtain ⟨z, rfl⟩ := (normalizedCubicalChainComplexXEquiv P.fst n).symm.surjective y
+  exact LinearMap.congr_fun h' z
+
+/-- The descent of a linear map `g` to the relative chains takes the relative chain of a cube `c`
+to the value of `g` on the class of `c`. -/
+@[simp]
+theorem cubicalChainComplexXDesc_cubicalChainOfCube {P : TopPair.{u}} {n : ℕ} {M : Type*}
+    [AddCommGroup M] [Module k M] (g : NormalizedCubicalChain P.fst k n →ₗ[k] M)
+    (hg : g ∘ₗ NormalizedCubicalChain.map k P.map.hom n = 0) (c : SingularCube P.fst n) :
+    cubicalChainComplexXDesc k g hg (cubicalChainOfCube k c) =
+      g (NormalizedCubicalChain.ofCube P.fst k c) := by
+  rw [cubicalChainOfCube_def, cubicalChainComplexXDesc_π,
+    normalizedCubicalChainComplexXEquiv_symm_apply]
+
+/-- The chain map induced by a map of pairs `f` sends the relative chain of a cube `c` to that of
+`f ∘ c`. -/
+@[simp]
+theorem cubicalChainComplexMap_f_cubicalChainOfCube {P P' : TopPair.{u}} (f : P ⟶ P') {m : ℕ}
+    (c : SingularCube P.fst m) :
+    (cubicalChainComplexMap k f).f m (cubicalChainOfCube k c) =
+      cubicalChainOfCube k ((Hom.fst f).hom.comp c) := by
+  rw [cubicalChainOfCube_def, cubicalChainOfCube_def, π_cubicalChainComplexMap_f_apply]
+  simp [NormalizedCubicalChain.map_ofCube]
+
+/-- A singular cube sending the boundary of the cube into the subspace is a relative cycle. -/
+theorem d_cubicalChainOfCube {P : TopPair.{u}} {m : ℕ} {c : SingularCube P.fst (m + 1)}
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) :
+    (P.cubicalChainComplex k).d (m + 1) m (cubicalChainOfCube k c) = 0 := by
+  obtain ⟨a, ha⟩ :
+      NormalizedCubicalChain.boundary P.fst k m (NormalizedCubicalChain.ofCube P.fst k c) ∈
+        LinearMap.range (NormalizedCubicalChain.map k P.map.hom m) := by
+    rw [NormalizedCubicalChain.boundary_ofCube]
+    refine Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ (Submodule.sub_mem _ ?_ ?_) <;>
+      refine NormalizedCubicalChain.ofCube_mem_range_map k P.isEmbedding_map.isInducing ?_ <;>
+      rintro _ ⟨y, rfl⟩ <;>
+      rw [SingularCube.face_apply] <;>
+      exact hc ⟨i, by simp⟩
+  have hd : ((normalizedCubicalChainComplex k).obj P.fst).d (m + 1) m
+      ((normalizedCubicalChainComplexXEquiv P.fst (m + 1)).symm
+        (NormalizedCubicalChain.ofCube P.fst k c)) =
+        ((normalizedCubicalChainComplex k).map P.map).f m
+          ((normalizedCubicalChainComplexXEquiv P.snd m).symm a) :=
+    (normalizedCubicalChainComplex_obj_d_apply P.fst m _).trans
+      (ha.symm.trans (normalizedCubicalChainComplex_map_f_apply P.map m a).symm)
+  rw [cubicalChainOfCube, HomologicalComplex.Hom.comm_apply, hd]
+  exact congr(ModuleCat.Hom.hom $(cubicalChainComplex_condition_f k P m) _)
+
+/-- A singular cube sending the boundary of the cube into the subspace, as a relative cycle of the
+normalized cubical chains of `P`. -/
+def cubicalCycleOfCube {P : TopPair.{u}} {m : ℕ} (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) :
+    (P.cubicalChainComplex k).cycles (m + 1) :=
+  HomologicalComplex.moduleCatCyclesMk _ (cubicalChainOfCube k c) m (by simp)
+    (d_cubicalChainOfCube k hc)
+
+@[simp]
+theorem iCycles_cubicalCycleOfCube {P : TopPair.{u}} {m : ℕ} (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) :
+    (P.cubicalChainComplex k).iCycles (m + 1) (cubicalCycleOfCube k c hc) =
+      cubicalChainOfCube k c :=
+  HomologicalComplex.iCycles_moduleCatCyclesMk ..
+
+/-- The map on cycles induced by a map of pairs `f` sends the relative cycle of a cube `c` to that
+of `f ∘ c`. -/
+theorem cyclesMap_cubicalCycleOfCube {P P' : TopPair.{u}} (f : P ⟶ P') {m : ℕ}
+    (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map))
+    (hfc : Set.MapsTo ((Hom.fst f).hom.comp c) (Cube.boundary (Fin (m + 1))) (Set.range P'.map)) :
+    HomologicalComplex.cyclesMap (cubicalChainComplexMap k f) (m + 1) (cubicalCycleOfCube k c hc) =
+      cubicalCycleOfCube k ((Hom.fst f).hom.comp c) hfc := by
+  apply (P'.cubicalChainComplex k).moduleCat_iCycles_injective
+  rw [HomologicalComplex.moduleCat_iCycles_cyclesMap_apply]
+  simp
+
+section BoundaryOfCube
+
+variable {P : TopPair.{u}}
+
+/-- The faces of a cube sending the boundary of the cube into the subspace take values in the
+subspace. -/
+theorem face_mem_range_map {m : ℕ} {c : SingularCube P.fst (m + 1)}
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) (i : Fin (m + 1))
+    {t : unitInterval} (ht : t = 0 ∨ t = 1) (x : Fin m → unitInterval) :
+    SingularCube.face i t c x ∈ Set.range P.map := by
+  rw [SingularCube.face_apply]
+  exact hc ⟨i, by simpa using ht⟩
+
+/-- The **boundary of a relative cube**, read in the subspace. A singular cube `c` of `X` sending
+the boundary of the cube into `A` has its faces in `A`, and this is the signed sum
+`∑ᵢ (-1)ⁱ (cᵢ⁰ - cᵢ¹)` of these faces as a normalized cubical chain of `A`. Its image in `X` is
+the boundary of `c` (`TopPair.map_cubicalBoundaryChainOfCube`). -/
+def cubicalBoundaryChainOfCube {m : ℕ} (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) :
+    NormalizedCubicalChain P.snd k m :=
+  ∑ i : Fin (m + 1), (-1 : k) ^ (i : ℕ) •
+    (NormalizedCubicalChain.ofCube P.snd k
+        (P.liftSnd (SingularCube.face i 0 c) (face_mem_range_map hc i (.inl rfl))) -
+      NormalizedCubicalChain.ofCube P.snd k
+        (P.liftSnd (SingularCube.face i 1 c) (face_mem_range_map hc i (.inr rfl))))
+
+/-- The boundary of a relative cube is the signed sum `∑ᵢ (-1)ⁱ (cᵢ⁰ - cᵢ¹)` of its faces, lifted
+to the subspace. -/
+theorem cubicalBoundaryChainOfCube_def {m : ℕ} (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) :
+    cubicalBoundaryChainOfCube k c hc =
+      ∑ i : Fin (m + 1), (-1 : k) ^ (i : ℕ) •
+        (NormalizedCubicalChain.ofCube P.snd k (P.liftSnd (SingularCube.face i 0 c) fun x ↦ by
+            rw [SingularCube.face_apply]; exact hc ⟨i, by simp⟩) -
+          NormalizedCubicalChain.ofCube P.snd k (P.liftSnd (SingularCube.face i 1 c) fun x ↦ by
+            rw [SingularCube.face_apply]; exact hc ⟨i, by simp⟩)) :=
+  (rfl)
+
+/-- The boundary of a relative cube, read in the subspace, is carried to the boundary of the cube
+by the inclusion of the subspace. -/
+@[simp]
+theorem map_cubicalBoundaryChainOfCube {m : ℕ} (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) :
+    NormalizedCubicalChain.map k P.map.hom m (cubicalBoundaryChainOfCube k c hc) =
+      NormalizedCubicalChain.boundary P.fst k m (NormalizedCubicalChain.ofCube P.fst k c) := by
+  have h (g : SingularCube P.fst m) (hg : ∀ x, g x ∈ Set.range P.map) :
+      P.map.hom.comp (P.liftSnd g hg) = g := ContinuousMap.ext (map_liftSnd g hg)
+  simp [cubicalBoundaryChainOfCube, NormalizedCubicalChain.boundary_ofCube,
+    NormalizedCubicalChain.map_ofCube, h]
+
+/-- The boundary of a relative cube, read in the subspace, is a cycle. -/
+@[simp]
+theorem boundary_cubicalBoundaryChainOfCube {m : ℕ} (c : SingularCube P.fst (m + 2))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 2))) (Set.range P.map)) :
+    NormalizedCubicalChain.boundary P.snd k m (cubicalBoundaryChainOfCube k c hc) = 0 := by
+  apply NormalizedCubicalChain.map_injective k P.map.hom P.isEmbedding_map.injective m
+  rw [← LinearMap.comp_apply, NormalizedCubicalChain.map_boundary, LinearMap.comp_apply,
+    map_cubicalBoundaryChainOfCube, map_zero]
+  rw [← LinearMap.comp_apply, NormalizedCubicalChain.boundary_boundary, LinearMap.zero_apply]
+
+/-- The boundary of a relative cube, read in the subspace, is killed by every differential of the
+normalized cubical chain complex of the subspace. -/
+@[simp]
+theorem d_cubicalBoundaryChainOfCube {m : ℕ} (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) (j : ℕ) :
+    ((normalizedCubicalChainComplex k).obj P.snd).d m j (cubicalBoundaryChainOfCube k c hc) =
+      0 := by
+  rcases m with _ | m
+  · rw [HomologicalComplex.shape _ _ _ (by simp)]
+    exact LinearMap.zero_apply _
+  · by_cases hj : j = m
+    · subst hj
+      rw [normalizedCubicalChainComplex_obj_d_apply]
+      exact boundary_cubicalBoundaryChainOfCube k c hc
+    · rw [HomologicalComplex.shape _ _ _ (by simpa using hj)]
+      exact LinearMap.zero_apply _
+
+/-- The boundary of a singular cube `c` of `X` sending the boundary of the cube into `A`, as a
+normalized cubical cycle of `A`. -/
+def cubicalBoundaryCycleOfCube {m : ℕ} (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) :
+    ((normalizedCubicalChainComplex k).obj P.snd).cycles m :=
+  HomologicalComplex.moduleCatCyclesMk _ (cubicalBoundaryChainOfCube k c hc) _ rfl
+    (d_cubicalBoundaryChainOfCube k c hc _)
+
+@[simp]
+theorem iCycles_cubicalBoundaryCycleOfCube {m : ℕ} (c : SingularCube P.fst (m + 1))
+    (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map)) :
+    (((normalizedCubicalChainComplex k).obj P.snd).iCycles m).hom
+        (cubicalBoundaryCycleOfCube k c hc) = cubicalBoundaryChainOfCube k c hc :=
+  HomologicalComplex.iCycles_moduleCatCyclesMk ..
+
+end BoundaryOfCube
+
+/-- The quotient map from the simplicial singular chains of the ambient space to the relative
+singular chains, with its source written as `(singularChains k).obj P.fst`. -/
+def singularRelπ (P : TopPair.{u}) :
+    (singularChains k).obj P.fst ⟶ P.singularChainComplex (ModuleCat.of k k) :=
+  P.singularChainComplexπ _
+
+instance (P : TopPair.{u}) : Epi (singularRelπ k P) :=
+  epi_of_isColimit_cofork (P.isColimitCokernelCoforkSingularChainComplex _)
+
+@[reassoc]
+theorem singularRelπ_naturality {P P' : TopPair.{u}} (f : P ⟶ P') :
+    (singularChains k).map (Hom.fst f) ≫ singularRelπ k P' =
+      singularRelπ k P ≫ P.singularChainComplexMap f (ModuleCat.of k k) :=
+  singularChainComplexπ_pair_naturality f _
+
+theorem singularRelπ_hom_ext {P : TopPair.{u}} {T : ChainComplex (ModuleCat.{u} k) ℕ}
+    {g g' : P.singularChainComplex (ModuleCat.of k k) ⟶ T}
+    (h : singularRelπ k P ≫ g = singularRelπ k P ≫ g') : g = g' :=
+  Cofork.IsColimit.hom_ext (P.isColimitCokernelCoforkSingularChainComplex _) h
+
+/-- The comparison map from relative simplicial to relative cubical chains, induced by
+`singularToCubical`. -/
+def singularToCubicalRel (P : TopPair.{u}) :
+    P.singularChainComplex (ModuleCat.of k k) ⟶ P.cubicalChainComplex k :=
+  (P.isColimitCokernelCoforkSingularChainComplex (ModuleCat.of k k)).desc
+    (CokernelCofork.ofπ ((singularToCubical k).app P.fst ≫ cokernel.π _)
+      (((singularToCubical k).naturality_assoc P.map _).trans
+        ((congrArg (_ ≫ ·) (cokernel.condition _)).trans comp_zero)))
+
+@[reassoc (attr := simp)]
+theorem singularRelπ_singularToCubicalRel (P : TopPair.{u}) :
+    singularRelπ k P ≫ singularToCubicalRel k P =
+      (singularToCubical k).app P.fst ≫ cokernel.π _ :=
+  (P.isColimitCokernelCoforkSingularChainComplex (ModuleCat.of k k)).fac _
+    WalkingParallelPair.one
+
+/-- The comparison map from relative cubical to relative simplicial chains, induced by
+`cubicalToSingular`. -/
+def cubicalToSingularRel (P : TopPair.{u}) :
+    P.cubicalChainComplex k ⟶ P.singularChainComplex (ModuleCat.of k k) :=
+  cokernel.desc _ ((cubicalToSingular k).app P.fst ≫ P.singularChainComplexπ (ModuleCat.of k k))
+    (((cubicalToSingular k).naturality_assoc P.map _).trans
+      ((congrArg (_ ≫ ·) (P.chainComplexMap_comp_singularChainComplexπ (ModuleCat.of k k))).trans
+        comp_zero))
+
+@[reassoc (attr := simp)]
+theorem π_cubicalToSingularRel (P : TopPair.{u}) :
+    cokernel.π _ ≫ cubicalToSingularRel k P =
+      (cubicalToSingular k).app P.fst ≫ singularRelπ k P :=
+  cokernel.π_desc _ _ _
+
+/-- The comparison maps as a morphism of short complexes from the simplicial chain sequence of a
+pair to the cubical one. -/
+def singularToCubicalShortComplex (P : TopPair.{u}) :
+    P.singularChainComplexShortComplex (ModuleCat.of k k) ⟶ P.cubicalChainComplexShortComplex k
+    where
+  τ₁ := (singularToCubical k).app P.snd
+  τ₂ := (singularToCubical k).app P.fst
+  τ₃ := singularToCubicalRel k P
+  comm₁₂ := ((singularToCubical k).naturality P.map).symm
+  comm₂₃ := (singularRelπ_singularToCubicalRel k P).symm
+
+@[simp]
+theorem singularToCubicalShortComplex_τ₁ (P : TopPair.{u}) :
+    (singularToCubicalShortComplex k P).τ₁ = (singularToCubical k).app P.snd :=
+  (rfl)
+
+@[simp]
+theorem singularToCubicalShortComplex_τ₂ (P : TopPair.{u}) :
+    (singularToCubicalShortComplex k P).τ₂ = (singularToCubical k).app P.fst :=
+  (rfl)
+
+@[simp]
+theorem singularToCubicalShortComplex_τ₃ (P : TopPair.{u}) :
+    (singularToCubicalShortComplex k P).τ₃ = singularToCubicalRel k P :=
+  (rfl)
+
+/-- The comparison maps as a morphism of short complexes from the cubical chain sequence of a
+pair to the simplicial one. -/
+def cubicalToSingularShortComplex (P : TopPair.{u}) :
+    P.cubicalChainComplexShortComplex k ⟶ P.singularChainComplexShortComplex (ModuleCat.of k k)
+    where
+  τ₁ := (cubicalToSingular k).app P.snd
+  τ₂ := (cubicalToSingular k).app P.fst
+  τ₃ := cubicalToSingularRel k P
+  comm₁₂ := ((cubicalToSingular k).naturality P.map).symm
+  comm₂₃ := (π_cubicalToSingularRel k P).symm
+
+/-- The relative comparison maps compose, on relative simplicial chains, to a map chain
+homotopic to the identity: the natural homotopy `singularToCubicalCompHomotopy` descends to the
+quotient by the chains of the subspace. -/
+def singularToCubicalRelCompHomotopy (P : TopPair.{u}) :
+    _root_.Homotopy (singularToCubicalRel k P ≫ cubicalToSingularRel k P) (𝟙 _) :=
+  _root_.Homotopy.descCokernel (singularToCubicalCompHomotopy k P.fst)
+    ((singularChains k).map P.map)
+    (singularRelπ k P) (singularRelπ k P)
+    (fun n ↦ (toSSetPair.obj P).chainComplex_condition_f (ModuleCat.of k k) n)
+    (fun n ↦ (toSSetPair.obj P).isColimitCokernelCoforkChainComplexX (ModuleCat.of k k) n)
+    (fun i j ↦ by
+      have h : (singularChains k).map P.map ≫ singularRelπ k P = 0 :=
+        P.chainComplexMap_comp_singularChainComplexπ _
+      rw [← Category.assoc, singularToCubicalCompHomotopy_hom_naturality, Category.assoc,
+        ← HomologicalComplex.comp_f, h, HomologicalComplex.zero_f, comp_zero])
+    (by
+      rw [singularRelπ_singularToCubicalRel_assoc, π_cubicalToSingularRel, Category.assoc])
+    (by simp)
+
+/-- **The relative comparison map to cubical chains is a quasi-isomorphism.** -/
+instance quasiIso_singularToCubicalRel (P : TopPair.{u}) : QuasiIso (singularToCubicalRel k P) :=
+  HomologicalComplex.HomologySequence.quasiIso_τ₃ (singularToCubicalShortComplex k P)
+    (P.shortExact_singularChainComplexShortComplex _)
+    (shortExact_cubicalChainComplexShortComplex k P)
+    (inferInstanceAs (QuasiIso ((singularToCubical k).app P.snd)))
+    (inferInstanceAs (QuasiIso ((singularToCubical k).app P.fst)))
+
+/-- **The relative comparison map to simplicial chains is a quasi-isomorphism.** -/
+instance quasiIso_cubicalToSingularRel (P : TopPair.{u}) : QuasiIso (cubicalToSingularRel k P) :=
+  HomologicalComplex.HomologySequence.quasiIso_τ₃ (cubicalToSingularShortComplex k P)
+    (shortExact_cubicalChainComplexShortComplex k P)
+    (P.shortExact_singularChainComplexShortComplex _)
+    (inferInstanceAs (QuasiIso ((cubicalToSingular k).app P.snd)))
+    (inferInstanceAs (QuasiIso ((cubicalToSingular k).app P.fst)))
+
+/-- The relative comparison map to cubical chains is natural in the pair. -/
+@[reassoc]
+theorem singularToCubicalRel_naturality {P P' : TopPair.{u}} (f : P ⟶ P') :
+    singularToCubicalRel k P ≫ cubicalChainComplexMap k f =
+      P.singularChainComplexMap f (ModuleCat.of k k) ≫ singularToCubicalRel k P' := by
+  refine singularRelπ_hom_ext k ?_
+  rw [singularRelπ_singularToCubicalRel_assoc, π_cubicalChainComplexMap,
+    ← (singularToCubical k).naturality_assoc, ← singularRelπ_singularToCubicalRel,
+    singularRelπ_naturality_assoc]
+
+/-- **Relative cubical singular homology is relative singular homology.** -/
+def singularCubicalHomologyIso (P : TopPair.{u}) (n : ℕ) :
+    P.singularHomology (ModuleCat.of k k) n ≅ (P.cubicalChainComplex k).homology n :=
+  asIso (HomologicalComplex.homologyMap (singularToCubicalRel k P) n)
+
+@[simp]
+theorem singularCubicalHomologyIso_hom (P : TopPair.{u}) (n : ℕ) :
+    (singularCubicalHomologyIso k P n).hom =
+      HomologicalComplex.homologyMap (singularToCubicalRel k P) n :=
+  (rfl)
+
+@[simp]
+theorem singularCubicalHomologyIso_inv (P : TopPair.{u}) (n : ℕ) :
+    (singularCubicalHomologyIso k P n).inv =
+      HomologicalComplex.homologyMap (cubicalToSingularRel k P) n := by
+  refine (IsIso.inv_eq_of_hom_inv_id ?_).trans rfl
+  rw [← HomologicalComplex.homologyMap_comp, (singularToCubicalRelCompHomotopy k P).homologyMap_eq,
+    HomologicalComplex.homologyMap_id]
+
+/-- The relative comparison isomorphism on homology is natural in the pair. -/
+@[reassoc]
+theorem singularCubicalHomologyIso_hom_naturality {P P' : TopPair.{u}} (f : P ⟶ P') (n : ℕ) :
+    (singularCubicalHomologyIso k P n).hom ≫
+        HomologicalComplex.homologyMap (cubicalChainComplexMap k f) n =
+      P.singularHomologyMap f (ModuleCat.of k k) n ≫ (singularCubicalHomologyIso k P' n).hom := by
+  simp only [singularCubicalHomologyIso, asIso_hom, ← HomologicalComplex.homologyMap_comp,
+    singularToCubicalRel_naturality]
+
+/-- The inverse of the relative comparison isomorphism on homology is natural in the pair. -/
+@[reassoc]
+theorem singularCubicalHomologyIso_inv_naturality {P P' : TopPair.{u}} (f : P ⟶ P') (n : ℕ) :
+    HomologicalComplex.homologyMap (cubicalChainComplexMap k f) n ≫
+        (singularCubicalHomologyIso k P' n).inv =
+      (singularCubicalHomologyIso k P n).inv ≫ P.singularHomologyMap f (ModuleCat.of k k) n := by
+  rw [Iso.eq_inv_comp, singularCubicalHomologyIso_hom_naturality_assoc, Iso.hom_inv_id,
+    Category.comp_id]
+
+/-- The inverse comparison isomorphisms of absolute and relative homology commute with the maps
+from absolute to relative homology: an absolute cubical class, read in relative cubical homology
+and then in relative singular homology, is its image in absolute singular homology read in
+relative singular homology. -/
+@[reassoc]
+theorem homologyMap_π_comp_singularCubicalHomologyIso_inv (P : TopPair.{u}) (n : ℕ) :
+    HomologicalComplex.homologyMap (cokernel.π ((normalizedCubicalChainComplex k).map P.map)) n ≫
+        (TopPair.singularCubicalHomologyIso k P n).inv =
+      (TauCeti.singularCubicalHomologyIso k P.fst n).inv ≫
+        P.singularHomologyπ (ModuleCat.of k k) n := by
+  rw [TopPair.singularCubicalHomologyIso_inv, TauCeti.singularCubicalHomologyIso_inv,
+    ← HomologicalComplex.homologyMap_comp, π_cubicalToSingularRel,
+    HomologicalComplex.homologyMap_comp, singularRelπ]
+  rfl
+
+end TopPair

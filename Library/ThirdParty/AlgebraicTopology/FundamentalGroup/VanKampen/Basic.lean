@@ -1,0 +1,526 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Library.ThirdParty.AlgebraicTopology.FundamentalGroup.Basic
+public import Mathlib.Algebra.Category.Grp.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
+public import Mathlib.GroupTheory.Coprod.Basic
+public import Mathlib.GroupTheory.CoprodI
+public import Library.ThirdParty.AlgebraicTopology.FundamentalGroup.Homeomorph
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import Library.ThirdParty.AlgebraicTopology.FundamentalGroup.CoverGeneration
+public import Library.ThirdParty.AlgebraicTopology.FundamentalGroupoid.Pushout
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+public import Library.ThirdParty.CategoryTheory.Groupoid.SingleObj
+public import Library.ThirdParty.Topology.Connected.PathConnected
+
+/-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/AlgebraicTopology/FundamentalGroup/VanKampen/Basic.lean). -/
+
+public section
+
+open CategoryTheory Limits Set Topology
+
+open scoped FundamentalGroupoid Monoid.Coprod
+
+namespace TauCeti
+
+/-- A choice of morphisms out of `x₀` to every object, which is the identity at `x₀`. -/
+private noncomputable def connectingHom {C : Type*} [CategoryTheory.Groupoid C] (x₀ : C)
+    (h : ∀ y : C, Nonempty (x₀ ⟶ y)) (y : C) : x₀ ⟶ y :=
+  by
+    classical
+    exact if hy : y = x₀ then eqToHom hy.symm else (h y).some
+
+@[simp]
+private theorem connectingHom_self {C : Type*} [CategoryTheory.Groupoid C] (x₀ : C)
+    (h : ∀ y : C, Nonempty (x₀ ⟶ y)) : connectingHom x₀ h x₀ = 𝟙 x₀ := by
+  simp [connectingHom]
+
+variable {X : Type*} [TopologicalSpace X]
+
+section Connect
+
+variable {S T : Set X}
+
+/-- Morphisms in the fundamental groupoid of a path-connected set `S` from a basepoint `s₀` to
+every point, the identity at `s₀`. -/
+private noncomputable def baseHom (hS : IsPathConnected S) (s₀ : S) (z : FundamentalGroupoid S) :
+    FundamentalGroupoid.mk s₀ ⟶ z := by
+  letI : PathConnectedSpace S := isPathConnected_iff_pathConnectedSpace.mp hS
+  exact connectingHom _ (FundamentalGroupoid.nonempty_hom _) z
+
+@[simp]
+private theorem baseHom_self (hS : IsPathConnected S) (s₀ : S) :
+    baseHom hS s₀ (FundamentalGroupoid.mk s₀) = 𝟙 _ := by
+  simp [baseHom]
+
+/-- For path-connected sets `S ⊆ T` and a basepoint `s₀ ∈ S`, morphisms in the fundamental
+groupoid of `T` from `s₀` to every point, chosen inside `S` for the points of `S`. -/
+private noncomputable def connect (hST : S ⊆ T) (hS : IsPathConnected S) (hT : IsPathConnected T)
+    (s₀ : S) (z : FundamentalGroupoid T) :
+    FundamentalGroupoid.mk (ContinuousMap.inclusion hST s₀) ⟶ z := by
+  classical
+  exact if hz : z.as.1 ∈ S then
+    (FundamentalGroupoid.map (ContinuousMap.inclusion hST)).map
+      (baseHom hS s₀ (FundamentalGroupoid.mk ⟨z.as.1, hz⟩))
+  else baseHom hT _ z
+
+private theorem connect_map_obj (hST : S ⊆ T) (hS : IsPathConnected S) (hT : IsPathConnected T)
+    (s₀ : S) (w : FundamentalGroupoid S) :
+    connect hST hS hT s₀ ((FundamentalGroupoid.map (ContinuousMap.inclusion hST)).obj w) =
+      (FundamentalGroupoid.map (ContinuousMap.inclusion hST)).map (baseHom hS s₀ w) := by
+  classical
+  exact dite_eq_left w.as.2
+
+@[simp]
+private theorem connect_base (hST : S ⊆ T) (hS : IsPathConnected S) (hT : IsPathConnected T)
+    (s₀ : S) :
+    connect hST hS hT s₀ (FundamentalGroupoid.mk (ContinuousMap.inclusion hST s₀)) = 𝟙 _ := by
+  refine (connect_map_obj hST hS hT s₀ (FundamentalGroupoid.mk s₀)).trans ?_
+  rw [baseHom_self]
+  exact (FundamentalGroupoid.map _).map_id _
+
+variable {K : Type*} [Monoid K]
+
+/-- The functor out of the fundamental groupoid of `T` induced by a homomorphism out of the
+fundamental group, conjugating by the morphisms `connect`. -/
+private noncomputable def localFunctor (hST : S ⊆ T) (hS : IsPathConnected S)
+    (hT : IsPathConnected T) (s₀ : S)
+    (f : FundamentalGroup T (ContinuousMap.inclusion hST s₀) →* K) :
+    FundamentalGroupoid T ⥤ SingleObj K :=
+  Groupoid.functorOfEndHom _ (connect hST hS hT s₀) f
+
+/-- On the fundamental groupoid of `S`, the local functor of `T` is the one induced by the
+restriction of the homomorphism to the fundamental group of `S`. -/
+private theorem map_inclusion_comp_localFunctor (hST : S ⊆ T) (hS : IsPathConnected S)
+    (hT : IsPathConnected T) (s₀ : S)
+    (f : FundamentalGroup T (ContinuousMap.inclusion hST s₀) →* K) :
+    FundamentalGroupoid.map (ContinuousMap.inclusion hST) ⋙ localFunctor hST hS hT s₀ f =
+      Groupoid.functorOfEndHom _ (baseHom hS s₀)
+        (f.comp (FundamentalGroup.map (ContinuousMap.inclusion hST) s₀)) := by
+  refine CategoryTheory.Functor.ext (fun _ ↦ rfl) fun y z g ↦ ?_
+  simp only [localFunctor, Functor.comp_map, Groupoid.functorOfEndHom_map, connect_map_obj,
+    eqToHom_refl, Category.id_comp, Category.comp_id, MonoidHom.coe_comp, Function.comp_apply]
+  congr 1
+  ext
+  change _ = (FundamentalGroupoid.map (ContinuousMap.inclusion hST)).map _
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv]
+  rfl
+
+/-- On loops at the basepoint, the local functor is the given homomorphism. -/
+private theorem localFunctor_map_base (hST : S ⊆ T) (hS : IsPathConnected S)
+    (hT : IsPathConnected T) (s₀ : S)
+    (f : FundamentalGroup T (ContinuousMap.inclusion hST s₀) →* K)
+    (g : FundamentalGroup T (ContinuousMap.inclusion hST s₀)) :
+    (localFunctor hST hS hT s₀ f).map g.asHom = f g := by
+  simp [localFunctor]
+
+end Connect
+
+section Pushout
+
+variable {A B : Set X} {x : X}
+
+/-- The basepoint of `A ∩ B`. -/
+private abbrev interBase (hxA : x ∈ A) (hxB : x ∈ B) : ↥(A ∩ B) := ⟨x, hxA, hxB⟩
+
+variable {K : Type*} [Monoid K]
+
+/-- The local functors of `A` and `B` agree on the fundamental groupoid of `A ∩ B`. -/
+private theorem localFunctor_compatibility (hA : IsPathConnected A) (hB : IsPathConnected B)
+    (hAB : IsPathConnected (A ∩ B)) (hxA : x ∈ A) (hxB : x ∈ B)
+    (fA : FundamentalGroup A ⟨x, hxA⟩ →* K) (fB : FundamentalGroup B ⟨x, hxB⟩ →* K)
+    (h : fA.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_left)
+        (interBase hxA hxB)) =
+      fB.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_right)
+        (interBase hxA hxB))) :
+    FundamentalGroupoid.map (ContinuousMap.inclusion inter_subset_left) ⋙
+        localFunctor inter_subset_left hAB hA (interBase hxA hxB) fA =
+      FundamentalGroupoid.map (ContinuousMap.inclusion inter_subset_right) ⋙
+        localFunctor inter_subset_right hAB hB (interBase hxA hxB) fB :=
+  (map_inclusion_comp_localFunctor _ _ _ _ _).trans <|
+    (congrArg (Groupoid.functorOfEndHom _ (baseHom hAB _)) h).trans
+      (map_inclusion_comp_localFunctor _ _ _ _ _).symm
+
+/-- **The homomorphism out of `π₁(X, x)` given by the based Seifert--van Kampen theorem.**
+If the interiors of `A` and `B` cover `X` and `A`, `B` and `A ∩ B` are path connected, then two
+homomorphisms out of `π₁(A, x)` and `π₁(B, x)` which agree on `π₁(A ∩ B, x)` are the restrictions
+of this homomorphism out of `π₁(X, x)` (`TauCeti.vanKampenDesc_map_left`,
+`TauCeti.vanKampenDesc_map_right`); it is the unique such homomorphism
+(`TauCeti.vanKampen_hom_ext`). -/
+noncomputable def vanKampenDesc (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsPathConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) (fA : FundamentalGroup A ⟨x, hxA⟩ →* K)
+    (fB : FundamentalGroup B ⟨x, hxB⟩ →* K)
+    (h : fA.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_left)
+        ⟨x, hxA, hxB⟩) =
+      fB.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_right)
+        ⟨x, hxA, hxB⟩)) :
+    FundamentalGroup X x →* K :=
+  (SingleObj.mapHom _ _).symm (Groupoid.singleObjFunctor (FundamentalGroupoid.mk x) ⋙
+    FundamentalGroupoid.glueTwo hCover
+      (localFunctor inter_subset_left hAB hA (interBase hxA hxB) fA)
+      (localFunctor inter_subset_right hAB hB (interBase hxA hxB) fB)
+      (localFunctor_compatibility hA hB hAB hxA hxB fA fB h))
+
+/-- `vanKampenDesc` restricts on the fundamental group of a set `U` to a functor `F` out of the
+fundamental groupoid of `U` through which the glued functor restricts. -/
+private theorem vanKampenDesc_map_subtypeVal (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsPathConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) (fA : FundamentalGroup A ⟨x, hxA⟩ →* K)
+    (fB : FundamentalGroup B ⟨x, hxB⟩ →* K)
+    (h : fA.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_left)
+        ⟨x, hxA, hxB⟩) =
+      fB.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_right)
+        ⟨x, hxA, hxB⟩))
+    {U : Set X} (hx : x ∈ U) (F : FundamentalGroupoid U ⥤ SingleObj K)
+    (hF : FundamentalGroupoid.map (ContinuousMap.subtypeVal U) ⋙
+      FundamentalGroupoid.glueTwo hCover
+        (localFunctor inter_subset_left hAB hA (interBase hxA hxB) fA)
+        (localFunctor inter_subset_right hAB hB (interBase hxA hxB) fB)
+        (localFunctor_compatibility hA hB hAB hxA hxB fA fB h) = F)
+    (g : FundamentalGroup U ⟨x, hx⟩) :
+    vanKampenDesc hCover hA hB hAB hxA hxB fA fB h
+        (FundamentalGroup.map (ContinuousMap.subtypeVal _) ⟨x, hx⟩ g) = F.map g.asHom := by
+  have hg := CategoryTheory.Functor.congr_hom hF g.asHom
+  simp only [Functor.comp_map, eqToHom_refl, Category.comp_id, Category.id_comp] at hg
+  exact hg
+
+/-- `vanKampenDesc` restricts to `fA` on `π₁(A, x)`. -/
+theorem vanKampenDesc_map_left (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsPathConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) (fA : FundamentalGroup A ⟨x, hxA⟩ →* K)
+    (fB : FundamentalGroup B ⟨x, hxB⟩ →* K)
+    (h : fA.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_left)
+        ⟨x, hxA, hxB⟩) =
+      fB.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_right)
+        ⟨x, hxA, hxB⟩))
+    (g : FundamentalGroup A ⟨x, hxA⟩) :
+    vanKampenDesc hCover hA hB hAB hxA hxB fA fB h
+        (FundamentalGroup.map (ContinuousMap.subtypeVal A) ⟨x, hxA⟩ g) = fA g :=
+  (vanKampenDesc_map_subtypeVal hCover hA hB hAB hxA hxB fA fB h hxA _
+    (FundamentalGroupoid.map_subtypeVal_comp_glueTwo_left hCover _ _ _) g).trans
+    (localFunctor_map_base inter_subset_left hAB hA (interBase hxA hxB) fA g)
+
+/-- `vanKampenDesc` restricts to `fB` on `π₁(B, x)`. -/
+theorem vanKampenDesc_map_right (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsPathConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) (fA : FundamentalGroup A ⟨x, hxA⟩ →* K)
+    (fB : FundamentalGroup B ⟨x, hxB⟩ →* K)
+    (h : fA.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_left)
+        ⟨x, hxA, hxB⟩) =
+      fB.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_right)
+        ⟨x, hxA, hxB⟩))
+    (g : FundamentalGroup B ⟨x, hxB⟩) :
+    vanKampenDesc hCover hA hB hAB hxA hxB fA fB h
+        (FundamentalGroup.map (ContinuousMap.subtypeVal B) ⟨x, hxB⟩ g) = fB g :=
+  (vanKampenDesc_map_subtypeVal hCover hA hB hAB hxA hxB fA fB h hxB _
+    (FundamentalGroupoid.map_subtypeVal_comp_glueTwo_right hCover _ _ _) g).trans
+    (localFunctor_map_base inter_subset_right hAB hB (interBase hxA hxB) fB g)
+
+/-- `vanKampenDesc` restricts to `fA` on `π₁(A, x)`. -/
+@[simp]
+theorem vanKampenDesc_comp_map_left (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsPathConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) (fA : FundamentalGroup A ⟨x, hxA⟩ →* K)
+    (fB : FundamentalGroup B ⟨x, hxB⟩ →* K)
+    (h : fA.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_left)
+        ⟨x, hxA, hxB⟩) =
+      fB.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_right)
+        ⟨x, hxA, hxB⟩)) :
+    (vanKampenDesc hCover hA hB hAB hxA hxB fA fB h).comp
+        (FundamentalGroup.map (ContinuousMap.subtypeVal A) ⟨x, hxA⟩) = fA :=
+  MonoidHom.ext (vanKampenDesc_map_left hCover hA hB hAB hxA hxB fA fB h)
+
+/-- `vanKampenDesc` restricts to `fB` on `π₁(B, x)`. -/
+@[simp]
+theorem vanKampenDesc_comp_map_right (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsPathConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) (fA : FundamentalGroup A ⟨x, hxA⟩ →* K)
+    (fB : FundamentalGroup B ⟨x, hxB⟩ →* K)
+    (h : fA.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_left)
+        ⟨x, hxA, hxB⟩) =
+      fB.comp (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_right)
+        ⟨x, hxA, hxB⟩)) :
+    (vanKampenDesc hCover hA hB hAB hxA hxB fA fB h).comp
+        (FundamentalGroup.map (ContinuousMap.subtypeVal B) ⟨x, hxB⟩) = fB :=
+  MonoidHom.ext (vanKampenDesc_map_right hCover hA hB hAB hxA hxB fA fB h)
+
+/-- The canonical homomorphism from the free product of the fundamental groups of two
+subspaces to the fundamental group of the ambient space. -/
+noncomputable def vanKampenLift (A B : Set X) (x : X) (hxA : x ∈ A) (hxB : x ∈ B) :
+    (FundamentalGroup A ⟨x, hxA⟩ ∗ FundamentalGroup B ⟨x, hxB⟩) →* FundamentalGroup X x :=
+  Monoid.Coprod.lift
+    (FundamentalGroup.map (ContinuousMap.subtypeVal A) ⟨x, hxA⟩)
+    (FundamentalGroup.map (ContinuousMap.subtypeVal B) ⟨x, hxB⟩)
+
+/-- `vanKampenLift` restricts on the left factor to the map induced by inclusion. -/
+@[simp]
+theorem vanKampenLift_apply_inl (A B : Set X) (x : X) (hxA : x ∈ A) (hxB : x ∈ B)
+    {g : FundamentalGroup A ⟨x, hxA⟩} :
+    vanKampenLift A B x hxA hxB (Monoid.Coprod.inl g) =
+      FundamentalGroup.map (ContinuousMap.subtypeVal A) ⟨x, hxA⟩ g :=
+  (rfl)
+
+/-- `vanKampenLift` restricts on the right factor to the map induced by inclusion. -/
+@[simp]
+theorem vanKampenLift_apply_inr (A B : Set X) (x : X) (hxA : x ∈ A) (hxB : x ∈ B)
+    {g : FundamentalGroup B ⟨x, hxB⟩} :
+    vanKampenLift A B x hxA hxB (Monoid.Coprod.inr g) =
+      FundamentalGroup.map (ContinuousMap.subtypeVal B) ⟨x, hxB⟩ g :=
+  (rfl)
+
+/-- **The based Seifert--van Kampen theorem for a simply connected overlap.**
+If the interiors of two path-connected sets cover `X`, their intersection is simply connected,
+and both contain the basepoint, then the canonical homomorphism from the free product of their
+fundamental groups to the fundamental group of `X` is bijective. -/
+theorem vanKampenLift_bijective (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsSimplyConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) :
+    Function.Bijective (vanKampenLift A B x hxA hxB) := by
+  have : SimplyConnectedSpace ↥(A ∩ B) := hAB.simplyConnectedSpace
+  have h : (Monoid.Coprod.inl : FundamentalGroup A ⟨x, hxA⟩ →* _).comp
+      (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_left) ⟨x, hxA, hxB⟩) =
+      (Monoid.Coprod.inr : FundamentalGroup B ⟨x, hxB⟩ →* _).comp
+        (FundamentalGroup.map (ContinuousMap.inclusion inter_subset_right) ⟨x, hxA, hxB⟩) :=
+    MonoidHom.ext fun g ↦ by rw [Subsingleton.elim g 1, map_one, map_one]
+  have hleft : (vanKampenDesc hCover hA hB hAB.isPathConnected hxA hxB _ _ h).comp
+      (vanKampenLift A B x hxA hxB) = MonoidHom.id _ := by
+    apply Monoid.Coprod.hom_ext
+    · exact vanKampenDesc_comp_map_left hCover hA hB hAB.isPathConnected hxA hxB _ _ h
+    · exact vanKampenDesc_comp_map_right hCover hA hB hAB.isPathConnected hxA hxB _ _ h
+  constructor
+  · exact Function.LeftInverse.injective
+      (g := vanKampenDesc hCover hA hB hAB.isPathConnected hxA hxB _ _ h)
+      fun g ↦ DFunLike.congr_fun hleft g
+  · rw [← MonoidHom.range_eq_top]
+    exact (Monoid.Coprod.range_lift _ _).trans <|
+      FundamentalGroup.range_map_subtypeVal_sup_eq_top hCover hA hB hAB.isPathConnected hxA hxB
+
+/-- The equivalence in the based Seifert--van Kampen theorem for two path-connected sets with
+simply connected intersection. Its underlying homomorphism is `vanKampenLift`. -/
+noncomputable def vanKampenEquiv (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsSimplyConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) :
+    (FundamentalGroup A ⟨x, hxA⟩ ∗ FundamentalGroup B ⟨x, hxB⟩) ≃* FundamentalGroup X x :=
+  MulEquiv.ofBijective (vanKampenLift A B x hxA hxB)
+    (vanKampenLift_bijective hCover hA hB hAB hxA hxB)
+
+/-- The homomorphism underlying `vanKampenEquiv` is `vanKampenLift`. -/
+@[simp]
+theorem vanKampenEquiv_toMonoidHom (hCover : interior A ∪ interior B = univ)
+    (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsSimplyConnected (A ∩ B))
+    (hxA : x ∈ A) (hxB : x ∈ B) :
+    (↑(vanKampenEquiv hCover hA hB hAB hxA hxB) :
+      (FundamentalGroup A ⟨x, hxA⟩ ∗ FundamentalGroup B ⟨x, hxB⟩) →* FundamentalGroup X x) =
+      vanKampenLift A B x hxA hxB :=
+  (rfl)
+
+end Pushout
+
+section Wide
+
+variable {ι : Type*} {U : ι → Set X} {C : Set X} {x : X}
+
+variable {K : Type*} [Monoid K]
+
+/-- The local functors of the members of the family agree on the fundamental groupoids of their
+pairwise intersections. -/
+private theorem localFunctor_compatibility_of_pairwise (hUp : ∀ i, IsPathConnected (U i))
+    (hC : IsPathConnected C) (hCU : ∀ i, C ⊆ U i) (hUC : Pairwise fun i j ↦ U i ∩ U j ⊆ C)
+    (hx : x ∈ C) (f : ∀ i, FundamentalGroup (U i) ⟨x, hCU i hx⟩ →* K)
+    (h : ∀ i j, (f i).comp (FundamentalGroup.map (ContinuousMap.inclusion (hCU i)) ⟨x, hx⟩) =
+      (f j).comp (FundamentalGroup.map (ContinuousMap.inclusion (hCU j)) ⟨x, hx⟩))
+    (i j : ι) :
+    FundamentalGroupoid.map (ContinuousMap.inclusion (inter_subset_left : U i ∩ U j ⊆ U i)) ⋙
+        localFunctor (hCU i) hC (hUp i) ⟨x, hx⟩ (f i) =
+      FundamentalGroupoid.map (ContinuousMap.inclusion (inter_subset_right : U i ∩ U j ⊆ U j)) ⋙
+        localFunctor (hCU j) hC (hUp j) ⟨x, hx⟩ (f j) := by
+  rcases eq_or_ne i j with rfl | hij
+  ·
+    rfl
+  rw [← ContinuousMap.inclusion_comp_inclusion (hCU i) (hUC hij),
+    ← ContinuousMap.inclusion_comp_inclusion (hCU j) (hUC hij), FundamentalGroupoid.map_comp,
+    FundamentalGroupoid.map_comp, Functor.assoc, Functor.assoc]
+  exact congrArg (FundamentalGroupoid.map (ContinuousMap.inclusion (hUC hij)) ⋙ ·) <|
+    (map_inclusion_comp_localFunctor _ _ _ _ _).trans <|
+      (congrArg (Groupoid.functorOfEndHom _ (baseHom hC _)) (h i j)).trans
+        (map_inclusion_comp_localFunctor _ _ _ _ _).symm
+
+/-- **The homomorphism out of `π₁(X, x)` given by the Seifert--van Kampen theorem for a family
+with a common pairwise intersection.**
+Let the sets `U i` have interiors covering `X`, be path connected, and contain the path-connected
+set `C ∋ x`, and let two distinct members meet inside `C`. Then homomorphisms out of the groups
+`π₁(U i, x)` which agree on `π₁(C, x)` are the restrictions of this homomorphism out of
+`π₁(X, x)` (`TauCeti.vanKampenWideDesc_map`); it is the unique such homomorphism
+(`TauCeti.vanKampenWide_hom_ext`). -/
+noncomputable def vanKampenWideDesc (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)
+    (hUp : ∀ i, IsPathConnected (U i)) (hC : IsPathConnected C) (hCU : ∀ i, C ⊆ U i)
+    (hUC : Pairwise fun i j ↦ U i ∩ U j ⊆ C) (hx : x ∈ C)
+    (f : ∀ i, FundamentalGroup (U i) ⟨x, hCU i hx⟩ →* K)
+    (h : ∀ i j, (f i).comp (FundamentalGroup.map (ContinuousMap.inclusion (hCU i)) ⟨x, hx⟩) =
+      (f j).comp (FundamentalGroup.map (ContinuousMap.inclusion (hCU j)) ⟨x, hx⟩)) :
+    FundamentalGroup X x →* K :=
+  (SingleObj.mapHom _ _).symm (Groupoid.singleObjFunctor (FundamentalGroupoid.mk x) ⋙
+    FundamentalGroupoid.glue hU (fun i ↦ localFunctor (hCU i) hC (hUp i) ⟨x, hx⟩ (f i))
+      (localFunctor_compatibility_of_pairwise hUp hC hCU hUC hx f h))
+
+/-- `vanKampenWideDesc` restricts to `f i` on `π₁(U i, x)`. -/
+theorem vanKampenWideDesc_map (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)
+    (hUp : ∀ i, IsPathConnected (U i)) (hC : IsPathConnected C) (hCU : ∀ i, C ⊆ U i)
+    (hUC : Pairwise fun i j ↦ U i ∩ U j ⊆ C) (hx : x ∈ C)
+    (f : ∀ i, FundamentalGroup (U i) ⟨x, hCU i hx⟩ →* K)
+    (h : ∀ i j, (f i).comp (FundamentalGroup.map (ContinuousMap.inclusion (hCU i)) ⟨x, hx⟩) =
+      (f j).comp (FundamentalGroup.map (ContinuousMap.inclusion (hCU j)) ⟨x, hx⟩))
+    (i : ι) (g : FundamentalGroup (U i) ⟨x, hCU i hx⟩) :
+    vanKampenWideDesc hU hUp hC hCU hUC hx f h
+        (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hCU i hx⟩ g) = f i g := by
+  have hg := CategoryTheory.Functor.congr_hom (FundamentalGroupoid.map_subtypeVal_comp_glue hU _
+    (localFunctor_compatibility_of_pairwise hUp hC hCU hUC hx f h) i) g.asHom
+  simp only [Functor.comp_map, eqToHom_refl, Category.comp_id, Category.id_comp] at hg
+  exact hg.trans (localFunctor_map_base (hCU i) hC (hUp i) ⟨x, hx⟩ (f i) g)
+
+/-- `vanKampenWideDesc` restricts to `f i` on `π₁(U i, x)`. -/
+@[simp]
+theorem vanKampenWideDesc_comp_map (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)
+    (hUp : ∀ i, IsPathConnected (U i)) (hC : IsPathConnected C) (hCU : ∀ i, C ⊆ U i)
+    (hUC : Pairwise fun i j ↦ U i ∩ U j ⊆ C) (hx : x ∈ C)
+    (f : ∀ i, FundamentalGroup (U i) ⟨x, hCU i hx⟩ →* K)
+    (h : ∀ i j, (f i).comp (FundamentalGroup.map (ContinuousMap.inclusion (hCU i)) ⟨x, hx⟩) =
+      (f j).comp (FundamentalGroup.map (ContinuousMap.inclusion (hCU j)) ⟨x, hx⟩))
+    (i : ι) :
+    (vanKampenWideDesc hU hUp hC hCU hUC hx f h).comp
+        (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hCU i hx⟩) = f i :=
+  MonoidHom.ext (vanKampenWideDesc_map hU hUp hC hCU hUC hx f h i)
+
+/-- **Uniqueness in the Seifert--van Kampen theorem for a family.** If the interiors of the sets
+`U i ∋ x` cover `X` and their pairwise intersections are path connected, then two homomorphisms out
+of `π₁(X, x)` which agree on the image of every `π₁(U i, x)` are equal. -/
+theorem vanKampenWide_hom_ext (hU : ∀ y, ∃ i, U i ∈ 𝓝 y) (hx : ∀ i, x ∈ U i)
+    (hpc : ∀ i j, IsPathConnected (U i ∩ U j)) {f g : FundamentalGroup X x →* K}
+    (hfg : ∀ i, f.comp (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hx i⟩) =
+      g.comp (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hx i⟩)) :
+    f = g := by
+  have hle : (⨆ i, (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hx i⟩).range :
+      Subgroup (FundamentalGroup X x)) ≤ f.eqLocus g :=
+    iSup_le fun i ↦ by
+      rintro _ ⟨y, rfl⟩
+      exact DFunLike.congr_fun (hfg i) y
+  have htop := FundamentalGroup.iSup_range_map_subtypeVal_eq_top hU hx hpc
+  exact MonoidHom.eq_of_eqOn_top fun y _ ↦ (htop.ge.trans hle) (Subgroup.mem_top y)
+
+/-- The wide span of fundamental groups of the inclusions of `C` into the sets `U i`. -/
+noncomputable abbrev fundamentalGroupWideSpan (hCU : ∀ i, C ⊆ U i) (hx : x ∈ C) :
+    WidePushoutShape ι ⥤ GrpCat :=
+  WidePushoutShape.wideSpan (GrpCat.of (FundamentalGroup C ⟨x, hx⟩))
+    (fun i ↦ GrpCat.of (FundamentalGroup (U i) ⟨x, hCU i hx⟩))
+    fun i ↦ GrpCat.ofHom (FundamentalGroup.map (ContinuousMap.inclusion (hCU i)) ⟨x, hx⟩)
+
+/-- The cocone over `fundamentalGroupWideSpan` with vertex `π₁(X, x)`, whose legs are induced by
+the inclusions of `C` and of the sets `U i` into `X`. -/
+noncomputable def fundamentalGroupWideCocone (hCU : ∀ i, C ⊆ U i) (hx : x ∈ C) :
+    Cocone (fundamentalGroupWideSpan hCU hx) :=
+  WidePushoutShape.mkCocone
+    (GrpCat.ofHom (FundamentalGroup.map (ContinuousMap.subtypeVal C) ⟨x, hx⟩))
+    (fun i ↦ GrpCat.ofHom (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hCU i hx⟩))
+    fun i ↦ by
+      ext ⟨g⟩
+      induction g using Path.Homotopic.Quotient.ind
+      rfl
+
+/-- The vertex of `fundamentalGroupWideCocone` is `π₁(X, x)`. -/
+@[simp]
+theorem fundamentalGroupWideCocone_pt (hCU : ∀ i, C ⊆ U i) (hx : x ∈ C) :
+    (fundamentalGroupWideCocone hCU hx).pt = GrpCat.of (FundamentalGroup X x) :=
+  by unfold fundamentalGroupWideCocone; rfl
+
+/-- The leg of `fundamentalGroupWideCocone` at `C` is induced by the inclusion of `C`. -/
+@[simp]
+theorem fundamentalGroupWideCocone_ι_app_none (hCU : ∀ i, C ⊆ U i) (hx : x ∈ C) :
+    (fundamentalGroupWideCocone hCU hx).ι.app none ≫
+        eqToHom (fundamentalGroupWideCocone_pt hCU hx) =
+      GrpCat.ofHom (FundamentalGroup.map (ContinuousMap.subtypeVal C) ⟨x, hx⟩) :=
+  by unfold fundamentalGroupWideCocone; rfl
+
+/-- The leg of `fundamentalGroupWideCocone` at `U i` is induced by the inclusion of `U i`. -/
+@[simp]
+theorem fundamentalGroupWideCocone_ι_app_some (hCU : ∀ i, C ⊆ U i) (hx : x ∈ C) (i : ι) :
+    (fundamentalGroupWideCocone hCU hx).ι.app (some i) ≫
+        eqToHom (fundamentalGroupWideCocone_pt hCU hx) =
+      GrpCat.ofHom (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hCU i hx⟩) :=
+  by unfold fundamentalGroupWideCocone; rfl
+
+/-- The canonical homomorphism from the free product of the fundamental groups of a family of
+subspaces containing `x` to the fundamental group of the ambient space. -/
+noncomputable def vanKampenWideLift (U : ι → Set X) (x : X) (hx : ∀ i, x ∈ U i) :
+    Monoid.CoprodI (fun i ↦ FundamentalGroup (U i) ⟨x, hx i⟩) →* FundamentalGroup X x :=
+  Monoid.CoprodI.lift fun i ↦ FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hx i⟩
+
+/-- `vanKampenWideLift` restricts on the `i`-th factor to the map induced by inclusion. -/
+@[simp]
+theorem vanKampenWideLift_of (U : ι → Set X) (x : X) (hx : ∀ i, x ∈ U i) {i : ι}
+    (g : FundamentalGroup (U i) ⟨x, hx i⟩) :
+    vanKampenWideLift U x hx
+        (Monoid.CoprodI.of (M := fun i ↦ FundamentalGroup (U i) ⟨x, hx i⟩) g) =
+      FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hx i⟩ g :=
+  Monoid.CoprodI.lift_of (M := fun i ↦ FundamentalGroup (U i) ⟨x, hx i⟩) _ g
+
+/-- **The Seifert--van Kampen theorem for a family with a simply connected common pairwise
+intersection.** If the interiors of the path-connected sets `U i` cover `X`, all of them contain
+the simply connected set `C ∋ x`, and two distinct members meet inside `C`, then the canonical
+homomorphism from the free product of the groups `π₁(U i, x)` to `π₁(X, x)` is an isomorphism.
+Its underlying homomorphism is `vanKampenWideLift`. -/
+noncomputable def vanKampenWideEquiv (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)
+    (hUp : ∀ i, IsPathConnected (U i)) (hC : IsSimplyConnected C) (hCU : ∀ i, C ⊆ U i)
+    (hUC : Pairwise fun i j ↦ U i ∩ U j ⊆ C) (hx : x ∈ C) :
+    Monoid.CoprodI (fun i ↦ FundamentalGroup (U i) ⟨x, hCU i hx⟩) ≃* FundamentalGroup X x :=
+  have : SimplyConnectedSpace C := hC.simplyConnectedSpace
+  let M (i : ι) := FundamentalGroup (U i) ⟨x, hCU i hx⟩
+  have h : ∀ i j, (Monoid.CoprodI.of (M := M) (i := i)).comp
+      (FundamentalGroup.map (ContinuousMap.inclusion (hCU i)) ⟨x, hx⟩) =
+      (Monoid.CoprodI.of (M := M) (i := j)).comp
+        (FundamentalGroup.map (ContinuousMap.inclusion (hCU j)) ⟨x, hx⟩) := fun _ _ ↦
+    MonoidHom.ext fun g ↦ by rw [Subsingleton.elim g 1, map_one, map_one]
+  let D : FundamentalGroup X x →* Monoid.CoprodI M :=
+    vanKampenWideDesc hU hUp hC.isPathConnected hCU hUC hx
+      (fun i ↦ Monoid.CoprodI.of (M := M) (i := i)) h
+  have hD (i : ι) (g : M i) :
+      D (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hCU i hx⟩ g) =
+        Monoid.CoprodI.of g :=
+    vanKampenWideDesc_map hU hUp hC.isPathConnected hCU hUC hx _ h i g
+  MonoidHom.toMulEquiv (vanKampenWideLift U x fun i ↦ hCU i hx) D
+    (Monoid.CoprodI.ext_hom _ _ fun i ↦ MonoidHom.ext fun g ↦
+      (congrArg D (vanKampenWideLift_of U x (fun i ↦ hCU i hx) (i := i) g)).trans (hD i g))
+    (vanKampenWide_hom_ext hU (fun i ↦ hCU i hx)
+      (isPathConnected_inter_of_pairwise hUp hC.isPathConnected hCU hUC) fun i ↦
+        MonoidHom.ext fun g ↦ (congrArg (vanKampenWideLift U x _) (hD i g)).trans
+          (vanKampenWideLift_of U x (fun i ↦ hCU i hx) (i := i) g))
+
+/-- `vanKampenWideEquiv` is `vanKampenWideLift`. -/
+@[simp]
+theorem vanKampenWideEquiv_apply (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)
+    (hUp : ∀ i, IsPathConnected (U i)) (hC : IsSimplyConnected C) (hCU : ∀ i, C ⊆ U i)
+    (hUC : Pairwise fun i j ↦ U i ∩ U j ⊆ C) (hx : x ∈ C)
+    (g : Monoid.CoprodI fun i ↦ FundamentalGroup (U i) ⟨x, hCU i hx⟩) :
+    vanKampenWideEquiv hU hUp hC hCU hUC hx g = vanKampenWideLift U x (fun i ↦ hCU i hx) g :=
+  (rfl)
+
+/-- The homomorphism underlying `vanKampenWideEquiv` is `vanKampenWideLift`. -/
+@[simp]
+theorem vanKampenWideEquiv_toMonoidHom (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)
+    (hUp : ∀ i, IsPathConnected (U i)) (hC : IsSimplyConnected C) (hCU : ∀ i, C ⊆ U i)
+    (hUC : Pairwise fun i j ↦ U i ∩ U j ⊆ C) (hx : x ∈ C) :
+    (↑(vanKampenWideEquiv hU hUp hC hCU hUC hx) :
+      Monoid.CoprodI (fun i ↦ FundamentalGroup (U i) ⟨x, hCU i hx⟩) →* FundamentalGroup X x) =
+      vanKampenWideLift U x fun i ↦ hCU i hx :=
+  (rfl)
+
+end Wide
+
+end TauCeti

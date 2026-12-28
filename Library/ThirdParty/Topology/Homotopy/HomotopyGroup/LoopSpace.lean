@@ -1,0 +1,448 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Library.ThirdParty.Compat437
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Library.ThirdParty.Topology.Homotopy.GenLoop.Loop
+public import Library.ThirdParty.Topology.Homotopy.HomotopyGroup.Basic
+public import Library.ThirdParty.Topology.Homotopy.HomotopyGroup.Homeomorph
+public import Library.ThirdParty.Topology.Homotopy.HomotopyGroup.Homotopy
+public import Library.ThirdParty.AlgebraicTopology.FundamentalGroup.Basic
+public import Library.ThirdParty.Topology.PathComponent
+
+/-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/Topology/Homotopy/HomotopyGroup/LoopSpace.lean). -/
+
+public section
+
+open scoped unitInterval Topology Topology.Homotopy
+
+open Topology.Homotopy
+
+section
+
+open HomotopyGroup
+
+variable {M N X : Type*} [TopologicalSpace X] {x : X}
+
+namespace HomotopyGroup
+
+/-- An equivalence `M ≃ N` of index types reindexes the cube directions, and so identifies the
+homotopy groups indexed by `M` and by `N`. -/
+def congrEquiv (e : M ≃ N) : HomotopyGroup M X x ≃ HomotopyGroup N X x :=
+  Quotient.congr (GenLoop.congr x e).toEquiv fun _ _ =>
+    (Homeomorph.genLoopHomotopic_iff _).symm
+
+@[simp]
+theorem congrEquiv_mk (e : M ≃ N) (p : Ω^ M X x) :
+    congrEquiv e (⟦p⟧ : HomotopyGroup M X x) = ⟦GenLoop.congr x e p⟧ :=
+  by rw [congrEquiv.eq_1]; rfl
+
+@[simp]
+theorem congrEquiv_symm_mk (e : M ≃ N) (q : Ω^ N X x) :
+    (congrEquiv e).symm (⟦q⟧ : HomotopyGroup N X x) = ⟦GenLoop.congr x e.symm q⟧ :=
+  by rw [congrEquiv.eq_1]; rfl
+
+/-- Reindexing the cube directions commutes with the maps induced by based continuous maps. -/
+@[simp]
+theorem map_congrEquiv {Y : Type*} [TopologicalSpace Y] {y : Y} (f : C(X, Y)) (hf : f x = y)
+    (e : M ≃ N) (a : HomotopyGroup M X x) :
+    map f hf (congrEquiv e a) = congrEquiv e (map f hf a) := by
+  induction a using Quotient.inductionOn
+  rw [congrEquiv_mk, map_mk, map_mk, congrEquiv_mk, GenLoop.congr_map]
+
+/-- The map induced on the homotopy group indexed by `M` is the map induced on the group indexed
+by `N`, conjugated by the reindexing `e : M ≃ N` of the cube directions. -/
+theorem map_eq_congrEquiv_symm_comp {Y : Type*} [TopologicalSpace Y] {y : Y} (f : C(X, Y))
+    (hf : f x = y) (e : M ≃ N) :
+    map (N := M) f hf = (congrEquiv e).symm ∘ map f hf ∘ congrEquiv e := by
+  funext a
+  rw [Function.comp_apply, Function.comp_apply, map_congrEquiv, Equiv.symm_apply_apply]
+
+/-- Reindexing the cube directions along `e : M ≃ N` does not change whether a based map induces
+a bijection on homotopy groups. -/
+theorem bijective_map_iff_of_equiv {Y : Type*} [TopologicalSpace Y] {y : Y} (f : C(X, Y))
+    (hf : f x = y) (e : M ≃ N) :
+    Function.Bijective (map (N := M) f hf) ↔ Function.Bijective (map (N := N) f hf) := by
+  rw [map_eq_congrEquiv_symm_comp f hf e, Equiv.comp_bijective, Equiv.bijective_comp]
+
+/-- In positive dimensions, reindexing the cube directions along `e : M ≃ N` is an isomorphism
+of homotopy groups. The target index type inherits its nonemptiness, hence its group structure,
+from `e`; that is what the `letI` in the statement records. -/
+def congrMulEquiv [DecidableEq M] [DecidableEq N] [Nonempty M] (e : M ≃ N) :
+    letI : Nonempty N := e.nonempty_congr.mp ‹_›
+    HomotopyGroup M X x ≃* HomotopyGroup N X x :=
+  letI : Nonempty N := e.nonempty_congr.mp ‹_›
+  { toEquiv := congrEquiv e
+    map_mul' := fun a b => Quotient.inductionOn₂ a b fun p q => by
+      simp only [Equiv.toFun_as_coe,
+        mul_spec (i := Classical.arbitrary M), congrEquiv_mk,
+        GenLoop.congr_transAt]
+      exact (mul_spec (i := e (Classical.arbitrary M))).symm }
+
+@[simp]
+theorem congrMulEquiv_apply [DecidableEq M] [DecidableEq N] [Nonempty M]
+    (e : M ≃ N) (a : HomotopyGroup M X x) : congrMulEquiv e a = congrEquiv e a :=
+  by rw [congrMulEquiv.eq_1]; rfl
+
+@[simp]
+theorem congrMulEquiv_symm_apply [DecidableEq M] [DecidableEq N] [Nonempty M]
+    (e : M ≃ N) (b : HomotopyGroup N X x) :
+    letI : Nonempty N := e.nonempty_congr.mp ‹_›
+    (congrMulEquiv e).symm b = (congrEquiv e).symm b :=
+  by rw [congrMulEquiv.eq_1]; rfl
+
+@[simp]
+theorem congrMulEquiv_mk [DecidableEq M] [DecidableEq N] [Nonempty M]
+    (e : M ≃ N) (p : Ω^ M X x) :
+    congrMulEquiv e (⟦p⟧ : HomotopyGroup M X x) =
+      ⟦GenLoop.congr x e p⟧ :=
+  (congrMulEquiv_apply e _).trans (congrEquiv_mk e p)
+
+@[simp]
+theorem congrMulEquiv_symm_mk [DecidableEq M] [DecidableEq N] [Nonempty M]
+    (e : M ≃ N) (q : Ω^ N X x) :
+    letI : Nonempty N := e.nonempty_congr.mp ‹_›
+    (congrMulEquiv e).symm (⟦q⟧ : HomotopyGroup N X x) =
+      ⟦GenLoop.congr x e.symm q⟧ :=
+  (congrMulEquiv_symm_apply e _).trans (congrEquiv_symm_mk e q)
+
+end HomotopyGroup
+
+namespace HomotopyGroup
+
+/-- **The homotopy group `π_N(X, x)` is the set of path components of the space of
+`N`-dimensional generalized loops.** This is `GenLoop.homotopic_iff_joined` read on the
+quotient. -/
+def zerothHomotopyEquiv :
+    ZerothHomotopy (Ω^ N X x) ≃ HomotopyGroup N X x :=
+  Quotient.congr (Equiv.refl _) fun _ _ => GenLoop.homotopic_iff_joined.symm
+
+@[simp]
+theorem zerothHomotopyEquiv_mk (p : Ω^ N X x) :
+    zerothHomotopyEquiv (⟦p⟧ : ZerothHomotopy (Ω^ N X x)) = ⟦p⟧ :=
+  by rw [zerothHomotopyEquiv.eq_1]; rfl
+
+@[simp]
+theorem zerothHomotopyEquiv_symm_mk (p : Ω^ N X x) :
+    zerothHomotopyEquiv.symm (⟦p⟧ : HomotopyGroup N X x) =
+      (⟦p⟧ : ZerothHomotopy (Ω^ N X x)) :=
+  by rw [zerothHomotopyEquiv.eq_1]; rfl
+
+end HomotopyGroup
+
+/-- Mathlib's homeomorphism `Ω^ N X x ≃ₜ X` for empty `N` evaluates a zero-dimensional
+generalized loop at the unique point of the cube. -/
+@[simp]
+theorem genLoopHomeoOfIsEmpty_apply [IsEmpty N] (p : Ω^ N X x) :
+    genLoopHomeoOfIsEmpty N x p = p 0 :=
+  rfl
+
+/-- The inverse of Mathlib's homeomorphism `Ω^ N X x ≃ₜ X` for empty `N` sends a point to the
+constant zero-dimensional generalized loop at it. -/
+@[simp]
+theorem genLoopHomeoOfIsEmpty_symm_apply [IsEmpty N] (c : X) (t : I^N) :
+    (genLoopHomeoOfIsEmpty N x).symm c t = c :=
+  rfl
+
+/-- Mathlib's bijection between the homotopy group indexed by an empty type and the path
+components of `X` sends the class of a zero-dimensional generalized loop to the path component of
+its value. -/
+@[simp]
+theorem homotopyGroupEquivZerothHomotopyOfIsEmpty_mk [IsEmpty N] (p : Ω^ N X x) :
+    homotopyGroupEquivZerothHomotopyOfIsEmpty N x (⟦p⟧ : HomotopyGroup N X x) =
+      ZerothHomotopy.mk (p 0) :=
+  rfl
+
+/-- The image under a based map of the class of a zero-dimensional generalized loop is the path
+component of the image of its value. -/
+theorem homotopyGroupEquivZerothHomotopyOfIsEmpty_map_mk [IsEmpty N] {Y : Type*}
+    [TopologicalSpace Y] {y : Y} (f : C(X, Y)) (hf : f x = y) (p : Ω^ N X x) :
+    homotopyGroupEquivZerothHomotopyOfIsEmpty N y (map f hf (⟦p⟧ : HomotopyGroup N X x)) =
+      ZerothHomotopy.mk (f (p 0)) := by
+  rw [map_mk, homotopyGroupEquivZerothHomotopyOfIsEmpty_mk, GenLoop.map_apply]
+
+/-- **Two loops at `x` are joined by a path in the loop space exactly when they are homotopic.**
+This is `GenLoop.homotopic_iff_joined` for a singleton index type, carried across the
+homeomorphism `GenLoop.homeomorphOfUnique` onto Mathlib's loop space `Ω X x`. -/
+theorem Path.joined_iff_homotopic {p q : Ω X x} : Joined p q ↔ p.Homotopic q := by
+  set φ := GenLoop.homeomorphOfUnique (X := X) (x := x) (Fin 1)
+  have hcoe : ∀ r : Ω^ (Fin 1) X x, genLoopEquivOfUnique (Fin 1) r = φ r := fun r =>
+    Path.ext (funext fun t => (GenLoop.homeomorphOfUnique_apply (Fin 1) r t).symm)
+  have key : GenLoop.Homotopic (φ.symm p) (φ.symm q) ↔ Joined p q := by
+    rw [GenLoop.homotopic_iff_joined]
+    exact ⟨fun h => by simpa using h.map φ.continuous, fun h => h.map φ.symm.continuous⟩
+  rw [← key, ← GenLoop.homotopic_genLoopEquivOfUnique_iff, hcoe, hcoe,
+    Homeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
+
+namespace HomotopyGroup
+
+/-- **The path components of Mathlib's loop space `Ω X x` are the fundamental group of `X`
+at `x`**: the degree-zero case of the loop-space shift. Both sides are quotients of `Ω X x`, by
+path connectedness and by homotopy respectively, and `Path.joined_iff_homotopic` says the two
+relations agree. -/
+noncomputable def zerothHomotopyLoopSpaceEquivFundamentalGroup :
+    ZerothHomotopy (Ω X x) ≃ FundamentalGroup X x :=
+  (Quotient.congr (Equiv.refl (Ω X x)) fun _ _ => Path.joined_iff_homotopic :
+    ZerothHomotopy (Ω X x) ≃ Path.Homotopic.Quotient x x).trans
+      (CategoryTheory.End.homEquiv (X := FundamentalGroupoid.mk x)).symm
+
+@[simp]
+theorem zerothHomotopyLoopSpaceEquivFundamentalGroup_mk (p : Ω X x) :
+    zerothHomotopyLoopSpaceEquivFundamentalGroup (⟦p⟧ : ZerothHomotopy (Ω X x)) =
+      FundamentalGroup.fromPath (.mk p) :=
+  by rw [zerothHomotopyLoopSpaceEquivFundamentalGroup.eq_1]; rfl
+
+@[simp]
+theorem zerothHomotopyLoopSpaceEquivFundamentalGroup_symm_mk (p : Ω X x) :
+    zerothHomotopyLoopSpaceEquivFundamentalGroup.symm
+        (FundamentalGroup.fromPath (.mk p)) =
+      (⟦p⟧ : ZerothHomotopy (Ω X x)) :=
+  by rw [zerothHomotopyLoopSpaceEquivFundamentalGroup.eq_1]; rfl
+
+/-- **The loop-space shift.** Currying identifies the homotopy group indexed by `M` of the space
+of `N`-dimensional generalized loops, based at the constant loop, with the homotopy group of `X`
+indexed by `M ⊕ N`. -/
+def loopSpaceEquiv :
+    HomotopyGroup M (Ω^ N X x) GenLoop.const ≃ HomotopyGroup (M ⊕ N) X x :=
+  Quotient.congr (GenLoop.genLoopGenLoopEquiv x).toEquiv fun _ _ =>
+    (Homeomorph.genLoopHomotopic_iff _).symm
+
+@[simp]
+theorem loopSpaceEquiv_mk (p : Ω^ M (Ω^ N X x) GenLoop.const) :
+    loopSpaceEquiv (⟦p⟧ : HomotopyGroup M (Ω^ N X x) GenLoop.const) =
+      ⟦GenLoop.genLoopGenLoopEquiv x p⟧ :=
+  by rw [loopSpaceEquiv.eq_1]; rfl
+
+@[simp]
+theorem loopSpaceEquiv_symm_mk (q : Ω^ (M ⊕ N) X x) :
+    loopSpaceEquiv.symm (⟦q⟧ : HomotopyGroup (M ⊕ N) X x) =
+      ⟦(GenLoop.genLoopGenLoopEquiv x).symm q⟧ :=
+  by rw [loopSpaceEquiv.eq_1]; rfl
+
+/-- **The loop-space shift is an isomorphism of groups** in positive dimensions:
+`π_M (Ω^ N X x) ≃* π_(M ⊕ N) X x`. -/
+def loopSpaceMulEquiv [DecidableEq M] [DecidableEq N] [Nonempty M] :
+    HomotopyGroup M (Ω^ N X x) GenLoop.const ≃* HomotopyGroup (M ⊕ N) X x where
+  toEquiv := loopSpaceEquiv
+  map_mul' a b := Quotient.inductionOn₂ a b fun p q => by
+    simp only [Equiv.toFun_as_coe,
+      mul_spec (i := Classical.arbitrary M), loopSpaceEquiv_mk,
+      GenLoop.genLoopGenLoopEquiv_transAt]
+    exact (mul_spec (i := Sum.inl (Classical.arbitrary M))).symm
+
+@[simp]
+theorem loopSpaceMulEquiv_apply [DecidableEq M] [DecidableEq N] [Nonempty M]
+    (a : HomotopyGroup M (Ω^ N X x) GenLoop.const) :
+    loopSpaceMulEquiv a = loopSpaceEquiv a :=
+  by rw [loopSpaceMulEquiv.eq_1]; rfl
+
+@[simp]
+theorem loopSpaceMulEquiv_mk [DecidableEq M] [DecidableEq N] [Nonempty M]
+    (p : Ω^ M (Ω^ N X x) GenLoop.const) :
+    loopSpaceMulEquiv
+        (⟦p⟧ : HomotopyGroup M (Ω^ N X x) GenLoop.const) =
+      ⟦GenLoop.genLoopGenLoopEquiv x p⟧ :=
+  (loopSpaceMulEquiv_apply _).trans (loopSpaceEquiv_mk p)
+
+@[simp]
+theorem loopSpaceMulEquiv_symm_apply [DecidableEq M] [DecidableEq N] [Nonempty M]
+    (b : HomotopyGroup (M ⊕ N) X x) :
+    loopSpaceMulEquiv.symm b = loopSpaceEquiv.symm b :=
+  by rw [loopSpaceMulEquiv.eq_1]; rfl
+
+@[simp]
+theorem loopSpaceMulEquiv_symm_mk [DecidableEq M] [DecidableEq N] [Nonempty M]
+    (q : Ω^ (M ⊕ N) X x) :
+    loopSpaceMulEquiv.symm (⟦q⟧ : HomotopyGroup (M ⊕ N) X x) =
+      ⟦(GenLoop.genLoopGenLoopEquiv x).symm q⟧ :=
+  (loopSpaceMulEquiv_symm_apply _).trans (loopSpaceEquiv_symm_mk q)
+
+/-- The loop-space shift in the `π_n` notation: `π_(m + 1)` of the space of `n`-dimensional
+generalized loops is `π_(m + 1 + n)` of the space itself. -/
+noncomputable def piLoopSpaceMulEquiv (m n : ℕ) :
+    π_ (m + 1) (Ω^ (Fin n) X x) GenLoop.const ≃* π_ (m + 1 + n) X x :=
+  loopSpaceMulEquiv.trans (congrMulEquiv finSumFinEquiv)
+
+@[simp]
+theorem piLoopSpaceMulEquiv_apply (m n : ℕ)
+    (a : π_ (m + 1) (Ω^ (Fin n) X x) GenLoop.const) :
+    piLoopSpaceMulEquiv m n a = congrMulEquiv finSumFinEquiv (loopSpaceMulEquiv a) :=
+  by rw [piLoopSpaceMulEquiv.eq_1]; rfl
+
+@[simp]
+theorem piLoopSpaceMulEquiv_mk (m n : ℕ)
+    (p : Ω^ (Fin (m + 1)) (Ω^ (Fin n) X x) GenLoop.const) :
+    piLoopSpaceMulEquiv m n
+        (⟦p⟧ : π_ (m + 1) (Ω^ (Fin n) X x) GenLoop.const) =
+      ⟦GenLoop.congr x finSumFinEquiv
+        (GenLoop.genLoopGenLoopEquiv x p)⟧ :=
+  (piLoopSpaceMulEquiv_apply m n _).trans <|
+    (congrArg (fun a : HomotopyGroup (Fin (m + 1) ⊕ Fin n) X x => congrMulEquiv finSumFinEquiv a)
+      (loopSpaceMulEquiv_mk p)).trans
+        (congrMulEquiv_mk finSumFinEquiv (GenLoop.genLoopGenLoopEquiv x p))
+
+@[simp]
+theorem piLoopSpaceMulEquiv_symm_apply (m n : ℕ) (b : π_ (m + 1 + n) X x) :
+    (piLoopSpaceMulEquiv m n).symm b =
+      loopSpaceMulEquiv.symm ((congrMulEquiv finSumFinEquiv).symm b) :=
+  by rw [piLoopSpaceMulEquiv.eq_1]; rfl
+
+@[simp]
+theorem piLoopSpaceMulEquiv_symm_mk (m n : ℕ) (q : Ω^ (Fin (m + 1 + n)) X x) :
+    (piLoopSpaceMulEquiv m n).symm (⟦q⟧ : π_ (m + 1 + n) X x) =
+      ⟦(GenLoop.genLoopGenLoopEquiv x).symm
+        (GenLoop.congr x finSumFinEquiv.symm q)⟧ :=
+  (piLoopSpaceMulEquiv_symm_apply m n _).trans <|
+    (congrArg (fun a : HomotopyGroup (Fin (m + 1) ⊕ Fin n) X x => loopSpaceMulEquiv.symm a)
+      (congrMulEquiv_symm_mk finSumFinEquiv q)).trans
+        (loopSpaceMulEquiv_symm_mk _)
+
+/-- **The homotopy groups of the loop space are the higher homotopy groups of the space**:
+`π_(m + 1)(Ω X, refl x) ≃* π_(m + 2)(X, x)`. -/
+noncomputable def pathLoopSpaceMulEquiv (m : ℕ) :
+    π_ (m + 1) (Ω X x) (Path.refl x) ≃* π_ (m + 2) X x :=
+  (homeomorphMulEquivOfEq (N := Fin (m + 1)) (GenLoop.homeomorphOfUnique (Fin 1))
+    (GenLoop.homeomorphOfUnique_const (Fin 1))).symm.trans (piLoopSpaceMulEquiv m 1)
+
+@[simp]
+theorem pathLoopSpaceMulEquiv_apply (m : ℕ) (a : π_ (m + 1) (Ω X x) (Path.refl x)) :
+    pathLoopSpaceMulEquiv m a =
+      piLoopSpaceMulEquiv m 1
+        ((homeomorphMulEquivOfEq (N := Fin (m + 1)) (GenLoop.homeomorphOfUnique (Fin 1))
+          (GenLoop.homeomorphOfUnique_const (Fin 1))).symm a) :=
+  by rw [pathLoopSpaceMulEquiv.eq_1]; rfl
+
+@[simp]
+theorem pathLoopSpaceMulEquiv_mk (m : ℕ)
+    (p : Ω^ (Fin (m + 1)) (Ω X x) (Path.refl x)) :
+    pathLoopSpaceMulEquiv m (⟦p⟧ : π_ (m + 1) (Ω X x) (Path.refl x)) =
+      ⟦GenLoop.congr x finSumFinEquiv
+        (GenLoop.genLoopGenLoopEquiv x
+          (GenLoop.map
+            ⟨(GenLoop.homeomorphOfUnique (Fin 1)).symm,
+              (GenLoop.homeomorphOfUnique (Fin 1)).symm.continuous⟩
+            ((GenLoop.homeomorphOfUnique (Fin 1)).symm_apply_eq.mpr
+              (GenLoop.homeomorphOfUnique_const (Fin 1)).symm) p))⟧ :=
+  (pathLoopSpaceMulEquiv_apply m _).trans <|
+    (congrArg (fun a : HomotopyGroup (Fin (m + 1)) (Ω^ (Fin 1) X x) GenLoop.const =>
+        piLoopSpaceMulEquiv m 1 a)
+      ((homeomorphMulEquivOfEq_symm_apply _ _ _).trans (map_mk _ _ p))).trans
+        (piLoopSpaceMulEquiv_mk m 1 _)
+
+@[simp]
+theorem pathLoopSpaceMulEquiv_symm_apply (m : ℕ) (b : π_ (m + 2) X x) :
+    (pathLoopSpaceMulEquiv m).symm b =
+      homeomorphMulEquivOfEq (N := Fin (m + 1)) (GenLoop.homeomorphOfUnique (Fin 1))
+        (GenLoop.homeomorphOfUnique_const (Fin 1)) ((piLoopSpaceMulEquiv m 1).symm b) :=
+  by rw [pathLoopSpaceMulEquiv.eq_1]; rfl
+
+@[simp]
+theorem pathLoopSpaceMulEquiv_symm_mk (m : ℕ) (q : Ω^ (Fin (m + 2)) X x) :
+    (pathLoopSpaceMulEquiv m).symm (⟦q⟧ : π_ (m + 2) X x) =
+      ⟦GenLoop.map
+        ⟨GenLoop.homeomorphOfUnique (Fin 1), (GenLoop.homeomorphOfUnique (Fin 1)).continuous⟩
+        (GenLoop.homeomorphOfUnique_const (Fin 1))
+        ((GenLoop.genLoopGenLoopEquiv x).symm
+          (GenLoop.congr x finSumFinEquiv.symm q))⟧ :=
+  (pathLoopSpaceMulEquiv_symm_apply m _).trans <|
+    (congrArg (fun a : HomotopyGroup (Fin (m + 1)) (Ω^ (Fin 1) X x) GenLoop.const =>
+        homeomorphMulEquivOfEq (N := Fin (m + 1)) (GenLoop.homeomorphOfUnique (Fin 1))
+          (GenLoop.homeomorphOfUnique_const (Fin 1)) a)
+      (piLoopSpaceMulEquiv_symm_mk m 1 q)).trans <|
+      (homeomorphMulEquivOfEq_apply _ _ _).trans (map_mk _ _ _)
+
+/-- `pathLoopSpaceMulEquiv` sends the class of a family of loops `γ` to the class of the cube
+`GenLoop.genLoopLoopHomeomorph x (m + 1) γ`, whose last coordinate is the loop parameter. -/
+theorem pathLoopSpaceMulEquiv_mk_eq_genLoopLoopHomeomorph (m : ℕ)
+    (γ : Ω^ (Fin (m + 1)) (Ω X x) (Path.refl x)) :
+    pathLoopSpaceMulEquiv m (⟦γ⟧ : π_ (m + 1) (Ω X x) (Path.refl x)) =
+      ⟦GenLoop.genLoopLoopHomeomorph x (m + 1) γ⟧ := by
+  rw [pathLoopSpaceMulEquiv_mk]
+  congr 1
+  ext z
+  simp only [GenLoop.congr_apply, GenLoop.genLoopGenLoopEquiv_apply,
+    GenLoop.map_apply, ContinuousMap.coe_mk, GenLoop.homeomorphOfUnique_symm_apply,
+    finSumFinEquiv_apply_left, finSumFinEquiv_apply_right, GenLoop.genLoopLoopHomeomorph_apply]
+  rw [Fin.castSucc, Subsingleton.elim (default : Fin 1) (Fin.last 0), Fin.natAdd_last]
+
+/-- **The fundamental group of the loop space is the second homotopy group**:
+`π₁(Ω X x, refl x) ≃* π₂(X, x)`, the case `m = 0` of `pathLoopSpaceMulEquiv` read through
+`pi1MulEquivFundamentalGroup`. A loop of loops `s ↦ γ_s` at the constant loop is the square
+`(s, t) ↦ γ_s t`, which sends the boundary of the square to `x`. -/
+noncomputable def fundamentalGroupLoopSpaceMulEquiv :
+    FundamentalGroup (Ω X x) (Path.refl x) ≃* π_ 2 X x :=
+  pi1MulEquivFundamentalGroup.symm.trans (pathLoopSpaceMulEquiv 0)
+
+theorem fundamentalGroupLoopSpaceMulEquiv_apply (a : FundamentalGroup (Ω X x) (Path.refl x)) :
+    fundamentalGroupLoopSpaceMulEquiv a =
+      pathLoopSpaceMulEquiv 0 (pi1MulEquivFundamentalGroup.symm a) :=
+  by rw [fundamentalGroupLoopSpaceMulEquiv.eq_1]; rfl
+
+end HomotopyGroup
+
+/-- The square `(s, t) ↦ β s t` of a double loop `β`, a loop at the constant loop in the loop
+space `Ω X x`. It sends the boundary of the square to `x`, and it represents the image of the
+class of `β` under `fundamentalGroupLoopSpaceMulEquiv`
+(`HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv_fromPath_mk`). -/
+def GenLoop.fromDoubleLoop (β : Ω (Ω X x) (Path.refl x)) : Ω^ (Fin 2) X x where
+  val := ⟨fun z => β (z 0) (z 1),
+    (Path.continuous_uncurry_iff.2 β.continuous).comp
+      (((continuous_apply 0).prodMk (continuous_apply 1) :
+        Continuous fun z : I^(Fin 2) => (z 0, z 1)))⟩
+  property := by
+    rintro z ⟨i, hi | hi⟩ <;> fin_cases i <;> simp_all
+
+@[simp]
+theorem GenLoop.fromDoubleLoop_apply (β : Ω (Ω X x) (Path.refl x)) (z : I^(Fin 2)) :
+    GenLoop.fromDoubleLoop β z = β (z 0) (z 1) :=
+  (rfl)
+
+/-- `fundamentalGroupLoopSpaceMulEquiv` sends the class of a double loop to the class of its
+square. -/
+@[simp]
+theorem HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv_fromPath_mk
+    (β : Ω (Ω X x) (Path.refl x)) :
+    fundamentalGroupLoopSpaceMulEquiv (FundamentalGroup.fromPath (.mk β)) =
+      ⟦GenLoop.fromDoubleLoop β⟧ := by
+  rw [fundamentalGroupLoopSpaceMulEquiv_apply, pi1MulEquivFundamentalGroup_symm_fromPath_mk,
+    pathLoopSpaceMulEquiv_mk_eq_genLoopLoopHomeomorph]
+  refine congrArg _ (GenLoop.ext _ _ fun z => ?_)
+  rw [GenLoop.fromDoubleLoop_apply, GenLoop.genLoopLoopHomeomorph_apply,
+    GenLoop.genLoopEquivOfUnique_symm_apply]
+  simp only [Nat.reduceAdd, Fin.default_eq_zero, Fin.isValue, Fin.castSucc_zero, Fin.reduceLast]
+
+end
+
+namespace TauCeti
+
+open HomotopyGroup
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- **The path components of the double loop space are the second homotopy group.** The
+component of a double loop `γ` is sent to the class of `γ` under the loop-space shift. -/
+noncomputable def zerothHomotopyDoubleLoopSpaceEquiv (x : X) :
+    ZerothHomotopy (Ω (Ω X x) (Path.refl x)) ≃ π_ 2 X x :=
+  zerothHomotopyLoopSpaceEquivFundamentalGroup.trans fundamentalGroupLoopSpaceMulEquiv.toEquiv
+
+/-- The component of a double loop `γ` is the image of its homotopy class under
+`fundamentalGroupLoopSpaceMulEquiv`. -/
+@[simp]
+theorem zerothHomotopyDoubleLoopSpaceEquiv_mk (x : X) (γ : Ω (Ω X x) (Path.refl x)) :
+    zerothHomotopyDoubleLoopSpaceEquiv x (.mk γ) =
+      fundamentalGroupLoopSpaceMulEquiv (FundamentalGroup.fromPath (.mk γ)) :=
+  congrArg fundamentalGroupLoopSpaceMulEquiv (zerothHomotopyLoopSpaceEquivFundamentalGroup_mk γ)
+
+/-- The component of the constant double loop is the identity of `π₂(X, x)`. -/
+@[simp high]
+theorem zerothHomotopyDoubleLoopSpaceEquiv_mk_refl (x : X) :
+    zerothHomotopyDoubleLoopSpaceEquiv x
+        (.mk (Path.refl (Path.refl x) : Ω (Ω X x) (Path.refl x))) = 1 := by
+  rw [zerothHomotopyDoubleLoopSpaceEquiv_mk]
+  exact fundamentalGroupLoopSpaceMulEquiv.map_one
+
+end TauCeti

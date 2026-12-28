@@ -1,0 +1,186 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+module
+
+public import Library.ThirdParty.AlgebraicTopology.Singular.ReducedRelative
+public import Mathlib.Topology.Homotopy.Contractible
+public import Library.ThirdParty.Topology.Category.TopPair
+public import Mathlib.LinearAlgebra.Dimension.Finite
+
+/-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/AlgebraicTopology/Singular/Contractible.lean). -/
+
+public section
+
+noncomputable section
+
+open CategoryTheory Limits AlgebraicTopology
+
+universe w v u
+
+namespace TauCeti
+
+section Contractible
+
+variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
+  [CategoryWithHomology C] (R : C)
+
+/-- **The positive-degree singular homology of a contractible space vanishes.**  The identity of
+a contractible space is homotopic to a map factoring through a point, whose positive-degree
+homology vanishes. -/
+theorem isZero_singularHomologyFunctor_of_contractibleSpace (X : TopCat.{w})
+    [ContractibleSpace X] {n : ℕ} (hn : n ≠ 0) :
+    IsZero (((singularHomologyFunctor C n).obj R).obj X) := by
+  obtain ⟨x, ⟨H⟩⟩ := id_nullhomotopic X
+  let pt : TopCat.{w} := TopCat.of PUnit
+  let p : X ⟶ pt := TopCat.ofHom (ContinuousMap.const X PUnit.unit)
+  let s : pt ⟶ X := TopCat.ofHom (ContinuousMap.const pt x)
+  have hpt : IsZero (((singularHomologyFunctor C n).obj R).obj pt) :=
+    isZero_singularHomologyFunctor_of_totallyDisconnectedSpace C n R pt hn
+  have hid : ((singularHomologyFunctor C n).obj R).map (p ≫ s) = 𝟙 _ := by
+    rw [← CategoryTheory.Functor.map_id]
+    exact TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor (f := p ≫ s) (g := 𝟙 X)
+      H.symm R n
+  rw [IsZero.iff_id_eq_zero, ← hid, CategoryTheory.Functor.map_comp, hpt.eq_of_src
+    (((singularHomologyFunctor C n).obj R).map s) 0, comp_zero]
+
+/-- **A map between contractible spaces induces an isomorphism on singular homology.** In degree
+zero it intertwines the augmentations, which are isomorphisms; in positive degrees both groups
+vanish. -/
+instance isIso_singularHomologyFunctor_map_of_contractibleSpace {X Y : TopCat.{w}}
+    [ContractibleSpace X] [ContractibleSpace Y] (f : X ⟶ Y) (n : ℕ) :
+    IsIso (((singularHomologyFunctor C n).obj R).map f) := by
+  rcases n with _ | n
+  · exact IsIso.of_isIso_fac_right (singularHomologyMap_singularHomology₀ε R f)
+  · exact (isZero_singularHomologyFunctor_of_contractibleSpace R X n.succ_ne_zero).isIso
+      (isZero_singularHomologyFunctor_of_contractibleSpace R Y n.succ_ne_zero) _
+
+variable [HasKernels C]
+
+/-- **The reduced singular homology of a contractible space vanishes in every degree.** -/
+theorem isZero_reducedSingularHomologyFunctor_of_contractibleSpace (X : TopCat.{w})
+    [ContractibleSpace X] (n : ℕ) :
+    IsZero ((reducedSingularHomologyFunctor R n).obj X) := by
+  cases n with
+  | zero => exact isZero_reducedSingularHomologyFunctor_zero R X
+  | succ n =>
+    exact (isZero_singularHomologyFunctor_of_contractibleSpace R X n.succ_ne_zero).of_iso
+      ((reducedSingularHomologySuccIso R n).app X)
+
+end Contractible
+
+end TauCeti
+
+namespace TopPair
+
+open TauCeti
+
+variable {A : Type u} [Category.{v} A] [HasCoproducts.{w} A] [Abelian A] (P : TopPair.{w}) (R : A)
+
+/-- The reduced connecting morphism of a pair with contractible ambient space is an isomorphism
+in every degree. -/
+instance isIso_reducedSingularHomologyδ_of_contractibleSpace [ContractibleSpace P.fst] (k : ℕ) :
+    IsIso (P.reducedSingularHomologyδ R k) :=
+  P.isIso_reducedSingularHomologyδ R
+    (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.fst (k + 1))
+    (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.fst k)
+
+/-- If the subspace of a pair is contractible, the quotient map `Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)` is an
+isomorphism. -/
+instance isIso_singularHomologyπ_of_contractibleSpace [ContractibleSpace P.snd] (k : ℕ) :
+    IsIso (P.singularHomologyπ R (k + 1)) :=
+  P.isIso_singularHomologyπ R
+    (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.snd (k + 1))
+    (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.snd k)
+
+end TopPair
+
+namespace TauCeti
+
+variable {X : Type w} [TopologicalSpace X]
+  {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
+
+/-- **Relative homology modulo a point**: since a point is contractible, the quotient map
+`Hₙ₊₁(X; R) ⟶ Hₙ₊₁(X, {x}; R)` is an isomorphism
+(`TopPair.isIso_singularHomologyπ_of_contractibleSpace`). -/
+def singularHomologyIsoOfSubsetSingleton (x : X) :
+    ((singularHomologyFunctor C (n + 1)).obj R).obj (TopCat.of X) ≅
+      (TopPair.ofSubset ({x} : Set (TopCat.of X))).singularHomology R (n + 1) :=
+  @asIso _ _ _ _ ((TopPair.ofSubset ({x} : Set (TopCat.of X))).singularHomologyπ R (n + 1)) <|
+    @TopPair.isIso_singularHomologyπ_of_contractibleSpace _ _ _ _
+      (TopPair.ofSubset ({x} : Set (TopCat.of X))) R
+      (inferInstanceAs (ContractibleSpace ({x} : Set X))) n
+
+lemma singularHomologyIsoOfSubsetSingleton_hom (x : X) :
+    (singularHomologyIsoOfSubsetSingleton R n x).hom =
+      (TopPair.ofSubset ({x} : Set (TopCat.of X))).singularHomologyπ R (n + 1) :=
+  (rfl)
+
+/-- **Naturality of `Hₙ₊₁(X; R) ≅ Hₙ₊₁(X, {x}; R)`** in based maps `f : (X, x) → (Y, y)`. -/
+@[reassoc]
+lemma singularHomologyIsoOfSubsetSingleton_hom_naturality {Y : Type w} [TopologicalSpace Y]
+    (f : C(X, Y)) {x : X} {y : Y} (hf : f x = y) :
+    ((singularHomologyFunctor C (n + 1)).obj R).map (TopCat.ofHom f) ≫
+        (singularHomologyIsoOfSubsetSingleton R n y).hom =
+      (singularHomologyIsoOfSubsetSingleton R n x).hom ≫
+        TopPair.singularHomologyMap (TopPair.ofSubsetMap (TopCat.ofHom f)
+          (Set.mapsTo_singleton.2 (Set.mem_singleton_iff.2 hf))) R (n + 1) := by
+  have h := SSetPair.homologyπ_naturality (TopPair.toSSetPair.map (TopPair.ofSubsetMap
+    (TopCat.ofHom f) (Set.mapsTo_singleton.2 (Set.mem_singleton_iff.2 hf)))) R (n + 1)
+  rw [TopPair.toSSetPair_map_right, TopPair.ofSubsetMap_fst] at h
+  exact h
+
+end TauCeti
+
+namespace ModuleCat
+
+open TauCeti
+
+section Free
+
+variable {k : Type w} [Ring k] (M : ModuleCat.{w} k) (X : TopCat.{w}) [ContractibleSpace X]
+
+/-- The reduced singular homology of a contractible space is trivial. -/
+instance subsingleton_reducedSingularHomology_of_contractibleSpace (q : ℕ) :
+    Subsingleton ((reducedSingularHomologyFunctor M q).obj X) :=
+  ModuleCat.isZero_iff_subsingleton.mp
+    (isZero_reducedSingularHomologyFunctor_of_contractibleSpace M X q)
+
+/-- The positive-degree singular homology of a contractible space is trivial. -/
+instance subsingleton_singularHomology_of_contractibleSpace (q : ℕ) :
+    Subsingleton (((singularHomologyFunctor (ModuleCat.{w} k) (q + 1)).obj M).obj X) :=
+  ModuleCat.isZero_iff_subsingleton.mp
+    (isZero_singularHomologyFunctor_of_contractibleSpace M X q.succ_ne_zero)
+
+/-- The singular homology of a contractible space with coefficients in a free module is free. -/
+instance free_singularHomology_of_contractibleSpace [Module.Free k M] (q : ℕ) :
+    Module.Free k (((singularHomologyFunctor (ModuleCat.{w} k) q).obj M).obj X) :=
+  free_singularHomology_of_free_reducedSingularHomology M q
+
+/-- The singular homology of a contractible space with coefficients in a finitely generated module
+is finitely generated. -/
+instance finite_singularHomology_of_contractibleSpace [Module.Finite k M] (q : ℕ) :
+    Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) q).obj M).obj X) :=
+  finite_singularHomology_of_finite_reducedSingularHomology M q
+
+/-- **The homology of a contractible space** with coefficients in a module over a nontrivial ring
+has the rank of the coefficients in degree zero and vanishes in positive degrees. -/
+@[simp]
+theorem finrank_singularHomology_of_contractibleSpace [Nontrivial k] (q : ℕ) :
+    Module.finrank k (((singularHomologyFunctor (ModuleCat.{w} k) q).obj M).obj X) =
+      if q = 0 then Module.finrank k M else 0 := by
+  cases q with
+  | zero =>
+    rw [ite_eq_left rfl]
+    let e := singularHomology₀SplitIso M (Classical.arbitrary X) ≪≫
+      (isoZeroBiprod (isZero_reducedSingularHomologyFunctor_of_contractibleSpace M X 0)).symm
+    exact e.toLinearEquiv.finrank_eq
+  | succ q =>
+    rw [ite_eq_right q.succ_ne_zero]
+    exact Module.finrank_zero_of_subsingleton
+
+end Free
+
+end ModuleCat
