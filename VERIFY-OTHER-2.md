@@ -321,7 +321,7 @@ Heading in `CORRESPONDENCE.md`: Remark 8.13
 
 **Printed text.**
 
-> Proposition 8.12 also applies to $F_4$ in $E_6$ and to $H_4$ in $E_8$. We do not know a form as in Theorem 8.1 for $E_6$, $E_7$ or $E_8$ at an odd level $m$. The proof of Theorem 7.1 does not need it.
+> Proposition 8.12 also applies to $F_4$ in $E_6$ and to $H_4$ in $E_8$. We do not know a form as in Theorem 8.1 for $E_6$, $E_7$ or $E_8$ at an odd level $m$ (question 2 in Section 11). The proof of Theorem 7.1 does not need it.
 
 **Status:** proved. **Assumptions:** none.
 
@@ -3948,13 +3948,13 @@ Heading in `CORRESPONDENCE.md`: Section A.6: shears, rotations and translations
 > \varrho_t=\sigma_{-\tan(t/2)}\,\sigma'_{\sin t}\,\sigma_{-\tan(t/2)} .
 > \]
 > On the plane with the coordinates $\Re,\Im$ this product is the rotation by $t$. So $Q(\varrho_tz)=e^{\ii t}Q(z)$ for $z\in\cM^\circ$, where $Q$ is continued along $t'\mapsto\varrho_{t'}z$. The local maps $Q$ are local homeomorphisms, so a path in $\cM^\circ$ is determined by its start and by the continued values of $Q$. So $\varrho_t\varrho_{t'}=\varrho_{t+t'}$ on $\cM^\circ$ and, by density, on $\cM$. This defines a one-parameter group $\varrho_t$, $t\in\R$, of homeomorphisms of $\cM$ that is holomorphic on $\cM^\circ$, keeps the mirrors, and commutes with $W$ and with scaling, and $\overline{\varrho_t(\overline z)}=\varrho_{-t}(z)$. By the same uniqueness of paths we have
-> \[\tag{A.16}
+> \[\tag{A.15}
 > \begin{aligned}
 > &\text{if }e^{\ii t'}Q^A(z)\in(\R_{\ge0}+\ii\R)^A\text{ for all $t'$ between $0$ and $t$, $|t|<\pi/2$,}\\
 > &\text{then }\varrho_tz\in\St(A)\text{ and }Q^A(\varrho_tz)=e^{\ii t}Q^A(z).
 > \end{aligned}
 > \]
-> We have $\varrho_{\pi/2}=\zeta$. Indeed, for $z$ in the interior of $\tau(A,A)$ we have $Q_{(A)}(z)=\psi+\ii\varphi$, all coordinates are in the first quadrant, and $\varrho_{\pi/2}z$ is the point of $\St'(A)$ with $Q_{(A)}=-\varphi+\ii\psi$. The point $\zeta z$ has the first part $\varphi$ on $RA$ and the second part $\psi$ on $A$, and $H^{(RA,A)}=-1$ by (A.7), so $Q_{(A)}(\zeta z)=-\varphi+\ii\psi$. The two maps agree on an open set, both are flat, and $\cM^\circ$ is connected. So they agree.
+> [...] We have $\varrho_{\pi/2}=\zeta$. Indeed, for $z$ in the interior of $\tau(A,A)$ we have $Q_{(A)}(z)=\psi+\ii\varphi$, all coordinates are in the first quadrant, and $\varrho_{\pi/2}z$ is the point of $\St'(A)$ with $Q_{(A)}=-\varphi+\ii\psi$. The point $\zeta z$ has the first part $\varphi$ on $RA$ and the second part $\psi$ on $A$, and $H^{(RA,A)}=-1$ by (A.7), so $Q_{(A)}(\zeta z)=-\varphi+\ii\psi$. The two maps agree on an open set, both are flat, and $\cM^\circ$ is connected. Thus they agree.
 >
 > *Translations.* Let $A_0$ be a face and $u\in\C^{A_0}$. On the open set of the $z$ with $\supp\psi(z)\supset A_0$ and $\psi_a+\Re u_a>0$ for $a\in A_0$ the formula $Q^A\mapsto Q^A+u$, $A\supset A_0$, defines in the same way a homeomorphism $\tau_u$ onto an open set. It keeps the mirrors, is affine in the flat functions and commutes with the elements of $W$ that fix $A_0$.
 

@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill, December 2026, [doi:10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630). The printed text in this file is quoted from the version of the paper that belongs to the release `milnor-fibres-v1`; the release `milnor-fibres-v1.1` adds theorems and has the same quotations, and one more, after Theorem 1.2. The DOI of the paper is reserved: it answers "not found" until the paper is published. In the quotations the references have names and years in place of numbers. "The paper on the Strong Parking Conjecture" is W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, [doi:10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). "The paper on the doubled cluster fan" is W. J. Cahill, *Cluster parking functions and the doubled cluster fan*, a preprint, [doi:10.5281/zenodo.25729591](https://doi.org/10.5281/zenodo.25729591) (reserved in the same way). The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from it and does not print their proofs; here Theorem 2.1 is proved, and (F1) is proved as far as its entry says.
+Paper: *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill, December 2026, [doi:10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630). The printed text in this file is quoted from the version of the paper that names the release `milnor-fibres-v1.1`; `[...]` marks an omission. The DOI of the paper is reserved: it answers "not found" until the paper is published. In the quotations the references have names and years in place of numbers. "The paper on the Strong Parking Conjecture" is W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, [doi:10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). "The paper on the doubled cluster fan" is W. J. Cahill, *Cluster parking functions and the doubled cluster fan*, a preprint, [doi:10.5281/zenodo.25729591](https://doi.org/10.5281/zenodo.25729591) (reserved in the same way). The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from it and does not print their proofs; here Theorem 2.1 is proved, and (F1) is proved as far as its entry says.
 
 This list has all numbered statements of the paper: Sections 1 to 10 and Appendix A, the facts (F1) to (F4) of the appendix with the paragraph before them, and claims in the text of Sections 1 to 11 and of Appendix A. Section 11 has open questions; only its statements of facts are listed.
 Remarks 6.9 and 6.10 compare the map $q$ with published theorems. The claims of the paper in them have Lean theorems. The theorems of Le that Remark 6.9 quotes are not proved here; they are named hypotheses of one theorem, `MilnorFibres.QuotedCycles.cycles`. The work of Ueda and the theorem of Terao that the remarks quote have no Lean statement here; the uniqueness theorem of Crass in Remark 6.9 is proved here.
@@ -30,7 +30,7 @@ Reader verdicts: the entries of Sections 1 to 11 and the theorems of Appendix A 
 Notation of the printed text: `\VC` is $V_{\mathbb C}$, `\cM` is $\mathcal M$, `\Kper` is $\mathcal K$, `\Sig` is $\Sigma^{(m)}$, `\ip ab` is $\langle a,b\rangle$, `\bk xy` is $\langle x\,|\,y\rangle$,
 `\CPF` is $\mathrm{CPF}$, `\Dih` is $\mathrm{Dih}_{2D}$, `\M` is $\mathbf M$, `\id` is the identity, `\ii` is $\mathrm i$, `\eps` is $\varepsilon$, `\cO` is $\mathcal O$, `\sh` is the shift, `\St` is the star, `\inter` is the interior, `\C`, `\R`, `\PP` are $\mathbb C$, $\mathbb R$, $\mathbb P$.
 
-The notes on a theorem of `ShortProofs/` are also the last part of the first comment of its file. There "this file" and "here" mean that file, and the step numbers are those of the proof in that comment.
+The notes on a theorem of `ShortProofs/` are also the last part of the first comment of its file. Some notes were corrected here later. There "this file" and "here" mean that file, and the step numbers are those of the proof in that comment.
 "The library" in the notes is the folder `Library/` of this repository.
 
 
@@ -126,7 +126,7 @@ Status: proved. Lean: `MilnorFibres.RealQuadric.least_degree`, `MilnorFibres.Rea
 The Lean statement, and every difference that a reading found:
 
 `V_ℂ = B → ℂ` in the coordinates of the simple roots, and the roots have length `1` in Lean, so `⟨x, x⟩ = 2 bil M x x`; `Quad` is `{x : 2 bil M x x = 1}`. `V` is the set of the vectors with real coordinates (`cjv x = x`), and `RealSphere` is the set of these in `Quad`.
-`least_degree`: (1) an invariant homogeneous polynomial of degree `1` is `0`; (2) there is an invariant homogeneous polynomial of degree `2` that is not `0`, and its values are `2 bil M x x`. Constants (degree `0`) are not counted, as is usual. `sphere_retract`: a continuous map `H` on `[0, 1] × Quad` to `Quad` with `H 1 = id`, `H 0` onto the real unit sphere, `H t x = x` for each `t` and each `x` of the sphere. So the retraction is strong; in the orientation of the time that is common, it is `t ↦ H (1 - t)`. It commutes with `W × μ_2`, where `μ_2 = {1, -1}` acts by scalars (`μ_d` for the degree `d = 2`), and with conjugation. The text says "retract onto a simplicial complex" for the general theorem; that the mirrors cut the sphere of `V` into the Coxeter complex is in `coxeter_sphere`. The theorem of Orlik is not used. `W` is finite; it need not be irreducible. `B` is not empty in (2).
+`least_degree`: (1) an invariant homogeneous polynomial of degree `1` is `0`; (2) there is an invariant homogeneous polynomial of degree `2` that is not `0`, and its values are `2 bil M x x`. Constants (degree `0`) are not counted, as is usual. `sphere_retract`: a continuous map `H` on `[0, 1] × Quad` to `Quad` with `H 1 = id`, `H 0` onto the real unit sphere, `H t x = x` for each `t` and each `x` of the sphere. So the retraction is strong; in the orientation of the time that is common, it is `t ↦ H (1 - t)`. It commutes with `W × μ_2`, where `μ_2 = {1, -1}` acts by scalars (`μ_d` for the degree `d = 2`), and with conjugation. In the general theorem the fibre retracts onto a copy of a simplicial complex; that the mirrors cut the sphere of `V` into the Coxeter complex is in `coxeter_sphere`. The theorem of Orlik is not used. `W` is finite; it need not be irreducible. `B` is not empty in (2).
 
 `RealSphere M` is the unit sphere of `V` as a subset of `V_ℂ = B → ℂ`, the set of the `x` with real coordinates and `⟨x, x⟩ = 1` (module RealQuadric; its theorem `sphere_retract` is the retraction, which commutes with `W`, `-1` and the conjugation). `GG cs 2` is `W × {1, -1}`, acting on `V_ℂ`. The theorem gives a finite simplicial complex `L` (`F1.IsComplex`: a finite set of finite sets of vertices, with the empty set, closed under subsets) on a finite set of vertices with an action of the group that keeps `L`, vectors `ρ v`, different for different vertices, and a homeomorphism `e` from the realization `|L|` to the sphere that commutes with the group and is `Σ x_v ρ_v` divided by its length. The realization `HXP3T95HT.R L` is the set of the barycentric coordinates with support in a face. `W` is a finite irreducible Coxeter group, as in the paper.
 
@@ -221,7 +221,7 @@ CITED HYPOTHESIS (named, never an axiom): `DegreeGenus`, the classical degree-ge
 (Oxford, B3b course 2009), Section 4.3, Theorem 23: "Let C be a non-singular projective algebraic curve of degree n. Then the genus of C is g = (n-1)(n-2)/2"; there C is a compact connected orientable surface and
 `χ(C) = 2 - 2g` (Definition 19). The notes follow F. Kirwan, Complex Algebraic Curves (LMS Student Texts 23, 1992). The step from `g` to `H_1` is Hatcher, Example 2.36.
 `F` is smooth if its partial derivatives have no common zero but `0`; for a form of degree `d ≥ 1` this is the condition of the source, by the formula of Euler.
-LIMITS. Lean does not state "closed orientable surface" as a manifold statement; it states smooth, compact, connected and the rank of `H_1`. `M(P)` for the polytope `P` is stated as `{Q = 1}` in the module `ShapesOfSThree` (`MilnorFibres.TypeATwo.example_shapes`).
+LIMITS. Lean does not state that the curve is a closed orientable surface, as a manifold statement; it states smooth, compact, connected and the rank of `H_1`. `M(P)` for the polytope `P` is stated as `{Q = 1}` in the module `ShapesOfSThree` (`MilnorFibres.TypeATwo.example_shapes`).
 Not cited for anything else: steps 1 to 5 are proved.
 
 `ClosedSurface.closed_surface`, `ClosedSurface.smooth_curve`: `IsClosedRiemannSurface S A`: `S` is compact, Hausdorff, connected, with a countable basis; with the atlas `A` of charts to `ℂ` it is a complex manifold (Mathlib's `IsManifold` for the class of analytic maps), and each change of charts has a positive real determinant at each point where it is defined. As `ℂ = ℝ²`, this is a closed oriented
@@ -558,7 +558,7 @@ The Lean statement, and every difference that a reading found:
 
 The statement is for `m ≥ 1`, as in the paper. `IsSector cs z S`: `S` is a component of the points `x` of a small ball around `z` with `Re(e b(x)) ≠ 0` for the roots `b` with `b(z) = 0`, where `|e| = 1`. `YC cs z` is `Y_ℂ`, the points on all mirrors that contain `z`. "Near `z`" is a ball; its radius `ρ` does not depend on
 `f`. In the clause on paths `γ` is a path in the regular points of the ball, `G t` are the germs along it, and `f`, `f'` are flat on `S`, `S'` with the first and the last germ; then both have the same limit at each `y ∈ Y_ℂ` in the ball. `IsFlatY cs m z w N`: `w` has values in `Y_ℂ` and has on `N` the derivative of the system. The roots
-have length `1`, so `π_b w = (b, w) b`; `bil` is half the form of the paper, which changes each `f` by one constant factor and not the set of the functions. `2/(m h + 2)` is `1/κ`. `Kz` is the space of the flat functions on `S` with limit `0` on `Y_ℂ` near `z`; the last clause is `dim Kz + dim Y = n`. "Which is stable under this sum" is the
+have length `1`, so `π_b w = (b, w) b`; `bil` is half the form of the paper, which changes each `f` by one constant factor and not the set of the functions. `2/(m h + 2)` is `1/κ`. `Kz` is the space of the flat functions on `S` with limit `0` on `Y_ℂ` near `z`; the last clause is `dim Kz + dim Y = n`. That the sum maps `Y_ℂ` into itself is the
 clause before the last three. The reason in the text (the sum commutes with `W_Y`) is not a part of the statement.
 All statements are for each finite irreducible `W`, with no theorem of a paper as a hypothesis. No other difference from the paper.
 
@@ -600,7 +600,7 @@ A multivalued solution along the path is written as its branches: `w u` is a fun
 
 The last sentence, rank one (`rank_one_flat`): `B` has one element, `x = ⟨α, z⟩` is the coordinate. `w = x^m α` is a flat vector where `x ≠ 0`, its function `⟨x, w⟩/κ` is `x^(m+1)/(m+1)`, and each solution is near each point a multiple of it. Each `m`. No cited theorem.
 
-The local system (`local_system`): `FlatFn cs χ m U` is the space of the flat functions of level `m` on an open set `U` without mirror points, and `res` is the restriction. (1) A function on a union of open sets is flat if and only if it is flat on each of them. (2) Each regular point has arbitrarily small convex open neighbourhoods without mirror points. (3) On each nonempty one of them the space has the dimension `n`, and the restriction to each nonempty connected open subset is bijective. Together this is "a locally constant sheaf with fibres of dimension `n`". `W` is finite and irreducible, each `m`. For a product of irreducible groups the text makes a definition; it has no Lean statement here. No cited theorem.
+The local system (`local_system`): `FlatFn cs χ m U` is the space of the flat functions of level `m` on an open set `U` without mirror points, and `res` is the restriction. (1) A function on a union of open sets is flat if and only if it is flat on each of them. (2) Each regular point has arbitrarily small convex open neighbourhoods without mirror points. (3) On each nonempty one of them the space has the dimension `n`, and the restriction to each nonempty connected open subset is bijective. Together this says that the flat functions form a local system of dimension `n`: a locally constant sheaf with fibres of dimension `n`. `W` is finite and irreducible, each `m`. For a product of irreducible groups the text makes a definition; it has no Lean statement here. No cited theorem.
 
 Coverage of the printed text by all theorems of this entry: all clauses have a theorem. The trace $nh/2$ is the trace of the sum in `sum_projections`, which is $h/2$ times the identity.
 
@@ -748,7 +748,7 @@ The theorem is for every finite irreducible W (`IsIrreducible M`), each two-colo
 fan of the library depends on it, and it is determined by W), then R and Psi. `IsRl cs chi m R` says that R is the real structure `S_R` of Section 3.3 of the paper. `VC cs` is V_C, `toVC cs 0` is 0, `vc cs e` are the
 coordinates of the point e at the simple roots, `Reg cs` the regular points, `Ch cs` the open chamber, `cj` complex conjugation, `zc cs t` the multiplication by exp(i t); pi/(m h + 2) is pi/D. The radial law has r^((m h + 2)/2) = r^kappa.
 A facet A is a set of almost positive coloured roots `Cl` in `Fcs chi st m` (the facets of CPF^(m)(W)); `rv chi m false a` is rho_1(a); `C1o cs chi m A` is C_1(A)^o. In (2) the basis u is indexed by B through a bijection a : B = A,
-O is the neighbourhood; "basis of the real flat functions near it" is: at each point of O the u_i are a frame, belong to R, and each element of R is a real combination of them. The vertices are the coloured roots, not the places of
+O is the neighbourhood; the printed basis `u_a`, `a ∈ A`, of the real flat functions near the set is: at each point of O the u_i are a frame, belong to R, and each element of R is a real combination of them. The vertices are the coloured roots, not the places of
 Section 2. The clause `IsPR cs chi st m R Psi.symm` is an addition: it gives the further properties of the map that the later sections use (the same Psi in Theorem 3.5 and Proposition 3.7). The proof
 is uniform in W.
 
@@ -1101,7 +1101,7 @@ Reader verdicts of this theorem:
 
 Printed text:
 
-> For each subgroup $H\le G$ the homotopy $h_t$ preserves $\{P=1\}\cap E_H$. For even $m$ we did not use the homology of the fixed complexes in (3).
+> For each subgroup $H\le G$ the homotopy $h_t$ preserves $\{P=1\}\cap E_H$. For even $m$ we did not use the homology of the fixed complexes in (3). [...]
 
 Status: proved. Lean: `MilnorFibres.EvenLevels.retraction_fixed`.
 
@@ -1135,7 +1135,7 @@ The Lean statement, and every difference that a reading found:
 * `V_ℂ = B → ℂ` in the coordinates of the simple roots; the invariant form has the value `1` at a simple root, and it has the value `2` in the text. So `EVMIL.sqQ M q` is `⟨q, q⟩ / 2` of the text. A positive scaling of `q` changes one into the other.
 * `two_sets` needs only that `q` is homogeneous of degree `kh + 1`. The other sentences of Remark 6.4 are in `QLINK.unitProof_QLINK` and `QLINK.iso_iff_reduced`.
 
-`PeriodicPoints.periodic_points` is Theorem 6.8. For `r = 1` it says that all solutions of `q(x) = x` are simple, for each `W` and `k`, and that the equivariant bijection exists. This is the sentence "This holds for all $W$ and $k$, by Theorem 6.8 below".
+`PeriodicPoints.periodic_points` is Theorem 6.8. For `r = 1` it says that all solutions of `q(x) = x` are simple, for each `W` and `k`, and that the equivariant bijection exists. This is the sentence "For $q$ all solutions are simple, for all $W$ and $k$, by Theorem 6.8 below".
 
 `ParkingRemark.gradient_can_fail`: the witness for "can fail". `W` is the group of type `B_2` of the signed permutations of the plane, `h = 4`, `k = 2`, and the form is `Q` of Remark 2.7. Its gradient is a system of degree `kh + 1 = 9`, not all solutions of `∇Q(x) = x` are simple, and there is no equivariant bijection with the `2`-noncrossing parking functions.
 `ParkingRemark.mirrors_and_complex`: for each irreducible `W` and `k = j + 1`, for each map `q` with the properties of Proposition 6.1 (one exists): `dq_x` is invertible exactly off the mirrors, `q` maps each mirror to itself, and Theorem 1.2 holds for `q`, with the homeomorphism of the set `{q(x) ∈ V, ⟨q(x), q(x)⟩ = 1}` with the complex. No cited theorem.
@@ -1154,7 +1154,7 @@ Reader verdicts:
 Second reading, by a separate AI reader, against the printed text:
 
 - `QLINK.iso_iff_reduced`: STRONGER than its part of the printed statement 6.4: an equivariant bijection exists if and only if all solutions are simple, for every system of degree kh+1 and not only for q. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `MilnorFibres.PeriodicPoints.periodic_points`: STRONGER than its part of the printed statement 6.4: the case r = 1 is the sentence "This holds for all W and k"; the other iterates are there also. It is for q with the sign of the construction in the paper. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.PeriodicPoints.periodic_points`: STRONGER than its part of the printed statement 6.4: the case r = 1 is the sentence "For q all solutions are simple, for all W and k"; the other iterates are there also. It is for q with the sign of the construction in the paper. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.EvenLevels.two_sets`: STRONGER than its part of the printed statement 6.4: the two sets are different and have the actions of the roots of unity of the orders kh and 2(kh+1), for every homogeneous q of degree kh+1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `QLINK.unitProof_QLINK`: SAME as its part of the printed statement 6.4: q is a system of degree kh+1; the equivariant surjective map from Park_c(k), with the multiplicity as the number of the elements over a point; a bijection if and only if all solutions are simple; the retraction of the fibre onto the points where q is real. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
@@ -1265,13 +1265,13 @@ The Lean statement, and every difference that a reading found:
   coefficients; "real coefficients" is `P(conj z) = conj P(z)`.
 * `Y` is any topological space with any action of `W × Dih`. So the complex with every action of `W × Dih` is included. `GEquiv` is a homotopy equivalence by equivariant maps with equivariant homotopies.
 * In (3) `W` has the Coxeter matrix with two nodes `i ≠ j` and `m_ij = 3`. `z1 i j` and `z2 i j` are the coordinates `z_1, z_2`. That `0` is the only critical point is proved from the partial derivatives; the text says that the `11` linear factors are pairwise not proportional.
-* The arcs are given by a homeomorphism of the level set with `Fin 3 × ℝ` or `Fin 9 × ℝ`. "One for each sector in which `Q_c > 0`" is the homeomorphism `level_angles` of the level set with the set of the angles of positive value.
+* The arcs are given by a homeomorphism of the level set with `Fin 3 × ℝ` or `Fin 9 × ℝ`. "One for each sector of `V` in which `Q_c > 0`" is the homeomorphism `level_angles` of the level set with the set of the angles of positive value.
 
 Reader verdicts:
 
 - `MilnorFibres.ConjugationExamples.real_level_sets`: STRONGER than the printed Remark 6.7: for any space Y with an action of W x Dih, any D and any finite W; the printed sentence has Y = the complex. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.ConjugationExamples.even_example`: SAME as the printed Remark 6.7: -P is good and real, P > 0 on V minus 0, one real level set is empty and the other is not; it also gives that no Y is equivalent to both fibres. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `MilnorFibres.ConjugationExamples.odd_example`: SAME as the printed Remark 6.7: D = 11, Q_c good and real for c not 2 or -2, the printed value, 3 and 9 open arcs; "one for each sector with Q_c > 0" is not a separate clause, but it follows at once from the value formula. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.ConjugationExamples.odd_example`: SAME as the printed Remark 6.7: D = 11, Q_c good and real for c not 2 or -2, the printed value, 3 and 9 open arcs; "one for each sector of V in which Q_c > 0" is not a separate clause, but it follows at once from the value formula. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `PLDIH.dihev`: WEAKER than the printed statement 6.7: Even m, P and -P only, with the conjugation S_1. Missing: any other action of conjugation on the complex, and the odd example (S_3, m = 3, 3 and 9 arcs). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 
@@ -1339,7 +1339,7 @@ Reader verdicts:
 
 - `MilnorFibres.EvenMapRemarks.projective_map`: SAME, Remark 6.9, the map on the projective space: Well defined, holomorphic, singular only on the mirrors, each mirror is kept, so post-critically finite. The map q of Proposition 6.1 enters as a premise by its properties. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.EvenMapRemarks.iterate_euler`: STRONGER, Remark 6.9, dq^r_p(p) = kappa^r p: The formula and the step to the eigenvalue 1, for every homogeneous map of this degree. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `MilnorFibres.TypeAMap.type_a`: SAME, Remark 6.9, "So this is the map that q induces for m=2": Type A_n, n = N-1, degree n+2 = N+1: each nonzero theta of this degree with b^3 dividing b o theta for all roots b is c q, c not 0, and gives the same map of the projective space. The theorem does not name the map of Crass; that his map has this degree and is doubly critical on each mirror, read as this divisibility, is in `crass_map`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.TypeAMap.type_a`: SAME, Remark 6.9, "this is the map that q induces for m=2": Type A_n, n = N-1, degree n+2 = N+1: each nonzero theta of this degree with b^3 dividing b o theta for all roots b is c q, c not 0, and gives the same map of the projective space. The theorem does not name the map of Crass; that his map has this degree and is doubly critical on each mirror, read as this divisibility, is in `crass_map`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.CrassMap.crass_map`: WEAKER than Remark 6.9. Missing: the uniqueness of the doubly critical map; the first paragraph of the remark. The identity with q is for each given q with the properties of Proposition 6.1, as in the text. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.QuotedCycles.cycles`: SAME as its part of the printed statement 6.9, the eigenvalues along the cycles: The three printed cases (off all mirrors; n = 3; all n), each relative to its cited theorem of Le, give 0 or |mu| > 1 and that 1 is no eigenvalue. Off the mirrors |mu| > 1. The printed formula dq^r_p(p) = kappa^r p is not in it. The reader did not compare the three hypotheses with the papers of Le; the quotations in the module were compared with the cited arXiv versions. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.QuotedCycles.induced_pcf`: SAME as its part of the printed statement 6.9, "So it is a post-critically finite map": the post-critical set is a proper closed algebraic cone. No cited theorem is used. The paper prints no definition of the term. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -1357,7 +1357,7 @@ Second reading, by a separate AI reader, against the printed text:
 
 Printed text:
 
-> The degree and the divisibility in Proposition 6.1 determine $q$ up to a constant factor, by a theorem of Terao on multiarrangements that we recall here. What we add is the set on which $q$ is real: it is $\Kper\cup\{0\}$, the period cone with the point $0$, and this gives the relation with the cluster parking functions. Let $n\ge2$, $m=2k$, and let $D^{(m+1)}$ be the module of the polynomial vector fields $\theta$ on $\VC$ such that $\theta(b)$ is divisible by $b^{m+1}$ for each root $b$. Terao proved that it is free with a basis of degrees $kh+m_1,\dots,kh+m_n$, where $m_1,\dots,m_n$ are the exponents of $W$ [Terao2002, Theorem 1.1]. The smallest exponent is $1$, and it occurs once. Therefore the vector fields of degree $kh+1$ in $D^{(m+1)}$ form a line. As $b^{m+1}$ divides $b\circ q$, this line is spanned by $\sum_jq_j\partial_j$, where the $q_j$ are the coordinates of $q$. So the degree and the divisibility determine $q$ up to a constant factor. Yoshinaga [Yoshinaga2002, Theorem 7] constructs a basis of such modules from the primitive derivation. Integral formulas for a basis are known for type $A$ [SuyamaYoshinaga2021] and for the groups $G(r,p,\ell)$ [FeiginWangYoshinaga2025, Section 3], which include the types $B$ and $D$. Such modules for complex reflection groups are studied in [HogeManoRohrleStump2019,AbeRohrleStumpYoshinaga2024]. What we add is the set on which $q$ is real: it is $\Kper\cup\{0\}$, the period cone with the point $0$, and this gives the relation with the cluster parking functions.
+> The degree and the divisibility in Proposition 6.1 determine $q$ up to a constant factor, by a theorem of Terao on multiarrangements that we recall here. What we add is the set on which $q$ is real: it is $\Kper\cup\{0\}$, the period cone with the point $0$, and this gives the relation with the cluster parking functions. Let $n\ge2$, $m=2k$, and let $D^{(m+1)}$ be the module of the polynomial vector fields $\theta$ on $\VC$ such that $\theta(b)$ is divisible by $b^{m+1}$ for each root $b$. Terao proved that it is free with a basis of degrees $kh+m_1,\dots,kh+m_n$, where $m_1,\dots,m_n$ are the exponents of $W$ [Terao2002, Theorem 1.1]. The smallest exponent is $1$, and it occurs once. Therefore the vector fields of degree $kh+1$ in $D^{(m+1)}$ form a line. As $b^{m+1}$ divides $b\circ q$, this line is spanned by $\sum_jq_j\partial_j$, where the $q_j$ are the coordinates of $q$. So the degree and the divisibility determine $q$ up to a constant factor. Yoshinaga [Yoshinaga2002, Theorem 7] constructs a basis of such modules from the primitive derivation. Integral formulas for a basis are known for type $A$ [SuyamaYoshinaga2021] and for the groups $G(r,p,\ell)$ [FeiginWangYoshinaga2025, Section 3], which include the types $B$ and $D$. Such modules for complex reflection groups are studied in [HogeManoRohrleStump2019,AbeRohrleStumpYoshinaga2024].
 >
 > The map also occurs in the theory of quasi-invariants. By $\ip a{q(x)}-\ip a{q(s_bx)}=\ip ab\,b(q(x))$ the components of $q$ are invariant under $s_b$ up to a multiple of $b^{2k+1}$. So they are quasi-invariants of multiplicity $k$ in the sense of Chalykh and Veselov [ChalykhVeselov1990,FeiginVeselov2002]. This relation is known: the $W$-invariant vector fields in the modules above correspond to the copies of the reflection representation in the quasi-invariants [AbeEnomotoFeiginYoshinaga2024, Theorem 3.4]. Quasi-invariants are related to rational Cherednik algebras in [BerestEtingofGinzburg2003].
 
@@ -1366,7 +1366,7 @@ Status: proved. Lean: `MilnorFibres.EvenMapRemarks.line`, `MilnorFibres.EvenMapR
 The Lean statement, and every difference that a reading found:
 
 `q` is any polynomial map with the properties `IsQ` of Proposition 6.1 and with components of the degree `(m/2)h + 1`; `m ≥ 1` is even (so `m = 2k`). `CLHREAL.PR cs` is the set of the positive roots, `pr M u` the linear form `⟨u, ·⟩`, `NFEXP.lf` the same form as a polynomial, `EVEN.Rg` the complement of the mirrors. Roots have length `1` here, so `⟨a,b⟩b(q)` of the print is `2⟨a,u⟩⟨u,q⟩` for `u = b/|b|`.
-`line`: a homogeneous vector field `θ` of the degree `kh+1` is in `D^(m+1)` if and only if it is a multiple of `q`, and `q ≠ 0`; so these fields form a line, spanned by `q`. No cited hypothesis. Also for `n = 1`. For `m = 2` it is also the uniqueness that the text of 6.9 takes from Crass in type `A`, if "doubly critical on each mirror" is read as the divisibility by `b³`.
+`line`: a homogeneous vector field `θ` of the degree `kh+1` is in `D^(m+1)` if and only if it is a multiple of `q`, and `q ≠ 0`; so these fields form a line, spanned by `q`. No cited hypothesis. Also for `n = 1`. For `m = 2` it is also the uniqueness that the text of 6.9 takes from Crass in type `A`, if "doubly critical" on each mirror is read as the divisibility by `b³`.
 `quasi_invariant`: the printed formula, and the quotient by `u^(m+1)` as a polynomial. The history and the names of the theories in the two remarks need no theorem.
 
 DIFFERENCES. The paper takes the line of the vector fields from the theorem of Terao on the free module; the Lean proof does not use that theorem, and it has no Lean statement here. The set on which `q` is real is Theorem 6.2.
@@ -1541,7 +1541,7 @@ Reader verdicts:
 
 Printed text:
 
-> We embed $|\Delta|$ in $\Kper$ by $\sum t_vv\mapsto\Psi(\sum t_v\rho_1(v))$. It meets each ray of $\Kper$ in one point. Fix a good form $f$ and let $Y=\{f=1\}$. We subdivide $\Delta$ such that all fixed sets are subcomplexes. A subgroup $H\le G$ is *closed* if it contains every element of $G$ that is the identity on $E_H$. For a subgroup $L$ with closure $H$ we have $E_L=E_H$, $|\Delta|^L=|\Delta|^H$ and $Y^L=Y^H$.
+> We embed $|\Delta|$ in $\Kper$ by $\sum t_vv\mapsto\Psi(\sum t_v\rho_1(v))$. It meets each ray of $\Kper$ in one point. Fix a good form $f$ and let $Y=\{f=1\}$. We subdivide $\Delta$ such that all fixed sets are subcomplexes. [...] A subgroup $H\le G$ is *closed* if it contains every element of $G$ that is the identity on $E_H$. For a subgroup $L$ with closure $H$ we have $E_L=E_H$, $|\Delta|^L=|\Delta|^H$ and $Y^L=Y^H$.
 >
 > The group $\Gamma$ acts faithfully on $E$, and it contains $\mu_D$ as central scalars. By Theorem 2.2 and Proposition 2.8 $X_E$ and $Y_E$ are both homotopy equivalent to a wedge of $(D-1)^s$ spheres of dimension $s-1$, and $\dim X_E\le s-1$. In particular $\Kper\cap E$ is not empty. It is stable under $\Gamma$, so by (4.2) the scalars in $\Gamma$ are the elements of $\mu_D$.
 >
@@ -1591,7 +1591,7 @@ Reader verdicts:
 
 Printed text:
 
-> Let $s=2$. The results up to Lemma 7.6 hold for all $m\ge2$. Let $\mathcal X\subset\PP(E)$ be the set of the lines that meet $\Kper$, and let $\overline\Gamma$ be the image of $\Gamma$ in $\mathrm{PGL}(E)$. The scalars in $\Gamma$ are the elements of $\mu_D$, and by (4.2) $\mathcal X$ is the quotient of the finite graph $X_E$ by the free action of $\mu_D$. So $\mathcal X$ is a connected finite graph embedded in the sphere $\PP(E)$, with
+> Let $s=2$. The results up to Lemma 7.6 hold for all $m\ge2$. [...] Let $\mathcal X\subset\PP(E)$ be the set of the lines that meet $\Kper$, and let $\overline\Gamma$ be the image of $\Gamma$ in $\mathrm{PGL}(E)$. The scalars in $\Gamma$ are the elements of $\mu_D$, and by (4.2) $\mathcal X$ is the quotient of the finite graph $X_E$ by the free action of $\mu_D$. So $\mathcal X$ is a connected finite graph embedded in the sphere $\PP(E)$, with
 > \[
 > \chi(\mathcal X)=\tfrac1D\bigl(1-(D-1)^2\bigr)=2-D .
 > \]
@@ -2429,7 +2429,7 @@ Reader verdicts:
 
 Printed text:
 
-> Proposition 8.12 also applies to $F_4$ in $E_6$ and to $H_4$ in $E_8$. We do not know a form as in Theorem 8.1 for $E_6$, $E_7$ or $E_8$ at an odd level $m$. The proof of Theorem 7.1 does not need it.
+> Proposition 8.12 also applies to $F_4$ in $E_6$ and to $H_4$ in $E_8$. We do not know a form as in Theorem 8.1 for $E_6$, $E_7$ or $E_8$ at an odd level $m$ (question 2 in Section 11). The proof of Theorem 7.1 does not need it.
 
 Status: proved. Lean: `MilnorFibres.FoldingExamples.fold_exceptional`.
 
@@ -2442,7 +2442,7 @@ for each root system in a Euclidean space with simple roots `a_i` of the type `M
 with the simple roots `g_J`, the products of two of them have the orders `MJ`, and the matrix of the inner products of the `g_J` is that of `MJ`. For all groups with these diagrams and each two-colouring `χ` of `MJ`, the induced colouring of `MI` exists, the two Coxeter numbers are
 equal, the image of `Sig` of the small group is in `Sig` of the large group at each level `m ≥ 1`, and a `W`-invariant form of degree `mh + 2` that has a positive real part on the large set restricts to such a form for the small group.
 * The nodes have the numbers `0, …, n - 1` in Lean. `F_4` is the matrix with the bonds `3, 4, 3`, and `H_4` the one with the bonds `3, 3, 5`.
-* The other two sentences of the remark, "We do not know a form as in Theorem 8.1 for `E_6`, `E_7` or `E_8` at an odd level `m ≥ 3`" and "The proof of Theorem 7.1 does not need it", state no theorem.
+* The other two sentences of the remark, "We do not know a form as in Theorem 8.1 for `E_6`, `E_7` or `E_8` at an odd level `m` (question 2 in Section 11)" and "The proof of Theorem 7.1 does not need it", state no theorem.
 
 Reader verdicts:
 
@@ -2915,7 +2915,7 @@ CITED HYPOTHESIS (named, never an axiom): `DegreeGenus`, the classical degree-ge
 (Oxford, B3b course 2009), Section 4.3, Theorem 23: "Let C be a non-singular projective algebraic curve of degree n. Then the genus of C is g = (n-1)(n-2)/2"; there C is a compact connected orientable surface and
 `χ(C) = 2 - 2g` (Definition 19). The notes follow F. Kirwan, Complex Algebraic Curves (LMS Student Texts 23, 1992). The step from `g` to `H_1` is Hatcher, Example 2.36.
 `F` is smooth if its partial derivatives have no common zero but `0`; for a form of degree `d ≥ 1` this is the condition of the source, by the formula of Euler.
-LIMITS. Lean does not state "closed orientable surface" as a manifold statement; it states smooth, compact, connected and the rank of `H_1`. `M(P)` for the polytope `P` is stated as `{Q = 1}` in the module `ShapesOfSThree` (`MilnorFibres.TypeATwo.example_shapes`).
+LIMITS. Lean does not state that the curve is a closed orientable surface, as a manifold statement; it states smooth, compact, connected and the rank of `H_1`. `M(P)` for the polytope `P` is stated as `{Q = 1}` in the module `ShapesOfSThree` (`MilnorFibres.TypeATwo.example_shapes`).
 Not cited for anything else: steps 1 to 5 are proved.
 
 `ShapeQuotientSphere.shape_quotient`: `W` is any group with a Coxeter system with two nodes `a`, `b` and `M a b = 3`, so `W ≅ S_3`. `combAut v` is the group of the automorphisms of the face lattice of the polytope with the vertex list `v`; `Cls v` is `M(P)`, `Cls0 v` is `M_0(P)`, `cl w` and `cl0 w` are the classes of a realization `w`. `T hB hab z` is the pair `(z_1, z_2)`,
@@ -3583,13 +3583,13 @@ Printed text:
 > \varrho_t=\sigma_{-\tan(t/2)}\,\sigma'_{\sin t}\,\sigma_{-\tan(t/2)} .
 > \]
 > On the plane with the coordinates $\Re,\Im$ this product is the rotation by $t$. So $Q(\varrho_tz)=e^{\ii t}Q(z)$ for $z\in\cM^\circ$, where $Q$ is continued along $t'\mapsto\varrho_{t'}z$. The local maps $Q$ are local homeomorphisms, so a path in $\cM^\circ$ is determined by its start and by the continued values of $Q$. So $\varrho_t\varrho_{t'}=\varrho_{t+t'}$ on $\cM^\circ$ and, by density, on $\cM$. This defines a one-parameter group $\varrho_t$, $t\in\R$, of homeomorphisms of $\cM$ that is holomorphic on $\cM^\circ$, keeps the mirrors, and commutes with $W$ and with scaling, and $\overline{\varrho_t(\overline z)}=\varrho_{-t}(z)$. By the same uniqueness of paths we have
-> \[\tag{A.16}
+> \[\tag{A.15}
 > \begin{aligned}
 > &\text{if }e^{\ii t'}Q^A(z)\in(\R_{\ge0}+\ii\R)^A\text{ for all $t'$ between $0$ and $t$, $|t|<\pi/2$,}\\
 > &\text{then }\varrho_tz\in\St(A)\text{ and }Q^A(\varrho_tz)=e^{\ii t}Q^A(z).
 > \end{aligned}
 > \]
-> We have $\varrho_{\pi/2}=\zeta$. Indeed, for $z$ in the interior of $\tau(A,A)$ we have $Q_{(A)}(z)=\psi+\ii\varphi$, all coordinates are in the first quadrant, and $\varrho_{\pi/2}z$ is the point of $\St'(A)$ with $Q_{(A)}=-\varphi+\ii\psi$. The point $\zeta z$ has the first part $\varphi$ on $RA$ and the second part $\psi$ on $A$, and $H^{(RA,A)}=-1$ by (A.7), so $Q_{(A)}(\zeta z)=-\varphi+\ii\psi$. The two maps agree on an open set, both are flat, and $\cM^\circ$ is connected. So they agree.
+> [...] We have $\varrho_{\pi/2}=\zeta$. Indeed, for $z$ in the interior of $\tau(A,A)$ we have $Q_{(A)}(z)=\psi+\ii\varphi$, all coordinates are in the first quadrant, and $\varrho_{\pi/2}z$ is the point of $\St'(A)$ with $Q_{(A)}=-\varphi+\ii\psi$. The point $\zeta z$ has the first part $\varphi$ on $RA$ and the second part $\psi$ on $A$, and $H^{(RA,A)}=-1$ by (A.7), so $Q_{(A)}(\zeta z)=-\varphi+\ii\psi$. The two maps agree on an open set, both are flat, and $\cM^\circ$ is connected. Thus they agree.
 >
 > *Translations.* Let $A_0$ be a face and $u\in\C^{A_0}$. On the open set of the $z$ with $\supp\psi(z)\supset A_0$ and $\psi_a+\Re u_a>0$ for $a\in A_0$ the formula $Q^A\mapsto Q^A+u$, $A\supset A_0$, defines in the same way a homeomorphism $\tau_u$ onto an open set. It keeps the mirrors, is affine in the flat functions and commutes with the elements of $W$ that fix $A_0$.
 

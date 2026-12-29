@@ -969,7 +969,7 @@ The theorem is for every finite irreducible W (`IsIrreducible M`), each two-colo
 fan of the library depends on it, and it is determined by W), then R and Psi. `IsRl cs chi m R` says that R is the real structure `S_R` of Section 3.3 of the paper. `VC cs` is V_C, `toVC cs 0` is 0, `vc cs e` are the
 coordinates of the point e at the simple roots, `Reg cs` the regular points, `Ch cs` the open chamber, `cj` complex conjugation, `zc cs t` the multiplication by exp(i t); pi/(m h + 2) is pi/D. The radial law has r^((m h + 2)/2) = r^kappa.
 A facet A is a set of almost positive coloured roots `Cl` in `Fcs chi st m` (the facets of CPF^(m)(W)); `rv chi m false a` is rho_1(a); `C1o cs chi m A` is C_1(A)^o. In (2) the basis u is indexed by B through a bijection a : B = A,
-O is the neighbourhood; "basis of the real flat functions near it" is: at each point of O the u_i are a frame, belong to R, and each element of R is a real combination of them. The vertices are the coloured roots, not the places of
+O is the neighbourhood; the printed basis `u_a`, `a ∈ A`, of the real flat functions near the set is: at each point of O the u_i are a frame, belong to R, and each element of R is a real combination of them. The vertices are the coloured roots, not the places of
 Section 2. The clause `IsPR cs chi st m R Psi.symm` is an addition: it gives the further properties of the map that the later sections use (the same Psi in Theorem 3.5 and Proposition 3.7). The proof
 is uniform in W.
 
@@ -8129,7 +8129,7 @@ e0a4931b57f5f7b90b40a8402ccb65e71f8b4f8b  lakefile.toml
 da0698d092ddb2acf46b3fb10f36f3e121713bf4  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 43065810f276d124f7e5f0b387f2e8f19cb928d9  Library
-fe31c53fa50b48890d886b34ad9f857c200432a3  MilnorFibres
+752ce3f3a79c7972832356fc2c3471652b37a1e4  MilnorFibres
 ```
 
 These hashes do not cover this guide, `README.md` and the licences; only the commit hash covers them.

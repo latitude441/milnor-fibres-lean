@@ -2778,7 +2778,7 @@ Heading in `CORRESPONDENCE.md`: Remark 6.3
 
 **Printed text.**
 
-> For each subgroup $H\le G$ the homotopy $h_t$ preserves $\{P=1\}\cap E_H$. For even $m$ we did not use the homology of the fixed complexes in (3).
+> For each subgroup $H\le G$ the homotopy $h_t$ preserves $\{P=1\}\cap E_H$. For even $m$ we did not use the homology of the fixed complexes in (3). [...]
 
 **Status:** proved. **Assumptions:** none.
 
@@ -3845,7 +3845,7 @@ Heading in `CORRESPONDENCE.md`: Remark 6.10
 
 **Printed text.**
 
-> The degree and the divisibility in Proposition 6.1 determine $q$ up to a constant factor, by a theorem of Terao on multiarrangements that we recall here. What we add is the set on which $q$ is real: it is $\Kper\cup\{0\}$, the period cone with the point $0$, and this gives the relation with the cluster parking functions. Let $n\ge2$, $m=2k$, and let $D^{(m+1)}$ be the module of the polynomial vector fields $\theta$ on $\VC$ such that $\theta(b)$ is divisible by $b^{m+1}$ for each root $b$. Terao proved that it is free with a basis of degrees $kh+m_1,\dots,kh+m_n$, where $m_1,\dots,m_n$ are the exponents of $W$ [Terao2002, Theorem 1.1]. The smallest exponent is $1$, and it occurs once. Therefore the vector fields of degree $kh+1$ in $D^{(m+1)}$ form a line. As $b^{m+1}$ divides $b\circ q$, this line is spanned by $\sum_jq_j\partial_j$, where the $q_j$ are the coordinates of $q$. So the degree and the divisibility determine $q$ up to a constant factor. Yoshinaga [Yoshinaga2002, Theorem 7] constructs a basis of such modules from the primitive derivation. Integral formulas for a basis are known for type $A$ [SuyamaYoshinaga2021] and for the groups $G(r,p,\ell)$ [FeiginWangYoshinaga2025, Section 3], which include the types $B$ and $D$. Such modules for complex reflection groups are studied in [HogeManoRohrleStump2019,AbeRohrleStumpYoshinaga2024]. What we add is the set on which $q$ is real: it is $\Kper\cup\{0\}$, the period cone with the point $0$, and this gives the relation with the cluster parking functions.
+> The degree and the divisibility in Proposition 6.1 determine $q$ up to a constant factor, by a theorem of Terao on multiarrangements that we recall here. What we add is the set on which $q$ is real: it is $\Kper\cup\{0\}$, the period cone with the point $0$, and this gives the relation with the cluster parking functions. Let $n\ge2$, $m=2k$, and let $D^{(m+1)}$ be the module of the polynomial vector fields $\theta$ on $\VC$ such that $\theta(b)$ is divisible by $b^{m+1}$ for each root $b$. Terao proved that it is free with a basis of degrees $kh+m_1,\dots,kh+m_n$, where $m_1,\dots,m_n$ are the exponents of $W$ [Terao2002, Theorem 1.1]. The smallest exponent is $1$, and it occurs once. Therefore the vector fields of degree $kh+1$ in $D^{(m+1)}$ form a line. As $b^{m+1}$ divides $b\circ q$, this line is spanned by $\sum_jq_j\partial_j$, where the $q_j$ are the coordinates of $q$. So the degree and the divisibility determine $q$ up to a constant factor. Yoshinaga [Yoshinaga2002, Theorem 7] constructs a basis of such modules from the primitive derivation. Integral formulas for a basis are known for type $A$ [SuyamaYoshinaga2021] and for the groups $G(r,p,\ell)$ [FeiginWangYoshinaga2025, Section 3], which include the types $B$ and $D$. Such modules for complex reflection groups are studied in [HogeManoRohrleStump2019,AbeRohrleStumpYoshinaga2024].
 >
 > The map also occurs in the theory of quasi-invariants. By $\ip a{q(x)}-\ip a{q(s_bx)}=\ip ab\,b(q(x))$ the components of $q$ are invariant under $s_b$ up to a multiple of $b^{2k+1}$. So they are quasi-invariants of multiplicity $k$ in the sense of Chalykh and Veselov [ChalykhVeselov1990,FeiginVeselov2002]. This relation is known: the $W$-invariant vector fields in the modules above correspond to the copies of the reflection representation in the quasi-invariants [AbeEnomotoFeiginYoshinaga2024, Theorem 3.4]. Quasi-invariants are related to rational Cherednik algebras in [BerestEtingofGinzburg2003].
 
@@ -4261,7 +4261,7 @@ Heading in `CORRESPONDENCE.md`: Section 7.1: the fixed spaces, and the case s = 
 
 **Printed text.**
 
-> We embed $|\Delta|$ in $\Kper$ by $\sum t_vv\mapsto\Psi(\sum t_v\rho_1(v))$. It meets each ray of $\Kper$ in one point. Fix a good form $f$ and let $Y=\{f=1\}$. We subdivide $\Delta$ such that all fixed sets are subcomplexes. A subgroup $H\le G$ is *closed* if it contains every element of $G$ that is the identity on $E_H$. For a subgroup $L$ with closure $H$ we have $E_L=E_H$, $|\Delta|^L=|\Delta|^H$ and $Y^L=Y^H$.
+> We embed $|\Delta|$ in $\Kper$ by $\sum t_vv\mapsto\Psi(\sum t_v\rho_1(v))$. It meets each ray of $\Kper$ in one point. Fix a good form $f$ and let $Y=\{f=1\}$. We subdivide $\Delta$ such that all fixed sets are subcomplexes. [...] A subgroup $H\le G$ is *closed* if it contains every element of $G$ that is the identity on $E_H$. For a subgroup $L$ with closure $H$ we have $E_L=E_H$, $|\Delta|^L=|\Delta|^H$ and $Y^L=Y^H$.
 >
 > The group $\Gamma$ acts faithfully on $E$, and it contains $\mu_D$ as central scalars. By Theorem 2.2 and Proposition 2.8 $X_E$ and $Y_E$ are both homotopy equivalent to a wedge of $(D-1)^s$ spheres of dimension $s-1$, and $\dim X_E\le s-1$. In particular $\Kper\cap E$ is not empty. It is stable under $\Gamma$, so by (4.2) the scalars in $\Gamma$ are the elements of $\mu_D$.
 >
@@ -4645,7 +4645,7 @@ Heading in `CORRESPONDENCE.md`: Section 7.2: the plane graph and its faces
 
 **Printed text.**
 
-> Let $s=2$. The results up to Lemma 7.6 hold for all $m\ge2$. Let $\mathcal X\subset\PP(E)$ be the set of the lines that meet $\Kper$, and let $\overline\Gamma$ be the image of $\Gamma$ in $\mathrm{PGL}(E)$. The scalars in $\Gamma$ are the elements of $\mu_D$, and by (4.2) $\mathcal X$ is the quotient of the finite graph $X_E$ by the free action of $\mu_D$. So $\mathcal X$ is a connected finite graph embedded in the sphere $\PP(E)$, with
+> Let $s=2$. The results up to Lemma 7.6 hold for all $m\ge2$. [...] Let $\mathcal X\subset\PP(E)$ be the set of the lines that meet $\Kper$, and let $\overline\Gamma$ be the image of $\Gamma$ in $\mathrm{PGL}(E)$. The scalars in $\Gamma$ are the elements of $\mu_D$, and by (4.2) $\mathcal X$ is the quotient of the finite graph $X_E$ by the free action of $\mu_D$. So $\mathcal X$ is a connected finite graph embedded in the sphere $\PP(E)$, with
 > \[
 > \chi(\mathcal X)=\tfrac1D\bigl(1-(D-1)^2\bigr)=2-D .
 > \]

@@ -26,7 +26,7 @@ AI systems wrote the Lean statements, the Lean proofs and the proofs in words, u
 
 ## Check
 
-You need Linux, `git`, `curl` and `bash`. [elan](https://github.com/leanprover/elan) installs the Lean version that `lean-toolchain` names; the first two lines below install elan. This was run on Ubuntu 22.04; macOS was not tested. Have 20 GB of free disk and read the figures on memory below before you start.
+You need Linux, `git`, `curl` and `bash`. [elan](https://github.com/leanprover/elan) installs the Lean version that `lean-toolchain` names; the first two lines below install elan. This was run on Ubuntu 22.04; macOS was not tested. Have 30 GB of free disk and read the figures on memory below before you start.
 
 ```bash
 curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # installs elan without a question
