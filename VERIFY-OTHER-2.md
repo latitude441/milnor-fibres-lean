@@ -1,6 +1,6 @@
 # Verification guide, second part, continued: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 115 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.1`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 8.9, proposition
 
@@ -2526,7 +2526,7 @@ Heading in `CORRESPONDENCE.md`: Appendix A, fact (F1)
 > w\,\tau(A,B)=\tau(wA,wB),\qquad\zeta\,\tau(A,B)=\tau(RB,A),\qquad\overline{\tau(A,B)}=\tau(S_1A,S_2B).
 > \]
 
-**Status:** proved in part. **Assumptions:** none; linked_fan is for m >= 2; for every m >= 1 MilnorFibres.RotationArcs.xi_fan says that the linked pairs give the complete fan, and for m = 1 no theorem states that the cones are the maximal ones or the three formulas.
+**Status:** proved in part. **Assumptions:** none; linked_fan_all is for every m >= 1, linked_fan is for m >= 2; no theorem states the remark that "linked" does not depend on the lift x.
 
 `PLZ5.linked_fan`, file `Library/MilnorSteps/LinkedFan.lean`
 
@@ -2579,6 +2579,58 @@ theorem PLZ5.linked_fan {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Fini
   - `2 ≤ m` (named `hm2`)
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`)
 
+`MilnorFibres.LinkedFanAllLevels.linked_fan_all`, file `MilnorFibres/ShortProofs/LinkedFanAllLevels.lean`
+
+```lean
+theorem MilnorFibres.LinkedFanAllLevels.linked_fan_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm2 : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i)) :
+  VIII11J.IsCSFan (VIII11M.Fanm χ st m) ∧
+    (∀ (T : Set ((B →₀ ℝ) × (B →₀ ℝ))),
+        T ∈ VIII11J.maxC (VIII11M.Fanm χ st m) ↔
+          ∃ A ∈ VIII11M.Fcs χ st m,
+            ∃ A' ∈ VIII11M.Fcs χ st m, VIII11M.Linked χ st m A A' ∧ T = ↑(VIII11M.tau χ m A A')) ∧
+      (∀ A ∈ VIII11M.Fcs χ st m,
+          ∀ A' ∈ VIII11M.Fcs χ st m,
+            (VIII11M.Linked χ st m A A' ↔ ↑(VIII11M.tau χ m A A') ∈ VIII11J.maxC (VIII11M.Fanm χ st m)) ∧
+              ∀ E ∈ VIII11M.Fcs χ st m,
+                ∀ E' ∈ VIII11M.Fcs χ st m,
+                  VIII11M.Linked χ st m E E' → ↑(VIII11M.tau χ m A A') = ↑(VIII11M.tau χ m E E') → A = E ∧ A' = E') ∧
+        (∀ A ∈ VIII11M.Fcs χ st m, VIII11M.Linked χ st m A A) ∧
+          ∀ A ∈ VIII11M.Fcs χ st m,
+            ∀ A' ∈ VIII11M.Fcs χ st m,
+              VIII11M.Linked χ st m A A' →
+                (∀ (w : W),
+                    VIII11M.Wa cs w '' A ∈ VIII11M.Fcs χ st m ∧
+                      VIII11M.Wa cs w '' A' ∈ VIII11M.Fcs χ st m ∧
+                        VIII11M.Linked χ st m (VIII11M.Wa cs w '' A) (VIII11M.Wa cs w '' A') ∧
+                          ⇑(FUSSRAY.wL cs w) '' ↑(VIII11M.tau χ m A A') =
+                            ↑(VIII11M.tau χ m (VIII11M.Wa cs w '' A) (VIII11M.Wa cs w '' A'))) ∧
+                  (VIII11M.Rm χ st '' A' ∈ VIII11M.Fcs χ st m ∧
+                      VIII11M.Linked χ st m (VIII11M.Rm χ st '' A') A ∧
+                        ⇑(VIII11M.ze χ m) '' ↑(VIII11M.tau χ m A A') = ↑(VIII11M.tau χ m (VIII11M.Rm χ st '' A') A)) ∧
+                    VIII11M.S1 '' A ∈ VIII11M.Fcs χ st m ∧
+                      VIII11M.S2 χ st '' A' ∈ VIII11M.Fcs χ st m ∧
+                        VIII11M.Linked χ st m (VIII11M.S1 '' A) (VIII11M.S2 χ st '' A') ∧
+                          ⇑(VIII11M.cjL B) '' ↑(VIII11M.tau χ m A A') =
+                            ↑(VIII11M.tau χ m (VIII11M.S1 '' A) (VIII11M.S2 χ st '' A'))
+```
+
+```text
+'MilnorFibres.LinkedFanAllLevels.linked_fan_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+
 Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`VIII11J.IsCSFan`](VERIFY-DEFINITIONS.md#def-viii11j-iscsfan), [`VIII11M.Fanm`](VERIFY-DEFINITIONS.md#def-viii11m-fanm), [`VIII11J.maxC`](VERIFY-DEFINITIONS.md#def-viii11j-maxc), [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`VIII11M.Linked`](VERIFY.md#def-viii11m-linked), [`VIII11M.tau`](VERIFY-DEFINITIONS.md#def-viii11m-tau), [`VIII11M.Wa`](VERIFY-DEFINITIONS.md#def-viii11m-wa), [`FUSSRAY.wL`](VERIFY.md#def-fussray-wl), [`VIII11M.Rm`](VERIFY-DEFINITIONS.md#def-viii11m-rm), [`VIII11M.ze`](VERIFY-DEFINITIONS.md#def-viii11m-ze), [`VIII11M.S1`](VERIFY-DEFINITIONS.md#def-viii11m-s1), [`VIII11M.S2`](VERIFY-DEFINITIONS.md#def-viii11m-s2), [`VIII11M.cjL`](VERIFY-DEFINITIONS.md#def-viii11m-cjl).
 
 ### A.0 (F2), fact
@@ -2589,7 +2641,7 @@ Heading in `CORRESPONDENCE.md`: Appendix A, fact (F2)
 
 > Let $(A,B)$ be linked, and let $y_v$ be the vector of a vertex $v$ for a chosen lift. The two matrices below expand the roots of one of the two facets in those of the other, and in each of them we sum over the first index. For a lift $b$ of a vertex of $B$ we have $d_b=\sum_aG_{ab}d_a$ and $y_b=\sum_aG_{ab}y_a$ over the lifts $a$ of vertices of $A$ with $t_b-h\le t_a\le t_b$. The matrix $G=G^{(A,B)}$ is invertible. For $H=H^{(A,B)}=G^{-1}$ we have $d_a=\sum_bH_{ba}d_b$ and $y_a=\sum_bH_{ba}y_b$ over the lifts $b$ with $t_a\le t_b\le t_a+h$. Each row of $H$ has one sign.
 
-**Status:** proved in part. **Assumptions:** none; for m >= 2, no theorem for m = 1.
+**Status:** proved. **Assumptions:** none; linked_matrices_all is for every m >= 1, linked_matrices is for m >= 2.
 
 `PLZ5.linked_matrices`, file `Library/MilnorSteps/FanFacts.lean`
 
@@ -2651,6 +2703,65 @@ theorem PLZ5.linked_matrices {B W : Type} [Fintype B] [DecidableEq B] [Group W] 
   - `A' ∈ VIII11M.Fcs χ st m` (named `hA'`)
   - `VIII11M.Linked χ st m A A'` (named `hl`)
 
+`MilnorFibres.FanFactsAllLevels.linked_matrices_all`, file `MilnorFibres/ShortProofs/FanFactsAllLevels.lean`
+
+```lean
+theorem MilnorFibres.FanFactsAllLevels.linked_matrices_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm2 : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  (A A' : Set (Set ((ℤ × B) × (B →₀ ℝ)))) (hA : A ∈ VIII11M.Fcs χ st m) (hA' : A' ∈ VIII11M.Fcs χ st m)
+  (hl : VIII11M.Linked χ st m A A') :
+  (∃ (C : Set (ℤ × B)) (y : ℤ × B → B →₀ ℝ) (f : ℤ → W), VIII11M.Fct χ st m C y f A) ∧
+    (∃ (D : Set (ℤ × B)) (y' : ℤ × B → B →₀ ℝ) (f' : ℤ → W), VIII11M.Fct χ st m D y' f' A') ∧
+      ∀ (C : Set (ℤ × B)) (y : ℤ × B → B →₀ ℝ) (f : ℤ → W) (D : Set (ℤ × B)) (y' : ℤ × B → B →₀ ℝ) (f' : ℤ → W),
+        VIII11M.Fct χ st m C y f A →
+          VIII11M.Fct χ st m D y' f' A' →
+            (∃ (G : ℤ × B → ℤ × B → ℝ), PLZ5.MatG χ m C D G) ∧
+              (∃ (H : ℤ × B → ℤ × B → ℝ), PLZ5.MatH χ m C D H) ∧
+                (∃ (x : B → ℤ × B), VIII11M.Enu χ st m C x) ∧
+                  (∃ (z : B → ℤ × B), VIII11M.Enu χ st m D z) ∧
+                    ∀ (G H : ℤ × B → ℤ × B → ℝ),
+                      PLZ5.MatG χ m C D G →
+                        PLZ5.MatH χ m C D H →
+                          (∀ b ∈ D,
+                              FUSSPL.dv χ b = ∑ a ∈ PLZ5.Hw χ C (b.1 - ↑χ.order), G a b • FUSSPL.dv χ a ∧
+                                y' b = ∑ a ∈ PLZ5.Hw χ C (b.1 - ↑χ.order), G a b • y a) ∧
+                            (∀ (x z : B → ℤ × B),
+                                VIII11M.Enu χ st m C x →
+                                  VIII11M.Enu χ st m D z →
+                                    VIII11M.Gm χ st m G x z * VIII11M.Km χ st m H x z = 1 ∧
+                                      VIII11M.Km χ st m H x z * VIII11M.Gm χ st m G x z = 1) ∧
+                              (∀ a ∈ C,
+                                  FUSSPL.dv χ a = ∑ b ∈ PLZ5.Hw χ D a.1, H b a • FUSSPL.dv χ b ∧
+                                    y a = ∑ b ∈ PLZ5.Hw χ D a.1, H b a • y' b) ∧
+                                (∀ b ∈ D, FIVEFLIPS.RowNN χ m C H b ∨ FIVEFLIPS.RowNP χ m C H b) ∧
+                                  ∀ a ∈ C,
+                                    ∀ b ∈ D,
+                                      0 ≤ b.1 - a.1 →
+                                        b.1 - a.1 ≤ VIII11M.Lp χ m - 1 →
+                                          (∀ (k : ℤ),
+                                              G (FUSSPL.shk χ st m k a) (FUSSPL.shk χ st m k b) = G a b ∧
+                                                H (FUSSPL.shk χ st m k b) (FUSSPL.shk χ st m k a) = H b a) ∧
+                                            (∀ (G' : ℤ × B → ℤ × B → ℝ), PLZ5.MatG χ m C D G' → G' a b = G a b) ∧
+                                              ∀ (H' : ℤ × B → ℤ × B → ℝ), PLZ5.MatH χ m C D H' → H' b a = H b a
+```
+
+```text
+'MilnorFibres.FanFactsAllLevels.linked_matrices_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `A` and `A'` are facets, and `VIII11M.Linked χ st m A A'`
+
 Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`VIII11M.Linked`](VERIFY.md#def-viii11m-linked), [`VIII11M.Fct`](VERIFY.md#def-viii11m-fct), [`PLZ5.MatG`](VERIFY-DEFINITIONS.md#def-plz5-matg), [`PLZ5.MatH`](VERIFY-DEFINITIONS.md#def-plz5-math), [`VIII11M.Enu`](VERIFY.md#def-viii11m-enu), [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`PLZ5.Hw`](VERIFY-DEFINITIONS.md#def-plz5-hw), [`VIII11M.Gm`](VERIFY.md#def-viii11m-gm), [`VIII11M.Km`](VERIFY-DEFINITIONS.md#def-viii11m-km), [`FIVEFLIPS.RowNN`](VERIFY-DEFINITIONS.md#def-fiveflips-rownn), [`FIVEFLIPS.RowNP`](VERIFY-DEFINITIONS.md#def-fiveflips-rownp), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`FUSSPL.shk`](VERIFY.md#def-fusspl-shk).
 
 ### A.0 (F3), fact
@@ -2665,7 +2776,7 @@ Heading in `CORRESPONDENCE.md`: Appendix A, fact (F3)
 > \end{equation}
 > where $e$ runs through the lifts of $N$ with $t_b<t_e<t_{b_1}$. We call $b$ the \emph{previous complement} of $b_1$. For a facet over $C$ with the vectors $y$, there is a facet over the $m$-cluster of $N$ and $b_1$ that has the same vertices over $N$ and the vertex $[b_1;\sum c_ey_e-y_b]$.
 
-**Status:** proved in part. **Assumptions:** none; SignRule.next_facet is the last sentence, for every m >= 1, the other two are for m >= 2; so for m = 1 only the last sentence has a theorem.
+**Status:** proved. **Assumptions:** none; next_complement_all and SignRule.next_facet are for every m >= 1, the other two are for m >= 2.
 
 `PLZ5.next_complement`, file `Library/MilnorSteps/FanFacts.lean`
 
@@ -2784,6 +2895,52 @@ theorem SignRule.next_facet {B W : Type} [Fintype B] [DecidableEq B] [Group W] [
   - `b ∈ C` (named `hb`)
   - `PLZ5.NextCompl χ st m (FIVEFLIPS.Rem χ st m C b) b b₁` (named `hn`)
   - `PLZ5.ExRel χ (FIVEFLIPS.Rem χ st m C b) b b₁ c` (named `hc`)
+
+`MilnorFibres.FanFactsAllLevels.next_complement_all`, file `MilnorFibres/ShortProofs/FanFactsAllLevels.lean`
+
+```lean
+theorem MilnorFibres.FanFactsAllLevels.next_complement_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm2 : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  (C : Set (ℤ × B)) (hC : VIII11M.IsCl χ st m C) (b : ℤ × B) (hb : b ∈ C) :
+  (∃! b₁ : ℤ × B, PLZ5.NextCompl χ st m (FIVEFLIPS.Rem χ st m C b) b b₁) ∧
+    (∃! b₀ : ℤ × B, PLZ5.NextCompl χ st m (FIVEFLIPS.Rem χ st m C b) b₀ b) ∧
+      ∀ (b₁ : ℤ × B),
+        PLZ5.NextCompl χ st m (FIVEFLIPS.Rem χ st m C b) b b₁ →
+          ∃ (c : ℤ × B →₀ ℝ),
+            PLZ5.ExRel χ (FIVEFLIPS.Rem χ st m C b) b b₁ c ∧
+              (∀ (c' : ℤ × B →₀ ℝ), PLZ5.ExRel χ (FIVEFLIPS.Rem χ st m C b) b b₁ c' → c' = c) ∧
+                ∀ (y : ℤ × B → B →₀ ℝ) (f : ℤ → W) (A : Set (Set ((ℤ × B) × (B →₀ ℝ)))),
+                  VIII11M.Fct χ st m C y f A →
+                    ∃ (y₁ : ℤ × B → B →₀ ℝ) (f₁ : ℤ → W) (E : Set (Set ((ℤ × B) × (B →₀ ℝ)))),
+                      VIII11M.Fct χ st m (FIVEFLIPS.Add χ st m (FIVEFLIPS.Rem χ st m C b) b₁) y₁ f₁ E ∧
+                        (∀ e ∈ FIVEFLIPS.Rem χ st m C b, y₁ e = y e) ∧
+                          y₁ b₁ = (c.sum fun (e : ℤ × B) (r : ℝ) => r • y e) - y b ∧
+                            (∀ a ∈ VIII11M.Wn χ m (FIVEFLIPS.Add χ st m (FIVEFLIPS.Rem χ st m C b) b₁) b.1,
+                                y₁ a = ((F16.CoxeterSystem.geometricRepresentation cs) (f b.1)) (FUSSPL.lv χ a)) ∧
+                              E = A \ {VIII11M.cl χ st m b (y b)} ∪ {VIII11M.cl χ st m b₁ (y₁ b₁)} ∧
+                                E ≠ A ∧
+                                  VIII11M.Linked χ st m A E ∧
+                                    ∀ E' ∈ VIII11M.Fcs χ st m,
+                                      VIII11M.Linked χ st m A E' →
+                                        E' ≠ A → A \ {VIII11M.cl χ st m b (y b)} ⊆ E' → E' = E
+```
+
+```text
+'MilnorFibres.FanFactsAllLevels.next_complement_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - the conditions in the statement
 
 Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`VIII11M.IsCl`](VERIFY.md#def-viii11m-iscl), [`PLZ5.NextCompl`](VERIFY-DEFINITIONS.md#def-plz5-nextcompl), [`FIVEFLIPS.Rem`](VERIFY-DEFINITIONS-2.md#def-fiveflips-rem), [`PLZ5.ExRel`](VERIFY-DEFINITIONS.md#def-plz5-exrel), [`VIII11M.Fct`](VERIFY.md#def-viii11m-fct), [`FIVEFLIPS.Add`](VERIFY-DEFINITIONS-2.md#def-fiveflips-add), [`VIII11M.Wn`](VERIFY.md#def-viii11m-wn), [`FUSSPL.lv`](VERIFY.md#def-fusspl-lv), [`VIII11M.cl`](VERIFY.md#def-viii11m-cl), [`VIII11M.Linked`](VERIFY.md#def-viii11m-linked), [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs).
 
@@ -3371,9 +3528,27 @@ Heading in `CORRESPONDENCE.md`: Lemma A.7
 
 > Let $m\ge1$. Each $m$-cluster has $n$ elements, and no $n+1$ different $m$-labels are pairwise compatible.
 
-**Status:** proved. **Assumptions:** none; cluster_card is the first claim, and the second is the library lemma VIII11M.card_le.
+**Status:** proved. **Assumptions:** none; cluster_card is the first claim and card_le the second.
 
 `MilnorFibres.SmallFacts.cluster_card`: see its first entry in this part of the guide.
+
+`VIII11M.card_le`, file `Library/MilnorTools/RhoSimple.lean`
+
+```lean
+theorem VIII11M.card_le {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMatrix B}
+  {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} {s : ℤ} {Z : Finset (ℤ × B)}
+  (hZ : FUSSPL.Cmp χ m s Z) : Z.card ≤ Fintype.card B
+```
+
+```text
+'VIII11M.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `FUSSPL.Cmp χ m s Z`: `Z` is a set of pairwise compatible places in the window of length `D` from `s`
 
 Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.Cmp`](VERIFY.md#def-fusspl-cmp).
 

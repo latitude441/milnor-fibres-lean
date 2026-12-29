@@ -188,6 +188,12 @@ import MilnorFibres.ShortProofs.LevelOneIdentity
 import MilnorFibres.ShortProofs.AppendixAllLevels
 import MilnorFibres.ShortProofs.RealFlatFunctions
 import MilnorFibres.ShortProofs.RetractAllLevels
+import MilnorFibres.ShortProofs.EvenEveryForm
+import MilnorFibres.ShortProofs.FanFactsAllLevels
+import MilnorFibres.ShortProofs.LinkedFanAllLevels
+import MilnorFibres.ShortProofs.NearPosAllLevels
+import MilnorFibres.ShortProofs.RotationAllLevels
+import MilnorFibres.ShortProofs.OddFormulaAllLevels
 
 /-!
 # The listed statements of the paper
@@ -198,6 +204,7 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   1.1 (after): MilnorFibres.FixedSetMaps.main_fixed, MilnorFibres.FixedSetMaps.fixed_sets
   1.2: MilnorFibres.EvenLevels.even_levels, PLDIH.dihev
   1.2 (after): MilnorFibres.RealQuadric.least_degree, MilnorFibres.RealQuadric.sphere_retract, MilnorFibres.SphereComplex.sphere_complex, MilnorFibres.CoxeterSphere.coxeter_sphere
+  1.2 (after): MilnorFibres.EvenEveryForm.even_every_form, LV1.RetractLevelOne.retract_families
   1.3: MilnorFibres.RankTwoComplex.complex_graph, MilnorFibres.RankTwoForm.form_and_types, MilnorFibres.RankTwoEuler.euler_48, MilnorFibres.RankTwoQuotient.quotient_picture, MilnorFibres.RankTwoGraph.graph, MilnorFibres.RankTwoDiscs.discs, MilnorFibres.RankTwoEven.even_picture, MilnorFibres.GenusOfSurface.genus_twentyone, MilnorFibres.ClosedSurface.closed_surface, MilnorFibres.ClosedSurface.smooth_curve, MilnorFibres.PlaceLink.place_link, MilnorFibres.PlaceLink.complex_counts, MilnorFibres.TypeATwo.isRefl_iff
   2.1: MilnorFibres.LevelOneFan.fan_level, MilnorFibres.Fan.fan, FUSSPL.unitProof_FUSSPL
   Section 2.2: MilnorFibres.FacetDescriptions.described
@@ -217,14 +224,14 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   3.3: MilnorFibres.Sectors.sig_sector
   3.4: MilnorFibres.RealLocus.sig_closed_stable
   3.5: K1.Z3Per.thm_period, Z3Per.thm_period, MPO.period, MilnorFibres.PeriodExistence.period_map
-  3.6: MilnorFibres.PeriodCone.period_cone
+  3.6: MilnorFibres.PeriodCone.period_cone, LV1.MilnorFibres.PeriodCone.period_cone
   3.7: MilnorFibres.PeriodCone.period_cone, LV1.MilnorFibres.PeriodCone.period_cone
   3.7: K1.LevelOneForms.cone_sig
   4.1: MilnorFibres.CriterionPrinted.criterion_printed, MilnorFibres.CriterionPrinted.criterion_all, LV1.MilnorFibres.CriterionPrinted.criterion_printed, LV1.MilnorFibres.CriterionPrinted.criterion_all
-  Section 4.1: MILROT.arc, MILROT.circ, CONESEP.separation, CONESEP.fp_rot, CONESEP.rot_split, CONESEP.two_term
+  Section 4.1: MILROT.arc, MILROT.circ, CONESEP.separation, CONESEP.fp_rot, CONESEP.rot_split, CONESEP.two_term, MilnorFibres.RotationAllLevels.arc_all, MilnorFibres.RotationAllLevels.circ_all, MilnorFibres.RotationAllLevels.separation_all, MilnorFibres.RotationAllLevels.first_part_all, MilnorFibres.RotationArcs.arc
   4.2: MilnorFibres.GoodForms.retract, LV1.MilnorFibres.GoodForms.retract
   4.3: MilnorFibres.GoodForms.hopf
-  4.4: MilnorFibres.GoodForms.near_all, MilnorFibres.GoodForms.near_pos
+  4.4: MilnorFibres.GoodForms.near_all, MilnorFibres.GoodForms.near_pos, MilnorFibres.NearPosAllLevels.near_pos_all
   5.1: MilnorFibres.Existence.exists_good
   5.2: MilnorFibres.Existence.singular_polynomials
   5.3: MilnorFibres.ClassicalForms.classical_forms
@@ -265,7 +272,7 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   7.16: MilnorFibres.RootSets.rootset
   7.17: MilnorFibres.Diagrams.fourcases
   8.1: K1.LevelOneForms.form_ex, PLZ1S.oddpos_sig, MilnorFibres.PeriodExistence.oddpos_exists
-  8.1 (after): MilnorFibres.OddFormula.odd_formula
+  8.1 (after): MilnorFibres.OddFormula.odd_formula, MilnorFibres.OddFormulaAllLevels.odd_formula_all, MilnorFibres.OddFormulaAllLevels.level_one_formula
   8.2: PLF5.unit_sdrodd, LV1.RetractLevelOne.retract_families
   8.3: MilnorFibres.FlatIntegrals.integrals_A, MilnorFibres.FlatIntegrals.integrals_D, MilnorFibres.FlatIntegrals.integrals_loop
   8.4: PLZ1.PiSet
@@ -305,9 +312,9 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   Section 11 (9): MilnorFibres.RealGoodForms.good_forms_hypersurface, MilnorFibres.RealHypersurface.hypersurface
   Section 11 (11): MilnorFibres.NoSymmetricForm.no_symmetric_form
   A.0 (signs): PLZ5.sign_rules, PLZ5.pair_gamma, PLZ5.compat_iff, PLZ5.window_independent, PLZ5.root_clock, PLZ5.positive_times, PLZ5.positive_times_shifted
-  A.0 (F1): PLZ5.linked_fan (for every m >= 1, the fan: MilnorFibres.RotationArcs.xi_fan)
-  A.0 (F2): PLZ5.linked_matrices
-  A.0 (F3): PLZ5.next_complement, MilnorFibres.FacetDescriptions.next_facet, SignRule.next_facet
+  A.0 (F1): PLZ5.linked_fan, MilnorFibres.LinkedFanAllLevels.linked_fan_all
+  A.0 (F2): PLZ5.linked_matrices, MilnorFibres.FanFactsAllLevels.linked_matrices_all
+  A.0 (F3): PLZ5.next_complement, MilnorFibres.FacetDescriptions.next_facet, SignRule.next_facet, MilnorFibres.FanFactsAllLevels.next_complement_all
   A.0 (F4): SignRule.linked_flip, SignRule.sign_rule, PLZ5.linked_flip
   A.2: SignRule.wall_place
   A.3: SignRule.coefficient_sign
@@ -316,7 +323,7 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   A.1: MilnorFibres.PeriodAppendix.normal_coordinate
   A.5: MilnorFibres.PeriodAppendix.local_fans, AllLevels.local_fans
   A.6: MilnorFibres.WindowStars.star_new, MilnorFibres.PeriodAppendix.star_lemma
-  A.7: MilnorFibres.SmallFacts.cluster_card
+  A.7: MilnorFibres.SmallFacts.cluster_card, VIII11M.card_le
   A.8: MilnorFibres.PeriodAppendix.wall_roots, AllLevels.wall_roots
   A.9: MilnorFibres.PeriodAppendix.mirror_criterion, AllLevels.mirror_criterion
   A.10: MilnorFibres.FlatCoordinates.flatchart_new, MilnorFibres.PeriodAppendix.flat_chart, AllLevels.flat_chart, LV1.MilnorFibres.FlatCoordinates.flatchart_new

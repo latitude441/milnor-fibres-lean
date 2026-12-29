@@ -9,6 +9,8 @@ MilnorFibres.RealQuadric.least_degree: Classical.choice, Quot.sound, propext
 MilnorFibres.RealQuadric.sphere_retract: Classical.choice, Quot.sound, propext
 MilnorFibres.SphereComplex.sphere_complex: Classical.choice, Quot.sound, propext
 MilnorFibres.CoxeterSphere.coxeter_sphere: Classical.choice, Quot.sound, propext
+MilnorFibres.EvenEveryForm.even_every_form: Classical.choice, Quot.sound, propext
+LV1.RetractLevelOne.retract_families: Classical.choice, Quot.sound, propext
 MilnorFibres.RankTwoComplex.complex_graph: Classical.choice, Quot.sound, propext
 MilnorFibres.RankTwoForm.form_and_types: Classical.choice, Quot.sound, propext
 MilnorFibres.RankTwoEuler.euler_48: Classical.choice, Quot.sound, propext
@@ -80,11 +82,17 @@ CONESEP.separation: Classical.choice, Quot.sound, propext
 CONESEP.fp_rot: Classical.choice, Quot.sound, propext
 CONESEP.rot_split: Classical.choice, Quot.sound, propext
 CONESEP.two_term: Classical.choice, Quot.sound, propext
+MilnorFibres.RotationAllLevels.arc_all: Classical.choice, Quot.sound, propext
+MilnorFibres.RotationAllLevels.circ_all: Classical.choice, Quot.sound, propext
+MilnorFibres.RotationAllLevels.separation_all: Classical.choice, Quot.sound, propext
+MilnorFibres.RotationAllLevels.first_part_all: Classical.choice, Quot.sound, propext
+MilnorFibres.RotationArcs.arc: Classical.choice, Quot.sound, propext
 MilnorFibres.GoodForms.retract: Classical.choice, Quot.sound, propext
 LV1.MilnorFibres.GoodForms.retract: Classical.choice, Quot.sound, propext
 MilnorFibres.GoodForms.hopf: Classical.choice, Quot.sound, propext
 MilnorFibres.GoodForms.near_all: Classical.choice, Quot.sound, propext
 MilnorFibres.GoodForms.near_pos: Classical.choice, Quot.sound, propext
+MilnorFibres.NearPosAllLevels.near_pos_all: Classical.choice, Quot.sound, propext
 MilnorFibres.Existence.exists_good: Classical.choice, Quot.sound, propext
 MilnorFibres.Existence.singular_polynomials: Classical.choice, Quot.sound, propext
 MilnorFibres.ClassicalForms.classical_forms: Classical.choice, Quot.sound, propext
@@ -176,8 +184,9 @@ K1.LevelOneForms.form_ex: Classical.choice, Quot.sound, propext
 PLZ1S.oddpos_sig: Classical.choice, Quot.sound, propext
 MilnorFibres.PeriodExistence.oddpos_exists: Classical.choice, Quot.sound, propext
 MilnorFibres.OddFormula.odd_formula: Classical.choice, Quot.sound, propext
+MilnorFibres.OddFormulaAllLevels.odd_formula_all: Classical.choice, Quot.sound, propext
+MilnorFibres.OddFormulaAllLevels.level_one_formula: Classical.choice, Quot.sound, propext
 PLF5.unit_sdrodd: Classical.choice, Quot.sound, propext
-LV1.RetractLevelOne.retract_families: Classical.choice, Quot.sound, propext
 MilnorFibres.FlatIntegrals.integrals_A: Classical.choice, Quot.sound, propext
 MilnorFibres.FlatIntegrals.integrals_D: Classical.choice, Quot.sound, propext
 MilnorFibres.FlatIntegrals.integrals_loop: Classical.choice, Quot.sound, propext
@@ -238,7 +247,6 @@ MilnorFibres.EmbeddedRetract.embedded_retract: Classical.choice, Quot.sound, pro
 MilnorFibres.EmbeddedRetract.rank_two: Classical.choice, Quot.sound, propext
 MilnorFibres.EmbeddedRetract.first_part: Classical.choice, Quot.sound, propext
 MilnorFibres.RotationArcs.self_cone: Classical.choice, Quot.sound, propext
-MilnorFibres.RotationArcs.arc: Classical.choice, Quot.sound, propext
 LVONEID.no_form: Classical.choice, Quot.sound, propext
 K1.LevelOneForms.level_one_types: Classical.choice, Quot.sound, propext
 CONN.main: Classical.choice, Quot.sound, propext
@@ -286,10 +294,13 @@ PLZ5.root_clock: Classical.choice, Quot.sound, propext
 PLZ5.positive_times: Classical.choice, Quot.sound, propext
 PLZ5.positive_times_shifted: Classical.choice, Quot.sound, propext
 PLZ5.linked_fan: Classical.choice, Quot.sound, propext
+MilnorFibres.LinkedFanAllLevels.linked_fan_all: Classical.choice, Quot.sound, propext
 PLZ5.linked_matrices: Classical.choice, Quot.sound, propext
+MilnorFibres.FanFactsAllLevels.linked_matrices_all: Classical.choice, Quot.sound, propext
 PLZ5.next_complement: Classical.choice, Quot.sound, propext
 MilnorFibres.FacetDescriptions.next_facet: Classical.choice, Quot.sound, propext
 SignRule.next_facet: Classical.choice, Quot.sound, propext
+MilnorFibres.FanFactsAllLevels.next_complement_all: Classical.choice, Quot.sound, propext
 SignRule.linked_flip: Classical.choice, Quot.sound, propext
 SignRule.sign_rule: Classical.choice, Quot.sound, propext
 PLZ5.linked_flip: Classical.choice, Quot.sound, propext
@@ -302,6 +313,7 @@ MilnorFibres.PeriodAppendix.local_fans: Classical.choice, Quot.sound, propext
 AllLevels.local_fans: Classical.choice, Quot.sound, propext
 MilnorFibres.WindowStars.star_new: Classical.choice, Quot.sound, propext
 MilnorFibres.PeriodAppendix.star_lemma: Classical.choice, Quot.sound, propext
+VIII11M.card_le: Classical.choice, Quot.sound, propext
 MilnorFibres.PeriodAppendix.wall_roots: Classical.choice, Quot.sound, propext
 AllLevels.wall_roots: Classical.choice, Quot.sound, propext
 MilnorFibres.PeriodAppendix.mirror_criterion: Classical.choice, Quot.sound, propext

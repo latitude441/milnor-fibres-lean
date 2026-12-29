@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill, December 2026, [doi:10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630). The printed text in this file is quoted from the version of the paper that belongs to the release `milnor-fibres-v1`. In the quotations the references have names and years in place of numbers. "The paper on the Strong Parking Conjecture" is W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, [doi:10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). "The paper on the doubled cluster fan" is W. J. Cahill, *Cluster parking functions and the doubled cluster fan*, a preprint. The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from it and does not print their proofs; here Theorem 2.1 is proved, and (F1) is proved as far as its entry says.
+Paper: *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill, December 2026, [doi:10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630). The printed text in this file is quoted from the version of the paper that belongs to the release `milnor-fibres-v1`; the release `milnor-fibres-v1.1` adds theorems and has the same quotations, and one more, after Theorem 1.2. The DOI of the paper is reserved: it answers "not found" until the paper is published. In the quotations the references have names and years in place of numbers. "The paper on the Strong Parking Conjecture" is W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, [doi:10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). "The paper on the doubled cluster fan" is W. J. Cahill, *Cluster parking functions and the doubled cluster fan*, a preprint, [doi:10.5281/zenodo.25729591](https://doi.org/10.5281/zenodo.25729591) (reserved in the same way). The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from it and does not print their proofs; here Theorem 2.1 is proved, and (F1) is proved as far as its entry says.
 
 This list has all numbered statements of the paper: Sections 1 to 10 and Appendix A, the facts (F1) to (F4) of the appendix with the paragraph before them, and claims in the text of Sections 1 to 11 and of Appendix A. Section 11 has open questions; only its statements of facts are listed.
 Remarks 6.9 and 6.10 compare the map $q$ with published theorems. The claims of the paper in them have Lean theorems. The theorems of Le that Remark 6.9 quotes are not proved here; they are named hypotheses of one theorem, `MilnorFibres.QuotedCycles.cycles`. The work of Ueda and the theorem of Terao that the remarks quote have no Lean statement here; the uniqueness theorem of Crass in Remark 6.9 is proved here.
@@ -15,9 +15,9 @@ of 9.1 and 9.2 (2), where the paper cites the same theorems; and `DegreeGenus` (
 Lemma A.17; the entry of Proposition A.13 says why. `MilnorFibres.LoopProjection.projW_new` has as hypotheses the data of Lemma A.6 on the star of a vertex
 (`LABELS`, `FACETS`, `WALLS`), which `star_new` proves; `proj_full_new` has the same conclusion without them. `MilnorFibres.BaseLoops.loop_mono_new` is stated for a given period map.
 
-Levels: the names that start with `LV1.`, `AllLevels.` and `RealForms.` are theorems for every `m ≥ 1`. `LV1.X` is the theorem `X` with `1 ≤ m` in the place of `2 ≤ m` (Corollary 8.2: every odd `m ≥ 1`). They are in `ShortProofs/`. Most of them are made by the command `port_level` of `ShortProofs/LevelPort.lean`: it takes the proof term of `X` with the weaker hypothesis, and the kernel checks it as any other proof. The next paragraph lists the texts that have theorems for `m ≥ 2` only.
+Levels: the names that start with `LV1.`, `AllLevels.` and `RealForms.` are theorems for every `m ≥ 1`. `LV1.X` is the theorem `X` with `1 ≤ m` in the place of `2 ≤ m` (Corollary 8.2: every odd `m ≥ 1`). They are in `ShortProofs/`. Most of them are made by the command `port_level` of `ShortProofs/LevelPort.lean`: it takes the proof term of `X` with the weaker hypothesis, and the kernel checks it as any other proof. The next paragraph lists the texts that have theorems for `m ≥ 2` only. The names that end in `_all` in the files `LinkedFanAllLevels`, `FanFactsAllLevels`, `NearPosAllLevels`, `RotationAllLevels` and `OddFormulaAllLevels` are also for every level.
 
-Level one, not covered: these printed texts are for every `m ≥ 1`, and their Lean theorems are for `m ≥ 2`: Definition 3.6 (the properties of the cone; the definition itself has no condition on `m`), the second sentence of Lemma 4.4, the relations (4.1) and (4.2) and the relation for `C_1` in Section 4.1 (the two-term formula on `C_1` for `m = 1` is `MilnorFibres.RotationArcs.arc`), the text of Section A.6, and in Appendix A the fact (F2), all but the last sentence of (F3), and a part of (F1). For (F1) at `m = 1` the theorem `MilnorFibres.RotationArcs.xi_fan` says that the linked pairs give a complete simplicial fan; the entry of (F1) says what is missing. The sentence after Theorem 8.1 has a theorem of its own for odd `m ≥ 3` only.
+Level one, not covered: the text of Section A.6 is for every `m ≥ 1`, and its Lean theorems are for `m ≥ 2`. In Section 4.1 one step, that `C_1` is stable under `μ_D`, has a theorem for `m ≥ 2` only (a clause of `CONESEP.two_term`). All other texts of this list have theorems for every level of the print. The release `milnor-fibres-v1.1` added those for the second sentence of Lemma 4.4, for (4.1), (4.2) and the same relation for `C_1`, for the sentence after Theorem 8.1 at `m = 1`, and for the facts (F1), (F2) and (F3); Definition 3.6 now names the theorem for every `m ≥ 1` also.
 
 Proofs: a name that starts with `MilnorFibres.` is in `ShortProofs/`, and its proof follows the printed one, with the differences that the entry names. The other names are in
 `Library/`; their proofs need not follow the printed ones. Theorems 1.1 and 7.1 have two proofs. `MilnorFibres.OddUniform.uniform` (Theorem 1.1) and `MilnorFibres.OddUniform.odd_uniform` (Theorem 7.1) are the same for all `W`: for odd `m` they use `PLUF.odd_level`, the theorem for the action by `R`.
@@ -25,10 +25,10 @@ The proofs of `MilnorFibres.MainTheorem.main` (Theorem 1.1) and of `PLZ1M.main_t
 
 The quotations in this list were compared with the text of the paper, sentence by sentence. The numbers in this list, in `CLAIMS.tsv` and in the comments of the Lean files are those of the paper.
 
-Reader verdicts: the entries of Sections 1 to 11 and the theorems of Appendix A have a line for each Lean theorem that says what an independent reader found. The independent reader is a separate AI reader. The words are SAME, STRONGER, WEAKER and DIFFERENT. A verdict is on one theorem, so WEAKER can also mean that other theorems of the entry have the other parts; the line "Coverage" in an entry judges all its theorems together. Some entries have a second reading. The last section of this file lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
+Reader verdicts: the entries of Sections 1 to 11 and the theorems of Appendix A have a line for each Lean theorem that says what an independent reader found. The independent reader is a separate AI reader. The words are SAME, STRONGER, WEAKER and DIFFERENT. A verdict is on one theorem, so WEAKER can also mean that other theorems of the entry have the other parts; the line "Coverage" in an entry judges all its theorems together. Some entries have a second reading. The readers of the theorems that the release `milnor-fibres-v1.1` added used the words FAITHFUL and FAITHFUL ON A SMALLER SCOPE; the second says that the theorem agrees with a part of the printed text or under a named condition, and the entry says which. These readers had the quoted sentences and the Lean statements, and not the proofs or the whole paper. The last section of this file lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
 
 Notation of the printed text: `\VC` is $V_{\mathbb C}$, `\cM` is $\mathcal M$, `\Kper` is $\mathcal K$, `\Sig` is $\Sigma^{(m)}$, `\ip ab` is $\langle a,b\rangle$, `\bk xy` is $\langle x\,|\,y\rangle$,
-`\ii` is $\mathrm i$, `\eps` is $\varepsilon$, `\cO` is $\mathcal O$, `\sh` is the shift, `\St` is the star, `\inter` is the interior, `\C`, `\R`, `\PP` are $\mathbb C$, $\mathbb R$, $\mathbb P$.
+`\CPF` is $\mathrm{CPF}$, `\Dih` is $\mathrm{Dih}_{2D}$, `\M` is $\mathbf M$, `\id` is the identity, `\ii` is $\mathrm i$, `\eps` is $\varepsilon$, `\cO` is $\mathcal O$, `\sh` is the shift, `\St` is the star, `\inter` is the interior, `\C`, `\R`, `\PP` are $\mathbb C$, $\mathbb R$, $\mathbb P$.
 
 The notes on a theorem of `ShortProofs/` are also the last part of the first comment of its file. There "this file" and "here" mean that file, and the step numbers are those of the proof in that comment.
 "The library" in the notes is the folder `Library/` of this repository.
@@ -140,6 +140,30 @@ Reader verdicts:
 - `MilnorFibres.RealQuadric.sphere_retract`: WEAKER, Section 1.1, the unit sphere is a retract of the quadric: Missing: the sphere is a simplicial complex with the action ('such a retract' refers to a retraction onto a simplicial complex); the equivariant strong deformation retraction of {<x,x>=1} onto the unit sphere is complete. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.SphereComplex.sphere_complex`: WEAKER, Section 1.1, paragraph after Theorem 1.2: "the unit sphere S(V), which the mirrors cut into the Coxeter complex of W, is a retract of the quadric": Some finite complex with an equivariant homeomorphism to S(V); missing: that it is the Coxeter complex cut out by the mirrors, and that the sphere is a retract of the quadric. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.CoxeterSphere.coxeter_sphere`: STRONGER, Section 1.1, the sentence after Theorem 1.2 (sphere, Coxeter complex, retract of the quadric): It gives the triangulation of S(V) by the Coxeter complex (cells = sign patterns of the roots) and the retraction along the positive multiples of a+i(1-t)b (Lean runs t backwards); it adds the compatibility with W, -1 and the conjugation. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+
+## Text after Theorem 1.2: every good form
+
+Printed text (the introduction):
+
+> The complex is also a retract of the Milnor fibres of the other good forms. Let $Q$ be any good form, and let $m$ be even, or let $m\ge1$ be odd and $W$ of type $A_n$, $B_n$, $D_n$, $H_3$ or $I_2(k)$. Then the fibre $\{Q=1\}$ contains a closed $W\times\mu_D$-stable subset that is $W\times\mu_D$-homeomorphic to $|\CPF^{(m)}(W)|$ and is a strong deformation retract of the fibre by a homotopy that commutes with $W\times\mu_D$. For even $m$ this follows from Theorems 4.1(4) and 6.2, and for odd $m$ it is Corollary 8.2.
+
+Printed text (the abstract):
+
+> At even levels for all groups, and at odd levels for all but the five exceptional groups of rank at least four, each such fibre retracts equivariantly onto a copy of the complex.
+
+Status: proved. Lean: `MilnorFibres.EvenEveryForm.even_every_form` for even `m` and all `W`; `LV1.RetractLevelOne.retract_families` for odd `m ≥ 1` and the listed types.
+
+The Lean statement, and every difference that a reading found:
+
+`even_every_form` (`ShortProofs/EvenEveryForm.lean`): `W` is any finite irreducible Coxeter group, `χ` any two-colouring, `m > 0` even, `D = m * χ.order + 2`. A good form of degree `D` exists. For each good form `Q` and each of the two signs there is exactly one action of `W × μ_D` on the vertices of the complex in which `exp(2πi/D)` acts as `R` or as `R⁻¹`. For it there are a closed `W × μ_D`-stable set `A` in `{Q = 1}`, an equivariant homeomorphism from the realization of the complex onto `A`, and a homotopy of `{Q = 1}` from the identity to a map into `A` that fixes `A` at all times and commutes with `W × μ_D`. No cited theorem. It says nothing on complex conjugation and nothing on odd levels.
+
+`retract_families` is Corollary 8.2 for every odd `m ≥ 1`; see that entry. The five exceptional groups of rank at least four are `H_4`, `F_4`, `E_6`, `E_7`, `E_8`.
+
+Reader verdicts:
+
+- `MilnorFibres.EvenEveryForm.even_every_form`: FAITHFUL ON A SMALLER SCOPE: the even levels only, `m ≥ 2`; the half of the two sentences on odd levels is not in it. For even levels it agrees in full, and it adds the existence of a good form and that the action is unique. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+- `LV1.RetractLevelOne.retract_families`: see the entry of Corollary 8.2.
 
 
 ## Example 1.3
@@ -754,7 +778,7 @@ Printed text:
 
 > The \emph{period cone} is $\Kper=\Psi(C_1)\setminus\{0\}$.
 
-Status: definition. Lean: `MilnorFibres.PeriodCone.period_cone`.
+Status: definition. Lean: `MilnorFibres.PeriodCone.period_cone` for `m ≥ 2`; for every `m ≥ 1`: `LV1.MilnorFibres.PeriodCone.period_cone`. The definition itself has no condition on `m`.
 
 The Lean statement, and every difference that a reading found:
 
@@ -766,6 +790,7 @@ are the vertices, `rc` the vectors `ρ_1(v)`; the action of `G` on the vertices 
 Reader verdicts:
 
 - `MilnorFibres.PeriodCone.period_cone`: SAME as the printed statement 3.6: Item 1: the set used is Psi(C_1) without 0. The maps are a hypothesis here, and `thm_period` gives them. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+No separate reader has read `LV1.MilnorFibres.PeriodCone.period_cone`; see the entry of Proposition 3.7.
 
 
 ## Proposition 3.7
@@ -867,7 +892,7 @@ Printed text:
 > \]
 > with coefficients $\ge0$ and $>0$. So this point is in the cone for the pair $(A,A)$ and its second part is not $0$, and it is not in $C_1$. As $C_1$ is stable under $\mu_D$, (4.2) follows as before.
 
-Status: proved for `m ≥ 2`, in part for `m = 1`. Lean: `MILROT.arc`, `MILROT.circ`, `CONESEP.separation`, `CONESEP.fp_rot`, `CONESEP.rot_split`, `CONESEP.two_term`.
+Status: proved for `m ≥ 2`. For `m = 1` proved with the exception of one step: that `C_1` is stable under `μ_D` is a clause of `CONESEP.two_term`, which is for `m ≥ 2`. Lean, for every `m ≥ 1`: `MilnorFibres.RotationAllLevels.arc_all`, `MilnorFibres.RotationAllLevels.circ_all`, `MilnorFibres.RotationAllLevels.separation_all`, `MilnorFibres.RotationAllLevels.first_part_all`, `MilnorFibres.RotationArcs.arc`. Lean, for `m ≥ 2` (`rot_split` for every `m`): `MILROT.arc`, `MILROT.circ`, `CONESEP.separation`, `CONESEP.fp_rot`, `CONESEP.rot_split`, `CONESEP.two_term`.
 
 The Lean statement, and every difference that a reading found:
 
@@ -879,6 +904,8 @@ DIFFERENCES. The cone `C1` contains `0`, so `x` is assumed to be not `0`. `st` i
 
 `CONESEP.fp_rot` is a step of the proof: the first part of `e^{iβ}z` is `(sin(π/D - β)/sin(π/D)) z`.
 
+For every `m ≥ 1`, in `ShortProofs/RotationAllLevels.lean`: `arc_all` is (4.1), read through `Ψ⁻¹` at a point of the period cone; `circ_all` is (4.2); `separation_all` is the relation for `C_1` without `0`; `first_part_all` is the formula for the first part. They are the four statements above with `1 ≤ m`. In `arc_all` and `circ_all` the period map is any homeomorphism with the properties `IsHolForm`; that one exists for every `m ≥ 1` is Theorem 3.5 (`K1.Z3Per.thm_period`), and these two theorems do not state it. The two-term formula with the signs of its coefficients, and that the point is in the cone of the pair `(A,A)`, are clauses of `MilnorFibres.RotationArcs.arc` for every `m ≥ 1`; see the entry of Remark 9.3.
+
 Reader verdicts:
 
 - `MILROT.arc`: SAME, (4.1): The printed equation read through the inverse of Psi, for 0 <= t <= pi/2; the omitted point z = 0 is trivial. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -887,6 +914,11 @@ Reader verdicts:
 - `CONESEP.fp_rot`: WEAKER, Section 4.1, the text after (4.2): Missing: the two-term formula for e^{i beta} z itself, and that both coefficients are at least 0. Given in full: for z in C_1 and 0 <= beta <= pi/D the first part of e^{i beta} z is sin(pi/D-beta)/sin(pi/D) z. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CONESEP.rot_split`: SAME, Section 4.1, the two-term formula: e^(i beta) z = a z + b zeta z with a = sin(pi/D-beta)/sin(pi/D) and b = sin(beta)/sin(pi/D), for all beta. That a >= 0 and b > 0 for 0 < beta <= pi/D is not a clause, and a second reading says WEAKER for this reason; `CONESEP.two_term` has it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `CONESEP.two_term`: SAME, Section 4.1, the two-term formula on C_1: The formula, a >= 0 and b > 0, the second part is not 0, e^(i beta) z is not in C_1, and C_1 is stable under mu_D; all m >= 2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.RotationAllLevels.arc_all`: FAITHFUL ON A SMALLER SCOPE, (4.1), every `m ≥ 1`: the period map is a hypothesis; the point `z = 0`, where the relation is trivial, is not covered; the sentence before (4.1) on the cone of the pair `(A,A)` is not in it. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+- `MilnorFibres.RotationAllLevels.circ_all`: FAITHFUL ON A SMALLER SCOPE, (4.2), every `m ≥ 1`: the period map is a hypothesis. Not in it: that a complex line which meets the cone meets it in exactly `D` rays. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+- `MilnorFibres.RotationAllLevels.separation_all`: FAITHFUL, the relation (4.2) for `C_1` without `0`, every `m ≥ 1`; no period map occurs. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+- `MilnorFibres.RotationAllLevels.first_part_all`: FAITHFUL ON A SMALLER SCOPE: only the first part of the rotated point, for `0 ≤ β ≤ π/D`; the two-term formula and its signs are not in it. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+
 
 ## Lemma 4.2
 
@@ -935,16 +967,17 @@ Printed text:
 
 > Let $P_0$ be a homogeneous $W$-invariant polynomial of degree $D$ and $Q$ a good form. For all but finitely many $t\in\C$ the form $P_0+tQ$ is good. If $\Re P_0>0$ on $\Kper$, then $\Re(P_0+tQ)>0$ on $\Kper$ for all sufficiently small $t$.
 
-Status: proved in part: the second sentence for `m ≥ 2` only. Lean: `MilnorFibres.GoodForms.near_all`, `MilnorFibres.GoodForms.near_pos`.
+Status: proved. Lean: `MilnorFibres.GoodForms.near_all` for the first sentence; for the second sentence `MilnorFibres.NearPosAllLevels.near_pos_all` (every `m ≥ 1`) and `MilnorFibres.GoodForms.near_pos` (`m ≥ 2`).
 
 The Lean statement, and every difference that a reading found:
 
-`P_0` needs no condition on its critical points. `near_pos` is for each `Φ'` with the properties `IsHolForm` of the period map; `period_ex` says that one exists. `m ≥ 2`; the paper has `m ≥ 1`. No other difference from the paper.
+`P_0` needs no condition on its critical points. `near_pos` is for each `Φ'` with the properties `IsHolForm` of the period map; `period_ex` says that one exists. `near_pos` has `m ≥ 2`. `near_pos_all` is the same statement for every `m ≥ 1`, as in the paper; for `m = 1` the map exists by `K1.Z3Per.thm_period`. In both, `P_0` need not be invariant under `W`, and `t` is a complex number. No other difference from the paper.
 
 Reader verdicts:
 
 - `MilnorFibres.GoodForms.near_all`: STRONGER than the printed statement 4.4: First statement: P_0 + tQ is good for all but finitely many t; also for reducible W and any degree that is not 0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.GoodForms.near_pos`: SAME as the printed statement 4.4: Second statement: one bound for |t| that holds on all of K, as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.NearPosAllLevels.near_pos_all`: FAITHFUL ON A SMALLER SCOPE, the second sentence, every `m ≥ 1`: the cone is that of any homeomorphism with the properties `IsHolForm`; that such a map exists is a hypothesis here and is not in the statement. One bound for `|t|` holds for all points of the cone. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
 
 
 ## Theorem 5.1
@@ -2005,15 +2038,19 @@ Printed text:
 
 > So for these groups and all odd $m$ there is by Theorems 4.1(1) and 5.1 a good form $P$ with $\Re P>0$ on $\Kper$, and $x\mapsto P(x)^{-1/D}x$ is a $G$-homotopy equivalence $\Kper\to\{P=1\}$.
 
-Status: proved in part: for odd `m ≥ 3`. Lean: `MilnorFibres.OddFormula.odd_formula`.
+Status: proved. Lean: `MilnorFibres.OddFormulaAllLevels.odd_formula_all` (every odd `m ≥ 1`), `MilnorFibres.OddFormulaAllLevels.level_one_formula` (its case `m = 1`), `MilnorFibres.OddFormula.odd_formula` (odd `m ≥ 3`).
 
 Differences and notes:
 
-`odd_formula`: for the types `A_n` (`n ≥ 1`), `B_n` (`n ≥ 2`), `D_n` (`n ≥ 4`), `H_3` and `I_2(k)` (`k ≥ 3`), given by their Coxeter matrices, with any two-colouring, for odd `m ≥ 3` and each period map of Theorem 3.5, the four parts of Theorem 4.1 hold (`Parts`). Part (1) is the printed sentence for `m ≥ 3`. For `m = 1` no single theorem states it; it follows from `K1.LevelOneForms.form_ex` (Theorem 8.1) and `LV1.MilnorFibres.CriterionPrinted.criterion_all` (Theorem 4.1), which have every odd `m ≥ 1` and every `m ≥ 1`. No cited theorem.
+`odd_formula`: for the types `A_n` (`n ≥ 1`), `B_n` (`n ≥ 2`), `D_n` (`n ≥ 4`), `H_3` and `I_2(k)` (`k ≥ 3`), given by their Coxeter matrices, with any two-colouring, for odd `m ≥ 3` and each period map of Theorem 3.5, the four parts of Theorem 4.1 hold (`Parts`). Part (1) is the printed sentence for `m ≥ 3`. No cited theorem.
+
+`odd_formula_all` (`ShortProofs/OddFormulaAllLevels.lean`): the printed sentence for the same types, any two-colouring and every odd `m ≥ 1`. `Formula cs χ m` says: the map `i ↦ i*` exists and is unique; a period map exists; and for each period map `Ψ`, with `𝒦 = Ψ(C_1)` without `0`, there is a good form `P` of degree `D` with `Re P > 0` on `𝒦`, and for each such `P` the map `x ↦ P(x)^(-1/D) x` (principal power) is a `W × μ_D`-homotopy equivalence `𝒦 → {P = 1}`. This is more than the print, which has one `P`. Theorem 8.1 itself is not in it. No cited theorem.
 
 Reader verdicts:
 
 - `MilnorFibres.OddFormula.odd_formula`: STRONGER, the text after Theorem 8.1: All printed types, every colouring, odd m >= 3: a good positive P and the explicit equivalence, and also the parts (2) to (4) of Theorem 4.1. Theorem 8.1 itself (positivity on Sigma) is not stated. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.OddFormulaAllLevels.odd_formula_all`, `MilnorFibres.OddFormulaAllLevels.level_one_formula`: FAITHFUL ON A SMALLER SCOPE: all odd `m`, the good form, its positivity on the cone, the map and the equivariant equivalence agree, and no hypothesis is empty. The scope is a limit of the reading: the quoted sentence does not define "these groups", `G`, `D` and the cone, so the reader took them from the standard reading and did not compare them with the paper; the words "by Theorems 4.1(1) and 5.1" are a citation and are not in the statement. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+
 
 ## Corollary 8.2
 
@@ -3136,7 +3173,7 @@ Printed text:
 > w\,\tau(A,B)=\tau(wA,wB),\qquad\zeta\,\tau(A,B)=\tau(RB,A),\qquad\overline{\tau(A,B)}=\tau(S_1A,S_2B).
 > \]
 
-Status: proved for `m ≥ 2`, in part for `m = 1`. Lean: `PLZ5.linked_fan` for `m ≥ 2`. For every `m ≥ 1`: `MilnorFibres.RotationArcs.xi_fan` (the linked pairs give the fan).
+Status: proved in part, for every `m ≥ 1`: all but the remark "This does not depend on $x$", which no theorem states. Lean: `MilnorFibres.LinkedFanAllLevels.linked_fan_all` (every `m ≥ 1`), `PLZ5.linked_fan` (`m ≥ 2`).
 
 The Lean statement, and every difference that a reading found:
 
@@ -3144,7 +3181,9 @@ The Lean statement, and every difference that a reading found:
 faces, two cones meet in a common face, the union is the space; `maxC` is the set of the maximal cones. Clause 2 is the first printed sentence. Clause 3 says more: for two facets, "linked" is the same as "the cone is a maximal cone of the fan", so this property fixes the relation and there is no other choice. Clause 4 is `(A,A)`. Clause 5 is
 the three symmetries (`Wa w`, `Rm`, `S1`, `S2` are the maps of the vertices; `ze` is `ζ`, `cjL` the conjugation). `W` is any finite irreducible Coxeter group, `m ≥ 2`, either two-colouring. DIFFERENCE. The paper cites the sentence on the maximal cones from the paper on the doubled cluster fan. Here it is proved for the fan as defined above; that the source of the paper uses the same definition is read, not proved in Lean.
 
-For every `m ≥ 1`, in `ShortProofs/RotationArcs.lean`:
+`linked_fan_all` (`ShortProofs/LinkedFanAllLevels.lean`) has the conclusions of `linked_fan`, word for word, with `1 ≤ m` in the place of `2 ≤ m`: the maximal cones, the cone determines the pair, `(A,A)` is linked, and the three formulas.
+
+A second description of the fan for every `m ≥ 1`, in `ShortProofs/RotationArcs.lean`:
 
 ```lean
 theorem xi_fan (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (hm : 1 ≤ m) {vt : ℤ × (B →₀ ℝ) → (B →₀ ℝ) → FussVtx B} (hV : FUSSFAN.Mdl cs χ m vt) :
@@ -3152,13 +3191,14 @@ theorem xi_fan (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (hm : 
 ```
 
 This is the text of the source file with the variables of its section written in front; it is not a print of Lean. `vt x y` is the vertex `[x; y]`; `FUSSFAN.Mdl` lists the properties of this description of the vertices, and the library theorem `FUSSFAN.mdl_ex` says that one exists. `FUSSFAN.Pr` says that a pair of facets, each with `n` vertices, is linked. `FUSSFAN.LK` is the condition on two vertices; it asks for one choice of the lifts `x`, `x'` and of `w`, and the print has the condition for the lifts `x`, `x'` as given. `FUSSFAN.Xi` has all subsets of the sets `ρ_1(A) ∪ ρ_2(B)` for the linked pairs. `FANONE.IsFan` says that these sets span the cones of a complete simplicial fan in `V_ℂ`, and that the cones of each copy are the faces of `Δ`.
-What `xi_fan` does not state, and what has no theorem for `m = 1`: that the cones `τ(A,B)` are the maximal ones (each has `2n` independent vectors, so this is one step), that a cone determines its pair, and the three formulas for `w`, `ζ` and the conjugation. That `(A,A)` is a linked pair is the lemma `self_pr` of the same file.
+`xi_fan` does not state that the cones `τ(A,B)` are the maximal ones, that a cone determines its pair, and the three formulas; `linked_fan_all` has them.
 `xi_fan` is not in the column `lean` of `CLAIMS.tsv`, so `check.sh` does not list its axioms by name. The theorem `MilnorFibres.RotationArcs.self_cone` of Remark 9.3 is in that column, and its proof uses `xi_fan`. So the axioms of `xi_fan` are among the three that `AXIOMS.txt` has for `self_cone`.
 No separate reader has read `xi_fan`.
 
 Reader verdicts:
 
 - `PLZ5.linked_fan`: STRONGER than the cited fact (F1) of Appendix A: Linked pairs give exactly the maximal cones of a complete simplicial fan, (A,A) is linked, and the three printed symmetries hold. More: the cone determines the pair. That the cited paper's fan is this fan (these cones with their faces) is a reading of the definition, not a Lean statement. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.LinkedFanAllLevels.linked_fan_all`: FAITHFUL ON A SMALLER SCOPE, every `m ≥ 1`: all of (F1) but the remark that "linked" does not depend on the lift `x`. The Lean relation asks for some lifts `x`, `x'`, the print for chosen ones, and the two agree by that remark. The fan is defined in Lean as the set of the faces of these cones; if the paper defines it in another way, the equality of the two is not in the statement. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
 
 
 ## Appendix A, fact (F2)
@@ -3167,16 +3207,17 @@ Printed text:
 
 > Let $(A,B)$ be linked, and let $y_v$ be the vector of a vertex $v$ for a chosen lift. The two matrices below expand the roots of one of the two facets in those of the other, and in each of them we sum over the first index. For a lift $b$ of a vertex of $B$ we have $d_b=\sum_aG_{ab}d_a$ and $y_b=\sum_aG_{ab}y_a$ over the lifts $a$ of vertices of $A$ with $t_b-h\le t_a\le t_b$. The matrix $G=G^{(A,B)}$ is invertible. For $H=H^{(A,B)}=G^{-1}$ we have $d_a=\sum_bH_{ba}d_b$ and $y_a=\sum_bH_{ba}y_b$ over the lifts $b$ with $t_a\le t_b\le t_a+h$. Each row of $H$ has one sign.
 
-Status: proved for `m ≥ 2`; no theorem for `m = 1`. Lean: `PLZ5.linked_matrices`.
+Status: proved. Lean: `MilnorFibres.FanFactsAllLevels.linked_matrices_all` (every `m ≥ 1`), `PLZ5.linked_matrices` (`m ≥ 2`).
 
 The Lean statement, and every difference that a reading found:
 
-`W` is any finite irreducible Coxeter group, with either two-colouring `χ`, and `m ≥ 2`; the appendix is for `m ≥ 1`. `st` is the map `i ↦ i*` with `F_h α_i = -α_(i*)`; it exists and is unique (`star_node`). A label is given by its lifts, the places `(t, i)`; `shk k` is the `k`-th power of the shift by `D = mh + 2` (`Lp` is `D`), and `SL b x` says that `x` and `b` are lifts of one label. `C` and `D` in the Lean text are the sets of all lifts of the labels of `A` and of `B`. `Fct C y f A`: `A` is a facet over the `m`-cluster `C`; `y a` is the vector of the vertex `[a; y_a]` for the lift `a`, for all lifts at once. `Fcs` is the set of the facets. `Linked` is the relation of (F1); `linked_fan` proves that it is the relation "the cone is a maximal cone of the doubled fan". `dv` is `d`, `lv` is `l`. `Hw C s` is the set of the lifts `x ∈ C` with `s ≤ t_x ≤ s + h`. `MatG C D G` says that `G` is the matrix `G^(A,B)`: the printed relation for the `d` over the lifts `a` with `t_b - h ≤ t_a ≤ t_b`, and the entry `0` for two labels with no such lifts. `MatH` is the same for `H`, with `t_a ≤ t_b ≤ t_a + h`. The theorem: the vectors `y` exist for each linked pair, and for each choice of them: `G` and `H` exist; the four printed relations; for each list `x` of the labels of `A` and `z` of the labels of `B` the square matrices (`Gm`, `Km`) of the entries have the products `G H = 1` and `H G = 1`; each row of `H` is `≥ 0` (`RowNN`) or `≤ 0` (`RowNP`); the entries do not depend on the lifts of the two labels, and they are unique.
+`W` is any finite irreducible Coxeter group, with either two-colouring `χ`, and `m ≥ 2` in `linked_matrices`; `linked_matrices_all` (`ShortProofs/FanFactsAllLevels.lean`) has the same conclusions, word for word, for every `m ≥ 1`, as in the appendix. `st` is the map `i ↦ i*` with `F_h α_i = -α_(i*)`; it exists and is unique (`star_node`). A label is given by its lifts, the places `(t, i)`; `shk k` is the `k`-th power of the shift by `D = mh + 2` (`Lp` is `D`), and `SL b x` says that `x` and `b` are lifts of one label. `C` and `D` in the Lean text are the sets of all lifts of the labels of `A` and of `B`. `Fct C y f A`: `A` is a facet over the `m`-cluster `C`; `y a` is the vector of the vertex `[a; y_a]` for the lift `a`, for all lifts at once. `Fcs` is the set of the facets. `Linked` is the relation of (F1); `linked_fan` proves that it is the relation "the cone is a maximal cone of the doubled fan". `dv` is `d`, `lv` is `l`. `Hw C s` is the set of the lifts `x ∈ C` with `s ≤ t_x ≤ s + h`. `MatG C D G` says that `G` is the matrix `G^(A,B)`: the printed relation for the `d` over the lifts `a` with `t_b - h ≤ t_a ≤ t_b`, and the entry `0` for two labels with no such lifts. `MatH` is the same for `H`, with `t_a ≤ t_b ≤ t_a + h`. The theorem: the vectors `y` exist for each linked pair, and for each choice of them: `G` and `H` exist; the four printed relations; for each list `x` of the labels of `A` and `z` of the labels of `B` the square matrices (`Gm`, `Km`) of the entries have the products `G H = 1` and `H G = 1`; each row of `H` is `≥ 0` (`RowNN`) or `≤ 0` (`RowNP`); the entries do not depend on the lifts of the two labels, and they are unique.
 DIFFERENCE. The print does not say what the entry of two labels is if no lift is in the range; here it is `0`, the only reading for which the relations are matrix relations. The clauses on the lifts and on the uniqueness are more than the print. No theorem is cited.
 
 Reader verdicts:
 
 - `PLZ5.linked_matrices`: SAME as the fact (F2) of Appendix A: For every linked pair of facets: G and H exist, both formulas for d and for y hold over the printed time windows, G and H are inverse on both sides, and each row of H has one sign; the uniqueness and shift invariance of the entries are also stated and are implicit in the paper. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.FanFactsAllLevels.linked_matrices_all`: FAITHFUL, every `m ≥ 1`: both windows, both expansions of the roots and of the vectors with the sum over the first index, `G` and `H` inverse to each other, one weak sign for each row of `H`; also the existence and the uniqueness of the entries. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
 
 
 ## Appendix A, fact (F3)
@@ -3189,11 +3230,11 @@ Printed text:
 > \end{equation}
 > where $e$ runs through the lifts of $N$ with $t_b<t_e<t_{b_1}$. We call $b$ the \emph{previous complement} of $b_1$. For a facet over $C$ with the vectors $y$, there is a facet over the $m$-cluster of $N$ and $b_1$ that has the same vertices over $N$ and the vertex $[b_1;\sum c_ey_e-y_b]$.
 
-Status: proved for `m ≥ 2`; for `m = 1` only the last sentence is proved. Lean: `PLZ5.next_complement`, `MilnorFibres.FacetDescriptions.next_facet` for `m ≥ 2`; the last sentence for every `m ≥ 1`: `SignRule.next_facet`.
+Status: proved. Lean: `MilnorFibres.FanFactsAllLevels.next_complement_all` (every `m ≥ 1`), `SignRule.next_facet` (the last sentence, every `m ≥ 1`), `PLZ5.next_complement` and `MilnorFibres.FacetDescriptions.next_facet` (`m ≥ 2`).
 
 The Lean statement, and every difference that a reading found:
 
-`W` is any finite irreducible Coxeter group, with either two-colouring `χ`, and `m ≥ 2`; the appendix is for `m ≥ 1`. `st` is the map `i ↦ i*` with `F_h α_i = -α_(i*)`; it exists and is unique (`star_node`). A label is given by its lifts, the places `(t, i)`; `shk k` is the `k`-th power of the shift by `D = mh + 2` (`Lp` is `D`), and `SL b x` says that `x` and `b` are lifts of one label. `C` and `D` in the Lean text are the sets of all lifts of the labels of `A` and of `B`. `Fct C y f A`: `A` is a facet over the `m`-cluster `C`; `y a` is the vector of the vertex `[a; y_a]` for the lift `a`, for all lifts at once. `Fcs` is the set of the facets. `Linked` is the relation of (F1); `linked_fan` proves that it is the relation "the cone is a maximal cone of the doubled fan". `dv` is `d`, `lv` is `l`. `Rem C b` is `N`, the set of the lifts of the labels of `C` other than that of `b`. `Compl N q`: `q` is a place, and `N` with the label of `q` is an `m`-cluster. `NextCompl N b b₁` has the printed properties of the next complement: `t_b < t_(b₁) ≤ t_b + h`, both are complements, and each complement of `N` with a time in `[t_b, t_(b₁))` is `b`. `ExRel N b b₁ c` is the relation (eq:next): `c_e ≥ 0`, `d_b + d_(b₁) = ∑ c_e d_e`, and `c_e ≠ 0` only for `e ∈ N` with `t_b < t_e < t_(b₁)`. The theorem: there is exactly one next complement and exactly one previous complement of `b`; the numbers `c_e` exist and are unique; for each facet `A` over `C` there is a facet `E` over `N` and `b₁` with `E = (A ∖ {[b; y_b]}) ∪ {[b₁; ∑ c_e y_e - y_b]}`.
+`W` is any finite irreducible Coxeter group, with either two-colouring `χ`, and `m ≥ 2` in `next_complement`; `next_complement_all` (`ShortProofs/FanFactsAllLevels.lean`) has the same conclusions, word for word, for every `m ≥ 1`, as in the appendix. `st` is the map `i ↦ i*` with `F_h α_i = -α_(i*)`; it exists and is unique (`star_node`). A label is given by its lifts, the places `(t, i)`; `shk k` is the `k`-th power of the shift by `D = mh + 2` (`Lp` is `D`), and `SL b x` says that `x` and `b` are lifts of one label. `C` and `D` in the Lean text are the sets of all lifts of the labels of `A` and of `B`. `Fct C y f A`: `A` is a facet over the `m`-cluster `C`; `y a` is the vector of the vertex `[a; y_a]` for the lift `a`, for all lifts at once. `Fcs` is the set of the facets. `Linked` is the relation of (F1); `linked_fan` proves that it is the relation "the cone is a maximal cone of the doubled fan". `dv` is `d`, `lv` is `l`. `Rem C b` is `N`, the set of the lifts of the labels of `C` other than that of `b`. `Compl N q`: `q` is a place, and `N` with the label of `q` is an `m`-cluster. `NextCompl N b b₁` has the printed properties of the next complement: `t_b < t_(b₁) ≤ t_b + h`, both are complements, and each complement of `N` with a time in `[t_b, t_(b₁))` is `b`. `ExRel N b b₁ c` is the relation (eq:next): `c_e ≥ 0`, `d_b + d_(b₁) = ∑ c_e d_e`, and `c_e ≠ 0` only for `e ∈ N` with `t_b < t_e < t_(b₁)`. The theorem: there is exactly one next complement and exactly one previous complement of `b`; the numbers `c_e` exist and are unique; for each facet `A` over `C` there is a facet `E` over `N` and `b₁` with `E = (A ∖ {[b; y_b]}) ∪ {[b₁; ∑ c_e y_e - y_b]}`.
 DIFFERENCE. The print says "the new vertex" and does not say which facet over the new cluster is meant. Two such facets contain the `n - 1` old vertices, in general, and a reflection exchanges them. Here the facet is fixed in two ways: it has the same element of `W` as `A` in the window from `t_b`, and it is the only facet other than `A` that contains the old vertices and is linked with `A`. The uniqueness of `b₁`, `b₀` and `c_e` is more than the print. No theorem is cited.
 
 `FacetDescriptions.next_facet`: `Fcs χ st m` is the set of the facets, `Fct χ st m C y f A` the description: `C` is an `m`-cluster (all lifts), `A` is the set of the classes of `(b, y b)`, `y` changes by `(-1)^m` under the shift, and in the window from `s` the vectors are `f(s) l_b`. The theorem `described` says that a set is a facet if and only if it has a description. `next_facet` is then
@@ -3206,6 +3247,7 @@ Reader verdicts:
 - `PLZ5.next_complement`: STRONGER than the fact (F3) of Appendix A: Next complement with the printed bound, no complement between, relation (next) with c >= 0 over the printed e, and the vector of the new vertex; it adds uniqueness of b_1 and of c, existence and uniqueness of the previous complement, and that the new facet is linked and unique. Condition: "a facet over C" is read as a set with a description Fct; that each facet has one is said in Section 2 of the paper and not in this theorem. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.FacetDescriptions.next_facet`: STRONGER, A.2 (F3): Next complement, the bound h, the relation and the new vector as printed; also uniqueness and that the two facets are linked. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `SignRule.next_facet`: SAME as the last sentence, for every `m ≥ 1`. The Lean statement was read without its proof and compared with the printed text.
+- `MilnorFibres.FanFactsAllLevels.next_complement_all`: FAITHFUL, every `m ≥ 1`: the times, the cluster of `N` and `b_1`, no other complement between, the relation with `c_e ≥ 0`, and the new facet with the printed vertex, compared with the printed text above; also uniqueness and the previous complement. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
 
 In `ShortProofs/SignRule.lean`:
 
@@ -3218,6 +3260,7 @@ theorem next_facet (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolou
 ```
 
 The Lean proof takes the facet from `SignRule.linked_flip` for the linked pair `(A,A)`; the print has a direct proof.
+
 
 ## Appendix A, fact (F4)
 
@@ -3429,9 +3472,9 @@ Printed text:
 
 > Let $m\ge1$. Each $m$-cluster has $n$ elements, and no $n+1$ different $m$-labels are pairwise compatible.
 
-Status: proved. Lean: `MilnorFibres.SmallFacts.cluster_card` for the first claim. The second claim is the library lemma `VIII11M.card_le`.
+Status: proved. Lean: `MilnorFibres.SmallFacts.cluster_card` for the first claim, `VIII11M.card_le` for the second.
 
-`cluster_card`: see the entry of Section 2.2 on clusters and coordinates. `m ≥ 1`. The second claim is not a clause of it. `VIII11M.card_le` (`Library/MilnorTools/RhoSimple.lean`) says that a set of pairwise compatible places in one window of length `D` has at most `n = Fintype.card B` elements; a label has exactly one lift in such a window. The Lean proof of `cluster_card` uses it. It is not in the column `lean` of `CLAIMS.tsv`. No cited hypothesis.
+`cluster_card`: see the entry of Section 2.2 on clusters and coordinates. `m ≥ 1`. The second claim is not a clause of it. `VIII11M.card_le` (`Library/MilnorTools/RhoSimple.lean`) says that a set of pairwise compatible places in one window of length `D` has at most `n = Fintype.card B` elements; a label has exactly one lift in such a window. The Lean proof of `cluster_card` uses it. No cited hypothesis.
 
 The reader verdict on `cluster_card` is in the entry of Section 2.2; it is on the sentence "It has $n$ elements" there. No separate reader has read `VIII11M.card_le` or compared the two with the text of Lemma A.7.
 
@@ -3939,7 +3982,7 @@ A separate AI reader read the Lean statements of these theorems once more, again
 - `PROJQ.projective_complement` (9.1). Not in it: the homeomorphism of the quotient; the example. It is in: `PROJQ.rotation_quotient`, `PROJQ.example_s3`.
 - `PLZ4.prop_crg` (9.2 (2)). Not in it: the two cited theorems, which are hypotheses. No theorem: the theorems of Milnor and of Milnor and Orlik are cited in the paper also.
 - `PLZ4.prop_crg_irr` (9.2 (2)). Not in it: the two cited theorems, which are hypotheses. No theorem: the theorems of Milnor and of Milnor and Orlik are cited in the paper also.
-- `AllLevels.full_period_map` (A.12). Not in it: that `Ψ` carries the real flat functions to the real ones. It is in: `RealForms.full_period_map_real`.
+- `AllLevels.full_period_map` (A.13). Not in it: that `Ψ` carries the real flat functions to the real ones. It is in: `RealForms.full_period_map_real`.
 - `MilnorFibres.LevelOneFree.level_one` (9.3). Not in it: good forms for n >= 3; Theorems 2.1 and 2.2 for m = 1. It is in: `MilnorFibres.LevelOneFan.good_level_one`, `MilnorFibres.LevelOneFan.fan_level`, `MilnorFibres.LevelOneFan.fixed_level_one`.
 - `MilnorFibres.LevelOneSteps.rank_two_steps` (9.3). Not in it: the places; the formula for Re f; the conclusion. It is in: `MilnorFibres.LevelOnePlaces.places`, `MilnorFibres.LevelOneRankTwo.level_one_positive`, `MilnorFibres.LevelOneFree.level_one`.
 - `MilnorFibres.LevelOnePlaces.places` (9.3). Not in it: all but the vectors and the compatible places. It is in: `MilnorFibres.LevelOneSteps.rank_two_steps`, `MilnorFibres.LevelOneRankTwo.level_one_positive`, `MilnorFibres.LevelOneFree.level_one`.
@@ -3965,13 +4008,23 @@ A separate AI reader read the Lean statements of these theorems once more, again
 - `CONN.parabolic` (10.3). Not in it: the dimension d + codim X. It is in: `CONN.Small.parabolic_small`.
 - `CONN.subgroup_diagram` (10.2). Not in it: the dimension d_0 + l(H). It is in: `CONN.Small.marked_small`, `CONN.Small.Family.marked_three`.
 - `CONN.nodes` (10.2). Not in it: the dimension d_0 + l(H). It is in: `CONN.Small.marked_small`, `CONN.Small.Family.marked_three`.
-- `MilnorFibres.BaseLoops.full_c_new` (A.12). Not in it: the two statements on the loops. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
-- `MilnorFibres.BaseLoops.qc_path_new` (A.12). Not in it: all but the values along the joining paths. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
-- `MilnorFibres.BaseLoops.loopO_new` (A.12). Not in it: all but the loop path and its monodromy. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
-- `MilnorFibres.BaseLoops.loop_mono_new` (A.12). Not in it: the existence of the map and its symmetries. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
-- `MilnorFibres.BaseLoops.hf_dj_new` (A.12). Not in it: all but the position of the half turn. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
-- `MilnorFibres.PeriodMap.period_of` (A.12). Not in it: the scaling, the rotation, the Q_j, the loops; A.16 and A.17 are hypotheses. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
-- `MilnorFibres.LoopProjection.projW_new` (A.13). Not in it: the loops; the star data are hypotheses. It is in: `MilnorFibres.LoopProjection.proj_full_new`.
-- `MilnorFibres.LoopProjection.loops_exist_new` (A.13). Not in it: all but the existence of loop paths. It is in: `MilnorFibres.LoopProjection.proj_full_new`.
-- `PLZ5.lem_h` (A.14). Not in it: each regular point is reached by a path. It is in: `PLZ5.lem_h_ball`, `PLZ5.height_function`.
+- `MilnorFibres.BaseLoops.full_c_new` (A.13). Not in it: the two statements on the loops. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
+- `MilnorFibres.BaseLoops.qc_path_new` (A.13). Not in it: all but the values along the joining paths. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
+- `MilnorFibres.BaseLoops.loopO_new` (A.13). Not in it: all but the loop path and its monodromy. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
+- `MilnorFibres.BaseLoops.loop_mono_new` (A.13). Not in it: the existence of the map and its symmetries. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
+- `MilnorFibres.BaseLoops.hf_dj_new` (A.13). Not in it: all but the position of the half turn. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
+- `MilnorFibres.PeriodMap.period_of` (A.13). Not in it: the scaling, the rotation, the Q_j, the loops; A.16 and A.17 are hypotheses. It is in: `MilnorFibres.BaseLoops.full_loops_new`, `MilnorFibres.PeriodAppendix.full_period_map`.
+- `MilnorFibres.LoopProjection.projW_new` (A.14). Not in it: the loops; the star data are hypotheses. It is in: `MilnorFibres.LoopProjection.proj_full_new`.
+- `MilnorFibres.LoopProjection.loops_exist_new` (A.14). Not in it: all but the existence of loop paths. It is in: `MilnorFibres.LoopProjection.proj_full_new`.
+- `PLZ5.lem_h` (A.15). Not in it: each regular point is reached by a path. It is in: `PLZ5.lem_h_ball`, `PLZ5.height_function`.
 - `MilnorFibres.RotationArcs.arc` (9.3, a retraction at level one). Not in it: beta < 0. It is in: `MilnorFibres.EmbeddedRetract.first_part`.
+
+The release `milnor-fibres-v1.1` added these theorems, whose readers found a smaller scope than the print:
+
+- `MilnorFibres.EvenEveryForm.even_every_form` (text after 1.2). Not in it: the odd levels. It is in: `LV1.RetractLevelOne.retract_families`.
+- `MilnorFibres.RotationAllLevels.arc_all` (Section 4.1). Not in it: the existence of the period map; the cone of the pair (A,A). It is in: `K1.Z3Per.thm_period`; `MilnorFibres.RotationArcs.arc`.
+- `MilnorFibres.RotationAllLevels.circ_all` (Section 4.1). Not in it: the existence of the period map. It is in: `K1.Z3Per.thm_period`.
+- `MilnorFibres.RotationAllLevels.first_part_all` (Section 4.1). Not in it: the two-term formula and its signs. It is in: `CONESEP.rot_split`, `MilnorFibres.RotationArcs.arc`.
+- `MilnorFibres.NearPosAllLevels.near_pos_all` (4.4). Not in it: the first sentence; the existence of the period map. It is in: `MilnorFibres.GoodForms.near_all`; `K1.Z3Per.thm_period`.
+- `MilnorFibres.OddFormulaAllLevels.odd_formula_all` (text after 8.1). Not in it: Theorem 8.1 itself. It is in: `K1.LevelOneForms.form_ex`.
+- `MilnorFibres.LinkedFanAllLevels.linked_fan_all` ((F1)). Not in it: the remark that "linked" does not depend on the lift. No theorem states it.

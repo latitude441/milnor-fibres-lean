@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 115 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.1`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 1.1 (after), text
 
@@ -211,6 +211,56 @@ theorem MilnorFibres.CoxeterSphere.coxeter_sphere {B W : Type} [Fintype B] [Deci
   - `F16.IsIrreducible M` (named `hM`)
 
 Definitions of the project in these statements: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`LOC6Z.bil`](VERIFY-DEFINITIONS.md#def-loc6z-bil), [`MilnorFibres.RealQuadric.Quad`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-realquadric-quad), [`MilnorFibres.RealQuadric.RealSphere`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-realquadric-realsphere), [`MILROT.cjv`](VERIFY.md#def-milrot-cjv), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r), [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw-coord), [`F1.IsComplex`](VERIFY.md#def-f1-iscomplex), [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`N3REC.ractR`](VERIFY.md#def-n3rec-ractr), [`F16.CoxeterMatrix.geometricForm`](VERIFY.md#def-f16-coxetermatrix-geometricform), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`CLFOLDOPP.cv`](VERIFY.md#def-clfoldopp-cv), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`MilnorFibres.RealQuadric.reV`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-realquadric-rev), [`F16.roots`](VERIFY.md#def-f16-roots), [`MilnorFibres.RealQuadric.imV`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-realquadric-imv).
+
+### 1.2 (after), text: every good form, also in the abstract
+
+Heading in `CORRESPONDENCE.md`: Text after Theorem 1.2: every good form
+
+**Printed text.**
+
+> The complex is also a retract of the Milnor fibres of the other good forms. Let $Q$ be any good form, and let $m$ be even, or let $m\ge1$ be odd and $W$ of type $A_n$, $B_n$, $D_n$, $H_3$ or $I_2(k)$. Then the fibre $\{Q=1\}$ contains a closed $W\times\mu_D$-stable subset that is $W\times\mu_D$-homeomorphic to $|\CPF^{(m)}(W)|$ and is a strong deformation retract of the fibre by a homotopy that commutes with $W\times\mu_D$. For even $m$ this follows from Theorems 4.1(4) and 6.2, and for odd $m$ it is Corollary 8.2.
+>
+> At even levels for all groups, and at odd levels for all but the five exceptional groups of rank at least four, each such fibre retracts equivariantly onto a copy of the complex.
+
+**Status:** proved. **Assumptions:** none; even_every_form is for even m and all W, retract_families is for odd m >= 1 and the listed types.
+
+`MilnorFibres.EvenEveryForm.even_every_form`, file `MilnorFibres/ShortProofs/EvenEveryForm.lean`
+
+```lean
+theorem MilnorFibres.EvenEveryForm.even_every_form {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
+  [Finite W] (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ) (hm : 0 < m)
+  (he : Even m) :
+  (∃ (Q : MvPolynomial B ℂ), MILROT.IsGood cs (m * χ.order + 2) Q) ∧
+    ∀ (Q : MvPolynomial B ℂ) (hQ : MILROT.IsGood cs (m * χ.order + 2) Q) (s : Bool),
+      (∃! a : MulAction (MILROT.GG cs (m * χ.order + 2)) (MILROT.VT χ m), MILROT.IsRot χ m s a) ∧
+        ∀ (a : MulAction (MILROT.GG cs (m * χ.order + 2)) (MILROT.VT χ m)) (h : MILROT.IsRot χ m s a),
+          ∃ (A : Set ↥hQ.Lev),
+            IsClosed A ∧
+              (∀ (g : MILROT.GG cs (m * χ.order + 2)), ∀ y ∈ A, g • y ∈ A) ∧
+                (∃ (e : HXP3T95HT.R (MILROT.Kx χ m) ≃ₜ ↑A),
+                    ∀ (g : MILROT.GG cs (m * χ.order + 2)) (t : HXP3T95HT.R (MILROT.Kx χ m)),
+                      ↑(e (g • t)) = g • ↑(e t)) ∧
+                  ∃ (H : C(↑unitInterval × ↥hQ.Lev, ↥hQ.Lev)),
+                    (∀ (y : ↥hQ.Lev), H (0, y) = y) ∧
+                      (∀ (y : ↥hQ.Lev), H (1, y) ∈ A) ∧
+                        (∀ (t : ↑unitInterval), ∀ y ∈ A, H (t, y) = y) ∧
+                          ∀ (g : MILROT.GG cs (m * χ.order + 2)) (t : ↑unitInterval) (y : ↥hQ.Lev),
+                            H (t, g • y) = g • H (t, y)
+```
+
+```text
+'MilnorFibres.EvenEveryForm.even_every_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `0 < m` and `Even m`
+
+`LV1.RetractLevelOne.retract_families`: see Corollary 8.2 in [VERIFY.md](VERIFY.md).
+
+Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`MILROT.IsRot`](VERIFY.md#def-milrot-isrot), [`MILROT.Kx`](VERIFY.md#def-milrot-kx), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r).
 
 ### 1.3, example
 
@@ -1944,7 +1994,7 @@ Heading in `CORRESPONDENCE.md`: Definition 3.6
 
 > The \emph{period cone} is $\Kper=\Psi(C_1)\setminus\{0\}$.
 
-**Status:** definition. **Assumptions:** none; for m >= 2.
+**Status:** definition. **Assumptions:** none; the theorem with the name LV1.* is for every m >= 1, the other one is for m >= 2.
 
 `MilnorFibres.PeriodCone.period_cone`, file `MilnorFibres/ShortProofs/PeriodCone.lean`
 
@@ -1981,6 +2031,8 @@ theorem MilnorFibres.PeriodCone.period_cone {B W : Type} [Fintype B] [DecidableE
   - `2 ≤ m` (named `hm2`)
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`)
   - `Z3Per.IsPR cs χ st m R Φ'` (named `hP`)
+
+`LV1.MilnorFibres.PeriodCone.period_cone`: see the entry 3.7 below.
 
 Definitions of the project in these statements: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.Reg`](VERIFY.md#def-clchart-reg), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`Z3Per.IsPR`](VERIFY.md#def-z3per-ispr), [`SETCMP.KC`](VERIFY.md#def-setcmp-kc), [`CLFOLDOPP.vc`](VERIFY.md#def-clfoldopp-vc), [`SETCMP.Cone1`](VERIFY.md#def-setcmp-cone1), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`MILROT.rc`](VERIFY-DEFINITIONS.md#def-milrot-rc), [`MILROT.vv`](VERIFY.md#def-milrot-vv), [`MILROT.vtA`](VERIFY.md#def-milrot-vta), [`N3REC.GEquiv`](VERIFY.md#def-n3rec-gequiv), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r), [`MILROT.Kx`](VERIFY.md#def-milrot-kx), [`MILROT.KK`](VERIFY.md#def-milrot-kk), [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw-coord), [`N3REC.ractR`](VERIFY.md#def-n3rec-ractr), [`MILROT.instFintypeVT`](VERIFY.md#def-milrot-instfintypevt), [`MILROT.instDecidableEqVT`](VERIFY.md#def-milrot-instdecidableeqvt), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`MilnorFibres.PeriodCone.Ray`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-periodcone-ray), [`MilnorFibres.PeriodCone.instTopologicalSpaceRay`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-periodcone-insttopologicalspaceray), [`MilnorFibres.PeriodCone.instMulActionRay`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-periodcone-instmulactionray), [`Z3Flat.Sig`](VERIFY.md#def-z3flat-sig).
 
@@ -2100,7 +2152,7 @@ Heading in `CORRESPONDENCE.md`: Section 4.1: the relations (4.1) and (4.2)
 > \]
 > with coefficients $\ge0$ and $>0$. So this point is in the cone for the pair $(A,A)$ and its second part is not $0$, and it is not in $C_1$. As $C_1$ is stable under $\mu_D$, (4.2) follows as before.
 
-**Status:** proved in part. **Assumptions:** none; the theorems but rot_split are for m >= 2, and for m = 1 the two-term formula on C_1 is MilnorFibres.RotationArcs.arc.
+**Status:** proved in part. **Assumptions:** none; the theorems of RotationAllLevels, rot_split and RotationArcs.arc are for every m >= 1, the others are for m >= 2; for m = 1 no theorem of this list states that C_1 is stable under mu_D.
 
 `MILROT.arc`, file `Library/MilnorTools/HopfGeTwo.lean`
 
@@ -2276,6 +2328,119 @@ theorem CONESEP.two_term {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMa
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`)
   - `x ∈ CONESEP.C1 cs χ st m` (named `hx`)
 
+`MilnorFibres.RotationAllLevels.arc_all`, file `MilnorFibres/ShortProofs/RotationAllLevels.lean`
+
+```lean
+theorem MilnorFibres.RotationAllLevels.arc_all {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
+  [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} (hm : 1 ≤ m)
+  {st : B → B}
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {Φ' : CLCHART.VC cs ≃ₜ CLCHART.VC cs} (hH : EXTENDM.IsHolForm cs χ st m Φ') {x : B → ℂ}
+  (hx : x ∈ SETCMP.KC cs χ st m Φ') {t : ℝ} (ht : t ∈ Set.Icc 0 (Real.pi / 2)) :
+  (MILROT.kap cs).symm ((MILROT.Ps Φ') (Complex.exp (↑(t / EXTENDM.ka χ m) * Complex.I) • x)) =
+    Real.cos t • (MILROT.kap cs).symm ((MILROT.Ps Φ') x) +
+      Real.sin t • (VIII11M.ze χ m) ((MILROT.kap cs).symm ((MILROT.Ps Φ') x))
+```
+
+```text
+'MilnorFibres.RotationAllLevels.arc_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `EXTENDM.IsHolForm cs χ st m Φ'` (named `hH`: `Φ'` has the properties of the inverse of the period map)
+  - `x` is in the cone, `t ∈ Set.Icc 0 (Real.pi / 2)`
+
+`MilnorFibres.RotationAllLevels.circ_all`, file `MilnorFibres/ShortProofs/RotationAllLevels.lean`
+
+```lean
+theorem MilnorFibres.RotationAllLevels.circ_all {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
+  [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} (hm : 1 ≤ m)
+  {st : B → B}
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {Φ' : CLCHART.VC cs ≃ₜ CLCHART.VC cs} (hH : EXTENDM.IsHolForm cs χ st m Φ') {x : B → ℂ}
+  (hx : x ∈ SETCMP.KC cs χ st m Φ') {u : ℂ} (hu : ‖u‖ = 1) (h : u • x ∈ SETCMP.KC cs χ st m Φ') :
+  u ^ (m * χ.order + 2) = 1
+```
+
+```text
+'MilnorFibres.RotationAllLevels.circ_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `EXTENDM.IsHolForm cs χ st m Φ'` (named `hH`: `Φ'` has the properties of the inverse of the period map)
+  - `x` and `u • x` are in the cone, `‖u‖ = 1`
+
+`MilnorFibres.RotationAllLevels.separation_all`, file `MilnorFibres/ShortProofs/RotationAllLevels.lean`
+
+```lean
+theorem MilnorFibres.RotationAllLevels.separation_all {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
+  [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} (hm : 1 ≤ m)
+  {st : B → B}
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {x : B → ℂ} (hx : x ∈ CONESEP.C1 cs χ st m) (hx0 : x ≠ 0) {u : ℂ} (hu : ‖u‖ = 1) (h : u • x ∈ CONESEP.C1 cs χ st m) :
+  u ^ (m * χ.order + 2) = 1
+```
+
+```text
+'MilnorFibres.RotationAllLevels.separation_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `x ≠ 0`, `x` and `u • x` are in `C1`, `‖u‖ = 1`
+
+`MilnorFibres.RotationAllLevels.first_part_all`, file `MilnorFibres/ShortProofs/RotationAllLevels.lean`
+
+```lean
+theorem MilnorFibres.RotationAllLevels.first_part_all {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
+  [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} (hm : 1 ≤ m)
+  {st : B → B}
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {x : B → ℂ} (hx : x ∈ CONESEP.C1 cs χ st m) {β : ℝ} (h0 : 0 ≤ β) (h1 : β ≤ CONESEP.al χ m) :
+  CONESEP.fp χ st m (Complex.exp (↑β * Complex.I) • x) =
+    ↑(Real.sin (CONESEP.al χ m - β) / Real.sin (CONESEP.al χ m)) • x
+```
+
+```text
+'MilnorFibres.RotationAllLevels.first_part_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `x` is in `C1`, `0 ≤ β ≤ CONESEP.al χ m` (`= π/D`)
+
+`MilnorFibres.RotationArcs.arc`: see the entry 9.3 in [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md).
+
 Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`EXTENDM.IsHolForm`](VERIFY.md#def-extendm-isholform), [`SETCMP.KC`](VERIFY.md#def-setcmp-kc), [`MILROT.kap`](VERIFY-DEFINITIONS.md#def-milrot-kap), [`MILROT.Ps`](VERIFY-DEFINITIONS.md#def-milrot-ps), [`EXTENDM.ka`](VERIFY-DEFINITIONS.md#def-extendm-ka), [`VIII11M.ze`](VERIFY-DEFINITIONS.md#def-viii11m-ze), [`CONESEP.C1`](VERIFY-DEFINITIONS-2.md#def-conesep-c1), [`CONESEP.al`](VERIFY-DEFINITIONS-2.md#def-conesep-al), [`CONESEP.fp`](VERIFY-DEFINITIONS-2.md#def-conesep-fp), [`ROTCM.rotL`](VERIFY.md#def-rotcm-rotl).
 
 ### 4.2, lemma
@@ -2391,7 +2556,7 @@ Heading in `CORRESPONDENCE.md`: Lemma 4.4
 
 > Let $P_0$ be a homogeneous $W$-invariant polynomial of degree $D$ and $Q$ a good form. For all but finitely many $t\in\C$ the form $P_0+tQ$ is good. If $\Re P_0>0$ on $\Kper$, then $\Re(P_0+tQ)>0$ on $\Kper$ for all sufficiently small $t$.
 
-**Status:** proved in part. **Assumptions:** none; near_pos is for m >= 2, and for m = 1 the second sentence has no theorem.
+**Status:** proved. **Assumptions:** none; near_pos_all is the second sentence for every m >= 1, near_pos is for m >= 2.
 
 `MilnorFibres.GoodForms.near_all`, file `MilnorFibres/ShortProofs/GoodForms.lean`
 
@@ -2444,6 +2609,35 @@ theorem MilnorFibres.GoodForms.near_pos {B W : Type} [Fintype B] [DecidableEq B]
   - `P.IsHomogeneous (m * χ.order + 2)` (named `h1`)
   - `MILROT.IsGood cs (m * χ.order + 2) Q` (named `hQ`)
   - `∀ z ∈ SETCMP.KC cs χ st m Φ', 0 < ((MvPolynomial.eval z) P).re` (named `hpos`)
+
+`MilnorFibres.NearPosAllLevels.near_pos_all`, file `MilnorFibres/ShortProofs/NearPosAllLevels.lean`
+
+```lean
+theorem MilnorFibres.NearPosAllLevels.near_pos_all {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
+  [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} (hm : 1 ≤ m)
+  {st : B → B}
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {Φ' : CLCHART.VC cs ≃ₜ CLCHART.VC cs} (hH : EXTENDM.IsHolForm cs χ st m Φ') {P Q : MvPolynomial B ℂ}
+  (hP : P.IsHomogeneous (m * χ.order + 2)) (hQ : MILROT.IsGood cs (m * χ.order + 2) Q)
+  (hpos : ∀ z ∈ SETCMP.KC cs χ st m Φ', 0 < ((MvPolynomial.eval z) P).re) :
+  ∃ ε > 0, ∀ (t : ℂ), ‖t‖ < ε → ∀ z ∈ SETCMP.KC cs χ st m Φ', 0 < ((MvPolynomial.eval z) (P + MvPolynomial.C t * Q)).re
+```
+
+```text
+'MilnorFibres.NearPosAllLevels.near_pos_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `EXTENDM.IsHolForm cs χ st m Φ'` (named `hH`: `Φ'` has the properties of the inverse of the period map)
+  - `P.IsHomogeneous (m * χ.order + 2)`, `MILROT.IsGood cs (m * χ.order + 2) Q`, and the real part of `P` is positive on the cone
 
 Definitions of the project in these statements: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`EXTENDM.IsHolForm`](VERIFY.md#def-extendm-isholform), [`SETCMP.KC`](VERIFY.md#def-setcmp-kc).
 
@@ -5678,7 +5872,7 @@ Heading in `CORRESPONDENCE.md`: Text after Theorem 8.1
 
 > So for these groups and all odd $m$ there is by Theorems 4.1(1) and 5.1 a good form $P$ with $\Re P>0$ on $\Kper$, and $x\mapsto P(x)^{-1/D}x$ is a $G$-homotopy equivalence $\Kper\to\{P=1\}$.
 
-**Status:** proved in part. **Assumptions:** none; for odd m >= 3; for m = 1 no single theorem states the sentence.
+**Status:** proved. **Assumptions:** none; odd_formula_all is for every odd m >= 1, level_one_formula is its case m = 1, odd_formula is for odd m >= 3.
 
 `MilnorFibres.OddFormula.odd_formula`, file `MilnorFibres/ShortProofs/OddFormula.lean`
 
@@ -5714,6 +5908,95 @@ theorem MilnorFibres.OddFormula.odd_formula (m : ℕ) :
 - Conditions of the statement itself:
   - `Odd m`
   - `3 ≤ m`
+
+`MilnorFibres.OddFormulaAllLevels.odd_formula_all`, file `MilnorFibres/ShortProofs/OddFormulaAllLevels.lean`
+
+```lean
+theorem MilnorFibres.OddFormulaAllLevels.odd_formula_all (m : ℕ) :
+  Odd m →
+    (∀ (n : ℕ),
+        1 ≤ n →
+          ∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (CoxeterMatrix.A n) W)
+            (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ m) ∧
+      (∀ (n : ℕ),
+          2 ≤ n →
+            ∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (CoxeterMatrix.B n) W)
+              (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ m) ∧
+        (∀ (n : ℕ),
+            4 ≤ n →
+              ∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (TYPED.coxD n) W)
+                (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ m) ∧
+          (∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem CoxeterMatrix.H₃ W)
+              (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ m) ∧
+            ∀ (s : ℕ),
+              1 ≤ s →
+                ∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (CoxeterMatrix.I s) W)
+                  (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ m
+```
+
+```text
+'MilnorFibres.OddFormulaAllLevels.odd_formula_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Odd m`; the types in the statement
+
+`MilnorFibres.OddFormulaAllLevels.level_one_formula`, file `MilnorFibres/ShortProofs/OddFormulaAllLevels.lean`
+
+```lean
+theorem MilnorFibres.OddFormulaAllLevels.level_one_formula :
+  (∀ (n : ℕ),
+      1 ≤ n →
+        ∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (CoxeterMatrix.A n) W)
+          (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ 1) ∧
+    (∀ (n : ℕ),
+        2 ≤ n →
+          ∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (CoxeterMatrix.B n) W)
+            (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ 1) ∧
+      (∀ (n : ℕ),
+          4 ≤ n →
+            ∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (TYPED.coxD n) W)
+              (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ 1) ∧
+        (∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem CoxeterMatrix.H₃ W)
+            (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ 1) ∧
+          ∀ (s : ℕ),
+            1 ≤ s →
+              ∀ (W : Type) [inst : Group W] [inst_1 : Finite W] (cs : CoxeterSystem (CoxeterMatrix.I s) W)
+                (χ : F16.Bicolouring cs), MilnorFibres.OddFormulaAllLevels.Formula cs χ 1
+```
+
+```text
+'MilnorFibres.OddFormulaAllLevels.level_one_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - none but the types in the statement
+
+Two definitions of this file, as in the source; `IsPeriodMap` has the text of [`MilnorFibres.PeriodStages.IsPeriodMap`](VERIFY.md#def-milnorfibres-periodstages-isperiodmap), and `IsGHE` is [`MILROT.IsGHE`](VERIFY.md#def-milrot-isghe):
+
+```lean
+def IsPeriodMap (cs : CoxeterSystem M W) (χ : Bicolouring cs) (st : B → B) (m : ℕ) (R : Reg cs → Set ((B → ℂ) → ℂ)) (Ψ : VC cs ≃ₜ VC cs) : Prop :=
+    IsRl cs χ m R ∧ EXTENDM.IsHolForm cs χ st m Ψ.symm ∧ IsPR cs χ st m R Ψ.symm ∧
+      (Ψ (toVC cs 0) = toVC cs 0 ∧ Ψ '' Ch cs = Ch cs ∧ (∀ (w : W) z, Ψ (w • z) = w • Ψ z) ∧ (∀ z, Ψ (cj cs z) = cj cs (Ψ z)) ∧
+        (∀ z, Ψ (zc cs (Real.pi / ((m : ℝ) * χ.order + 2)) z) = zc cs (Real.pi / ((m : ℝ) * χ.order + 2)) (Ψ z)) ∧
+        ∀ r : ℝ, 0 < r → ∀ z, Ψ ((r ^ (((m : ℝ) * χ.order + 2) / 2)) • z) = r • Ψ z) ∧
+      (∀ A : Finset Cl, (A : Set Cl) ∈ Fcs χ st m → (∀ z ∈ C1o cs χ m A, Ψ z ∈ Reg cs) ∧
+        ∃ (a : B ≃ A) (O : Set (B → ℂ)) (u : (B → ℂ) → B → ℂ), IsOpen O ∧ (∀ z ∈ C1o cs χ m A, vc cs (Ψ z) ∈ O) ∧ (∀ z ∈ O, ∃ e : Reg cs, vc cs e.1 = z) ∧
+          (∀ e : Reg cs, vc cs e.1 ∈ O → IsFramem cs χ m u e ∧ (∀ i, (fun z => u z i) ∈ R e) ∧ ∀ f ∈ R e, ∃ c : B → ℝ, ∀ᶠ z in 𝓝 (vc cs e.1), f z = ∑ i, (c i : ℂ) * u z i) ∧
+          ∀ ψ : Cl → ℝ, (∀ a ∈ A, 0 < ψ a) → ∀ i, u (vc cs (Ψ (toVC cs (∑ a ∈ A, ψ a • rv χ m false a)))) i = ψ (a i).1) ∧
+      ∀ e : Reg cs, (∀ f ∈ R e, (f (vc cs e.1)).im = 0) → e.1 ∈ Ψ '' SETCMP.Cone1 cs χ st m
+
+def Formula (cs : CoxeterSystem M W) (χ : Bicolouring cs) (m : ℕ) : Prop :=
+  ∃! st : B → B, (∀ i, F16.CoxeterSystem.geometricRepresentation cs (Fw χ χ.order) (simpleRoot i) = -simpleRoot (st i)) ∧
+    (∃ (R : Reg cs → Set ((B → ℂ) → ℂ)) (Ψ : VC cs ≃ₜ VC cs), IsPeriodMap cs χ st m R Ψ) ∧
+    ∀ (R : Reg cs → Set ((B → ℂ) → ℂ)) (Ψ : VC cs ≃ₜ VC cs), IsPeriodMap cs χ st m R Ψ →
+      ∃ K : SubMulAction (GG cs (m * χ.order + 2)) (B → ℂ), (K : Set (B → ℂ)) = vc cs '' (Ψ '' SETCMP.Cone1 cs χ st m) \ {0} ∧
+        (∃ P : MvPolynomial B ℂ, IsGood cs (m * χ.order + 2) P ∧ ∀ z ∈ K, 0 < (eval z P).re) ∧
+        ∀ (P : MvPolynomial B ℂ) (hP : IsGood cs (m * χ.order + 2) P), (∀ z ∈ K, 0 < (eval z P).re) →
+          ∃ f : C(K, hP.Lev), (∀ x, (f x : B → ℂ) = (eval (x : B → ℂ) P) ^ (-(1 / ((m * χ.order + 2 : ℕ) : ℂ))) • (x : B → ℂ)) ∧ IsGHE (GG cs (m * χ.order + 2)) f
+```
 
 Definitions of the project in these statements: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MilnorFibres.OddFormula.Formula`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-oddformula-formula), [`TYPED.coxD`](VERIFY.md#def-typed-coxd).
 
