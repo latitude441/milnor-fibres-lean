@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill, December 2026, [doi:10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630). The printed text in this file is quoted from the version of the paper that names the release `milnor-fibres-v1.1`; `[...]` marks an omission. The DOI of the paper is reserved: it answers "not found" until the paper is published. In the quotations the references have names and years in place of numbers. "The paper on the Strong Parking Conjecture" is W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, [doi:10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). "The paper on the doubled cluster fan" is W. J. Cahill, *Cluster parking functions and the doubled cluster fan*, a preprint, [doi:10.5281/zenodo.25729591](https://doi.org/10.5281/zenodo.25729591) (reserved in the same way). The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from it and does not print their proofs; here Theorem 2.1 and (F1) are proved.
+Paper: *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill, December 2026, [doi:10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630). The printed text in this file is quoted from the version of the paper that names the release `milnor-fibres-v1.4`; `[...]` marks an omission. The DOI of the paper is reserved: it answers "not found" until the paper is published. In the quotations the references have names and years in place of numbers. "The paper on the Strong Parking Conjecture" is W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, [doi:10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). "The paper on the doubled cluster fan" is W. J. Cahill, *Cluster parking functions and the doubled cluster fan*, a preprint, [doi:10.5281/zenodo.25729591](https://doi.org/10.5281/zenodo.25729591) (reserved in the same way). The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from it and does not print their proofs; here Theorem 2.1 and (F1) are proved.
 
 This list has all numbered statements of the paper: Sections 1 to 10 and Appendix A, the facts (F1) to (F4) of the appendix with the paragraph before them, and claims in the text of Sections 1 to 11 and of Appendix A. Section 11 has open questions; only its statements of facts are listed.
 Remarks 6.9 and 6.10 compare the map $q$ with published theorems. The claims of the paper in them have Lean theorems. The theorems of Le that Remark 6.9 quotes are not proved here; they are named hypotheses of one theorem, `MilnorFibres.QuotedCycles.cycles`. The work of Ueda and the theorem of Terao that the remarks quote have no Lean statement here; the uniqueness theorem of Crass in Remark 6.9 is proved here.
@@ -329,7 +329,7 @@ Reader verdicts:
 
 Printed text:
 
-> An *$m$-cluster* is a maximal set of pairwise compatible $m$-labels. It has $n$ elements.
+> An *$m$-cluster* is a maximal set of pairwise compatible $m$-labels. It has $n$ elements (Lemma A.7).
 >
 > Each $z\in\VC$ has unique coordinates $\psi_v,\varphi_v\ge0$ with
 > \[
@@ -2459,7 +2459,7 @@ Reader verdicts:
 
 Printed text:
 
-> Proposition 8.12 also applies to $F_4$ in $E_6$ and to $H_4$ in $E_8$. We do not know a form as in Theorem 8.1 for $E_6$, $E_7$ or $E_8$ at an odd level $m$ (question 2 in Section 11). The proof of Theorem 7.1 does not need it.
+> Proposition 8.12 also applies to $F_4$ in $E_6$ and to $H_4$ in $E_8$. We do not know a form as in Theorem 8.1 for $E_6$, $E_7$ or $E_8$ at an odd level $m$ (question (2) in Section 11). The proof of Theorem 7.1 does not need it.
 
 Status: proved. Lean: `MilnorFibres.FoldingExamples.fold_exceptional`.
 
@@ -2472,7 +2472,7 @@ for each root system in a Euclidean space with simple roots `a_i` of the type `M
 with the simple roots `g_J`, the products of two of them have the orders `MJ`, and the matrix of the inner products of the `g_J` is that of `MJ`. For all groups with these diagrams and each two-colouring `χ` of `MJ`, the induced colouring of `MI` exists, the two Coxeter numbers are
 equal, the image of `Sig` of the small group is in `Sig` of the large group at each level `m ≥ 1`, and a `W`-invariant form of degree `mh + 2` that has a positive real part on the large set restricts to such a form for the small group.
 * The nodes have the numbers `0, …, n - 1` in Lean. `F_4` is the matrix with the bonds `3, 4, 3`, and `H_4` the one with the bonds `3, 3, 5`.
-* The other two sentences of the remark, "We do not know a form as in Theorem 8.1 for `E_6`, `E_7` or `E_8` at an odd level `m` (question 2 in Section 11)" and "The proof of Theorem 7.1 does not need it", state no theorem.
+* The other two sentences of the remark, "We do not know a form as in Theorem 8.1 for `E_6`, `E_7` or `E_8` at an odd level `m` (question (2) in Section 11)" and "The proof of Theorem 7.1 does not need it", state no theorem.
 
 Reader verdicts:
 
@@ -2630,7 +2630,7 @@ No cited hypothesis.
 `good_forms_level_one`: `surface`: for a Coxeter system of type `A_2` a real good form of degree 8 exists, and for EACH good form `Q` of degree 8: `{Q = 1}` is homeomorphic to `{P = 1}` by the coordinates of the two nodes; the curve
 `P(x_0, x_1) - x_2^8` is homogeneous of degree 8 and its only singular point in `ℂ³` is `0`, so the plane curve is smooth; `(8-1)(8-2)/2 = 21`; the curve has 8 points with `x_2 = 0`; `49 = 2·21 + 8 - 1`, and `{Q = 1}` is
 homotopy equivalent to a wedge of 49 circles.
-LIMIT: the library has no genus of a complex curve. So the one classical fact "a smooth plane curve of degree `d` has genus `(d-1)(d-2)/2`" is NOT proved in Lean and is not a hypothesis; Lean states all that the formula needs. `GenusOfSurface.genus_twentyone` has this fact as a named hypothesis and states the genus.
+LIMIT: `surface` does not state the genus; it states all that the formula "a smooth plane curve of degree `d` has genus `(d-1)(d-2)/2`" needs. `GenusOfSurface.genus_twentyone` states the genus 21, read as `H_1` free of the rank 42, and has no cited hypothesis: the rank `(d-1)(d-2)` is proved in `PlaneCurveHomology.curve_homology`.
 `good_forms_level_one`: for each irreducible `W` a good form of degree `h+2` with real coefficients exists; this is Theorem 5.1 for `m = 1`. No cited hypothesis.
 
 `LevelOnePlaces.places`: `W` is any irreducible Coxeter group with two nodes, `h = χ.order ≥ 3`, `m = 1`. `IsPl χ x` says that `x = (t, i)` is a place, `lv χ x = l_x`, `Cp χ st 1 x y` says that the labels of `x` and `y` are compatible, `st` is `i ↦ i*`. `L` is the function `z_1` on `V`; it is a bijection, so `e t` is THE vector with `z_1(e_t) = e^(πit/h)`.
@@ -2912,7 +2912,7 @@ Printed text:
 
 > Let $W=\mathfrak S_3$ and $m=2$ as in Example 1.3. Then $n=2$, $-1\notin W$ and $D=8$. By Theorem 10.1 there is a $4$-polytope $P$ with exactly $48$ automorphisms, $\Aut(P)\cong\mathfrak S_3\times\mu_8$, whose shape space $\M(P)$ is the surface of genus $21$ with $8$ punctures (Example 1.3), up to homeomorphism. The graph $\CPF^{(2)}(\mathfrak S_3)$ is equivariantly homotopy equivalent to it. The space $\M_0(P)$ is an open annulus: with the coordinate $t$ of Example 1.3 it is the quotient by $\mathfrak S_3$ of the sphere without the $8$ zeros of the form, which are two orbits, and the quotient of the sphere is a sphere.
 >
-> A subgroup $H\ne1$ has fixed points in the surface only if it is generated by $(r,1)$ or $(r,-1)$ for a reflection $r$. Indeed $(w,\zeta)$ fixes a point other than $0$ if and only if $\zeta^{-1}$ is an eigenvalue of $w$, the eigenvalues of the rotations of order three are not in $\mu_8$, and the product of two different reflections is such a rotation. For each of the six subgroups the fixed space is a line, on which the form is a multiple of the eighth power of a coordinate. So there are $8$ fixed points. The normaliser is $\{1,r\}\times\mu_8$ with $16$ elements, and it permutes the $8$ points transitively. Hence Theorem 10.2 gives a $5$-polytope $P_H$ with a facet of the type of $P$, with exactly $16$ automorphisms, and with exactly $8$ classes of realizations with names and one class without names. The restriction to the facet takes the $8$ classes to the $8$ points of the surface that $H$ fixes.
+> A subgroup $H\ne1$ has fixed points in the surface only if it is generated by $(r,1)$ or $(r,-1)$ for a reflection $r$. Indeed $(w,z)$ fixes a point other than $0$ if and only if $z^{-1}$ is an eigenvalue of $w$, the eigenvalues of the rotations of order three are not in $\mu_8$, and the product of two different reflections is such a rotation. For each of the six subgroups the fixed space is a line, on which the form is a multiple of the eighth power of a coordinate. So there are $8$ fixed points. The normaliser is $\{1,r\}\times\mu_8$ with $16$ elements, and it permutes the $8$ points transitively. Hence Theorem 10.2 gives a $5$-polytope $P_H$ with a facet of the type of $P$, with exactly $16$ automorphisms, and with exactly $8$ classes of realizations with names and one class without names. The restriction to the facet takes the $8$ classes to the $8$ points of the surface that $H$ fixes.
 
 Status: proved. Lean: `MilnorFibres.TypeATwo.example_shapes`, `MilnorFibres.SphereQuotient.annulus_over_sphere`, `MilnorFibres.PuncturedSurface.surface`, `MilnorFibres.GenusOfSurface.genus_twentyone`, `MilnorFibres.ShapeQuotientSphere.shape_quotient`, `MilnorFibres.ClosedSurface.closed_surface`, `MilnorFibres.OnePolytope.one_polytope`, `MilnorFibres.TypeATwo.isRefl_iff`, `MilnorFibres.TypeATwo.rf_rf`, `MilnorFibres.TypeATwo.product_of_two_reflections`, `MilnorFibres.TypeATwo.fix_type`.
 
@@ -2934,7 +2934,7 @@ LINK: `M_0(P)` is `{Q = 1}/(W × μ_8)`, by the theorem `TypeATwo.example_shapes
 `surface`: for a Coxeter system of type `A_2` a real good form of degree 8 exists, and for EACH good form `Q` of degree 8: `{Q = 1}` is homeomorphic to `{P = 1}` by the coordinates of the two nodes; the curve
 `P(x_0, x_1) - x_2^8` is homogeneous of degree 8 and its only singular point in `ℂ³` is `0`, so the plane curve is smooth; `(8-1)(8-2)/2 = 21`; the curve has 8 points with `x_2 = 0`; `49 = 2·21 + 8 - 1`, and `{Q = 1}` is
 homotopy equivalent to a wedge of 49 circles.
-LIMIT: the library has no genus of a complex curve. So the one classical fact "a smooth plane curve of degree `d` has genus `(d-1)(d-2)/2`" is NOT proved in Lean and is not a hypothesis; Lean states all that the formula needs. `GenusOfSurface.genus_twentyone` has this fact as a named hypothesis and states the genus.
+LIMIT: `surface` does not state the genus; it states all that the formula "a smooth plane curve of degree `d` has genus `(d-1)(d-2)/2`" needs. `GenusOfSurface.genus_twentyone` states the genus 21, read as `H_1` free of the rank 42, and has no cited hypothesis: the rank `(d-1)(d-2)` is proved in `PlaneCurveHomology.curve_homology`.
 `good_forms_level_one`: for each irreducible `W` a good form of degree `h+2` with real coefficients exists; this is Theorem 5.1 for `m = 1`. No cited hypothesis.
 
 `genus_twentyone`: let `cs` be a Coxeter system of type `A_2` (two nodes, `m_ab = 3`), so `W = S_3`. A good form of degree 8 exists, and for EACH good form `Q` of degree 8 there is a topological embedding `j` of `{Q = 1}` in the complex
@@ -2977,9 +2977,9 @@ Second reading, by a separate AI reader, against the printed text:
 
 - `MilnorFibres.PuncturedSurface.surface`: WEAKER than its part of the printed statement 10.4. Missing: that the fibre is a surface of genus 21 with 8 punctures; 21 is arithmetic only. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.SphereQuotient.annulus_over_sphere`: SAME as its part of the printed statement 10.4: the 8 zeros are two orbits, the quotient of the sphere is a sphere, and without the zeros it is an open annulus, by the coordinate t, for the form of Example 1.3. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `MilnorFibres.ClosedSurface.closed_surface`: SAME as its part of the printed statement 10.4: a compact connected oriented surface with H_1 of rank 42, without 8 points. It is relative to the cited degree-genus formula. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.ClosedSurface.closed_surface`: SAME as its part of the printed statement 10.4: a compact connected oriented surface with H_1 of rank 42, without 8 points. It is relative to the cited degree-genus formula. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text. Note of 30 December 2026: the reading was of the earlier statement, which had the degree-genus formula as a hypothesis; the case that is needed is now proved, and the rest of the statement did not change.
 - `MilnorFibres.TypeATwo.example_shapes`: SAME as its part of the printed statement 10.4: all clauses on P, M(P), the complex, the annulus, the subgroups, the fixed points, the normalizer and P_H. The genus and the description of M_0(P) by t are not in it. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `MilnorFibres.GenusOfSurface.genus_twentyone`: WEAKER than its part of the printed statement 10.4. Missing: that the closure is a surface; `closed_surface` has this. It is relative to the cited degree-genus formula. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.GenusOfSurface.genus_twentyone`: WEAKER than its part of the printed statement 10.4. Missing: that the closure is a surface; `closed_surface` has this. It is relative to the cited degree-genus formula. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text. Note of 30 December 2026: the reading was of the earlier statement, which had the degree-genus formula as a hypothesis; the case that is needed is now proved, and the rest of the statement did not change.
 - `MilnorFibres.ShapeQuotientSphere.shape_quotient`: SAME as its part of the printed statement 10.4: M_0(P) is the quotient by S_3 of the sphere without the 8 zeros, by the coordinate t, and an open annulus. Its polytope is not said to be that of `example_shapes`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 
@@ -3612,7 +3612,7 @@ No separate reader has read `LV1.MilnorFibres.FlatCoordinates.flatchart_new`.
 
 Printed text:
 
-> *Shears and rotations.* [...] For $t\in\R$ let $\sigma'_t(z)$ be the point of $\St(A)$, for $A$ at $z$, with $Q^A(\sigma'_tz)=Q^A(z)+\ii t\Re Q^A(z)$. In a change (A.11) at $a$ we have $\psi_a=0$, so the coordinate at $a$ does not change under $\sigma_t'$, and (A.11) is real linear. By (A.12) the definition does not depend on $A$. Let $\sigma_t=\zeta^{-1}\sigma'_{-t}\zeta$. By (A.14) it is $Q_{(B)}\mapsto Q_{(B)}+t\Im Q_{(B)}$. Both are one-parameter groups of homeomorphisms of $\cM$, and by Lemma A.9 they keep each mirror. For $|t|<\pi$ put
+> *Shears and rotations.* [...] For $t\in\R$ let $\sigma'_t(z)$ be the point of $\St(A)$, for $A$ at $z$, with $Q^A(\sigma'_tz)=Q^A(z)+\ii t\Re Q^A(z)$. In a change (A.11) at $a$ we have $\psi_a=0$, so the coordinate at $a$ does not change under $\sigma_t'$, and (A.11) is real linear. By (A.12) the definition does not depend on $A$. Let $\sigma_t=\zeta^{-1}\sigma'_{-t}\zeta$. By (A.14) it is $Q_{(B)}\mapsto Q_{(B)}+t\Im Q_{(B)}$. Both are one-parameter groups of homeomorphisms of $\cM$. They commute with $W$, so a point and its image have the same stabiliser, and each mirror is preserved. For $|t|<\pi$ put
 > \[
 > \varrho_t=\sigma_{-\tan(t/2)}\,\sigma'_{\sin t}\,\sigma_{-\tan(t/2)} .
 > \]

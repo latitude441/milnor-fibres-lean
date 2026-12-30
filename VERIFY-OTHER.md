@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.3`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.4`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 1.1 (after), text
 
@@ -820,7 +820,7 @@ Heading in `CORRESPONDENCE.md`: Section 2.2: clusters and coordinates
 
 **Printed text.**
 
-> An *$m$-cluster* is a maximal set of pairwise compatible $m$-labels. It has $n$ elements.
+> An *$m$-cluster* is a maximal set of pairwise compatible $m$-labels. It has $n$ elements (Lemma A.7).
 >
 > Each $z\in\VC$ has unique coordinates $\psi_v,\varphi_v\ge0$ with
 > \[

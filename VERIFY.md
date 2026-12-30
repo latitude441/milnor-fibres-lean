@@ -1,6 +1,6 @@
 # Verification guide: *Cluster parking complexes and Milnor fibres of reflection groups*
 
-This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `milnor-fibres-v1.3` of https://github.com/latitude441/milnor-fibres-lean.
+This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `milnor-fibres-v1.4` of https://github.com/latitude441/milnor-fibres-lean.
 The paper: W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups*, December 2026, DOI [10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630) (reserved; it answers "not found" until the paper is published).
 Lean printed the statements, the definitions and the axiom lists below from the compiled files. The printed text is quoted from `MilnorFibres/CORRESPONDENCE.md`, which also compares each statement with it. After this print only comments in the Lean files changed; the numbers of statements in the comments quoted here are those of the paper. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper. `CORRESPONDENCE.md` has a list of the LaTeX macros in the printed text, such as `\CPF` and `\Kper`.
 
@@ -231,7 +231,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `F16.IsIrreducible M` (named `hM`)
   - `2 ≤ m` (named `hm`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.MainTheorem.main` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -425,7 +425,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `Even m`
   - `2 ≤ m`
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.EvenLevels.even_levels` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -795,7 +795,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `F16.IsIrreducible M`
   - `1 ≤ m`
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.LevelOneFan.fan_level` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -907,7 +907,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `Finite W` (instance)
   - `F16.IsIrreducible M` (named `hM`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.Fan.fixcomplex` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1167,7 +1167,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `2 ≤ m` (named `hm2`)
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms K1.Z3Per.thm_period` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1345,7 +1345,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `∀ (w : W) (z : B → ℂ), (MvPolynomial.eval ((LINEZ.gC cs w) z)) P₀ = (MvPolynomial.eval z) P₀` (named `h2`)
   - `∀ z ∈ SETCMP.KC cs χ st m Ψ.symm, 0 < ((MvPolynomial.eval z) P₀).re` (named `h3`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.CriterionPrinted.criterion_printed` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1399,7 +1399,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `F16.IsIrreducible M` (named `hM`)
   - `1 ≤ m` (named `hm`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.Existence.exists_good` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1457,7 +1457,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `N3LAST.ReflRep ρ` (named `hr`)
   - `h * n = 2 * (N3LAST.refs ρ).card` (named `hh`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.Existence.singular_polynomials` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1623,7 +1623,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `Even m` (named `he`)
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms Z2EVEN.even` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1721,7 +1721,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `Finite W` (instance)
   - `F16.IsIrreducible M` (named `hM`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.PeriodicPoints.periodic_points` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1817,7 +1817,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `EVEN.IsQ cs χ (j + 1 + (j + 1)) (MilnorFibres.PeriodicPoints.pmap q)` (named `hQ`)
   - `NeZero r` (instance)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.PeriodicPoints.subgroup_counts` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1916,7 +1916,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `FLATMAP.DetF W k f` (named `hd`)
   - `FLATMAP.RealOn f` (named `hr`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms ITRETRACT.iterates` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2059,7 +2059,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `3 ≤ m` (named `hm`)
   - `Odd m` (named `ho`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms PLZ1M.main_thm` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2206,7 +2206,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `3 ≤ m` (named `hm3`)
   - `Odd m` (named `hm`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms K1.LevelOneForms.form_ex` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2310,7 +2310,7 @@ The definitions of the project that the statements name; Section 3 has their tex
 - Conditions of the statement itself:
   - `Odd m`
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms PLF5.unit_sdrodd` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2377,7 +2377,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `F16.IsIrreducible M` (named `hM`)
   - `PLZ1S.OddType B (THMRED.gramOf M)` (named `hT`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms K1.LevelOneForms.level_one_types` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2508,7 +2508,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `4 ≤ d` (named `hd`)
   - `CONN.DimOK cs d` (named `hdim`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms CONN.main` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2657,7 +2657,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `PU6.IsPolytope q` (named `hq`)
   - `∃ (ρ : ↥(PT4.Grp.combAut q) →* PT4.Abs.Ed r ≃ₗᵢ[ℝ] PT4.Abs.Ed r), Function.Injective ⇑ρ` (named `h`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms CONN.subgroup_diagram` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2806,7 +2806,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `MILROT.IsGood cs (m * χ.order + 2) Q` (named `hQ`)
   - `∀ (g : MILROT.GG cs (m * χ.order + 2)) (c : PT4.G.Cls q), Θ (s₁ g • c) = g • Θ c` (named `hΘ`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.3` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms CONN.parabolic` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -8205,7 +8205,7 @@ Uses: [`MilnorFibres.StrongRetraction.IsSDR`](#def-milnorfibres-strongretraction
 
 | What | Value |
 |---|---|
-| Release tag | `milnor-fibres-v1.3` |
+| Release tag | `milnor-fibres-v1.4` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 
@@ -8228,13 +8228,13 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If the paper or an archive record of the release prints a hash, compare the two:
 
 ```bash
-git rev-parse 'milnor-fibres-v1.3^{commit}'
+git rev-parse 'milnor-fibres-v1.4^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the three folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MilnorFibres AuditExtra; do echo "$(git rev-parse "milnor-fibres-v1.3:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MilnorFibres AuditExtra; do echo "$(git rev-parse "milnor-fibres-v1.4:$f")  $f"; done
 ```
 
 ```text
@@ -8243,14 +8243,16 @@ f8323898fbdb6fd99635ccfa17ce828c4e8185d0  check.sh
 da0698d092ddb2acf46b3fb10f36f3e121713bf4  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 14e61f7d10074ea3abdb57cb87451d2215d2a84e  Library
-3317823c0931e1804459b333504b02359869ee96  MilnorFibres
+211b5f31b3b5c17172b80ee583c211a54e823fcf  MilnorFibres
 5a25a30c2aeb92334f03efa368da137eb06a369e  AuditExtra
 ```
 
 These hashes do not cover this guide, `README.md` and the licences; only the commit hash covers them.
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. If only step 1 fails, the tag was moved
-or a different revision was cited; `git log --oneline milnor-fibres-v1.3` and the changes of this file show what is new. A later revision gets a new tag (`-v1.4`, `-v2`); a published tag is not moved.
+or a different revision was cited; `git log --oneline milnor-fibres-v1.4` and the changes of this file show what is new. A later revision gets a new tag (`-v1.5`, `-v2`); a published tag is not moved.
+
+This release changes text pages only. All Lean files, the settings and the check script are those of `milnor-fibres-v1.3`, byte for byte. Where Sections 5 and 6 say "this release" for a run or for Lean theorems and files that were added or changed, they mean `milnor-fibres-v1.3`.
 
 ## 5. How to repeat the check
 
@@ -8261,7 +8263,7 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # installs ela
 . "$HOME/.elan/env"                                                # puts lake and lean on the PATH
 git clone https://github.com/latitude441/milnor-fibres-lean
 cd milnor-fibres-lean
-git checkout milnor-fibres-v1.3
+git checkout milnor-fibres-v1.4
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
 bash check.sh MilnorFibres
