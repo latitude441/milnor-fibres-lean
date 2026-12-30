@@ -1,0 +1,866 @@
+D1 : ℕ → MvPolynomial (Fin 2) ℂ → MvPolynomial (Fin 3) ℂ
+  := fun (D : ℕ) (P : MvPolynomial (Fin 2) ℂ) => (MvPolynomial.rename Fin.castSucc) P - MvPolynomial.X 2 ^ D
+D2 : {T : Type} → [TopologicalSpace T] → Set T → Set (Set T)
+  := fun {T : Type} [TopologicalSpace T] (X : Set T) => {C : Set T | ∃ l ∈ Xᶜ, C = connectedComponentIn Xᶜ l}
+D3 : {B W : Type} → {M : CoxeterMatrix B} → [inst : Group W] → CoxeterSystem M W → Type
+  := fun {B W : Type} {M : CoxeterMatrix B} [Group W] (x : CoxeterSystem M W) => (B → ℝ) × (B → ℝ)
+D4 : {B : Type u_1} → {W : Type u_2} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → Type u_1
+D5 : {B : Type u_1} →
+  {W : Type u_2} →
+    [inst : Group W] → {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → B → Bool
+  := fun (B : Type u_1) (W : Type u_2) [Group W] (M : CoxeterMatrix B) (cs : CoxeterSystem M W)
+    (self : D4 cs) =>
+  self.1
+D6 : {B : Type u_1} →
+  {W : Type u_2} →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} → [Fintype B] → {cs : CoxeterSystem M W} → D4 cs → Bool → W
+  := fun {B : Type u_1} {W : Type u_2} [Group W] {M : CoxeterMatrix B} [Fintype B] {cs : CoxeterSystem M W}
+    (χ : D4 cs) (b : Bool) =>
+  {i : B | χ.D5 i = b}.noncommProd cs.simple ⋯
+D7 : {B : Type u_1} →
+  {W : Type u_2} →
+    [inst : Group W] → {M : CoxeterMatrix B} → [Fintype B] → {cs : CoxeterSystem M W} → D4 cs → ℕ
+  := fun {B : Type u_1} {W : Type u_2} [Group W] {M : CoxeterMatrix B} [Fintype B] {cs : CoxeterSystem M W}
+    (χ : D4 cs) =>
+  orderOf (χ.D6 Bool.true * χ.D6 Bool.false)
+D8 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] → {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → ℕ → ℕ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) =>
+  m * χ.D7 + 2
+D9 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] → {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → ℕ → Type
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) =>
+  W × Multiplicative (ZMod (D8 χ m))
+D10 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] → (cs : CoxeterSystem M W) → ((B →₀ ℝ) × (B →₀ ℝ)) ≃ₗ[ℝ] D3 cs
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) =>
+  (Finsupp.linearEquivFunOnFinite ℝ ℝ B).prodCongr (Finsupp.linearEquivFunOnFinite ℝ ℝ B)
+D11 : {B : Type} → (B → ℝ) → (B → ℝ) → B → ℂ
+  := fun {B : Type} (u v : B → ℝ) (i : B) => ↑(u i) + ↑(v i) * Complex.I
+D12 : {B W : Type} → {M : CoxeterMatrix B} → [inst : Group W] → (cs : CoxeterSystem M W) → D3 cs → B → ℂ
+  := fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (e : D3 cs) =>
+  D11 e.1 e.2
+D13 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] → [Finite W] → CoxeterSystem M W → ((B →₀ ℝ) × (B →₀ ℝ)) ≃ₗ[ℝ] B → ℂ
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    (cs : CoxeterSystem M W) =>
+  LinearEquiv.ofBijective
+    { toFun := fun (v : (B →₀ ℝ) × (B →₀ ℝ)) => D12 cs ((D10 cs) v), map_add' := ⋯,
+      map_smul' := ⋯ }
+    ⋯
+D14 : (B : Type) → TensorProduct ℝ ℂ (B →₀ ℝ) ≃ₗ[ℝ] (B →₀ ℝ) × (B →₀ ℝ)
+  := fun (B : Type) =>
+  TensorProduct.congr Complex.equivRealProdLm (LinearEquiv.refl ℝ (B →₀ ℝ)) ≪≫ₗ
+    (TensorProduct.prodLeft ℝ ℝ ℝ ℝ (B →₀ ℝ) ≪≫ₗ
+      (TensorProduct.lid ℝ (B →₀ ℝ)).prodCongr (TensorProduct.lid ℝ (B →₀ ℝ)))
+D15 : Type → Type
+  := fun (B : Type) => TensorProduct ℝ ℂ (B →₀ ℝ)
+D16 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] →
+          [Finite W] →
+            {E : Type} →
+              [inst_2 : NormedAddCommGroup E] →
+                [inst_3 : InnerProductSpace ℂ E] → CoxeterSystem M W → (D15 B ≃ₗ[ℂ] E) → E ≃ₗ[ℝ] B → ℂ
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W] {E : Type}
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] (cs : CoxeterSystem M W) (L : D15 B ≃ₗ[ℂ] E) =>
+  LinearEquiv.restrictScalars ℝ L.symm ≪≫ₗ (D14 B ≪≫ₗ D13 cs)
+D17 : (G E : Type) →
+  [inst : Group G] → [inst_1 : NormedAddCommGroup E] → [InnerProductSpace ℂ E] → [DistribMulAction G E] → Prop
+D18 : {G : Type} → [inst : Group G] → Subgroup G → (X : Type) → [MulAction G X] → Set X
+  := fun {G : Type} [Group G] (H : Subgroup G) (X : Type) [MulAction G X] => {x : X | ∀ g ∈ H, g • x = x}
+D19 : (E : Type) →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] →
+      {G : Type} →
+        [inst_2 : Group G] → [inst_3 : DistribMulAction G E] → [D17 G E] → Subgroup G → Submodule ℂ E
+  := fun (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] {G : Type} [Group G] [DistribMulAction G E]
+    [D17 G E] (H : Subgroup G) =>
+  { carrier := D18 H E, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+D20 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → Set (ℤ × B) → Prop
+D21 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → Set (ℤ × B) → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (C : Set (ℤ × B)) =>
+  Maximal (D20 χ st m) C
+D22 : {B : Type u_1} → CoxeterMatrix B → LinearMap.BilinForm ℝ (B →₀ ℝ)
+  := fun {B : Type u_1} (M : CoxeterMatrix B) =>
+  Finsupp.linearCombination ℝ fun (i : B) =>
+    Finsupp.linearCombination ℝ fun (i' : B) => -Real.cos (Real.pi / ↑(M.M i i'))
+D23 : {B : Type u_1} → CoxeterMatrix B → B → Module.End ℝ (B →₀ ℝ)
+  := fun {B : Type u_1} (M : CoxeterMatrix B) (i : B) =>
+  LinearMap.id -
+    (LinearMap.toSpanSingleton ℝ (B →₀ ℝ) fun₀ | i => 1) ∘ₗ
+      (2 • (D22 M) fun₀ | i => 1)
+D24 : {B : Type u_1} →
+  {W : Type u_2} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → Representation ℝ W (B →₀ ℝ)
+  := fun {B : Type u_1} {W : Type u_2} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) =>
+  cs.lift ⟨D23 M, ⋯⟩
+D25 : {B W : Type} →
+  [inst : Group W] →
+    {M : CoxeterMatrix B} → [Fintype B] → {cs : CoxeterSystem M W} → D4 cs → ℤ → W
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Fintype B] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (t : ℤ) =>
+  (χ.D6 Bool.false * χ.D6 Bool.true) ^ (t / 2) * if t % 2 = 0 then 1 else χ.D6 Bool.false
+D26 : {B : Type u_1} → B → B →₀ ℝ
+  := fun {B : Type u_1} (i : B) => fun₀ | i => 1
+D27 : {B : Type} → CoxeterMatrix B → (B →₀ ℝ) → B → ℝ
+  := fun {B : Type} (M : CoxeterMatrix B) (x : B →₀ ℝ) (i : B) =>
+  2 * ((D22 M) x) (D26 i) /
+    ((D22 M) (D26 i)) (D26 i)
+D28 : {B : Type} → CoxeterMatrix B → B → B →₀ ℝ
+  := fun {B : Type} (M : CoxeterMatrix B) (m : B) =>
+  Classical.epsilon fun (x : B →₀ ℝ) => ∀ (j : B), D27 M x j = if j = m then 1 else 0
+D29 : {B W : Type} →
+  [inst : Group W] →
+    {M : CoxeterMatrix B} → [Fintype B] → {cs : CoxeterSystem M W} → D4 cs → ℤ × B → B →₀ ℝ
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Fintype B] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (x : ℤ × B) =>
+  ((D24 cs) (D25 χ x.1)) (D28 M x.2)
+D30 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] → {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → ℕ → ℤ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) =>
+  ↑m * ↑χ.D7 + 2
+D31 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → D4 cs → ℕ → Set (ℤ × B) → ℤ → Finset (ℤ × B)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) (C : Set (ℤ × B)) (s : ℤ) =>
+  {x ∈ Finset.Icc s (s + D30 χ m - 1) ×ˢ Finset.univ | x ∈ C}
+D32 : {B : Type} → ℤ → (B →₀ ℝ) → B →₀ ℝ
+  := fun {B : Type} (n : ℤ) (y : B →₀ ℝ) => if Even n then y else -y
+D33 : {B W : Type} →
+  [inst : Group W] →
+    {M : CoxeterMatrix B} →
+      [Fintype B] → {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → ℤ → ℤ × B → ℤ × B
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Fintype B] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (k : ℤ) (x : ℤ × B) =>
+  (x.1 + k * (↑m * ↑χ.D7 + 2), if Even (↑m * k) then x.2 else st x.2)
+D34 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → ℤ × B → (B →₀ ℝ) → Set ((ℤ × B) × (B →₀ ℝ))
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (x : ℤ × B) (y : B →₀ ℝ) =>
+  {p : (ℤ × B) × (B →₀ ℝ) | ∃ (k : ℤ), p = (D33 χ st m k x, D32 (↑m * k) y)}
+D35 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → Set (ℤ × B) → W → ℤ → Set (Set ((ℤ × B) × (B →₀ ℝ)))
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (C : Set (ℤ × B)) (g : W) (s : ℤ) =>
+  {v : Set ((ℤ × B) × (B →₀ ℝ)) |
+    ∃ a ∈ D31 χ m C s,
+      v = D34 χ st m a (((D24 cs) g) (D29 χ a))}
+D36 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → Set (Set (Set ((ℤ × B) × (B →₀ ℝ))))
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) =>
+  {A : Set (Set ((ℤ × B) × (B →₀ ℝ))) |
+    ∃ (C : Set (ℤ × B)) (g : W), D21 χ st m C ∧ A = D35 χ st m C g 0}
+D37 : (B : Type) → ℝ → (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] (B →₀ ℝ) × (B →₀ ℝ)
+  := fun (B : Type) (θ : ℝ) =>
+  (Real.cos θ • LinearMap.fst ℝ (B →₀ ℝ) (B →₀ ℝ) - Real.sin θ • LinearMap.snd ℝ (B →₀ ℝ) (B →₀ ℝ)).prod
+    (Real.sin θ • LinearMap.fst ℝ (B →₀ ℝ) (B →₀ ℝ) + Real.cos θ • LinearMap.snd ℝ (B →₀ ℝ) (B →₀ ℝ))
+D38 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → D4 cs → ℕ → Bool → (ℤ × B) × (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) (b : Bool) (p : (ℤ × B) × (B →₀ ℝ)) =>
+  (D37 B (Real.pi * (↑m * ↑p.1.1 + if b = Bool.true then 1 else 0) / (↑m * ↑χ.D7 + 2))) (p.2, 0)
+D39 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → ℕ → Bool → Set ((ℤ × B) × (B →₀ ℝ)) → (B →₀ ℝ) × (B →₀ ℝ)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) (b : Bool) (v : Set ((ℤ × B) × (B →₀ ℝ))) =>
+  if h : v.Nonempty then D38 χ m b h.some else 0
+D40 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] → (cs : CoxeterSystem M W) → D4 cs → (B → B) → ℕ → Set (D3 cs)
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (χ : D4 cs)
+    (st : B → B) (m : ℕ) =>
+  {z : D3 cs |
+    ∃ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+      ↑A ∈ D36 χ st m ∧
+        ∃ (lam : Set ((ℤ × B) × (B →₀ ℝ)) → ℝ),
+          (∀ (a : Set ((ℤ × B) × (B →₀ ℝ))), 0 ≤ lam a) ∧
+            z = (D10 cs) (∑ a ∈ A, lam a • D39 χ m Bool.false a)}
+D41 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        (cs : CoxeterSystem M W) →
+          D4 cs → (B → B) → ℕ → D3 cs ≃ₜ D3 cs → Set (D3 cs)
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (χ : D4 cs)
+    (st : B → B) (m : ℕ) (Φ' : D3 cs ≃ₜ D3 cs) =>
+  {e : D3 cs | Φ' e ∈ D40 cs χ st m}
+D42 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] →
+          [Finite W] →
+            (cs : CoxeterSystem M W) →
+              D4 cs → (B → B) → ℕ → D3 cs ≃ₜ D3 cs → Set (B → ℂ)
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    (cs : CoxeterSystem M W) (χ : D4 cs) (st : B → B) (m : ℕ)
+    (Φ' : D3 cs ≃ₜ D3 cs) =>
+  {z : B → ℂ | z ≠ 0 ∧ ∃ e ∈ D41 cs χ st m Φ', D12 cs e = z}
+D43 : {B W : Type} →
+  [inst : Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst_2 : Group W] →
+          [Finite W] →
+            (cs : CoxeterSystem M W) →
+              (χ : D4 cs) →
+                (B → B) →
+                  (m : ℕ) →
+                    D3 cs ≃ₜ D3 cs →
+                      {E : Type} →
+                        [inst_4 : NormedAddCommGroup E] →
+                          [inst_5 : InnerProductSpace ℂ E] →
+                            [FiniteDimensional ℂ E] →
+                              [inst_7 : DistribMulAction (D9 χ m) E] →
+                                [inst_8 : D17 (D9 χ m) E] →
+                                  (D15 B ≃ₗ[ℂ] E) → (H : Subgroup (D9 χ m)) → Set ↥(D19 E H)
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    (cs : CoxeterSystem M W) (χ : D4 cs) (st : B → B) (m : ℕ)
+    (Φ' : D3 cs ≃ₜ D3 cs) {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E] [DistribMulAction (D9 χ m) E] [D17 (D9 χ m) E]
+    (L : D15 B ≃ₗ[ℂ] E) (H : Subgroup (D9 χ m)) =>
+  {x : ↥(D19 E H) | (D16 cs L) ↑x ∈ D42 cs χ st m Φ'}
+D44 : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Prop
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (w : W) =>
+  ∃ (u : W) (i : B), w = u * cs.simple i * u⁻¹
+D45 : {B W : Type} →
+  [inst : Fintype B] →
+    [inst_1 : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → {χ : D4 cs} → {m : ℕ} → D9 χ m → ℕ × W
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} {χ : D4 cs}
+    {m : ℕ} (g : D9 χ m) =>
+  ((Multiplicative.toAdd g.2).val, g.1)
+D46 : {B W : Type} →
+  [inst : Fintype B] →
+    [inst_1 : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → {χ : D4 cs} → {m : ℕ} → Subgroup (D9 χ m) → Set (ℕ × W)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} {χ : D4 cs}
+    {m : ℕ} (H : Subgroup (D9 χ m)) =>
+  D45 '' ↑H
+D47 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        (cs : CoxeterSystem M W) → D4 cs → ℕ → ℕ × W → Submodule ℂ (D15 B)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (χ : D4 cs)
+    (m : ℕ) (p : ℕ × W) =>
+  Module.End.eigenspace (LinearMap.baseChange ℂ ((D24 cs) p.2))
+    (Complex.exp (2 * ↑Real.pi * Complex.I * ↑p.1 / (↑m * ↑χ.D7 + 2)))
+D48 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        (cs : CoxeterSystem M W) → D4 cs → ℕ → Set W → Set (ℕ × W) → Submodule ℂ (D15 B)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (χ : D4 cs)
+    (m : ℕ) (D : Set W) (H : Set (ℕ × W)) =>
+  (⨅ g ∈ D,
+      Module.End.eigenspace (LinearMap.baseChange ℂ ((D24 cs) g)) 1) ⊓
+    ⨅ p ∈ H, D47 cs χ m p
+D49 : {B W : Type} →
+  [inst : Fintype B] →
+    [inst_1 : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          {χ : D4 cs} → {m : ℕ} → Subgroup (D9 χ m) → Submodule ℂ (D15 B)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} {χ : D4 cs}
+    {m : ℕ} (H : Subgroup (D9 χ m)) =>
+  D48 cs χ m ∅ (D46 H)
+D50 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        (cs : CoxeterSystem M W) →
+          D4 cs → (B → B) → ℕ → (ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)) → Prop
+D51 : {B : Type u_1} → (B →₀ ℝ) → Prop
+  := fun {B : Type u_1} (v : B →₀ ℝ) => ∀ (i : B), 0 ≤ v i
+D52 : {B W : Type} →
+  {M : CoxeterMatrix B} → [inst : Group W] → (cs : CoxeterSystem M W) → AddCommGroup (D3 cs)
+  := fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) =>
+  { zero := D52._aux_1 cs, add := D52._aux_3 cs, add_assoc := ⋯,
+    zero_add := ⋯, add_zero := ⋯, nsmul := D52._aux_8 cs, nsmul_zero := ⋯,
+    nsmul_succ := ⋯, neg := D52._aux_12 cs,
+    sub := D52._aux_14 cs, zsmul := D52._aux_16 cs,
+    sub_eq_add_neg := ⋯, zsmul_zero' := ⋯, zsmul_succ' := ⋯, zsmul_neg' := ⋯, neg_add_cancel := ⋯,
+    add_comm := ⋯ }
+D53 : {B W : Type} →
+  [inst : Group W] →
+    {M : CoxeterMatrix B} → [Fintype B] → {cs : CoxeterSystem M W} → D4 cs → ℤ × B → B →₀ ℝ
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Fintype B] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (x : ℤ × B) =>
+  ((D24 cs) (D25 χ x.1)) (D26 x.2)
+D54 : {B : Type} → CoxeterMatrix B → (B →₀ ℝ) →ₗ[ℝ] (B →₀ ℝ) →ₗ[ℝ] ℝ
+  := fun {B : Type} (M : CoxeterMatrix B) => 2 • D22 M
+D55 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → ℤ × B → ℤ × B → ℝ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (y x : ℤ × B) =>
+  ((D54 M) (D53 χ y)) (D29 χ x)
+D56 : {B : Type} → (B →₀ ℝ) → B → ℂ
+  := fun {B : Type} (u : B →₀ ℝ) (i : B) => ↑(u i)
+D57 : {B : Type} → [Fintype B] → CoxeterMatrix B → (B →₀ ℝ) → (B → ℂ) →L[ℂ] ℂ
+  := fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (u : B →₀ ℝ) =>
+  ∑ i : B, ↑(((D22 M) u) (D26 i)) • ContinuousLinearMap.proj i
+D58 : {B W : Type} →
+  [inst : Group W] → {M : CoxeterMatrix B} → [Fintype B] → [Finite W] → CoxeterSystem M W → Finset (B →₀ ℝ)
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Fintype B] [Finite W] (cs : CoxeterSystem M W) =>
+  Finset.filter D51
+      (Finset.image
+        (fun (p : W × B) => ((D24 cs) p.1) (D26 p.2))
+        Finset.univ) ∪
+    Finset.image (fun (i : B) => -D26 i) Finset.univ
+D59 : {B W : Type} → [Fintype B] → {M : CoxeterMatrix B} → [inst : Group W] → [Finite W] → CoxeterSystem M W → Type
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : CoxeterSystem M W) =>
+  ↥(D58 cs)
+D60 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        [Finite W] → (cs : CoxeterSystem M W) → D4 cs → ℕ → ((B → ℂ) → ℂ) → (B → ℂ) → Prop
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : CoxeterSystem M W)
+    (χ : D4 cs) (m : ℕ) (f : (B → ℂ) → ℂ) (z₀ : B → ℂ) =>
+  AnalyticAt ℂ f z₀ ∧
+    ∀ᶠ (z : B → ℂ) in nhds z₀,
+      (∀ (ξ η : B → ℂ),
+          (fderiv ℂ (fun (w : B → ℂ) => (fderiv ℂ f w) η) z) ξ =
+            ∑ u : D59 cs,
+              if D51 ↑u then
+                ↑m *
+                  ((D57 M ↑u) ξ * (D57 M ↑u) η / (D57 M ↑u) z *
+                    (fderiv ℂ f z) (D56 ↑u))
+              else 0) ∧
+        (fderiv ℂ f z) z = (↑m * ↑χ.D7 + 2) / 2 * f z
+D61 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → ℤ × B → ℤ × B → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (x y : ℤ × B) =>
+  ∃ (k : ℤ), y = D33 χ st m k x
+D62 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → Finset (Finset (Set ((ℤ × B) × (B →₀ ℝ))))
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) =>
+  if h : (D36 χ st m).Finite then
+    Finset.image (fun (A : Set (Set ((ℤ × B) × (B →₀ ℝ)))) => if h : A.Finite then h.toFinset else ∅)
+      h.toFinset
+  else ∅
+D63 : {B W : Type} →
+  [inst : Group W] → {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → ℤ × B → Prop
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (x : ℤ × B) =>
+  χ.D5 x.2 = Decidable.decide (x.1 % 2 = 1)
+D64 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (v v' : Set ((ℤ × B) × (B →₀ ℝ))) =>
+  ∃ (x : ℤ × B) (x' : ℤ × B) (g : W),
+    D63 χ x ∧
+      D63 χ x' ∧
+        0 ≤ x'.1 - x.1 ∧
+          x'.1 - x.1 ≤ D30 χ m - 1 ∧
+            v = D34 χ st m x (((D24 cs) g) (D29 χ x)) ∧
+              v' =
+                  D34 χ st m x' (((D24 cs) g) (D29 χ x')) ∧
+                (x'.1 - x.1 ≤ ↑χ.D7 ∨ D55 χ x x' = 0)
+D65 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) → ℕ → Set (Set ((ℤ × B) × (B →₀ ℝ))) → Set (Set ((ℤ × B) × (B →₀ ℝ))) → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A A' : Set (Set ((ℤ × B) × (B →₀ ℝ)))) =>
+  ∀ v ∈ A, ∀ v' ∈ A', D64 χ st m v v'
+D66 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) → ℕ → Finset (Set ((ℤ × B) × (B →₀ ℝ))) → Finset (Set ((ℤ × B) × (B →₀ ℝ))) → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A A' : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) =>
+  ↑A ∈ D36 χ st m ∧ ↑A' ∈ D36 χ st m ∧ D65 χ st m ↑A ↑A'
+D67 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ → (B →₀ ℝ) × (B →₀ ℝ) → (Set ((ℤ × B) × (B →₀ ℝ)) → ℝ) → (Set ((ℤ × B) × (B →₀ ℝ)) → ℝ) → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (z : (B →₀ ℝ) × (B →₀ ℝ)) (p q : Set ((ℤ × B) × (B →₀ ℝ)) → ℝ) =>
+  ∃ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) (A' : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+    D66 χ st m A A' ∧
+      (∀ (v : Set ((ℤ × B) × (B →₀ ℝ))), 0 ≤ p v) ∧
+        (∀ (v : Set ((ℤ × B) × (B →₀ ℝ))), 0 ≤ q v) ∧
+          (∀ v ∉ A, p v = 0) ∧
+            (∀ v ∉ A', q v = 0) ∧
+              z = ∑ a ∈ A, p a • D39 χ m Bool.false a + ∑ b ∈ A', q b • D39 χ m Bool.true b
+D68 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → (B →₀ ℝ) × (B →₀ ℝ) → Set ((ℤ × B) × (B →₀ ℝ)) → ℝ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (z : (B →₀ ℝ) × (B →₀ ℝ)) =>
+  if h :
+      ∃ (p : (Set ((ℤ × B) × (B →₀ ℝ)) → ℝ) × (Set ((ℤ × B) × (B →₀ ℝ)) → ℝ)),
+        D67 χ st m z p.1 p.2 then
+    h.choose.1
+  else 0
+D69 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → (B →₀ ℝ) × (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ)
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (z : (B →₀ ℝ) × (B →₀ ℝ)) =>
+  ∑ a ∈ (D62 χ st m).biUnion id, D68 χ st m z a • D39 χ m Bool.false a
+D70 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] →
+          [Finite W] → {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → (B → ℂ) → B → ℂ
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    {cs : CoxeterSystem M W} (χ : D4 cs) (st : B → B) (m : ℕ) (x : B → ℂ) =>
+  (D13 cs) (D69 χ st m ((D13 cs).symm x))
+D71 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) → ℕ → Set (ℤ × B) → (ℤ × B → B →₀ ℝ) → (ℤ → W) → Set (Set ((ℤ × B) × (B →₀ ℝ))) → Prop
+D72 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ →
+                ℤ →
+                  Set (Set ((ℤ × B) × (B →₀ ℝ))) →
+                    Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) → ℝ → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (δ : ℤ) (A : Set (Set ((ℤ × B) × (B →₀ ℝ)))) (a b : Set ((ℤ × B) × (B →₀ ℝ)))
+    (r : ℝ) =>
+  ∃ (C : Set (ℤ × B)) (y : ℤ × B → B →₀ ℝ) (f : ℤ → W),
+    D71 χ st m C y f A ∧
+      ∃ x ∈ C,
+        ∃ (z : ℤ × B) (y' : B →₀ ℝ),
+          D63 χ z ∧
+            a = D34 χ st m x (y x) ∧
+              b = D34 χ st m z y' ∧
+                z.1 + δ ≤ x.1 ∧
+                  x.1 ≤ z.1 + δ + D30 χ m - 1 ∧
+                    ∃ (G : ℤ × B → ℝ),
+                      D53 χ z = ∑ e ∈ D31 χ m C (z.1 + δ), G e • D53 χ e ∧ r = G x
+D73 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} → [inst : Group W] → [Finite W] → (cs : CoxeterSystem M W) → Set (D3 cs)
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    (cs : CoxeterSystem M W) =>
+  {e : D3 cs | ∀ (t : W), cs.IsReflection t → t • e ≠ e}
+D74 : {B : Type u_1} → CoxeterMatrix B → SimpleGraph B
+  := fun {B : Type u_1} (M : CoxeterMatrix B) => SimpleGraph.fromRel fun (i j : B) => M.M i j ≠ 2
+D75 : {B : Type u_1} → CoxeterMatrix B → Prop
+  := fun {B : Type u_1} (M : CoxeterMatrix B) => Nonempty B ∧ (D74 M).Connected
+D76 : {B : Type} → CoxeterMatrix B → (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ) → Prop
+  := fun {B : Type} (M : CoxeterMatrix B) (b : B →₀ ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)) =>
+  ((D54 M) b) z.1 = 0 ∧ ((D54 M) b) z.2 = 0
+D77 : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → (B →₀ ℝ) × (B →₀ ℝ) → Prop
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (z : (B →₀ ℝ) × (B →₀ ℝ)) =>
+  ∃ (w : W),
+    D44 cs w ∧
+      ((D24 cs) w) z.1 = z.1 ∧
+        ((D24 cs) w) z.2 = z.2
+D78 : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → (B →₀ ℝ) → Prop
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (b : B →₀ ℝ) =>
+  ∃ (u : W) (i : B), b = ((D24 cs) u) (D26 i)
+D79 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → ℕ → Set (ℤ × B) → Set (ℤ × B) → (ℤ × B → ℤ × B → ℝ) → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) (C D : Set (ℤ × B)) (G : ℤ × B → ℤ × B → ℝ) =>
+  ∀ b ∈ D, D53 χ b = ∑ a ∈ D31 χ m C (b.1 - D30 χ m + 1), G a b • D53 χ a
+D80 : {V : Type} → [inst : AddCommGroup V] → [inst_1 : Module ℂ V] → Set V → Set (Projectivization ℂ V)
+  := fun {V : Type} [AddCommGroup V] [Module ℂ V] (K : Set V) =>
+  {l : Projectivization ℂ V | ∃ x ∈ K, ∃ (h : x ≠ 0), l = Projectivization.mk ℂ x h}
+D81 : {T : Type} → [TopologicalSpace T] → Set T → {v e : ℕ} → (Fin v → T) → (Fin e → ℝ → T) → Prop
+  := fun {T : Type} [TopologicalSpace T] (X : Set T) {v e : ℕ} (a : Fin v → T) (b : Fin e → ℝ → T) =>
+  Function.Injective a ∧
+    (∀ (j : Fin e), ContinuousOn (b j) (Set.Icc (-1) 1)) ∧
+      (∀ (j : Fin e),
+          ∀ t ∈ Set.Ioo (-1) 1, ∀ (j' : Fin e), ∀ t' ∈ Set.Ioo (-1) 1, b j t = b j' t' → j = j' ∧ t = t') ∧
+        (∀ (i : Fin v) (j : Fin e), ∀ t ∈ Set.Ioo (-1) 1, a i ≠ b j t) ∧
+          (∀ (j : Fin e), b j (-1) ∈ Set.range a ∧ b j 1 ∈ Set.range a) ∧
+            X = Set.range a ∪ ⋃ (j : Fin e), b j '' Set.Icc (-1) 1
+D82 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ → ℤ → Set (Set ((ℤ × B) × (B →₀ ℝ))) → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) → ℝ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (δ : ℤ) (A : Set (Set ((ℤ × B) × (B →₀ ℝ)))) (a b : Set ((ℤ × B) × (B →₀ ℝ))) =>
+  if h : ∃ (r : ℝ), D72 χ st m δ A a b r then h.choose else 0
+D83 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ → Set (Set ((ℤ × B) × (B →₀ ℝ))) → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) → ℝ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A' : Set (Set ((ℤ × B) × (B →₀ ℝ)))) (b a : Set ((ℤ × B) × (B →₀ ℝ))) =>
+  D82 χ st m 0 A' b a
+D84 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → (B →₀ ℝ) × (B →₀ ℝ) → Set ((ℤ × B) × (B →₀ ℝ)) → ℝ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (z : (B →₀ ℝ) × (B →₀ ℝ)) =>
+  if h :
+      ∃ (p : (Set ((ℤ × B) × (B →₀ ℝ)) → ℝ) × (Set ((ℤ × B) × (B →₀ ℝ)) → ℝ)),
+        D67 χ st m z p.1 p.2 then
+    h.choose.2
+  else 0
+D85 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ → Finset (Set ((ℤ × B) × (B →₀ ℝ))) → (B →₀ ℝ) × (B →₀ ℝ) → Set ((ℤ × B) × (B →₀ ℝ)) → ℂ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A' : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) (z : (B →₀ ℝ) × (B →₀ ℝ))
+    (b : Set ((ℤ × B) × (B →₀ ℝ))) =>
+  ↑(∑ᶠ (a : Set ((ℤ × B) × (B →₀ ℝ))), D83 χ st m (↑A') b a * D68 χ st m z a) +
+    Complex.I * ↑(D84 χ st m z b)
+D86 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        (cs : CoxeterSystem M W) →
+          D4 cs → (B → B) → ℕ → (ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)) → Prop
+D87 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ →
+                (B → ℤ × B) → (B → ℤ × B) → (ℤ × B → B →₀ ℝ) → (ℤ × B → B →₀ ℝ) → B ⊕ B → (B →₀ ℝ) × (B →₀ ℝ)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (x z : B → ℤ × B) (y y' : ℤ × B → B →₀ ℝ) =>
+  Sum.elim (fun (i : B) => D39 χ m Bool.false (D34 χ st m (x i) (y (x i)))) fun (j : B) =>
+    D39 χ m Bool.true (D34 χ st m (z j) (y' (z j)))
+D88 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → Set ((ℤ × B) × (B →₀ ℝ)) → ℤ × B → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (v : Set ((ℤ × B) × (B →₀ ℝ))) (x : ℤ × B) =>
+  D63 χ x ∧ ∃ (y : B →₀ ℝ), v = D34 χ st m x y
+D89 : ∀ {B W : Type} [inst : Fintype B] [inst_1 : Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
+  {χ : D4 cs} {st : B → B} {m : ℕ} {C : Set (ℤ × B)} {y : ℤ × B → B →₀ ℝ} {f : ℤ → W}
+  {A : Set (Set ((ℤ × B) × (B →₀ ℝ)))},
+  D21 χ st m C →
+    (∀ (v : Set ((ℤ × B) × (B →₀ ℝ))), v ∈ A ↔ ∃ a ∈ C, v = D34 χ st m a (y a)) →
+      (∀ a ∈ C, y (D33 χ st m 1 a) = D32 (↑m) (y a)) →
+        (∀ (s : ℤ),
+            ∀ a ∈ D31 χ m C s,
+              y a = ((D24 cs) (f s)) (D29 χ a)) →
+          D71 χ st m C y f A
+D90 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → ℤ × B → ℤ × B → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (x y : ℤ × B) =>
+  ∀ (x' y' : ℤ × B),
+    D61 χ st m x x' →
+      D61 χ st m y y' → 0 ≤ x'.1 - y'.1 → x'.1 - y'.1 ≤ D30 χ m - 1 → D55 χ y' x' = 0
+D91 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            ℕ →
+              Set (Set ((ℤ × B) × (B →₀ ℝ))) →
+                Set (Set ((ℤ × B) × (B →₀ ℝ))) → Submodule NNReal ((B →₀ ℝ) × (B →₀ ℝ))
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) (A A' : Set (Set ((ℤ × B) × (B →₀ ℝ)))) =>
+  Submodule.span NNReal (D39 χ m Bool.false '' A ∪ D39 χ m Bool.true '' A')
+D92 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → Finset (Set ((ℤ × B) × (B →₀ ℝ))) → Set ((B →₀ ℝ) × (B →₀ ℝ))
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) =>
+  {z : (B →₀ ℝ) × (B →₀ ℝ) |
+    ∃ (A' : Finset (Set ((ℤ × B) × (B →₀ ℝ)))), D66 χ st m A A' ∧ z ∈ D91 χ m ↑A ↑A'}
+D93 : (B : Type) → (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] (B →₀ ℝ) × (B →₀ ℝ)
+  := fun (B : Type) => LinearMap.id.prodMap (-LinearMap.id)
+D94 : ∀ {G E : Type} [inst : Group G] [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace ℂ E]
+  [inst_3 : DistribMulAction G E],
+  (∀ (g : G) (c : ℂ) (x : E), g • c • x = c • g • x) → (∀ (g : G) (x : E), ‖g • x‖ = ‖x‖) → D17 G E
+D95 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] → {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → ℕ → ℕ → ℂ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m k : ℕ) =>
+  Complex.exp (2 * ↑Real.pi * Complex.I * ↑k / (↑m * ↑χ.D7 + 2))
+D96 : {B W : Type} →
+  {M : CoxeterMatrix B} →
+    [inst : Group W] → CoxeterSystem M W → W → (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] (B →₀ ℝ) × (B →₀ ℝ)
+  := fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (g : W) =>
+  ((D24 cs) g).prodMap
+    ((D24 cs) g)
+D97 : {B W : Type} →
+  [inst : Fintype B] →
+    [inst_1 : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          {χ : D4 cs} →
+            {m : ℕ} →
+              {E : Type} →
+                [inst_2 : NormedAddCommGroup E] →
+                  [inst_3 : InnerProductSpace ℂ E] →
+                    [DistribMulAction (D9 χ m) E] → (D15 B ≃ₗ[ℂ] E) → Prop
+D98 : {B : Type} → (B → ℝ) × (B → ℝ) ≃ₜ (B → ℂ)
+  := fun {B : Type} =>
+  { toFun := fun (p : (B → ℝ) × (B → ℝ)) => D11 p.1 p.2,
+    invFun := fun (w : B → ℂ) => (fun (i : B) => (w i).re, fun (i : B) => (w i).im), left_inv := ⋯,
+    right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+D99 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ → Set (Set ((ℤ × B) × (B →₀ ℝ))) → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) → ℝ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A : Set (Set ((ℤ × B) × (B →₀ ℝ)))) (a b : Set ((ℤ × B) × (B →₀ ℝ))) =>
+  D82 χ st m (1 - D30 χ m) A a b
+D100 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ → Finset (Set ((ℤ × B) × (B →₀ ℝ))) → (B →₀ ℝ) × (B →₀ ℝ) → Set ((ℤ × B) × (B →₀ ℝ)) → ℂ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) (z : (B →₀ ℝ) × (B →₀ ℝ))
+    (a : Set ((ℤ × B) × (B →₀ ℝ))) =>
+  ↑(D68 χ st m z a) +
+    Complex.I *
+      ↑(∑ᶠ (b : Set ((ℤ × B) × (B →₀ ℝ))), D99 χ st m (↑A) a b * D84 χ st m z b)
+D101 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) → ℕ → ((B →₀ ℝ) × (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ)) → (B →₀ ℝ) × (B →₀ ℝ) → Prop
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (σ : (B →₀ ℝ) × (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ)) (z₂ : (B →₀ ℝ) × (B →₀ ℝ)) =>
+  ∃ (ι : Type) (_ : Finite ι) (A : ι → Finset (Set ((ℤ × B) × (B →₀ ℝ)))) (A₁ :
+    ι → Finset (Set ((ℤ × B) × (B →₀ ℝ)))) (K : ι → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) → ℂ)
+    (k : ι → Set ((ℤ × B) × (B →₀ ℝ)) → ℂ),
+    ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds z₂,
+      ∃ (p : ι),
+        z ∈ D92 χ st m (A p) ∧
+          σ z ∈ D92 χ st m (A₁ p) ∧
+            ∀ a₁ ∈ A₁ p,
+              D100 χ st m (A₁ p) (σ z) a₁ =
+                ∑ a ∈ A p, K p a₁ a * D100 χ st m (A p) z a + k p a₁
+D102 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} → [inst : Group W] → (cs : CoxeterSystem M W) → D3 cs → D3 cs
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (e : D3 cs) =>
+  (D10 cs) (((D10 cs).symm e).1, -((D10 cs).symm e).2)
+D103 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} → [inst : Group W] → (cs : CoxeterSystem M W) → ℝ → D3 cs → D3 cs
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (θ : ℝ)
+    (e : D3 cs) =>
+  (D10 cs) ((D37 B θ) ((D10 cs).symm e))
+D104 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → Set (ℤ × B) → (B → ℤ × B) → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (C : Set (ℤ × B)) (x : B → ℤ × B) =>
+  (∀ (i : B), x i ∈ C) ∧ ∀ a ∈ C, ∃! i : B, D61 χ st m (x i) a
+D105 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} → {cs : CoxeterSystem M W} → D4 cs → (B → B) → ℕ → ℤ → ℤ × B → ℤ × B
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (s : ℤ) (a : ℤ × B) =>
+  D33 χ st m (-((a.1 - s) / D30 χ m)) a
+D106 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → (ℤ × B → ℤ × B → ℝ) → (B → ℤ × B) → (B → ℤ × B) → Matrix B B ℝ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (G : ℤ × B → ℤ × B → ℝ) (x y : B → ℤ × B) =>
+  Matrix.of fun (i j : B) => G (D105 χ st m ((y j).1 - D30 χ m + 1) (x i)) (y j)
+D107 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        (cs : CoxeterSystem M W) →
+          D4 cs →
+            (B → B) →
+              ℕ →
+                Set (ℤ × B) →
+                  (ℤ × B → B →₀ ℝ) →
+                    Set (Set ((ℤ × B) × (B →₀ ℝ))) → (B → ℤ × B) → D3 cs → (B → ℂ) → Prop
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (χ : D4 cs)
+    (st : B → B) (m : ℕ) (C : Set (ℤ × B)) (y : ℤ × B → B →₀ ℝ) (A : Set (Set ((ℤ × B) × (B →₀ ℝ))))
+    (x : B → ℤ × B) (z : D3 cs) (w : B → ℂ) =>
+  ∃ (D : Set (ℤ × B)) (y' : ℤ × B → B →₀ ℝ) (f' : ℤ → W) (A' : Set (Set ((ℤ × B) × (B →₀ ℝ)))) (x' :
+    B → ℤ × B) (G : ℤ × B → ℤ × B → ℝ) (lam : B → ℝ) (mu : B → ℝ),
+    D71 χ st m D y' f' A' ∧
+      D65 χ st m A A' ∧
+        D104 χ st m D x' ∧
+          D79 χ m C D G ∧
+            (∀ (i : B), 0 ≤ lam i) ∧
+              (∀ (j : B), 0 ≤ mu j) ∧
+                (D10 cs).symm z =
+                    ∑ i : B, lam i • D87 χ st m x x' y y' (Sum.inl i) +
+                      ∑ j : B, mu j • D87 χ st m x x' y y' (Sum.inr j) ∧
+                  w = D11 lam ((D106 χ st m G x x').mulVec mu)
+D108 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] →
+          [Finite W] →
+            (cs : CoxeterSystem M W) →
+              D4 cs → (B → B) → ℕ → D3 cs ≃ₜ D3 cs → Prop
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    (cs : CoxeterSystem M W) (χ : D4 cs) (st : B → B) (m : ℕ)
+    (Φ : D3 cs ≃ₜ D3 cs) =>
+  ∀ e ∈ D73 cs,
+    ∀ (C : Set (ℤ × B)) (y : ℤ × B → B →₀ ℝ) (f : ℤ → W) (A : Set (Set ((ℤ × B) × (B →₀ ℝ)))) (x : B → ℤ × B),
+      D71 χ st m C y f A →
+        D104 χ st m C x →
+          (∃ (w : B → ℂ), D107 cs χ st m C y A x (Φ e) w) →
+            ∃ (G : (B → ℂ) → B → ℂ),
+              (∀ᶠ (e' : D3 cs) in nhds e,
+                  ∀ (w : B → ℂ), D107 cs χ st m C y A x (Φ e') w → w = G (D12 cs e')) ∧
+                (∀ (i : B), D60 cs χ m (fun (z : B → ℂ) => G z i) (D12 cs e)) ∧
+                  (fderiv ℂ G (D12 cs e)).IsInvertible ∧
+                    ∀ (f : (B → ℂ) → ℂ),
+                      D60 cs χ m f (D12 cs e) →
+                        ∃ (c : B → ℂ), ∀ᶠ (z : B → ℂ) in nhds (D12 cs e), f z = ∑ i : B, c i * G z i
+D109 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] →
+          [Finite W] →
+            (cs : CoxeterSystem M W) →
+              D4 cs → (B → B) → ℕ → D3 cs ≃ₜ D3 cs → Prop
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    (cs : CoxeterSystem M W) (χ : D4 cs) (st : B → B) (m : ℕ)
+    (Φ' : D3 cs ≃ₜ D3 cs) =>
+  Φ' ((D10 cs) 0) = (D10 cs) 0 ∧
+    (∀ (g : W) (e : D3 cs), Φ' (g • e) = g • Φ' e) ∧
+      (∀ (e : D3 cs), Φ' (D102 cs e) = D102 cs (Φ' e)) ∧
+        (∀ (e : D3 cs),
+            Φ' (D103 cs (Real.pi / (↑m * ↑χ.D7 + 2)) e) =
+              D103 cs (Real.pi / (↑m * ↑χ.D7 + 2)) (Φ' e)) ∧
+          (∀ (e : D3 cs),
+              (e.2 = 0 ∧ ∀ (j : B), 0 < ((D57 M (D26 j)) (D12 cs e)).re) ↔
+                (Φ' e).2 = 0 ∧
+                  ∀ (j : B), 0 < ((D57 M (D26 j)) (D12 cs (Φ' e))).re) ∧
+            D108 cs χ st m Φ'

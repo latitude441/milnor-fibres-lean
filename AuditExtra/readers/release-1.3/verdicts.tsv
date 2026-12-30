@@ -1,0 +1,39 @@
+P1-01	MATCH	none; e + 2 = (mh+2) + v is v - e = 2 - D; the closed walk is a finite chain of whole edges, with constant pieces at a vertex allowed
+P1-02	MATCH	none; says more: charts exist at z0 and at the image, and the image is again regular
+P1-03	MATCH	none; says it for every real t and every locally constant family of flat charts along the path
+P1-04	MATCH	none; says more: the target is the set for -u, tau_u is unique, and each St(A) is kept
+P1-05	MISMATCH	the rank is (d-1)(d-2)/2 in the formal text; the print has (d-1)(d-2)
+P1-06	MISMATCH	the scalars are the u with u^(mh+1) = 1; the print has the group mu_D with D = mh+2
+P1-07	MATCH	none; the group law of sigma_t follows from the conjugation formula and the injectivity of zeta
+P1-08	MATCH	none; says more: beta = 0 is included in the formula
+P1-09	MATCH	none; the closed walk may have constant pieces at a vertex (needed for a graph with one point)
+P1-10	MATCH	none; says more: the shift by any k, with w gamma^(-k)
+P1-11	MISMATCH	all charts c(s) are flat charts at the start point z0; the continuation along the path needs a chart at rho_s z0
+P1-12	MATCH	none; says more: rho_t is complex linear in flat charts
+P1-13	MISMATCH	the shear sigma'_t is defined with i t Im Q^A; the print has i t Re Q^A
+P2-01	MATCH	none
+P2-02	MATCH	none; v + D = e + 2 is v - e = 2 - D; the closed walk is a finite chain of whole edges, with constant pieces at a vertex allowed
+P2-03	MISMATCH	the factor is e^(-it) in the formal text; the print has e^(it)
+P2-04	MATCH	none
+P2-05	MATCH	none
+P2-06	MISMATCH	the linear map L and the vector b are chosen after the point z (for each z near z0 there are L, b), so the map is not said to be affine; the print needs one L and b near z0
+P2-07	MISMATCH	the angle is pi/(mh+1) in the definition that stands with the item; the print has pi/D = pi/(mh+2)
+P2-08	MISMATCH	the walk ends at the angle pi (t n = pi), so only a half of the boundary circle is described; the print has the full circle 2 pi
+P2-09	MATCH	none
+P2-10	MATCH	none; says more: the target is the set for -u, tau_u is unique, and each St(A) is kept
+P2-11	MATCH	none; says more: the shift by any k, with w gamma^(-k)
+P2-12	MATCH	none; says more: rho_t is complex linear in flat charts
+P2-13	MISMATCH	the product is sigma'_(-tan(t/2)) sigma_(sin t) sigma'_(-tan(t/2)); the print has sigma outside and sigma' in the middle
+P3-01	MATCH	none; says more: beta = 0 is included in the formula
+P3-02	MATCH	none
+P3-03	MATCH	none; says more: charts exist at z0 and at the image, and the image is again regular
+P3-04	MATCH	none
+P3-05	MATCH	none; the closed walk may have constant pieces at a vertex (needed for a graph with one point)
+P3-06	MATCH	none; the group law of sigma_t follows from the conjugation formula and the injectivity of zeta
+P3-07	MISMATCH	the open set in the definition that stands with the item asks psi_a + Im u_a > 0; the print has psi_a + Re u_a > 0
+P3-08	MISMATCH	for the shift by k the element is w gamma^k; the print has w gamma^(-1) for one shift, so w gamma^(-k)
+P3-09	MISMATCH	the map L in the flat charts is only real linear, so rho_t is not said to be holomorphic
+P3-10	MATCH	none; says it for every real t
+P3-11	MATCH	none
+P3-12	MISMATCH	v + D = e + 1 gives the Euler number 1 - D; the print has 2 - D
+P3-13	MATCH	none

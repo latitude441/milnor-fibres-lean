@@ -28,6 +28,8 @@ MilnorFibres.ClosedSurface.smooth_curve: Classical.choice, Quot.sound, propext
 MilnorFibres.PlaceLink.place_link: Classical.choice, Quot.sound, propext
 MilnorFibres.PlaceLink.complex_counts: Classical.choice, Quot.sound, propext
 MilnorFibres.TypeATwo.isRefl_iff: Classical.choice, Quot.sound, propext
+MilnorFibres.PlaneCurveHomology.curve_homology: Classical.choice, Quot.sound, propext
+MilnorFibres.AuditSolution.homology_of_curve: Classical.choice, Quot.sound, propext
 MilnorFibres.LevelOneFan.fan_level: Classical.choice, Quot.sound, propext
 MilnorFibres.Fan.fan: Classical.choice, Quot.sound, propext
 FUSSPL.unitProof_FUSSPL: Classical.choice, Quot.sound, propext
@@ -168,6 +170,8 @@ MilnorFibres.PeriodExistence.onezero_exists: Classical.choice, Quot.sound, prope
 MilnorFibres.EvenDiscFaces.face_disc_even: Classical.choice, Quot.sound, propext
 MilnorFibres.EvenDiscFaces.face_disc_even_exists: Classical.choice, Quot.sound, propext
 MilnorFibres.PlaneGraphQuotient.lines_quotient: Classical.choice, Quot.sound, propext
+MilnorFibres.PlaneGraph.schoenflies_faces: Classical.choice, Quot.sound, propext
+MilnorFibres.AuditSolution.faces_of_graphs: Classical.choice, Quot.sound, propext
 Z3Planes.lem_onezero: Classical.choice, Quot.sound, propext
 Z3Planes.lem_special: Classical.choice, Quot.sound, propext
 MilnorFibres.PeriodExistence.special_exists: Classical.choice, Quot.sound, propext

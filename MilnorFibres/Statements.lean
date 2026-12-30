@@ -198,6 +198,7 @@ import MilnorFibres.ShortProofs.TwoTermAllLevels
 import MilnorFibres.ShortProofs.LinkedLifts
 import MilnorFibres.ShortProofs.SymmetriesAllLevels
 import AuditExtra.Solution
+import AuditExtra.SolutionFaces
 
 /-!
 # The listed statements of the paper
@@ -209,7 +210,7 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   1.2: MilnorFibres.AuditSolution.theorem_1_2, MilnorFibres.EvenLevels.even_levels, PLDIH.dihev
   1.2 (after): MilnorFibres.RealQuadric.least_degree, MilnorFibres.RealQuadric.sphere_retract, MilnorFibres.SphereComplex.sphere_complex, MilnorFibres.CoxeterSphere.coxeter_sphere
   1.2 (after): MilnorFibres.EvenEveryForm.even_every_form, LV1.RetractLevelOne.retract_families
-  1.3: MilnorFibres.RankTwoComplex.complex_graph, MilnorFibres.RankTwoForm.form_and_types, MilnorFibres.RankTwoEuler.euler_48, MilnorFibres.RankTwoQuotient.quotient_picture, MilnorFibres.RankTwoGraph.graph, MilnorFibres.RankTwoDiscs.discs, MilnorFibres.RankTwoEven.even_picture, MilnorFibres.GenusOfSurface.genus_twentyone, MilnorFibres.ClosedSurface.closed_surface, MilnorFibres.ClosedSurface.smooth_curve, MilnorFibres.PlaceLink.place_link, MilnorFibres.PlaceLink.complex_counts, MilnorFibres.TypeATwo.isRefl_iff
+  1.3: MilnorFibres.RankTwoComplex.complex_graph, MilnorFibres.RankTwoForm.form_and_types, MilnorFibres.RankTwoEuler.euler_48, MilnorFibres.RankTwoQuotient.quotient_picture, MilnorFibres.RankTwoGraph.graph, MilnorFibres.RankTwoDiscs.discs, MilnorFibres.RankTwoEven.even_picture, MilnorFibres.GenusOfSurface.genus_twentyone, MilnorFibres.ClosedSurface.closed_surface, MilnorFibres.ClosedSurface.smooth_curve, MilnorFibres.PlaceLink.place_link, MilnorFibres.PlaceLink.complex_counts, MilnorFibres.TypeATwo.isRefl_iff, MilnorFibres.PlaneCurveHomology.curve_homology, MilnorFibres.AuditSolution.homology_of_curve
   2.1: MilnorFibres.LevelOneFan.fan_level, MilnorFibres.Fan.fan, FUSSPL.unitProof_FUSSPL
   Section 2.2: MilnorFibres.FacetDescriptions.described
   Section 2.2: MilnorFibres.SmallFacts.cluster_card, MilnorFibres.SmallFacts.coordinates
@@ -258,7 +259,7 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   7.1: PLZ1M.main_thm, PLUF.odd_level, MilnorFibres.OddUniform.odd_uniform
   7.2: Z3Stage.lem_stages
   Section 7.1: MilnorFibres.FixedLine.cone_meets, MilnorFibres.FixedLine.scalars, MilnorFibres.FixedLine.line, MilnorFibres.FixedSetLine.fixed_rays, MilnorFibres.FixedSetLine.fixed_line, MilnorFibres.PlaneGraph.cpf_ray, MilnorFibres.PlaneGraph.sd_inj, MilnorFibres.PlaneGraph.sd_surj, MilnorFibres.StageEmbedding.embedding, MilnorFibres.StageEmbedding.fixed_subcomplexes, MilnorFibres.LineFibre.line_stage, MilnorFibres.ClosedSubgroups.closed_subgroups
-  Section 7.2: MilnorFibres.PlaneGraph.plane_graph, MilnorFibres.PlaneGraph.graph_quot, MilnorFibres.PlaneGraph.face_card, MilnorFibres.PlaneGraph.face_disc, MilnorFibres.PeriodExistence.onezero_exists, MilnorFibres.EvenDiscFaces.face_disc_even, MilnorFibres.EvenDiscFaces.face_disc_even_exists, MilnorFibres.PlaneGraphQuotient.lines_quotient, MilnorFibres.FixedLine.scalars
+  Section 7.2: MilnorFibres.PlaneGraph.plane_graph, MilnorFibres.PlaneGraph.graph_quot, MilnorFibres.PlaneGraph.face_card, MilnorFibres.PlaneGraph.face_disc, MilnorFibres.PeriodExistence.onezero_exists, MilnorFibres.EvenDiscFaces.face_disc_even, MilnorFibres.EvenDiscFaces.face_disc_even_exists, MilnorFibres.PlaneGraphQuotient.lines_quotient, MilnorFibres.FixedLine.scalars, MilnorFibres.PlaneGraph.schoenflies_faces, MilnorFibres.AuditSolution.faces_of_graphs
   7.3: Z3Planes.lem_onezero, MilnorFibres.PeriodExistence.onezero_exists, MilnorFibres.PeriodStages.stages
   7.4: Z3Planes.lem_special, MilnorFibres.PeriodExistence.special_exists, MilnorFibres.PeriodStages.stages
   7.5: Z3Planes.prop_plane

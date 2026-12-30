@@ -1,6 +1,6 @@
 # Verification guide, third part, continued: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.2`. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 726 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.3`. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 725 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
 
 ### File `Library/MilnorTools/RightForm.lean`
 
@@ -2735,72 +2735,6 @@ fun {Γ H : Type} [Group Γ] [AddCommGroup H] (ρ : Representation ℤ Γ H) ↦
     map_mul' := MilnorFibres.FreeSummands.overQ._proof_5 ρ }
 ```
 
-### File `MilnorFibres/ShortProofs/GenusOfSurface.lean`
-
-<a id="def-milnorfibres-genusofsurface-plane"></a>
-**`MilnorFibres.GenusOfSurface.Plane`** (line 55). The complex projective plane, with the quotient topology.
-
-```lean
-@[reducible] def MilnorFibres.GenusOfSurface.Plane : Type :=
-Projectivization ℂ (Fin 3 → ℂ)
-```
-
-<a id="def-milnorfibres-genusofsurface-planecurve"></a>
-**`MilnorFibres.GenusOfSurface.planeCurve`** (line 57). The zero set of the form `F` in the complex projective plane.
-
-```lean
-def MilnorFibres.GenusOfSurface.planeCurve : MvPolynomial (Fin 3) ℂ → Set MilnorFibres.GenusOfSurface.Plane :=
-fun (F : MvPolynomial (Fin 3) ℂ) ↦
-  {p : MilnorFibres.GenusOfSurface.Plane | (MvPolynomial.eval (Projectivization.rep p)) F = 0}
-```
-
-Uses: [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane).
-
-<a id="def-milnorfibres-genusofsurface-infinity"></a>
-**`MilnorFibres.GenusOfSurface.infinity`** (line 59). The line at infinity `x_2 = 0`.
-
-```lean
-def MilnorFibres.GenusOfSurface.infinity : Set MilnorFibres.GenusOfSurface.Plane :=
-{p : MilnorFibres.GenusOfSurface.Plane | Projectivization.rep p 2 = 0}
-```
-
-Uses: [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane).
-
-<a id="def-milnorfibres-genusofsurface-h1"></a>
-**`MilnorFibres.GenusOfSurface.H1`** (line 61). The first singular homology with integral coefficients.
-
-```lean
-@[reducible] def MilnorFibres.GenusOfSurface.H1 : (T : Type) → [TopologicalSpace T] → ModuleCat ℤ :=
-fun (T : Type) [TopologicalSpace T] ↦ ((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) 1).obj ↧ℤ).obj ↧T
-```
-
-<a id="def-milnorfibres-genusofsurface-hasgenus"></a>
-**`MilnorFibres.GenusOfSurface.HasGenus`** (line 64). The genus read off from the homology: `H_1` is free of the rank `2g` (Hatcher, Algebraic Topology, Example 2.36).
-
-```lean
-def MilnorFibres.GenusOfSurface.HasGenus : (T : Type) → [TopologicalSpace T] → ℕ → Prop :=
-fun (T : Type) [TopologicalSpace T] (g : ℕ) ↦
-  Module.Free ℤ ↑(MilnorFibres.GenusOfSurface.H1 T) ∧ Module.finrank ℤ ↑(MilnorFibres.GenusOfSurface.H1 T) = 2 * g
-```
-
-Uses: [`MilnorFibres.GenusOfSurface.H1`](#def-milnorfibres-genusofsurface-h1).
-
-<a id="def-milnorfibres-genusofsurface-degreegenus"></a>
-**`MilnorFibres.GenusOfSurface.DegreeGenus`** (line 67). **CITED THEOREM (a hypothesis, never an axiom): the degree-genus formula.** N.
-
-```lean
-def MilnorFibres.GenusOfSurface.DegreeGenus : Prop :=
-∀ (d : ℕ) (F : MvPolynomial (Fin 3) ℂ),
-  1 ≤ d →
-    F.IsHomogeneous d →
-      (∀ (x : Fin 3 → ℂ), (∀ (i : Fin 3), (MvPolynomial.eval x) ((MvPolynomial.pderiv i) F) = 0) → x = 0) →
-        Module.Free ℤ ↑(MilnorFibres.GenusOfSurface.H1 ↑(MilnorFibres.GenusOfSurface.planeCurve F)) ∧
-          Module.finrank ℤ ↑(MilnorFibres.GenusOfSurface.H1 ↑(MilnorFibres.GenusOfSurface.planeCurve F)) =
-            (d - 1) * (d - 2)
-```
-
-Uses: [`MilnorFibres.GenusOfSurface.planeCurve`](#def-milnorfibres-genusofsurface-planecurve), [`MilnorFibres.GenusOfSurface.H1`](#def-milnorfibres-genusofsurface-h1), [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane).
-
 ### File `MilnorFibres/ShortProofs/GoodForms.lean`
 
 <a id="def-milnorfibres-goodforms-fixe"></a>
@@ -2965,6 +2899,40 @@ fun (T : MilnorFibres.Gradients.V2 → MilnorFibres.Gradients.V2) (x : MilnorFib
 
 Uses: [`MilnorFibres.Gradients.V2`](#def-milnorfibres-gradients-v2).
 
+### File `MilnorFibres/ShortProofs/GraphFaces.lean`
+
+<a id="def-milnorfibres-planegraph-pface"></a>
+**`MilnorFibres.PlaneGraph.PFace`** (line 32). The faces of a set: the components of its complement.
+
+```lean
+def MilnorFibres.PlaneGraph.PFace : {T : Type} → [TopologicalSpace T] → Set T → Set (Set T) :=
+fun {T : Type} [TopologicalSpace T] (X : Set T) ↦ {C : Set T | ∃ l ∈ Xᶜ, C = connectedComponentIn Xᶜ l}
+```
+
+<a id="def-milnorfibres-planegraph-discface"></a>
+**`MilnorFibres.PlaneGraph.DiscFace`** (line 35). The face `F` of the graph with the vertices `a` and the edges `b` is an open disc, and its boundary is a closed walk.
+
+```lean
+def MilnorFibres.PlaneGraph.DiscFace : {T : Type} →
+  [TopologicalSpace T] → Set T → {v e : ℕ} → (Fin v → T) → (Fin e → ℝ → T) → Prop :=
+fun {T : Type} [TopologicalSpace T] (F : Set T) {v e : ℕ} (a : Fin v → T) (b : Fin e → ℝ → T) ↦
+  ∃ (f : ℂ → T),
+    ContinuousOn f (Metric.closedBall 0 1) ∧
+      f '' Metric.closedBall 0 1 = closure F ∧
+        f '' Metric.ball 0 1 = F ∧
+          (Topology.IsEmbedding fun (z : ↑(Metric.ball 0 1)) ↦ f ↑z) ∧
+            ∃ (n : ℕ) (t : ℕ → ℝ),
+              t 0 = 0 ∧
+                t n = 2 * Real.pi ∧
+                  ∀ k < n,
+                    t k < t (k + 1) ∧
+                      ((∃ (j : Fin e) (φ : ℝ → ℝ),
+                          ContinuousOn φ (Set.Icc (t k) (t (k + 1))) ∧
+                            Set.BijOn φ (Set.Icc (t k) (t (k + 1))) (Set.Icc (-1) 1) ∧
+                              ∀ s ∈ Set.Icc (t k) (t (k + 1)), f (Complex.exp (↑s * Complex.I)) = b j (φ s)) ∨
+                        ∃ (i : Fin v), ∀ s ∈ Set.Icc (t k) (t (k + 1)), f (Complex.exp (↑s * Complex.I)) = a i)
+```
+
 ### File `MilnorFibres/ShortProofs/GraphQuotient.lean`
 
 <a id="def-milnorfibres-planegraph-isgr"></a>
@@ -3052,6 +3020,19 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) ↦
 ```
 
 Uses: [`MilnorFibres.HeightGraph.Gam`](#def-milnorfibres-heightgraph-gam), [`MilnorFibres.HeightGraph.Zer`](#def-milnorfibres-heightgraph-zer).
+
+### File `MilnorFibres/ShortProofs/HomologyOfCovers.lean`
+
+<a id="def-milnorfibres-homologyofcovers-hh"></a>
+**`MilnorFibres.HomologyOfCovers.Hh`** (line 25). The singular homology of degree `n` with coefficients in the ring `k`. The source file explains it in its first comment.
+
+```lean
+@[reducible] def MilnorFibres.HomologyOfCovers.Hh : (k : Type) → [inst : CommRing k] → ℕ → (X : Type) → [TopologicalSpace X] → ModuleCat k :=
+fun (k : Type) [CommRing k] (n : ℕ) (X : Type) [TopologicalSpace X] ↦
+  HomologicalComplex.homology ((TauCeti.singularChains k).obj ↧X) n
+```
+
+Uses: [`TauCeti.singularChains`](#def-tauceti-singularchains).
 
 ### File `MilnorFibres/ShortProofs/Integrable.lean`
 
@@ -3396,8 +3377,7 @@ def MilnorFibres.OnePolytope.Clauses : {B W : Type} →
                     (D : ℕ) →
                       ℕ →
                         ((X : Type) → [TopologicalSpace X] → [MulAction (MILROT.GG cs D) X] → Prop) →
-                          {V : Type} →
-                            [Fintype V] → (v : V → Fin 4 → ℝ) → MILROT.GG cs D ≃* ↥(PT4.Grp.combAut v) → Prop :=
+                          {V : Type} → [Fintype V] → (v : V → Fin 4 → ℝ) → MILROT.GG cs D ≃* ↥(PT4.Grp.combAut v) → Prop :=
 fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W] {a b : B}
     (hB : ∀ (i : B), i = a ∨ i = b) (hab : a ≠ b) (cs : CoxeterSystem M W) (D N : ℕ)
     (Cx : (X : Type) → [TopologicalSpace X] → [MulAction (MILROT.GG cs D) X] → Prop) {V : Type} [Fintype V]
@@ -3406,14 +3386,13 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
     (∃ (Q : MvPolynomial B ℂ), MILROT.IsGood cs D Q) ∧
       (∀ (Q : MvPolynomial B ℂ) (hQ : MILROT.IsGood cs D Q),
           ∃ (Θ : PT4.G.Cls v ≃ₜ ↥hQ.Lev), ∀ (g : MILROT.GG cs D) (c : PT4.G.Cls v), Θ (s g • c) = g • Θ c) ∧
-        (MilnorFibres.GenusOfSurface.DegreeGenus →
-            ∃ (j : PT4.G.Cls v → MilnorFibres.GenusOfSurface.Plane),
-              Topology.IsEmbedding j ∧
-                (∃ (A : ChartedSpace ℂ ↑(closure (Set.range j))),
-                    MilnorFibres.ClosedSurface.IsClosedRiemannSurface (↑(closure (Set.range j))) A) ∧
-                  MilnorFibres.GenusOfSurface.HasGenus (↑(closure (Set.range j))) 21 ∧
-                    Set.range j = closure (Set.range j) \ MilnorFibres.GenusOfSurface.infinity ∧
-                      (closure (Set.range j) ∩ MilnorFibres.GenusOfSurface.infinity).ncard = 8) ∧
+        (∃ (j : PT4.G.Cls v → MilnorFibres.GenusOfSurface.Plane),
+            Topology.IsEmbedding j ∧
+              (∃ (A : ChartedSpace ℂ ↑(closure (Set.range j))),
+                  MilnorFibres.ClosedSurface.IsClosedRiemannSurface (↑(closure (Set.range j))) A) ∧
+                MilnorFibres.GenusOfSurface.HasGenus (↑(closure (Set.range j))) 21 ∧
+                  Set.range j = closure (Set.range j) \ MilnorFibres.GenusOfSurface.infinity ∧
+                    (closure (Set.range j) ∩ MilnorFibres.GenusOfSurface.infinity).ncard = 8) ∧
           Cx (PT4.G.Cls v) ∧
             (∃ (hQ : MILROT.IsGood cs D (MilnorFibres.TypeATwo.Q0 a b)) (Θ : PT4.G.Cls v ≃ₜ ↥hQ.Lev) (E :
                 PT4.G.Cls0 v ≃ₜ MilnorFibres.SphereQuotient.SQ hB hab cs MilnorFibres.RankTwoQuotient.Zerᶜ),
@@ -3465,7 +3444,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
                                                           {y : ↥hQ.Lev | CONN.gw cs D r ζ • y = y}
 ```
 
-Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`MilnorFibres.RankTwoQuotient.Zer`](#def-milnorfibres-ranktwoquotient-zer), [`MilnorFibres.GenusOfSurface.HasGenus`](#def-milnorfibres-genusofsurface-hasgenus), [`MilnorFibres.ClosedSurface.IsClosedRiemannSurface`](#def-milnorfibres-closedsurface-isclosedriemannsurface), [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`MilnorFibres.GenusOfSurface.infinity`](#def-milnorfibres-genusofsurface-infinity), [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`PT4.Mp.IsRes`](VERIFY.md#def-pt4-mp-isres), [`PT4.G.Cls0`](VERIFY.md#def-pt4-g-cls0), [`MilnorFibres.GenusOfSurface.DegreeGenus`](#def-milnorfibres-genusofsurface-degreegenus), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.instTopologicalSpaceCls0`](VERIFY.md#def-pt4-g-insttopologicalspacecls0), [`PT4.G.cl0`](VERIFY.md#def-pt4-g-cl0), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`CONN.viaS`](VERIFY.md#def-conn-vias), [`MilnorFibres.SphereQuotient.SQ`](#def-milnorfibres-spherequotient-sq), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MilnorFibres.SphereQuotient.sphereAct`](#def-milnorfibres-spherequotient-sphereact), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`MilnorFibres.TypeATwo.Ann`](#def-milnorfibres-typeatwo-ann), [`MilnorFibres.TypeATwo.Q0`](#def-milnorfibres-typeatwo-q0), [`MilnorFibres.TypeATwo.T`](#def-milnorfibres-typeatwo-t), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PL.N1.clsAct`](VERIFY.md#def-pl-n1-clsact), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`CONN.gw`](VERIFY.md#def-conn-gw), [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
+Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`MilnorFibres.RankTwoQuotient.Zer`](#def-milnorfibres-ranktwoquotient-zer), [`MilnorFibres.GenusOfSurface.HasGenus`](#def-milnorfibres-genusofsurface-hasgenus), [`MilnorFibres.ClosedSurface.IsClosedRiemannSurface`](#def-milnorfibres-closedsurface-isclosedriemannsurface), [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`MilnorFibres.GenusOfSurface.infinity`](#def-milnorfibres-genusofsurface-infinity), [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`PT4.Mp.IsRes`](VERIFY.md#def-pt4-mp-isres), [`PT4.G.Cls0`](VERIFY.md#def-pt4-g-cls0), [`PT4.G.Real`](VERIFY.md#def-pt4-g-real), [`PT4.G.instTopologicalSpaceCls0`](VERIFY.md#def-pt4-g-insttopologicalspacecls0), [`PT4.G.cl0`](VERIFY.md#def-pt4-g-cl0), [`PT4.G.instTopologicalSpaceCls`](VERIFY.md#def-pt4-g-insttopologicalspacecls), [`CONN.viaS`](VERIFY.md#def-conn-vias), [`MilnorFibres.SphereQuotient.SQ`](#def-milnorfibres-spherequotient-sq), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MilnorFibres.SphereQuotient.sphereAct`](#def-milnorfibres-spherequotient-sphereact), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`MilnorFibres.TypeATwo.Ann`](#def-milnorfibres-typeatwo-ann), [`MilnorFibres.TypeATwo.Q0`](#def-milnorfibres-typeatwo-q0), [`MilnorFibres.TypeATwo.T`](#def-milnorfibres-typeatwo-t), [`PT4.G.cl`](VERIFY.md#def-pt4-g-cl), [`PL.N1.clsAct`](VERIFY.md#def-pl-n1-clsact), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`CONN.gw`](VERIFY.md#def-conn-gw), [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane), [`PU6.IsPolytope`](VERIFY.md#def-pu6-ispolytope).
 
 ### File `MilnorFibres/ShortProofs/ParkingRemark.lean`
 
@@ -3782,54 +3761,55 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 
 Uses: [`Fr1G3.VA`](VERIFY.md#def-fr1g3-va), [`Fr1G3.instDecidableEqVA`](VERIFY.md#def-fr1g3-instdecidableeqva), [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`Fr1G3.IsFull`](VERIFY.md#def-fr1g3-isfull), [`Fr1G3.instMulActionGDVA`](VERIFY.md#def-fr1g3-instmulactiongdva), [`Fr1G3.IsVC`](VERIFY.md#def-fr1g3-isvc), [`Fr1G3.KA`](VERIFY.md#def-fr1g3-ka), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd), [`N3Cor.Vx`](VERIFY.md#def-n3cor-vx).
 
-### File `MilnorFibres/ShortProofs/PlaneFaces.lean`
+### File `MilnorFibres/ShortProofs/PlaneCurves.lean`
 
-<a id="def-milnorfibres-planegraph-pface"></a>
-**`MilnorFibres.PlaneGraph.PFace`** (line 31). The faces of a set: the components of its complement.
-
-```lean
-def MilnorFibres.PlaneGraph.PFace : {T : Type} → [TopologicalSpace T] → Set T → Set (Set T) :=
-fun {T : Type} [TopologicalSpace T] (X : Set T) ↦ {C : Set T | ∃ l ∈ Xᶜ, C = connectedComponentIn Xᶜ l}
-```
-
-<a id="def-milnorfibres-planegraph-discface"></a>
-**`MilnorFibres.PlaneGraph.DiscFace`** (line 34). The face `F` of the graph with the vertices `a` and the edges `b` is an open disc, and its boundary is a closed walk.
+<a id="def-milnorfibres-genusofsurface-plane"></a>
+**`MilnorFibres.GenusOfSurface.Plane`** (line 30). The complex projective plane, with the quotient topology.
 
 ```lean
-def MilnorFibres.PlaneGraph.DiscFace : {T : Type} →
-  [TopologicalSpace T] → Set T → {v e : ℕ} → (Fin v → T) → (Fin e → ℝ → T) → Prop :=
-fun {T : Type} [TopologicalSpace T] (F : Set T) {v e : ℕ} (a : Fin v → T) (b : Fin e → ℝ → T) ↦
-  ∃ (f : ℂ → T),
-    ContinuousOn f (Metric.closedBall 0 1) ∧
-      f '' Metric.closedBall 0 1 = closure F ∧
-        f '' Metric.ball 0 1 = F ∧
-          (Topology.IsEmbedding fun (z : ↑(Metric.ball 0 1)) ↦ f ↑z) ∧
-            ∃ (n : ℕ) (t : ℕ → ℝ),
-              t 0 = 0 ∧
-                t n = 2 * Real.pi ∧
-                  ∀ k < n,
-                    t k < t (k + 1) ∧
-                      ((∃ (j : Fin e) (φ : ℝ → ℝ),
-                          ContinuousOn φ (Set.Icc (t k) (t (k + 1))) ∧
-                            Set.BijOn φ (Set.Icc (t k) (t (k + 1))) (Set.Icc (-1) 1) ∧
-                              ∀ s ∈ Set.Icc (t k) (t (k + 1)), f (Complex.exp (↑s * Complex.I)) = b j (φ s)) ∨
-                        ∃ (i : Fin v), ∀ s ∈ Set.Icc (t k) (t (k + 1)), f (Complex.exp (↑s * Complex.I)) = a i)
+@[reducible] def MilnorFibres.GenusOfSurface.Plane : Type :=
+Projectivization ℂ (Fin 3 → ℂ)
 ```
 
-<a id="def-milnorfibres-planegraph-schoenfliesfaces"></a>
-**`MilnorFibres.PlaneGraph.SchoenfliesFaces`** (line 42). **cited**: the faces of a connected finite graph in the sphere `ℙ(V)` are open discs with closed walks as boundaries (Schoenflies; Mohar and Thomassen, Graphs on Surfaces, 2001, Chapter 2).
+<a id="def-milnorfibres-genusofsurface-planecurve"></a>
+**`MilnorFibres.GenusOfSurface.planeCurve`** (line 32). The zero set of the form `F` in the complex projective plane.
 
 ```lean
-def MilnorFibres.PlaneGraph.SchoenfliesFaces : (V : Type) → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → Prop :=
-fun (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] ↦
-  Module.finrank ℂ V = 2 →
-    ∀ (X : Set (Projectivization ℂ V)) (v e : ℕ) (a : Fin v → Projectivization ℂ V)
-      (b : Fin e → ℝ → Projectivization ℂ V),
-      MilnorFibres.PlaneGraph.IsGr X a b →
-        IsConnected X → ∀ F ∈ MilnorFibres.PlaneGraph.PFace X, MilnorFibres.PlaneGraph.DiscFace F a b
+def MilnorFibres.GenusOfSurface.planeCurve : MvPolynomial (Fin 3) ℂ → Set MilnorFibres.GenusOfSurface.Plane :=
+fun (F : MvPolynomial (Fin 3) ℂ) ↦
+  {p : MilnorFibres.GenusOfSurface.Plane | (MvPolynomial.eval (Projectivization.rep p)) F = 0}
 ```
 
-Uses: [`MilnorFibres.PlaneGraph.DiscFace`](#def-milnorfibres-planegraph-discface), [`MilnorFibres.PlaneGraph.IsGr`](#def-milnorfibres-planegraph-isgr), [`MilnorFibres.PlaneGraph.PFace`](#def-milnorfibres-planegraph-pface).
+Uses: [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane).
+
+<a id="def-milnorfibres-genusofsurface-infinity"></a>
+**`MilnorFibres.GenusOfSurface.infinity`** (line 34). The line at infinity `x_2 = 0`.
+
+```lean
+def MilnorFibres.GenusOfSurface.infinity : Set MilnorFibres.GenusOfSurface.Plane :=
+{p : MilnorFibres.GenusOfSurface.Plane | Projectivization.rep p 2 = 0}
+```
+
+Uses: [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane).
+
+<a id="def-milnorfibres-genusofsurface-h1"></a>
+**`MilnorFibres.GenusOfSurface.H1`** (line 36). The first singular homology with integral coefficients.
+
+```lean
+@[reducible] def MilnorFibres.GenusOfSurface.H1 : (T : Type) → [TopologicalSpace T] → ModuleCat ℤ :=
+fun (T : Type) [TopologicalSpace T] ↦ ((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) 1).obj ↧ℤ).obj ↧T
+```
+
+<a id="def-milnorfibres-genusofsurface-hasgenus"></a>
+**`MilnorFibres.GenusOfSurface.HasGenus`** (line 39). The genus read off from the homology: `H_1` is free of the rank `2g` (Hatcher, Algebraic Topology, Example 2.36).
+
+```lean
+def MilnorFibres.GenusOfSurface.HasGenus : (T : Type) → [TopologicalSpace T] → ℕ → Prop :=
+fun (T : Type) [TopologicalSpace T] (g : ℕ) ↦
+  Module.Free ℤ ↑(MilnorFibres.GenusOfSurface.H1 T) ∧ Module.finrank ℤ ↑(MilnorFibres.GenusOfSurface.H1 T) = 2 * g
+```
+
+Uses: [`MilnorFibres.GenusOfSurface.H1`](#def-milnorfibres-genusofsurface-h1).
 
 ### File `MilnorFibres/ShortProofs/PlaneGraph.lean`
 

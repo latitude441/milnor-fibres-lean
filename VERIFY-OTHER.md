@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.2`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.3`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 1.1 (after), text
 
@@ -280,7 +280,7 @@ Heading in `CORRESPONDENCE.md`: Example 1.3
 > \]
 > Figure 1 shows it. It is a graph with the $3$ vertices $t^3=1$ and with $9$ edges, and it divides the sphere into $8$ discs with one zero of $P$ in each. So the punctured sphere retracts by deformation onto the graph, and this deformation lifts to the surface.
 
-**Status:** proved relative to a cited hypothesis. **Assumptions:** none, but genus_twentyone and closed_surface: the degree-genus formula for smooth plane curves: Hitchin, lecture notes Algebraic Curves (2009), Theorem 23, with Hatcher, Algebraic Topology, Example 2.36 (DegreeGenus).
+**Status:** proved. **Assumptions:** none.
 
 `MilnorFibres.RankTwoComplex.complex_graph`, file `MilnorFibres/ShortProofs/RankTwoComplex.lean`
 
@@ -530,8 +530,8 @@ theorem MilnorFibres.RankTwoEven.even_picture {B W : Type} [Fintype B] [Decidabl
 
 ```lean
 theorem MilnorFibres.GenusOfSurface.genus_twentyone {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
-  [Finite W] (hG : MilnorFibres.GenusOfSurface.DegreeGenus) (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs)
-  {a b : B} (hB : ∀ (i : B), i = a ∨ i = b) (hab : a ≠ b) (h3 : M.M a b = 3) :
+  [Finite W] (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs) {a b : B} (hB : ∀ (i : B), i = a ∨ i = b) (hab : a ≠ b)
+  (h3 : M.M a b = 3) :
   (∃ (Q : MvPolynomial B ℂ), MILROT.IsGood cs 8 Q) ∧
     ∀ (Q : MvPolynomial B ℂ) (hQ : MILROT.IsGood cs 8 Q),
       ∃ (j : ↥hQ.Lev → MilnorFibres.GenusOfSurface.Plane),
@@ -563,7 +563,7 @@ theorem MilnorFibres.GenusOfSurface.genus_twentyone {B W : Type} [Fintype B] [De
 'MilnorFibres.GenusOfSurface.genus_twentyone' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `MilnorFibres.GenusOfSurface.DegreeGenus`. Source: the genus of a smooth plane curve: N. Hitchin, lecture notes *Algebraic Curves* (2009), Theorem 23, with A. Hatcher, *Algebraic Topology*, Example 2.36.
+- Cited theorems: **none**.
 - Conditions of the statement itself:
   - `Finite W` (instance)
   - `∀ (i : B), i = a ∨ i = b` (named `hB`)
@@ -574,9 +574,8 @@ theorem MilnorFibres.GenusOfSurface.genus_twentyone {B W : Type} [Fintype B] [De
 
 ```lean
 theorem MilnorFibres.ClosedSurface.closed_surface {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
-  [Finite W] (hG : MilnorFibres.GenusOfSurface.DegreeGenus) (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs)
-  {a b : B} (hB : ∀ (i : B), i = a ∨ i = b) (hab : a ≠ b) (h3 : M.M a b = 3) (Q : MvPolynomial B ℂ)
-  (hQ : MILROT.IsGood cs 8 Q) :
+  [Finite W] (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs) {a b : B} (hB : ∀ (i : B), i = a ∨ i = b) (hab : a ≠ b)
+  (h3 : M.M a b = 3) (Q : MvPolynomial B ℂ) (hQ : MILROT.IsGood cs 8 Q) :
   ∃ (j : ↥hQ.Lev → MilnorFibres.GenusOfSurface.Plane),
     Topology.IsEmbedding j ∧
       (∀ (z : ↥hQ.Lev), ∃ (h : ![↑z a, ↑z b, 1] ≠ 0), j z = Projectivization.mk ℂ ![↑z a, ↑z b, 1] h) ∧
@@ -595,7 +594,7 @@ theorem MilnorFibres.ClosedSurface.closed_surface {B W : Type} [Fintype B] [Deci
 'MilnorFibres.ClosedSurface.closed_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `MilnorFibres.GenusOfSurface.DegreeGenus`. Source: the genus of a smooth plane curve: N. Hitchin, lecture notes *Algebraic Curves* (2009), Theorem 23, with A. Hatcher, *Algebraic Topology*, Example 2.36.
+- Cited theorems: **none**.
 - Conditions of the statement itself:
   - `Finite W` (instance)
   - `∀ (i : B), i = a ∨ i = b` (named `hB`)
@@ -718,7 +717,65 @@ theorem MilnorFibres.TypeATwo.isRefl_iff {B W : Type} [Fintype B] [DecidableEq B
   - `a ≠ b` (named `hab`)
   - `M.M a b = 3` (named `h3`)
 
-Definitions of the project in these statements: [`MilnorFibres.RankTwoComplex.Vertex`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-vertex), [`MilnorFibres.RankTwoComplex.Facets`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-facets), [`MilnorFibres.RankTwoForm.V2`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-v2), [`MilnorFibres.RankTwoForm.det`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-det), [`MilnorFibres.RankTwoForm.lin`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-lin), [`MilnorFibres.RankTwoForm.curve`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-curve), [`MilnorFibres.RankTwoForm.zeros`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-zeros), [`N3REC.Wdg`](VERIFY.md#def-n3rec-wdg), [`TopCat.sphereWedge`](VERIFY.md#def-topcat-spherewedge), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`MILROT.Kx`](VERIFY.md#def-milrot-kx), [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw-coord), [`MilnorFibres.RankTwoEuler.Hn`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoeuler-hn), [`MilnorFibres.RankTwoEuler.eulerChar`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoeuler-eulerchar), [`MilnorFibres.RankTwoQuotient.V2`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.RankTwoQuotient.q`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-q), [`MilnorFibres.RankTwoQuotient.refl`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-refl), [`MilnorFibres.RankTwoQuotient.V`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-v), [`MilnorFibres.RankTwoQuotient.P`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-p), [`MilnorFibres.RankTwoQuotient.Zer`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-zer), [`MilnorFibres.RankTwoQuotient.ratio`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-ratio), [`MilnorFibres.RankTwoQuotient.Fib`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-fib), [`MilnorFibres.RankTwoQuotient.orb`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-orb), [`MilnorFibres.RankTwoGraph.Gam`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwograph-gam-2), [`MilnorFibres.RankTwoGraph.gam`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwograph-gam), [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`EVMIL.sqQ`](VERIFY.md#def-evmil-sqq), [`MilnorFibres.EvenLevels.Properties`](VERIFY.md#def-milnorfibres-evenlevels-properties), [`MilnorFibres.RankTwoEven.OnGraph`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoeven-ongraph), [`MilnorFibres.RankTwoQuotient.tm`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-tm), [`PLDIH.DG`](VERIFY.md#def-pldih-dg), [`PLDIH.IsDih`](VERIFY.md#def-pldih-isdih), [`N3REC.ractR`](VERIFY.md#def-n3rec-ractr), [`MILROT.instFintypeVT`](VERIFY.md#def-milrot-instfintypevt), [`MILROT.instDecidableEqVT`](VERIFY.md#def-milrot-instdecidableeqvt), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`MilnorFibres.GenusOfSurface.DegreeGenus`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-degreegenus), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`MilnorFibres.GenusOfSurface.Plane`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-plane), [`MilnorFibres.GenusOfSurface.planeCurve`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-planecurve), [`MilnorFibres.PuncturedSurface.nd`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-puncturedsurface-nd), [`MilnorFibres.GenusOfSurface.HasGenus`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-hasgenus), [`MilnorFibres.GenusOfSurface.infinity`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-infinity), [`MilnorFibres.ClosedSurface.IsClosedRiemannSurface`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-closedsurface-isclosedriemannsurface), [`MilnorFibres.ClosedSurface.C3`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-closedsurface-c3), [`MilnorFibres.ClosedSurface.Nice`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-closedsurface-nice), [`FUSS.FussVtx`](VERIFY.md#def-fuss-fussvtx), [`R3EVEN.fuAct`](VERIFY.md#def-r3even-fuact), [`MILROT.vv`](VERIFY.md#def-milrot-vv), [`MilnorFibres.RankTwoComplex.mk`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-mk), [`MilnorFibres.RankTwoComplex.Vec`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-vec), [`MilnorFibres.RankTwoComplex.W`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-w), [`MilnorFibres.RankTwoComplex.act`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-act), [`MilnorFibres.RankTwoComplex.l`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-l), [`R3EVEN.fuR`](VERIFY.md#def-r3even-fur), [`MilnorFibres.TypeATwo.Rf`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-typeatwo-rf).
+`MilnorFibres.PlaneCurveHomology.curve_homology`, file `MilnorFibres/ShortProofs/PlaneCurveHomology.lean`
+
+```lean
+theorem MilnorFibres.PlaneCurveHomology.curve_homology {k : Type} [CommRing k] [IsDomain k] [IsPrincipalIdealRing k]
+  [CharZero k] {d : ℕ} (hd : 2 ≤ d) {P : MvPolynomial (Fin 2) ℂ} (hP : P.IsHomogeneous d)
+  (hs :
+    ∀ (x : MilnorFibres.RankTwoForm.V2),
+      fderiv ℂ (fun (z : MilnorFibres.RankTwoForm.V2) ↦ (MvPolynomial.eval z) P) x = 0 ↔ x = 0) :
+  Module.Free k
+      ↑(MilnorFibres.HomologyOfCovers.Hh k 1
+          ↑(MilnorFibres.GenusOfSurface.planeCurve (MilnorFibres.RankTwoForm.curve d P))) ∧
+    Module.finrank k
+        ↑(MilnorFibres.HomologyOfCovers.Hh k 1
+            ↑(MilnorFibres.GenusOfSurface.planeCurve (MilnorFibres.RankTwoForm.curve d P))) =
+      (d - 1) * (d - 2)
+```
+
+```text
+'MilnorFibres.PlaneCurveHomology.curve_homology' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `IsDomain k` (instance)
+  - `IsPrincipalIdealRing k` (instance)
+  - `CharZero k` (instance)
+  - `2 ≤ d` (named `hd`)
+  - `P.IsHomogeneous d` (named `hP`)
+  - `∀ (x : MilnorFibres.RankTwoForm.V2), fderiv ℂ (fun (z : MilnorFibres.RankTwoForm.V2) ↦ (MvPolynomial.eval z) P) x = 0 ↔ x = 0` (named `hs`)
+
+`MilnorFibres.AuditSolution.homology_of_curve`, file `AuditExtra/SolutionFaces.lean`
+
+```lean
+theorem MilnorFibres.AuditSolution.homology_of_curve : MilnorFibres.ChallengeFaces.Homology_of_curve
+```
+
+```text
+'MilnorFibres.AuditSolution.homology_of_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - those in the definition of `Homology_of_curve` below
+
+The definition of `AuditExtra/ChallengeFaces.lean` that `homology_of_curve` proves:
+
+```lean
+def MilnorFibres.ChallengeFaces.Homology_of_curve : Prop :=
+∀ (k : Type) [inst : CommRing k] [IsDomain k] [IsPrincipalIdealRing k] [CharZero k] (d : ℕ),
+  2 ≤ d →
+    ∀ (P : MvPolynomial (Fin 2) ℂ),
+      P.IsHomogeneous d →
+        (∀ (x : Fin 2 → ℂ), fderiv ℂ (fun (z : Fin 2 → ℂ) ↦ (MvPolynomial.eval z) P) x = 0 ↔ x = 0) →
+          Module.Free k ↑(MilnorFibres.ChallengeFaces.H1 k ↑(MilnorFibres.ChallengeFaces.planeCurve d P)) ∧
+            Module.finrank k ↑(MilnorFibres.ChallengeFaces.H1 k ↑(MilnorFibres.ChallengeFaces.planeCurve d P)) =
+              (d - 1) * (d - 2)
+```
+
+Definitions of the project in these statements: [`MilnorFibres.RankTwoComplex.Vertex`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-vertex), [`MilnorFibres.RankTwoComplex.Facets`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-facets), [`MilnorFibres.RankTwoForm.V2`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-v2), [`MilnorFibres.RankTwoForm.det`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-det), [`MilnorFibres.RankTwoForm.lin`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-lin), [`MilnorFibres.RankTwoForm.curve`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-curve), [`MilnorFibres.RankTwoForm.zeros`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoform-zeros), [`N3REC.Wdg`](VERIFY.md#def-n3rec-wdg), [`TopCat.sphereWedge`](VERIFY.md#def-topcat-spherewedge), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`MILROT.Kx`](VERIFY.md#def-milrot-kx), [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw-coord), [`MilnorFibres.RankTwoEuler.Hn`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoeuler-hn), [`MilnorFibres.RankTwoEuler.eulerChar`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoeuler-eulerchar), [`MilnorFibres.RankTwoQuotient.V2`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.RankTwoQuotient.q`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-q), [`MilnorFibres.RankTwoQuotient.refl`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-refl), [`MilnorFibres.RankTwoQuotient.V`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-v), [`MilnorFibres.RankTwoQuotient.P`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-p), [`MilnorFibres.RankTwoQuotient.Zer`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-zer), [`MilnorFibres.RankTwoQuotient.ratio`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-ratio), [`MilnorFibres.RankTwoQuotient.Fib`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-fib), [`MilnorFibres.RankTwoQuotient.orb`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-orb), [`MilnorFibres.RankTwoGraph.Gam`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwograph-gam-2), [`MilnorFibres.RankTwoGraph.gam`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwograph-gam), [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`EVMIL.sqQ`](VERIFY.md#def-evmil-sqq), [`MilnorFibres.EvenLevels.Properties`](VERIFY.md#def-milnorfibres-evenlevels-properties), [`MilnorFibres.RankTwoEven.OnGraph`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoeven-ongraph), [`MilnorFibres.RankTwoQuotient.tm`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwoquotient-tm), [`PLDIH.DG`](VERIFY.md#def-pldih-dg), [`PLDIH.IsDih`](VERIFY.md#def-pldih-isdih), [`N3REC.ractR`](VERIFY.md#def-n3rec-ractr), [`MILROT.instFintypeVT`](VERIFY.md#def-milrot-instfintypevt), [`MILROT.instDecidableEqVT`](VERIFY.md#def-milrot-instdecidableeqvt), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`MilnorFibres.GenusOfSurface.Plane`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-plane), [`MilnorFibres.GenusOfSurface.planeCurve`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-planecurve), [`MilnorFibres.PuncturedSurface.nd`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-puncturedsurface-nd), [`MilnorFibres.GenusOfSurface.HasGenus`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-hasgenus), [`MilnorFibres.GenusOfSurface.infinity`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-genusofsurface-infinity), [`MilnorFibres.ClosedSurface.IsClosedRiemannSurface`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-closedsurface-isclosedriemannsurface), [`MilnorFibres.ClosedSurface.C3`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-closedsurface-c3), [`MilnorFibres.ClosedSurface.Nice`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-closedsurface-nice), [`FUSS.FussVtx`](VERIFY.md#def-fuss-fussvtx), [`R3EVEN.fuAct`](VERIFY.md#def-r3even-fuact), [`MILROT.vv`](VERIFY.md#def-milrot-vv), [`MilnorFibres.RankTwoComplex.mk`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-mk), [`MilnorFibres.RankTwoComplex.Vec`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-vec), [`MilnorFibres.RankTwoComplex.W`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-w), [`MilnorFibres.RankTwoComplex.act`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-act), [`MilnorFibres.RankTwoComplex.l`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-ranktwocomplex-l), [`R3EVEN.fuR`](VERIFY.md#def-r3even-fur), [`MilnorFibres.TypeATwo.Rf`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-typeatwo-rf), [`MilnorFibres.HomologyOfCovers.Hh`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-homologyofcovers-hh).
 
 ### Section 2.2, text of the section: the set of the [C,u] does not depend on s
 
@@ -4717,7 +4774,7 @@ Heading in `CORRESPONDENCE.md`: Section 7.2: the plane graph and its faces
 > \]
 > By the theorem of Schoenflies an embedded finite graph in the sphere is tame [Mohar and Thomassen 2001, Chapter 2]. So the complement of $\mathcal X$ has $D$ components, the *faces*. Each face $F$ is an open disc, and there is a continuous map from the closed disc to $\overline F$ that is a homeomorphism from the interior to $F$ and maps the boundary circle to a closed walk $\partial F$ in $\mathcal X$.
 
-**Status:** proved relative to a cited hypothesis. **Assumptions:** none, but face_disc (the theorems for even m do not need it): SchoenfliesFaces (the faces of a connected finite graph in the sphere are open discs with closed walks as boundaries: Mohar and Thomassen, Graphs on Surfaces, 2001, Chapter 2).
+**Status:** proved. **Assumptions:** none.
 
 `MilnorFibres.PlaneGraph.plane_graph`, file `MilnorFibres/ShortProofs/PlaneGraph.lean`
 
@@ -4834,9 +4891,8 @@ theorem MilnorFibres.PlaneGraph.face_card {B W : Type} [Fintype B] [DecidableEq 
 theorem MilnorFibres.PlaneGraph.face_disc {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMatrix B}
   {cs : CoxeterSystem M W} {χ : F16.Bicolouring cs} {m : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   [FiniteDimensional ℂ E] [DistribMulAction (Fr1G3.GD χ m) E] [N3RATL.UA (Fr1G3.GD χ m) E] {L : ROTHOM.VC B ≃ₗ[ℂ] E}
-  {H : Subgroup (Fr1G3.GD χ m)} (hS : MilnorFibres.PlaneGraph.SchoenfliesFaces ↥(N3RATL.EH E H))
-  (hI : F16.IsIrreducible M) (hm : 2 ≤ m) (hL : Fr1G3.IsVC L) (hd : Fr1G3.ds H = 2) {st : B → B}
-  {Φ' : CLCHART.VC cs ≃ₜ CLCHART.VC cs}
+  {H : Subgroup (Fr1G3.GD χ m)} (hI : F16.IsIrreducible M) (hm : 2 ≤ m) (hL : Fr1G3.IsVC L) (hd : Fr1G3.ds H = 2)
+  {st : B → B} {Φ' : CLCHART.VC cs ≃ₜ CLCHART.VC cs}
   (hst :
     ∀ (i : B),
       ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
@@ -4854,7 +4910,7 @@ theorem MilnorFibres.PlaneGraph.face_disc {B W : Type} [Fintype B] [DecidableEq 
 'MilnorFibres.PlaneGraph.face_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `MilnorFibres.PlaneGraph.SchoenfliesFaces`. Source: the faces of a connected finite graph in the sphere: B. Mohar and C. Thomassen, *Graphs on Surfaces* (2001), Chapter 2.
+- Cited theorems: **none**.
 - Conditions of the statement itself:
   - `Finite W` (instance)
   - `FiniteDimensional ℂ E` (instance)
@@ -5037,7 +5093,55 @@ theorem MilnorFibres.PlaneGraphQuotient.lines_quotient {B W : Type} [Fintype B] 
 
 `MilnorFibres.FixedLine.scalars`: see its first entry in this part of the guide.
 
-Definitions of the project in these statements: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`Fr1G3.IsVC`](VERIFY.md#def-fr1g3-isvc), [`Fr1G3.ds`](VERIFY-DEFINITIONS-2.md#def-fr1g3-ds), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`EXTENDM.IsHolForm`](VERIFY.md#def-extendm-isholform), [`N3RATL.EH`](VERIFY-DEFINITIONS.md#def-n3ratl-eh), [`MilnorFibres.PlaneGraph.Lines`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-lines), [`Fr1Pl.Kp`](VERIFY-DEFINITIONS.md#def-fr1pl-kp), [`MilnorFibres.PlaneGraph.FinGraph`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-fingraph), [`MilnorFibres.PlaneGraph.PFace`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-pface), [`MilnorFibres.PlaneGraph.SchoenfliesFaces`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-schoenfliesfaces), [`MilnorFibres.PlaneGraph.IsGr`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-isgr), [`MilnorFibres.PlaneGraph.DiscFace`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-discface), [`Z3Planes.Face`](VERIFY-DEFINITIONS.md#def-z3planes-face), [`Fr1Pl.Uc`](VERIFY-DEFINITIONS.md#def-fr1pl-uc), [`N3RATL.PolF`](VERIFY.md#def-n3ratl-polf), [`CLCHART.Reg`](VERIFY.md#def-clchart-reg), [`Z3Per.IsPR`](VERIFY.md#def-z3per-ispr), [`N3Cor.Vx`](VERIFY.md#def-n3cor-vx), [`Fr1G3.IsFull`](VERIFY.md#def-fr1g3-isfull), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`Fr1G3.VA`](VERIFY.md#def-fr1g3-va), [`Fr1G3.instDecidableEqVA`](VERIFY.md#def-fr1g3-instdecidableeqva), [`Fr1G3.instMulActionGDVA`](VERIFY.md#def-fr1g3-instmulactiongdva), [`Fr1G3.KA`](VERIFY.md#def-fr1g3-ka), [`Fr1G3.Xc`](VERIFY-DEFINITIONS-2.md#def-fr1g3-xc), [`N3REC.Fx`](VERIFY.md#def-n3rec-fx), [`N3REC.ractO`](VERIFY-DEFINITIONS.md#def-n3rec-racto), [`N3REC.Fc`](VERIFY-DEFINITIONS.md#def-n3rec-fc), [`N3REC.instLinearOrderFc`](VERIFY-DEFINITIONS.md#def-n3rec-instlinearorderfc), [`Fr1G3.instFintypeVA`](VERIFY.md#def-fr1g3-instfintypeva), [`N3REC.instMulActionFcOfGInv`](VERIFY-DEFINITIONS.md#def-n3rec-instmulactionfcofginv), [`N3REC.ChC`](VERIFY-DEFINITIONS.md#def-n3rec-chc), [`AbstractSimplicialComplex.instTopologicalSpaceRealization`](VERIFY-DEFINITIONS-2.md#def-abstractsimplicialcomplex-insttopologicalspacerealization), [`N3REC.Nq`](VERIFY-DEFINITIONS.md#def-n3rec-nq), [`N3REC.Nm`](VERIFY-DEFINITIONS.md#def-n3rec-nm), [`N3REC.instMulActionNqElemFx`](VERIFY-DEFINITIONS.md#def-n3rec-instmulactionnqelemfx), [`Fr1Pr.qh`](VERIFY-DEFINITIONS.md#def-fr1pr-qh), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MilnorFibres.FixedLine.Fixd`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-fixedline-fixd), [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex).
+`MilnorFibres.PlaneGraph.schoenflies_faces`, file `MilnorFibres/ShortProofs/GraphFaces.lean`
+
+```lean
+theorem MilnorFibres.PlaneGraph.schoenflies_faces {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
+  (h2 : Module.finrank ℂ V = 2) (X : Set (Projectivization ℂ V)) (v e : ℕ) (a : Fin v → Projectivization ℂ V)
+  (b : Fin e → ℝ → Projectivization ℂ V) (hg : MilnorFibres.PlaneGraph.IsGr X a b) (hX : IsConnected X)
+  (F : Set (Projectivization ℂ V)) : F ∈ MilnorFibres.PlaneGraph.PFace X → MilnorFibres.PlaneGraph.DiscFace F a b
+```
+
+```text
+'MilnorFibres.PlaneGraph.schoenflies_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Module.finrank ℂ V = 2` (named `h2`)
+  - `MilnorFibres.PlaneGraph.IsGr X a b` (named `hg`)
+  - `IsConnected X` (named `hX`)
+  - `F ∈ MilnorFibres.PlaneGraph.PFace X`
+
+`MilnorFibres.AuditSolution.faces_of_graphs`, file `AuditExtra/SolutionFaces.lean`
+
+```lean
+theorem MilnorFibres.AuditSolution.faces_of_graphs : MilnorFibres.ChallengeFaces.Faces_of_graphs
+```
+
+```text
+'MilnorFibres.AuditSolution.faces_of_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - those in the definition of `Faces_of_graphs` below
+
+The definition of `AuditExtra/ChallengeFaces.lean` that `faces_of_graphs` proves:
+
+```lean
+def MilnorFibres.ChallengeFaces.Faces_of_graphs : Prop :=
+∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E],
+  Module.finrank ℂ E = 2 →
+    ∀ (X : Set (Projectivization ℂ E)) (v e : ℕ) (a : Fin v → Projectivization ℂ E)
+      (b : Fin e → ℝ → Projectivization ℂ E),
+      MilnorFibres.ChallengeFaces.IsFiniteGraph X a b →
+        IsConnected X →
+          ∀ (F : Set (Projectivization ℂ E)),
+            MilnorFibres.ChallengeFaces.IsFace X F → MilnorFibres.ChallengeFaces.IsDiscWithClosedWalk F a b
+```
+
+Definitions of the project in these statements: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`Fr1G3.IsVC`](VERIFY.md#def-fr1g3-isvc), [`Fr1G3.ds`](VERIFY-DEFINITIONS-2.md#def-fr1g3-ds), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`EXTENDM.IsHolForm`](VERIFY.md#def-extendm-isholform), [`N3RATL.EH`](VERIFY-DEFINITIONS.md#def-n3ratl-eh), [`MilnorFibres.PlaneGraph.Lines`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-lines), [`Fr1Pl.Kp`](VERIFY-DEFINITIONS.md#def-fr1pl-kp), [`MilnorFibres.PlaneGraph.FinGraph`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-fingraph), [`MilnorFibres.PlaneGraph.PFace`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-pface), [`MilnorFibres.PlaneGraph.IsGr`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-isgr), [`MilnorFibres.PlaneGraph.DiscFace`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-planegraph-discface), [`Z3Planes.Face`](VERIFY-DEFINITIONS.md#def-z3planes-face), [`Fr1Pl.Uc`](VERIFY-DEFINITIONS.md#def-fr1pl-uc), [`N3RATL.PolF`](VERIFY.md#def-n3ratl-polf), [`CLCHART.Reg`](VERIFY.md#def-clchart-reg), [`Z3Per.IsPR`](VERIFY.md#def-z3per-ispr), [`N3Cor.Vx`](VERIFY.md#def-n3cor-vx), [`Fr1G3.IsFull`](VERIFY.md#def-fr1g3-isfull), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`Fr1G3.VA`](VERIFY.md#def-fr1g3-va), [`Fr1G3.instDecidableEqVA`](VERIFY.md#def-fr1g3-instdecidableeqva), [`Fr1G3.instMulActionGDVA`](VERIFY.md#def-fr1g3-instmulactiongdva), [`Fr1G3.KA`](VERIFY.md#def-fr1g3-ka), [`Fr1G3.Xc`](VERIFY-DEFINITIONS-2.md#def-fr1g3-xc), [`N3REC.Fx`](VERIFY.md#def-n3rec-fx), [`N3REC.ractO`](VERIFY-DEFINITIONS.md#def-n3rec-racto), [`N3REC.Fc`](VERIFY-DEFINITIONS.md#def-n3rec-fc), [`N3REC.instLinearOrderFc`](VERIFY-DEFINITIONS.md#def-n3rec-instlinearorderfc), [`Fr1G3.instFintypeVA`](VERIFY.md#def-fr1g3-instfintypeva), [`N3REC.instMulActionFcOfGInv`](VERIFY-DEFINITIONS.md#def-n3rec-instmulactionfcofginv), [`N3REC.ChC`](VERIFY-DEFINITIONS.md#def-n3rec-chc), [`AbstractSimplicialComplex.instTopologicalSpaceRealization`](VERIFY-DEFINITIONS-2.md#def-abstractsimplicialcomplex-insttopologicalspacerealization), [`N3REC.Nq`](VERIFY-DEFINITIONS.md#def-n3rec-nq), [`N3REC.Nm`](VERIFY-DEFINITIONS.md#def-n3rec-nm), [`N3REC.instMulActionNqElemFx`](VERIFY-DEFINITIONS.md#def-n3rec-instmulactionnqelemfx), [`Fr1Pr.qh`](VERIFY-DEFINITIONS.md#def-fr1pr-qh), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MilnorFibres.FixedLine.Fixd`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-fixedline-fixd), [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex).
 
 ### 7.3, lemma
 

@@ -1,0 +1,163 @@
+D110 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) → ℕ → (B →₀ ℝ) × (B →₀ ℝ) → OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ) → Prop
+D111 : ∀ {B W : Type} [inst : Fintype B] {M : CoxeterMatrix B} [inst_1 : Group W] {cs : CoxeterSystem M W}
+  {χ : D4 cs} {st : B → B} {m : ℕ} {z₀ : (B →₀ ℝ) × (B →₀ ℝ)}
+  {c : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)},
+  z₀ ∈ c.source →
+    (∃ (T : Finset (Set ((ℤ × B) × (B →₀ ℝ))) → B → Set ((ℤ × B) × (B →₀ ℝ)) → ℝ),
+        ∀ z ∈ c.source,
+          ∀ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+            z ∈ D92 χ st m A →
+              ∀ (i : B), ↑c z i = ∑ a ∈ A, ↑(T A i a) * D100 χ st m A z a) →
+      (∃ (S : Finset (Set ((ℤ × B) × (B →₀ ℝ))) → Set ((ℤ × B) × (B →₀ ℝ)) → B → ℝ),
+          ∀ z ∈ c.source,
+            ∀ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+              z ∈ D92 χ st m A →
+                ∀ a ∈ A, D100 χ st m A z a = ∑ i : B, ↑(S A a i) * ↑c z i) →
+        D110 χ st m z₀ c
+D112 : ∀ {B W : Type} [inst : Fintype B] [inst_1 : Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
+  {χ : D4 cs} {m : ℕ} {E : Type} [inst_2 : NormedAddCommGroup E] [inst_3 : InnerProductSpace ℂ E]
+  [inst_4 : DistribMulAction (D9 χ m) E] {L : D15 B ≃ₗ[ℂ] E},
+  (∀ (w : W) (x : D15 B),
+      (w, 1) • L x = L ((LinearMap.baseChange ℂ ((D24 cs) w)) x)) →
+    (∀ (k : Multiplicative (ZMod (D8 χ m))) (x : E),
+        (1, k) • x = (D95 χ m (Multiplicative.toAdd k).val)⁻¹ • x) →
+      D97 L
+D113 : Type
+  := Projectivization ℂ (Fin 3 → ℂ)
+D114 : MvPolynomial (Fin 3) ℂ → Set D113
+  := fun (F : MvPolynomial (Fin 3) ℂ) =>
+  {p : D113 | (MvPolynomial.eval (Projectivization.rep p)) F = 0}
+D115 : (B : Type) → TopologicalSpace (B →₀ ℝ)
+  := fun (B : Type) => TopologicalSpace.induced (fun (v : B →₀ ℝ) => ⇑v) inferInstance
+D116 : (B : Type) → LinearOrder (Set ((ℤ × B) × (B →₀ ℝ)))
+  := fun (B : Type) => IsWellOrder.linearOrder WellOrderingRel
+D117 : {B W : Type} →
+  [inst : Group W] →
+    {M : CoxeterMatrix B} → CoxeterSystem M W → W → (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] (B →₀ ℝ) × (B →₀ ℝ)
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (w : W) =>
+  ((D24 cs) w).prodMap
+    ((D24 cs) w)
+D118 : (B : Type) → DecidableEq (Set ((ℤ × B) × (B →₀ ℝ)))
+  := fun (B : Type) (a b : Set ((ℤ × B) × (B →₀ ℝ))) => LinearOrder.toDecidableEq a b
+D119 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs → (B → B) → ℕ → Finset (Set ((ℤ × B) × (B →₀ ℝ))) → Set ((B →₀ ℝ) × (B →₀ ℝ))
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A' : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) =>
+  {z : (B →₀ ℝ) × (B →₀ ℝ) |
+    ∃ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))), D66 χ st m A A' ∧ z ∈ D91 χ m ↑A ↑A'}
+D120 : (k : Type u) → [inst : Ring k] → CategoryTheory.Functor TopCat (ChainComplex (ModuleCat k) ℕ)
+  := fun (k : Type u) [Ring k] => (AlgebraicTopology.singularChainComplexFunctor (ModuleCat k)).obj ↧k
+D121 : ∀ {B W : Type} [inst : Fintype B] {M : CoxeterMatrix B} [inst_1 : Group W] {cs : CoxeterSystem M W}
+  {χ : D4 cs} {st : B → B} {m : ℕ} {S : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)},
+  (∀ (t : ℝ) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+      ∀ z ∈ D92 χ st m A,
+        (S t) z ∈ D92 χ st m A ∧
+          ∀ a ∈ A,
+            D100 χ st m A ((S t) z) a =
+              D100 χ st m A z a + Complex.I * ↑t * ↑(D100 χ st m A z a).re) →
+    (∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), (S 0) z = z) →
+      (∀ (s t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)), (S (s + t)) z = (S s) ((S t) z)) →
+        (Continuous fun (p : ℝ × (B →₀ ℝ) × (B →₀ ℝ)) => (S p.1) p.2) →
+          D50 cs χ st m S
+D122 : {B W : Type} → {M : CoxeterMatrix B} → [inst : Group W] → (cs : CoxeterSystem M W) → D3 cs ≃ₜ (B → ℂ)
+  := fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) => D98
+D123 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → D4 cs → ℕ → (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] (B →₀ ℝ) × (B →₀ ℝ)
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) =>
+  D37 B (Real.pi / (↑m * ↑χ.D7 + 2))
+D124 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] → [Finite W] → (cs : CoxeterSystem M W) → MulAction W (D3 cs)
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    (cs : CoxeterSystem M W) =>
+  {
+    smul := fun (g : W) (e : D3 cs) =>
+      (D10 cs) ((D96 cs g) ((D10 cs).symm e)),
+    mul_smul := ⋯, one_smul := ⋯ }
+D125 : {B : Type u_1} →
+  {W : Type u_2} →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          (colour : B → Bool) →
+            (∀ (i j : B), colour i = colour j → Commute (cs.simple i) (cs.simple j)) → D4 cs
+D126 : {B W : Type} → {M : CoxeterMatrix B} → [inst : Group W] → (cs : CoxeterSystem M W) → Module ℝ (D3 cs)
+  := fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) =>
+  { smul := D126._aux_1 cs, mul_smul := ⋯, one_smul := ⋯, smul_zero := ⋯, smul_add := ⋯,
+    add_smul := ⋯, zero_smul := ⋯ }
+D127 : Type
+  := Fin 2 → ℂ
+D128 : {B W : Type} →
+  [inst : Group W] →
+    {M : CoxeterMatrix B} → CoxeterSystem M W → W → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ))
+  := fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (w : W)
+    (v : Set ((ℤ × B) × (B →₀ ℝ))) =>
+  (fun (q : (ℤ × B) × (B →₀ ℝ)) => (q.1, ((D24 cs) w) q.2)) '' v
+D129 : ∀ {B W : Type} [inst : Fintype B] [inst_1 : Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
+  {χ : D4 cs} {st : B → B} {m : ℕ} {C : Set (ℤ × B)},
+  (∀ x ∈ C, D63 χ x) →
+    (∀ x ∈ C, ∀ (k : ℤ), D33 χ st m k x ∈ C) →
+      (∀ x ∈ C, ∀ y ∈ C, ¬D61 χ st m x y → D90 χ st m x y) → D20 χ st m C
+D130 : {B W : Type} →
+  {M : CoxeterMatrix B} → [inst : Group W] → (cs : CoxeterSystem M W) → TopologicalSpace (D3 cs)
+  := fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) =>
+  D130._aux_1 cs
+D131 : {B W : Type} →
+  [inst : Fintype B] →
+    [inst_1 : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → {χ : D4 cs} → {m : ℕ} → Subgroup (D9 χ m) → ℕ
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} {χ : D4 cs}
+    {m : ℕ} (H : Subgroup (D9 χ m)) =>
+  Module.finrank ℂ ↥(D49 H)
+D132 : (k : Type) → [inst : CommRing k] → ℕ → (X : Type) → [TopologicalSpace X] → ModuleCat k
+  := fun (k : Type) [CommRing k] (n : ℕ) (X : Type) [TopologicalSpace X] =>
+  HomologicalComplex.homology ((D120 k).obj ↧X) n
+D133 : {B W : Type} →
+  [Fintype B] →
+    [DecidableEq B] →
+      {M : CoxeterMatrix B} →
+        [inst : Group W] →
+          [Finite W] → (cs : CoxeterSystem M W) → D4 cs → (B → B) → ℕ → Set (B → ℂ)
+  := fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    (cs : CoxeterSystem M W) (χ : D4 cs) (st : B → B) (m : ℕ) =>
+  {x : B → ℂ | (D10 cs) ((D13 cs).symm x) ∈ D40 cs χ st m}
+D134 : ∀ {B W : Type} [inst : Fintype B] {M : CoxeterMatrix B} [inst_1 : Group W] {cs : CoxeterSystem M W}
+  {χ : D4 cs} {st : B → B} {m : ℕ} {R : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)},
+  (∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), (R 0) z = z) →
+    (∀ (s t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)), (R (s + t)) z = (R s) ((R t) z)) →
+      (Continuous fun (p : ℝ × (B →₀ ℝ) × (B →₀ ℝ)) => (R p.1) p.2) →
+        (∀ (t : ℝ) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) (z : (B →₀ ℝ) × (B →₀ ℝ)),
+            |t| < Real.pi / 2 →
+              z ∈ D92 χ st m A →
+                (∀ s ∈ Set.Icc 0 1,
+                    ∀ a ∈ A, 0 ≤ (Complex.exp (↑(s * t) * Complex.I) * D100 χ st m A z a).re) →
+                  (R t) z ∈ D92 χ st m A ∧
+                    ∀ a ∈ A,
+                      D100 χ st m A ((R t) z) a =
+                        Complex.exp (↑t * Complex.I) * D100 χ st m A z a) →
+          (∀ (t : ℝ) (w : W) (z : (B →₀ ℝ) × (B →₀ ℝ)),
+              (R t) ((D117 cs w) z) = (D117 cs w) ((R t) z)) →
+            (∀ (t r : ℝ), 0 < r → ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), (R t) (r • z) = r • (R t) z) →
+              (∀ (t : ℝ) (b : B →₀ ℝ),
+                  D78 cs b → ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), D76 M b ((R t) z) ↔ D76 M b z) →
+                (∀ (t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)),
+                    (D93 B) ((R t) ((D93 B) z)) = (R (-t)) z) →
+                  (∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), (R (Real.pi / 2)) z = (D123 χ m) z) →
+                    D86 cs χ st m R

@@ -1,0 +1,8 @@
+Job: for each item, decide whether the formal statement says what the printed text says, in the part that the line COVERS names.
+Read the files in this order: 1-printed.txt (the printed definitions of the paper), 2-formal-1.txt, 2-formal-2.txt and so on (the formal definitions D1, D2, ...), then part-1.txt, part-2.txt, part-3.txt.
+Judge part 1 and write its verdicts before you open part 2, and part 2 before part 3. Do not change a verdict of an earlier part. The same printed text comes once in each part; judge each time only the formal text that stands there.
+You are given no other information and must not infer meaning from a name. Names that end in _proof_1 and the like are proofs and carry no meaning. Some items were altered on purpose, in the statement or in one definition that stands
+with the item, so that they say something else. Some were only reworded. The definitions in the files 2-formal were not altered. A formal statement that says more than the print (fewer hypotheses, a stronger conclusion) is a MATCH; say in the last column what it says more.
+A part of the printed text that the line COVERS does not name is no reason for a MISMATCH. Do not guess from the number of altered items.
+Write verdicts.tsv, one line per item: item id, tab, MATCH or MISMATCH, tab, one line that names the differing hypothesis, quantifier, number or clause (or the word none).
+Done when each of the 39 items has a line.

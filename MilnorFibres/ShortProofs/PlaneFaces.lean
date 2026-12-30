@@ -3,6 +3,7 @@ Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import MilnorFibres.ShortProofs.PlaneGraph
+import MilnorFibres.ShortProofs.GraphFaces
 
 /-!
 # Section 7.2: the faces of the plane graph
@@ -10,14 +11,14 @@ import MilnorFibres.ShortProofs.PlaneGraph
 PRINTED TEXT (Section 7.2): "By the theorem of Schoenflies an embedded finite graph in the sphere is tame [Mohar and Thomassen 2001, Chapter~2]. So the complement of $\mathcal X$ has $D$ components, the \emph{faces}. Each face $F$ is an open disc, and there is a continuous map from the closed disc to $\overline F$ that is a homeomorphism from the interior to $F$ and maps the boundary circle to a closed walk $\partial F$ in $\mathcal X$."
 
 HAND PROOF. `face_card`: let `K = K_per ∩ E` and let `U` be the open set of the `x ≠ 0` in `E` whose line does not meet `K`. The map `x ↦ ℂx` from `U` to the complement of `𝒳` is continuous, open and onto, and a component `C` of `U` contains `cx` with `x`, for each `c ≠ 0`. So the images of the components of `U` are connected, open and disjoint and cover the complement of `𝒳`: they are its components. There are `D` components of `U` (`Z3Planes.lem_onezero`).
-`face_disc`: by `plane_graph` the set `𝒳` is a connected finite graph in the sphere `ℙ(E)`; apply the cited theorem to it.
+`face_disc`: by `plane_graph` the set `𝒳` is a connected finite graph in the sphere `ℙ(E)`; apply `schoenflies_faces` (module `GraphFaces`) to it. That module derives the discs and the closed walks from the theorem of Jordan and Schoenflies, by induction on the edges.
 
-FIDELITY. `PFace X` is the set of the components of the complement of `X`. `face_card` has no hypothesis on faces: the complement of `𝒳 = Lines (K_per ∩ E)` in `ℙ(E)` has exactly `D = mh + 2` components.
+FIDELITY. `PFace X` and `DiscFace` are defined in `GraphFaces`. `PFace X` is the set of the components of the complement of `X`. `face_card` has no hypothesis on faces: the complement of `𝒳 = Lines (K_per ∩ E)` in `ℙ(E)` has exactly `D = mh + 2` components.
 `DiscFace F a b` is the printed property of a face: a map `f` on the closed unit disc of `ℂ`, continuous, with image the closure of `F`, a homeomorphism from the open disc onto `F`, and the circle is cut into finitely many arcs, each of which runs once through one edge `b j` (in one of the two directions; `φ` is a continuous bijection of intervals), or, for a graph that is one point, stays at a vertex. This is a closed walk.
-CITED THEOREM, as a named hypothesis: `SchoenfliesFaces V`, for a complex plane `V`: each face of each connected finite graph in the sphere `ℙ(V)` has this property (theorem of Schoenflies; Mohar and Thomassen, Graphs on Surfaces, 2001, Chapter 2). The paper cites the same theorem at this place. It is stated for all connected finite graphs, not for the graph of the paper. `face_disc` uses it; `face_card` and `plane_graph` do not. The number of the vertices and edges in `face_disc` is that of `plane_graph`, for the same graph structure.
+No theorem of this module has a cited hypothesis. The paper cites Mohar and Thomassen, Graphs on Surfaces, 2001, Chapter 2, for the faces of a graph in the sphere; here this is the theorem `schoenflies_faces`, for all connected finite graphs in the sphere of a complex plane. The number of the vertices and edges in `face_disc` is that of `plane_graph`, for the same graph structure.
 
 Reader verdicts:
-- `MilnorFibres.PlaneGraph.face_disc`: WEAKER, Section 7.2 Planes: "Each face F is an open disc ... maps the boundary circle to a closed walk": The conclusion matches, but it is conditional on the hypothesis SchoenfliesFaces, which is the whole statement on the disc and the closed walk for every connected finite graph; the paper cites the tameness and deduces this. Missing: that deduction.
+- `MilnorFibres.PlaneGraph.face_disc`: the reading of an earlier version found that the conclusion matches the printed text (Section 7.2 Planes: "Each face F is an open disc ... maps the boundary circle to a closed walk") and that the statement was WEAKER only by the cited hypothesis SchoenfliesFaces. This hypothesis is now proved and is no longer in the statement; the conclusion did not change. The new statement has no reading of its own yet.
 - `MilnorFibres.PlaneGraph.face_card`: SAME, Section 7.2 Planes: "the complement of X has D components": Exactly mh+2 connected components for each H with dim E_H = 2 and m >= 2; no hypothesis on planar graphs; it holds for every homeomorphism with the listed properties.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
@@ -27,21 +28,6 @@ noncomputable section
 namespace MilnorFibres.PlaneGraph
 open Topology Set Metric
 open scoped LinearAlgebra.Projectivization
-
-/-- the faces of a set: the components of its complement -/
-def PFace {T : Type} [TopologicalSpace T] (X : Set T) : Set (Set T) := {C | ∃ l ∈ Xᶜ, C = connectedComponentIn Xᶜ l}
-
-/-- the face `F` of the graph with the vertices `a` and the edges `b` is an open disc, and its boundary is a closed walk -/
-def DiscFace {T : Type} [TopologicalSpace T] (F : Set T) {v e : ℕ} (a : Fin v → T) (b : Fin e → ℝ → T) : Prop :=
-  ∃ f : ℂ → T, ContinuousOn f (closedBall 0 1) ∧ f '' closedBall 0 1 = closure F ∧ f '' ball 0 1 = F ∧ IsEmbedding (fun z : ball (0 : ℂ) 1 => f z.1) ∧
-    ∃ (n : ℕ) (t : ℕ → ℝ), t 0 = 0 ∧ t n = 2 * Real.pi ∧ ∀ k < n, t k < t (k + 1) ∧
-      ((∃ (j : Fin e) (φ : ℝ → ℝ), ContinuousOn φ (Icc (t k) (t (k + 1))) ∧ BijOn φ (Icc (t k) (t (k + 1))) (Icc (-1) 1) ∧
-          ∀ s ∈ Icc (t k) (t (k + 1)), f (Complex.exp ((s : ℂ) * Complex.I)) = b j (φ s)) ∨
-        ∃ i : Fin v, ∀ s ∈ Icc (t k) (t (k + 1)), f (Complex.exp ((s : ℂ) * Complex.I)) = a i)
-
-/-- **cited**: the faces of a connected finite graph in the sphere `ℙ(V)` are open discs with closed walks as boundaries (Schoenflies; Mohar and Thomassen, Graphs on Surfaces, 2001, Chapter 2) -/
-def SchoenfliesFaces (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] : Prop :=
-  Module.finrank ℂ V = 2 → ∀ (X : Set (ℙ ℂ V)) (v e : ℕ) (a : Fin v → ℙ ℂ V) (b : Fin e → ℝ → ℙ ℂ V), IsGr X a b → IsConnected X → ∀ F ∈ PFace X, DiscFace F a b
 
 section Cone
 open Fr1Pl Z3Planes
@@ -160,14 +146,14 @@ theorem face_card (hI : F16.IsIrreducible M) (hm : 2 ≤ m) (hL : IsVC (χ := χ
   obtain ⟨_, h3, -⟩ := lem_onezero hI hm hL H hd hst hH z hz l hl
   rw [Nat.card_eq_fintype_card, h3]
 
-/-- **the faces are open discs with closed walks as boundaries**, from the cited theorem -/
-theorem face_disc {H : Subgroup (GD χ m)} (hS : SchoenfliesFaces (EH E H)) (hI : F16.IsIrreducible M) (hm : 2 ≤ m) (hL : IsVC (χ := χ) (m := m) L) (hd : ds H = 2) {st : B → B} {Φ' : VC cs ≃ₜ VC cs}
+/-- **the faces are open discs with closed walks as boundaries** -/
+theorem face_disc {H : Subgroup (GD χ m)} (hI : F16.IsIrreducible M) (hm : 2 ≤ m) (hL : IsVC (χ := χ) (m := m) L) (hd : ds H = 2) {st : B → B} {Φ' : VC cs ≃ₜ VC cs}
     (hst : ∀ i, F16.CoxeterSystem.geometricRepresentation cs (Fw χ χ.order) (simpleRoot i) = -simpleRoot (st i)) (hH : EXTENDM.IsHolForm cs χ st m Φ') :
     ∃ (v e : ℕ) (a : Fin v → ℙ ℂ (EH E H)) (b : Fin e → ℝ → ℙ ℂ (EH E H)), v + (m * χ.order + 2) = e + 2 ∧ IsGr (Lines (Kp cs χ st m Φ' L H)) a b ∧
       ∀ F ∈ PFace (Lines (Kp cs χ st m Φ' L H)), DiscFace F a b := by
   obtain ⟨h2, -⟩ := inst_all hI hm hL H hd hst hH
   obtain ⟨h1, v, e, hv, a, b, hg⟩ := plane_graph hI hm hL H hd hst hH
-  exact ⟨v, e, a, b, hv, hg, hS h2 _ v e a b hg h1.isConnected⟩
+  exact ⟨v, e, a, b, hv, hg, schoenflies_faces h2 _ v e a b hg h1.isConnected⟩
 end Main
 end MilnorFibres.PlaneGraph
 end

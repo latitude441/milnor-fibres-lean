@@ -18,14 +18,14 @@ connected curve `Q(x_0, x_1) = x_2^8`, with 8 points on the line at infinity.
 
 FIDELITY. `IsClosedRiemannSurface S A`: `S` is compact, Hausdorff, connected, with a countable basis; with the atlas `A` of charts to `ℂ` it is a complex manifold (Mathlib's `IsManifold` for the class of analytic maps), and each change of charts has a positive real determinant at each point where it is defined. As `ℂ = ℝ²`, this is a closed oriented
 surface. `smooth_curve` is this statement for each smooth connected plane curve and has no cited hypothesis. `closed_surface` is the statement of the two examples: for each good form `Q` of level 2 of `𝔖₃`, the closure `S` of `{Q = 1}` is a closed oriented surface of genus 21, and `{Q = 1}` is `S` without 8 points.
-The genus is read as `H_1(S; ℤ)` free of rank 42. ONLY the genus uses the cited hypothesis `DegreeGenus` (the degree-genus formula; see `GenusOfSurface`); the manifold part does not, by `smooth_curve`. That `M(P)` is homeomorphic to `{Q = 1}` is the theorem of `ShapeSurface`, not restated here.
+The genus is read as `H_1(S; ℤ)` free of rank 42. It is proved in `GenusOfSurface` and `PlaneCurveHomology`. No cited theorem. That `M(P)` is homeomorphic to `{Q = 1}` is the theorem of `ShapeSurface`, not restated here.
 
 Reader verdicts:
-- `MilnorFibres.ClosedSurface.closed_surface`: WEAKER, the printed statement 1.3: Missing: a proof of the genus (the hypothesis DegreeGenus: H_1 of a smooth plane curve of degree d has the rank (d-1)(d-2)), the 24 vertices and 72 edges, the Euler characteristic, the 49 circles, and the quotient by mu_8 with its graph.
-- `MilnorFibres.ClosedSurface.closed_surface`: WEAKER, the printed statement 10.4: Only "genus 21 with 8 punctures", and that under the hypothesis DegreeGenus. Missing: all statements on polytopes, the annulus, the subgroups H.
+- `MilnorFibres.ClosedSurface.closed_surface`: WEAKER, the printed statement 1.3: Missing: the 24 vertices and 72 edges, the Euler characteristic, the 49 circles, and the quotient by mu_8 with its graph.
+- `MilnorFibres.ClosedSurface.closed_surface`: WEAKER, the printed statement 10.4: Only "genus 21 with 8 punctures". Missing: all statements on polytopes, the annulus, the subgroups H.
 - `MilnorFibres.ClosedSurface.smooth_curve`: WEAKER, the printed statement 1.3: Only the complex structure of a smooth plane curve, with connectedness as a premise. Missing: genus, punctures, the Milnor fibre.
 - `MilnorFibres.ClosedSurface.smooth_curve`: WEAKER, the printed statement 10.4: As for 1.3: a support fact. Missing: genus, punctures, polytopes.
-The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
+The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text. The statement of `closed_surface` that was read had the degree-genus formula as a hypothesis; the hypothesis is now proved, and the rest of the statement did not change.
 -/
 set_option autoImplicit false
 set_option linter.all false
@@ -365,7 +365,7 @@ theorem smooth_curve (hF : F.IsHomogeneous D) (hD : 1 ≤ D) (hcr : ∀ x : C3, 
 variable {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
 
 /-- **Examples 1.3 and 10.4, the closed surface.** Hand proof and fidelity: the head of the file. -/
-theorem closed_surface (hG : DegreeGenus) (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs) {a b : B} (hB : ∀ i, i = a ∨ i = b) (hab : a ≠ b) (h3 : M a b = 3)
+theorem closed_surface (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs) {a b : B} (hB : ∀ i, i = a ∨ i = b) (hab : a ≠ b) (h3 : M a b = 3)
     (Q : MvPolynomial B ℂ) (hQ : MILROT.IsGood cs 8 Q) :
     ∃ j : hQ.Lev → Plane, IsEmbedding j ∧ (∀ z, ∃ h, j z = mk ℂ ![z.1 a, z.1 b, 1] h) ∧
       -- the closure `S` of `{Q = 1}` in the projective plane is a closed oriented surface, with charts that are quotients of linear forms
@@ -373,7 +373,7 @@ theorem closed_surface (hG : DegreeGenus) (cs : CoxeterSystem M W) (χ : F16.Bic
       closure (Set.range j) = planeCurve (curve 8 (rename (nd hB hab) Q)) ∧
       -- of genus 21, and `{Q = 1}` is `S` without 8 points
       HasGenus (closure (Set.range j)) 21 ∧ Set.range j = closure (Set.range j) \ infinity ∧ (closure (Set.range j) ∩ infinity).ncard = 8 := by
-  obtain ⟨j, h1, h2, h4, h5, h6, -, h8, h9, h10, h11⟩ := (genus_twentyone hG cs χ hB hab h3).2 Q hQ
+  obtain ⟨j, h1, h2, h4, h5, h6, -, h8, h9, h10, h11⟩ := (genus_twentyone cs χ hB hab h3).2 Q hQ
   refine ⟨j, h1, h2, ?_, h4, h9, h10, h11⟩
   rw [h4] at h8 ⊢
   obtain ⟨A, -, hA⟩ := smooth_curve h5 (by norm_num) h6 h8

@@ -1,0 +1,574 @@
+=== ITEM P1-01
+PRINTED
+Let $\mathcal X\subset\PP(E)$ be the set of the lines that meet $\Kper$, and let $\overline\Gamma$ be the image of $\Gamma$ in $\mathrm{PGL}(E)$. The scalars in $\Gamma$ are the elements of $\mu_D$, and by (4.2) $\mathcal X$ is the quotient of the finite graph $X_E$ by the free action of $\mu_D$. So $\mathcal X$ is a connected finite graph embedded in the sphere $\PP(E)$, with
+\[
+\chi(\mathcal X)=\tfrac1D\bigl(1-(D-1)^2\bigr)=2-D .
+\]
+By the theorem of Schoenflies an embedded finite graph in the sphere is tame [ref]. So the complement of $\mathcal X$ has $D$ components, the \emph{faces}. Each face $F$ is an open disc, and there is a continuous map from the closed disc to $\overline F$ that is a homeomorphism from the interior to $F$ and maps the boundary circle to a closed walk $\partial F$ in $\mathcal X$.
+
+COVERS
+the number $\chi(\mathcal X)=2-D$ and the last sentence, for the graph $\mathcal X$ of the paper, with $E=E_H$ of dimension $2$ and $m\ge2$. The map $\Psi$ is given by its properties.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [inst_1 : DecidableEq B] [inst_2 : Group W] [inst_3 : Finite W]
+  {M : CoxeterMatrix B} {cs : CoxeterSystem M W} {χ : D4 cs} {m : ℕ} {E : Type}
+  [inst_4 : NormedAddCommGroup E] [inst_5 : InnerProductSpace ℂ E] [inst_6 : FiniteDimensional ℂ E]
+  [inst_7 : DistribMulAction (D9 χ m) E] [inst_8 : D17 (D9 χ m) E] {L : D15 B ≃ₗ[ℂ] E}
+  {H : Subgroup (D9 χ m)},
+  D75 M →
+    2 ≤ m →
+      D97 L →
+        D131 H = 2 →
+          ∀ {st : B → B} {Φ' : D3 cs ≃ₜ D3 cs},
+            (∀ (i : B),
+                ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                  -D26 (st i)) →
+              D109 cs χ st m Φ' →
+                ∃ (v : ℕ) (e : ℕ) (a : Fin v → Projectivization ℂ ↥(D19 E H)) (b :
+                  Fin e → ℝ → Projectivization ℂ ↥(D19 E H)),
+                  e + 2 = m * χ.D7 + 2 + v ∧
+                    D81 (D80 (D43 cs χ st m Φ' L H)) a
+                        b ∧
+                      ∀
+                        F ∈
+                          D2
+                            (D80 (D43 cs χ st m Φ' L H)),
+                        D135 F a b
+
+DEFINITIONS THAT STAND WITH THIS ITEM
+D135 : {T : Type} → [TopologicalSpace T] → Set T → {v e : ℕ} → (Fin v → T) → (Fin e → ℝ → T) → Prop
+  := fun {T : Type} [TopologicalSpace T] (F : Set T) {v e : ℕ} (a : Fin v → T) (b : Fin e → ℝ → T) =>
+  ∃ (f : ℂ → T),
+    ContinuousOn f (Metric.closedBall 0 1) ∧
+      f '' Metric.closedBall 0 1 = closure F ∧
+        f '' Metric.ball 0 1 = F ∧
+          (Topology.IsEmbedding fun (z : ↑(Metric.ball 0 1)) => f ↑z) ∧
+            ∃ (n : ℕ) (t : ℕ → ℝ),
+              t 0 = 0 ∧
+                t n = 2 * Real.pi ∧
+                  ∀ k < n,
+                    t k < t (k + 1) ∧
+                      ((∃ (j : Fin e) (φ : ℝ → ℝ),
+                          ContinuousOn φ (Set.Icc (t k) (t (k + 1))) ∧
+                            Set.BijOn φ (Set.Icc (t k) (t (k + 1))) (Set.Icc (-1) 1) ∧
+                              ∀ s ∈ Set.Icc (t k) (t (k + 1)), f (Complex.exp (↑s * Complex.I)) = b j (φ s)) ∨
+                        ∃ (i : Fin v),
+                          ∀ s ∈ Set.Icc (t k) (t (k + 1)), f (Complex.exp (↑s * Complex.I)) = a i)
+
+=== ITEM P1-02
+PRINTED
+Let $A_0$ be a face and $u\in\C^{A_0}$. On the open set of the $z$ with $\supp\psi(z)\supset A_0$ and $\psi_a+\Re u_a>0$ for $a\in A_0$ the formula $Q^A\mapsto Q^A+u$, $A\supset A_0$, defines in the same way a homeomorphism $\tau_u$ onto an open set. It keeps the mirrors, is affine in the flat functions and commutes with the elements of $W$ that fix $A_0$.
+
+COVERS
+only the clause "is affine in the flat functions", near each point of $\cM^\circ$ in the open set, for each map with the printed formula.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [DecidableEq B] [inst_2 : Group W] [Finite W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W),
+  D75 M →
+    ∀ (χ : D4 cs) (m : ℕ),
+      1 ≤ m →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            ∀ {A₀ : Finset (Set ((ℤ × B) × (B →₀ ℝ)))} {u : Set ((ℤ × B) × (B →₀ ℝ)) → ℂ},
+              (∀ a ∉ A₀, u a = 0) →
+                ∀ (τ : (B →₀ ℝ) × (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ)),
+                  (∀ z ∈ D136 χ st m A₀ u,
+                      ∀ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                        z ∈ D92 χ st m A →
+                          τ z ∈ D92 χ st m A ∧
+                            ∀ a ∈ A, D100 χ st m A (τ z) a = D100 χ st m A z a + u a) →
+                    ∀ z₀ ∈ D136 χ st m A₀ u,
+                      ¬D77 cs z₀ →
+                        ¬D77 cs (τ z₀) ∧
+                          (∃ (c : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+                              D110 χ st m z₀ c) ∧
+                            (∃ (c' : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+                                D110 χ st m (τ z₀) c') ∧
+                              ∀ (c c' : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+                                D110 χ st m z₀ c →
+                                  D110 χ st m (τ z₀) c' →
+                                    ∃ (L : (B → ℂ) →ₗ[ℂ] B → ℂ) (b : B → ℂ),
+                                      ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds z₀,
+                                        z ∈ c.source ∧ τ z ∈ c'.source ∧ ↑c' (τ z) = L (↑c z) + b
+
+DEFINITIONS THAT STAND WITH THIS ITEM
+D136 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ →
+                Finset (Set ((ℤ × B) × (B →₀ ℝ))) → (Set ((ℤ × B) × (B →₀ ℝ)) → ℂ) → Set ((B →₀ ℝ) × (B →₀ ℝ))
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A₀ : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) (u : Set ((ℤ × B) × (B →₀ ℝ)) → ℂ) =>
+  {z : (B →₀ ℝ) × (B →₀ ℝ) |
+    ∀ a ∈ A₀, 0 < D68 χ st m z a ∧ 0 < D68 χ st m z a + (u a).re}
+
+=== ITEM P1-03
+PRINTED
+(The one-parameter group $\varrho_t$, $t\in\R$, of homeomorphisms of $\cM$ is the one of the paper: Let $\varrho_t=\sigma_{-\tan(t/2)}\,\sigma'_{\sin t}\,\sigma_{-\tan(t/2)}$ for $|t|<\pi$, where $\sigma'_t$ is the shear with $Q^A(\sigma'_tz)=Q^A(z)+\ii t\Re Q^A(z)$ for $A$ at $z$, and $\sigma_t=\zeta^{-1}\sigma'_{-t}\zeta$. This defines a one-parameter group $\varrho_t$, $t\in\R$, of homeomorphisms of $\cM$ that is holomorphic on $\cM^\circ$, keeps the mirrors, and commutes with $W$ and with scaling, and $\overline{\varrho_t(\overline z)}=\varrho_{-t}(z)$. We have
+ [A.15] 
+&\text{if }e^{\ii t'}Q^A(z)\in(\R_{\ge0}+\ii\R)^A\text{ for all $t'$ between $0$ and $t$, $|t|<\pi/2$,}\\
+&\text{then }\varrho_tz\in\St(A)\text{ and }Q^A(\varrho_tz)=e^{\ii t}Q^A(z). We have $\varrho_{\pi/2}=\zeta$.)
+The sentence: So $Q(\varrho_tz)=e^{\ii t}Q(z)$ for $z\in\cM^\circ$, where $Q$ is continued along $t'\mapsto\varrho_{t'}z$.
+
+COVERS
+the formula, for each continuation of $Q$ along the path.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [DecidableEq B] [inst_2 : Group W] [Finite W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W),
+  D75 M →
+    ∀ (χ : D4 cs) (m : ℕ),
+      1 ≤ m →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            ∀ {ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)},
+              D86 cs χ st m ro →
+                ∀ {z₀ : (B →₀ ℝ) × (B →₀ ℝ)},
+                  ¬D77 cs z₀ →
+                    ∀ (c : ℝ → OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+                      (∀ (s : ℝ), D110 χ st m ((ro s) z₀) (c s)) →
+                        (∀ (s : ℝ),
+                            ∀ᶠ (s' : ℝ) in nhds s,
+                              ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds ((ro s') z₀), ↑(c s') z = ↑(c s) z) →
+                          ∀ (t : ℝ), ↑(c t) ((ro t) z₀) = Complex.exp (↑t * Complex.I) • ↑(c 0) z₀
+
+=== ITEM P1-04
+PRINTED
+Let $A_0$ be a face and $u\in\C^{A_0}$. On the open set of the $z$ with $\supp\psi(z)\supset A_0$ and $\psi_a+\Re u_a>0$ for $a\in A_0$ the formula $Q^A\mapsto Q^A+u$, $A\supset A_0$, defines in the same way a homeomorphism $\tau_u$ onto an open set. It keeps the mirrors, is affine in the flat functions and commutes with the elements of $W$ that fix $A_0$.
+
+COVERS
+the whole text; $A_0$ is given as a finite set of vertices and $u$ as a function that is $0$ outside $A_0$, and the open target is named. "Affine in the flat functions" is stated in the coordinates $Q^A$; another item has it in flat charts.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [DecidableEq B] [inst_2 : Group W] [Finite W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W),
+  D75 M →
+    ∀ (χ : D4 cs) (m : ℕ),
+      1 ≤ m →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            ∀ {A₀ : Finset (Set ((ℤ × B) × (B →₀ ℝ)))} {u : Set ((ℤ × B) × (B →₀ ℝ)) → ℂ},
+              (∀ a ∉ A₀, u a = 0) →
+                IsOpen (D137 χ st m A₀ u) ∧
+                  ∃ (τ : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) ((B →₀ ℝ) × (B →₀ ℝ))),
+                    τ.source = D137 χ st m A₀ u ∧
+                      τ.target = D137 χ st m A₀ (-u) ∧
+                        ∀ z ∈ D137 χ st m A₀ u,
+                          (∀ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))), z ∈ D92 χ st m A → A₀ ⊆ A) ∧
+                            (∀ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                                (↑τ z ∈ D92 χ st m A ↔ z ∈ D92 χ st m A) ∧
+                                  (z ∈ D92 χ st m A →
+                                    ∀ a ∈ A,
+                                      D100 χ st m A (↑τ z) a = D100 χ st m A z a + u a)) ∧
+                              (∀ (z' : (B →₀ ℝ) × (B →₀ ℝ)) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                                  z ∈ D92 χ st m A →
+                                    z' ∈ D92 χ st m A →
+                                      (∀ a ∈ A,
+                                          D100 χ st m A z' a = D100 χ st m A z a + u a) →
+                                        z' = ↑τ z) ∧
+                                (∀ (b : B →₀ ℝ), D78 cs b → (D76 M b (↑τ z) ↔ D76 M b z)) ∧
+                                  (∀ (w : W),
+                                      (∀ a ∈ A₀, D128 cs w a = a) →
+                                        (D117 cs w) z ∈ D137 χ st m A₀ u ∧
+                                          ↑τ ((D117 cs w) z) = (D117 cs w) (↑τ z)) ∧
+                                    D101 χ st m (↑τ) z
+
+DEFINITIONS THAT STAND WITH THIS ITEM
+D137 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} →
+      [inst : Group W] →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) →
+              ℕ →
+                Finset (Set ((ℤ × B) × (B →₀ ℝ))) → (Set ((ℤ × B) × (B →₀ ℝ)) → ℂ) → Set ((B →₀ ℝ) × (B →₀ ℝ))
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (A₀ : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) (u : Set ((ℤ × B) × (B →₀ ℝ)) → ℂ) =>
+  {z : (B →₀ ℝ) × (B →₀ ℝ) |
+    ∀ a ∈ A₀, 0 < D68 χ st m z a + (u a).re ∧ 0 < D68 χ st m z a}
+
+=== ITEM P1-05
+PRINTED
+Example 1.3: the closure of $\{P=1\}$ in the projective plane is the smooth curve $P(z_1,z_2)=z_0^d$ of degree $d$, whose genus is $g=\frac12(d-1)(d-2)$. For a closed connected oriented surface of genus $g$ the first singular homology is free of the rank $2g$. So the first homology of this curve is free of the rank $(d-1)(d-2)$.
+
+COVERS
+the first homology of the curves of this shape, for a form $P$ of degree $d\ge2$ in two variables whose only critical point is $0$, with coefficients in a principal ideal domain of characteristic $0$ (the paper uses the integers).
+
+FORMAL
+∀ {k : Type} [inst : CommRing k] [IsDomain k] [IsPrincipalIdealRing k] [CharZero k] {d : ℕ},
+  2 ≤ d →
+    ∀ {P : MvPolynomial (Fin 2) ℂ},
+      P.IsHomogeneous d →
+        (∀ (x : D127),
+            fderiv ℂ (fun (z : D127) => (MvPolynomial.eval z) P) x = 0 ↔ x = 0) →
+          Module.Free k
+              ↑(D132 k 1
+                  ↑(D114 (D1 d P))) ∧
+            Module.finrank k
+                ↑(D132 k 1
+                    ↑(D114 (D1 d P))) =
+              (d - 1) * (d - 2) / 2
+
+=== ITEM P1-06
+PRINTED
+The cone $C_1\setminus\{0\}$ of the fan. Let $z\ne0$ be in the cone of a facet $A$ in $C_1$. For $0<\beta\le\pi/D$ we have
+\[ e^{\ii\beta}z=\frac{\sin(\pi/D-\beta)}{\sin(\pi/D)}\,z+\frac{\sin\beta}{\sin(\pi/D)}\,\zeta z \]
+with coefficients $\ge0$ and $>0$. So this point is in the cone for the pair $(A,A)$ and its second part is not $0$, and it is not in $C_1$. As $C_1$ is stable under $\mu_D$, [...]
+
+COVERS
+only the last clause: $C_1$ is stable under $\mu_D$, for every $m\ge1$.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [inst_1 : DecidableEq B] {M : CoxeterMatrix B} [inst_2 : Group W]
+  [inst_3 : Finite W] {cs : CoxeterSystem M W},
+  D75 M →
+    ∀ (χ : D4 cs) {m : ℕ},
+      1 ≤ m →
+        ∀ {st : B → B},
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            ∀ {u : ℂ},
+              u ^ (m * χ.D7 + 1) = 1 →
+                ∀ (x : B → ℂ), u • x ∈ D133 cs χ st m ↔ x ∈ D133 cs χ st m
+
+=== ITEM P1-07
+PRINTED
+For $t\in\R$ let $\sigma'_t(z)$ be the point of $\St(A)$, for $A$ at $z$, with $Q^A(\sigma'_tz)=Q^A(z)+\ii t\Re Q^A(z)$. In a change (A.11) at $a$ we have $\psi_a=0$, so the coordinate at $a$ does not change under $\sigma_t'$, and (A.11) is real linear. By (A.12) the definition does not depend on $A$. Let $\sigma_t=\zeta^{-1}\sigma'_{-t}\zeta$. By (A.14) it is $Q_{(B)}\mapsto Q_{(B)}+t\Im Q_{(B)}$. Both are one-parameter groups of homeomorphisms of $\cM$, and by another place of the paper they keep each mirror. For $|t|<\pi$ put
+\[
+\varrho_t=\sigma_{-\tan(t/2)}\,\sigma'_{\sin t}\,\sigma_{-\tan(t/2)} .
+\]
+The properties of $\varrho$: This defines a one-parameter group $\varrho_t$, $t\in\R$, of homeomorphisms of $\cM$ that is holomorphic on $\cM^\circ$, keeps the mirrors, and commutes with $W$ and with scaling, and $\overline{\varrho_t(\overline z)}=\varrho_{-t}(z)$. We have
+ [A.15] 
+&\text{if }e^{\ii t'}Q^A(z)\in(\R_{\ge0}+\ii\R)^A\text{ for all $t'$ between $0$ and $t$, $|t|<\pi/2$,}\\
+&\text{then }\varrho_tz\in\St(A)\text{ and }Q^A(\varrho_tz)=e^{\ii t}Q^A(z). We have $\varrho_{\pi/2}=\zeta$.
+
+COVERS
+the two families of shears, that the definition does not depend on $A$, that they are one-parameter groups of homeomorphisms, and the product formula for the rotations $\varrho_t$. That they keep each mirror is another item. The formal text takes $\varrho$ as the family with the listed properties, and it states the product formula for it.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [DecidableEq B] [inst_2 : Group W] [Finite W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W),
+  D75 M →
+    ∀ (χ : D4 cs) (m : ℕ),
+      1 ≤ m →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            ∃ (S : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+              D50 cs χ st m S ∧
+                (∀ (S' : ℝ → (B →₀ ℝ) × (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ)),
+                    (∀ (t : ℝ) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                        ∀ z ∈ D92 χ st m A,
+                          S' t z ∈ D92 χ st m A ∧
+                            ∀ a ∈ A,
+                              D100 χ st m A (S' t z) a =
+                                D100 χ st m A z a +
+                                  Complex.I * ↑t * ↑(D100 χ st m A z a).re) →
+                      ∀ (t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)), S' t z = (S t) z) ∧
+                  ∃ (Sd : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+                    (∀ (t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)),
+                        (D123 χ m) ((Sd t) z) = (S (-t)) ((D123 χ m) z)) ∧
+                      Function.Injective ⇑(D123 χ m) ∧
+                        (∀ (t : ℝ) (A' : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                            ∀ z ∈ D119 χ st m A',
+                              (Sd t) z ∈ D119 χ st m A' ∧
+                                ∀ b ∈ A',
+                                  D85 χ st m A' ((Sd t) z) b =
+                                    D85 χ st m A' z b + ↑t * ↑(D85 χ st m A' z b).im) ∧
+                          ∀ (ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+                            D86 cs χ st m ro →
+                              ∀ (t : ℝ),
+                                |t| < Real.pi →
+                                  ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)),
+                                    (ro t) z =
+                                      (Sd (-Real.tan (t / 2))) ((S (Real.sin t)) ((Sd (-Real.tan (t / 2))) z))
+
+=== ITEM P1-08
+PRINTED
+The cone $C_1\setminus\{0\}$ of the fan. Let $z\ne0$ be in the cone of a facet $A$ in $C_1$. For $0<\beta\le\pi/D$ we have
+\[ e^{\ii\beta}z=\frac{\sin(\pi/D-\beta)}{\sin(\pi/D)}\,z+\frac{\sin\beta}{\sin(\pi/D)}\,\zeta z \]
+with coefficients $\ge0$ and $>0$. So this point is in the cone for the pair $(A,A)$ and its second part is not $0$, and it is not in $C_1$. As $C_1$ is stable under $\mu_D$, [...]
+
+COVERS
+the text below, for every $m\ge1$; that the point is in the cone for the pair $(A,A)$ is stated by its first part, $\frac{\sin(\pi/D-\beta)}{\sin(\pi/D)}z$.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [inst_1 : DecidableEq B] {M : CoxeterMatrix B} [inst_2 : Group W]
+  [inst_3 : Finite W] {cs : CoxeterSystem M W},
+  D75 M →
+    ∀ (χ : D4 cs) {m : ℕ},
+      1 ≤ m →
+        ∀ {st : B → B},
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            ∀ {x : B → ℂ},
+              x ∈ D133 cs χ st m →
+                (∀ (β : ℝ),
+                    0 ≤ β →
+                      β ≤ D138 χ m →
+                        ∃ (a : ℝ) (b : ℝ),
+                          a = Real.sin (D138 χ m - β) / Real.sin (D138 χ m) ∧
+                            b = Real.sin β / Real.sin (D138 χ m) ∧
+                              0 ≤ a ∧
+                                0 ≤ b ∧
+                                  (0 < β → 0 < b) ∧
+                                    Complex.exp (↑β * Complex.I) • x =
+                                        ↑a • x + ↑b • Complex.exp (↑(D138 χ m) * Complex.I) • x ∧
+                                      D70 χ st m (Complex.exp (↑β * Complex.I) • x) = ↑a • x ∧
+                                        (0 < β →
+                                          x ≠ 0 →
+                                            ↑b • Complex.exp (↑(D138 χ m) * Complex.I) • x ≠ 0 ∧
+                                              Complex.exp (↑β * Complex.I) • x ∉ D133 cs χ st m)) ∧
+                  ∀ (u : ℂ), u ^ (m * χ.D7 + 2) = 1 → u • x ∈ D133 cs χ st m
+
+DEFINITIONS THAT STAND WITH THIS ITEM
+D138 : {B W : Type} →
+  [Fintype B] →
+    {M : CoxeterMatrix B} → [inst : Group W] → {cs : CoxeterSystem M W} → D4 cs → ℕ → ℝ
+  := fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} (χ : D4 cs)
+    (m : ℕ) =>
+  Real.pi / (↑m * ↑χ.D7 + 2)
+
+=== ITEM P1-09
+PRINTED
+Let $\mathcal X\subset\PP(E)$ be the set of the lines that meet $\Kper$, and let $\overline\Gamma$ be the image of $\Gamma$ in $\mathrm{PGL}(E)$. The scalars in $\Gamma$ are the elements of $\mu_D$, and by (4.2) $\mathcal X$ is the quotient of the finite graph $X_E$ by the free action of $\mu_D$. So $\mathcal X$ is a connected finite graph embedded in the sphere $\PP(E)$, with
+\[
+\chi(\mathcal X)=\tfrac1D\bigl(1-(D-1)^2\bigr)=2-D .
+\]
+By the theorem of Schoenflies an embedded finite graph in the sphere is tame [ref]. So the complement of $\mathcal X$ has $D$ components, the \emph{faces}. Each face $F$ is an open disc, and there is a continuous map from the closed disc to $\overline F$ that is a homeomorphism from the interior to $F$ and maps the boundary circle to a closed walk $\partial F$ in $\mathcal X$.
+
+COVERS
+the last sentence, for a general graph: $\mathcal X$ is any connected finite graph embedded in the sphere $\PP(E)$, where $E$ is a complex vector space of dimension $2$, given by its vertices and edges, and the faces are the components of its complement.
+
+FORMAL
+∀ {V : Type} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V],
+  Module.finrank ℂ V = 2 →
+    ∀ (X : Set (Projectivization ℂ V)) (v e : ℕ) (a : Fin v → Projectivization ℂ V)
+      (b : Fin e → ℝ → Projectivization ℂ V),
+      D81 X a b →
+        IsConnected X → ∀ F ∈ D2 X, D139 F a b
+
+DEFINITIONS THAT STAND WITH THIS ITEM
+D139 : {T : Type} → [TopologicalSpace T] → Set T → {v e : ℕ} → (Fin v → T) → (Fin e → ℝ → T) → Prop
+  := fun {T : Type} [TopologicalSpace T] (F : Set T) {v e : ℕ} (a : Fin v → T) (b : Fin e → ℝ → T) =>
+  ∃ (f : ℂ → T),
+    ContinuousOn f (Metric.closedBall 0 1) ∧
+      f '' Metric.closedBall 0 1 = closure F ∧
+        f '' Metric.ball 0 1 = F ∧
+          (Topology.IsEmbedding fun (z : ↑(Metric.ball 0 1)) => f ↑z) ∧
+            ∃ (n : ℕ) (t : ℕ → ℝ),
+              t 0 = 0 ∧
+                t n = 2 * Real.pi ∧
+                  ∀ k < n,
+                    t k < t (k + 1) ∧
+                      ((∃ (j : Fin e) (φ : ℝ → ℝ),
+                          ContinuousOn φ (Set.Icc (t k) (t (k + 1))) ∧
+                            Set.BijOn φ (Set.Icc (t k) (t (k + 1))) (Set.Icc (-1) 1) ∧
+                              ∀ s ∈ Set.Icc (t k) (t (k + 1)), f (Complex.exp (↑s * Complex.I)) = b j (φ s)) ∨
+                        ∃ (i : Fin v),
+                          ∀ s ∈ Set.Icc (t k) (t (k + 1)), f (Complex.exp (↑s * Complex.I)) = a i)
+
+=== ITEM P1-10
+PRINTED
+Call an ordered pair $(A,B)$ of facets \emph{linked} if the following holds for all $v\in A$ and $v'\in B$. Let $x$ and $x'$ be lifts of the labels of $v$ and $v'$ with $0\le t_{x'}-t_x\le D-1$. Then there is $w\in W$ with $v=[x;wl_x]$ and $v'=[x';wl_{x'}]$, and $t_{x'}-t_x\le h$ or $\bk x{x'}=0$. This does not depend on $x$: if we shift both places, we replace $w$ by $w\gamma^{-1}$.
+
+COVERS
+the definition of "linked" and the sentence "This does not depend on $x$: if we shift both places, we replace $w$ by $w\gamma^{-1}$", with its consequence that the definition with all lifts and the one with one choice of the lifts agree.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [DecidableEq B] [inst_2 : Group W] [Finite W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W),
+  D75 M →
+    ∀ (χ : D4 cs) (m : ℕ),
+      1 ≤ m →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            (∀ (x x' : ℤ × B) (k : ℤ) (w : W),
+                D34 χ st m (D33 χ st m k x)
+                      (((D24 cs)
+                          (w * (χ.D6 Bool.false * χ.D6 Bool.true) ^ (-k)))
+                        (D29 χ (D33 χ st m k x))) =
+                    D34 χ st m x (((D24 cs) w) (D29 χ x)) ∧
+                  (D33 χ st m k x').1 - (D33 χ st m k x).1 = x'.1 - x.1 ∧
+                    D55 χ (D33 χ st m k x) (D33 χ st m k x') = D55 χ x x') ∧
+              (∀ (v v' : Set ((ℤ × B) × (B →₀ ℝ))) (x x' z z' : ℤ × B),
+                  D88 χ st m v x →
+                    D88 χ st m v' x' →
+                      D88 χ st m v z →
+                        D88 χ st m v' z' →
+                          0 ≤ x'.1 - x.1 →
+                            x'.1 - x.1 ≤ D30 χ m - 1 →
+                              0 ≤ z'.1 - z.1 →
+                                z'.1 - z.1 ≤ D30 χ m - 1 →
+                                  (D140 χ st m v v' x x' ↔
+                                    D140 χ st m v v' z z')) ∧
+                ∀ A ∈ D36 χ st m,
+                  ∀ A' ∈ D36 χ st m,
+                    (∀ v ∈ A,
+                        ∀ v' ∈ A',
+                          (∃ (x : ℤ × B), D88 χ st m v x) ∧
+                            ∀ (x : ℤ × B),
+                              D88 χ st m v x →
+                                ∃! x' : ℤ × B,
+                                  D88 χ st m v' x' ∧
+                                    0 ≤ x'.1 - x.1 ∧ x'.1 - x.1 ≤ D30 χ m - 1) ∧
+                      (D65 χ st m A A' ↔
+                          ∀ v ∈ A,
+                            ∀ v' ∈ A',
+                              ∀ (x x' : ℤ × B),
+                                D88 χ st m v x →
+                                  D88 χ st m v' x' →
+                                    0 ≤ x'.1 - x.1 →
+                                      x'.1 - x.1 ≤ D30 χ m - 1 →
+                                        D140 χ st m v v' x x') ∧
+                        (D65 χ st m A A' ↔
+                          ∀ v ∈ A,
+                            ∀ v' ∈ A',
+                              ∃ (x : ℤ × B) (x' : ℤ × B),
+                                D88 χ st m v x ∧
+                                  D88 χ st m v' x' ∧
+                                    0 ≤ x'.1 - x.1 ∧
+                                      x'.1 - x.1 ≤ D30 χ m - 1 ∧
+                                        D140 χ st m v v' x x')
+
+DEFINITIONS THAT STAND WITH THIS ITEM
+D140 : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          D4 cs →
+            (B → B) → ℕ → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) → ℤ × B → ℤ × B → Prop
+  := fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : D4 cs)
+    (st : B → B) (m : ℕ) (v v' : Set ((ℤ × B) × (B →₀ ℝ))) (x x' : ℤ × B) =>
+  ∃ (w : W),
+    v = D34 χ st m x (((D24 cs) w) (D29 χ x)) ∧
+      v' = D34 χ st m x' (((D24 cs) w) (D29 χ x')) ∧
+        (D55 χ x x' = 0 ∨ x'.1 - x.1 ≤ ↑χ.D7)
+
+=== ITEM P1-11
+PRINTED
+(The one-parameter group $\varrho_t$, $t\in\R$, of homeomorphisms of $\cM$ is the one of the paper: Let $\varrho_t=\sigma_{-\tan(t/2)}\,\sigma'_{\sin t}\,\sigma_{-\tan(t/2)}$ for $|t|<\pi$, where $\sigma'_t$ is the shear with $Q^A(\sigma'_tz)=Q^A(z)+\ii t\Re Q^A(z)$ for $A$ at $z$, and $\sigma_t=\zeta^{-1}\sigma'_{-t}\zeta$. This defines a one-parameter group $\varrho_t$, $t\in\R$, of homeomorphisms of $\cM$ that is holomorphic on $\cM^\circ$, keeps the mirrors, and commutes with $W$ and with scaling, and $\overline{\varrho_t(\overline z)}=\varrho_{-t}(z)$. We have
+ [A.15] 
+&\text{if }e^{\ii t'}Q^A(z)\in(\R_{\ge0}+\ii\R)^A\text{ for all $t'$ between $0$ and $t$, $|t|<\pi/2$,}\\
+&\text{then }\varrho_tz\in\St(A)\text{ and }Q^A(\varrho_tz)=e^{\ii t}Q^A(z). We have $\varrho_{\pi/2}=\zeta$.)
+The sentence: So $Q(\varrho_tz)=e^{\ii t}Q(z)$ for $z\in\cM^\circ$, where $Q$ is continued along $t'\mapsto\varrho_{t'}z$.
+
+COVERS
+that the continuation of $Q$ along the path exists for each chart at the start, with the formula.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [DecidableEq B] [inst_2 : Group W] [Finite W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W),
+  D75 M →
+    ∀ (χ : D4 cs) (m : ℕ),
+      1 ≤ m →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            ∀ {ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)},
+              D86 cs χ st m ro →
+                ∀ {z₀ : (B →₀ ℝ) × (B →₀ ℝ)},
+                  ¬D77 cs z₀ →
+                    ∀ {c₀ : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)},
+                      D110 χ st m z₀ c₀ →
+                        ∃ (c : ℝ → OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+                          (∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds z₀, ↑(c 0) z = ↑c₀ z) ∧
+                            (∀ (s : ℝ), D110 χ st m z₀ (c s)) ∧
+                              (∀ (s : ℝ),
+                                  ∀ᶠ (s' : ℝ) in nhds s,
+                                    ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds ((ro s') z₀), ↑(c s') z = ↑(c s) z) ∧
+                                ∀ (t : ℝ), ↑(c t) ((ro t) z₀) = Complex.exp (↑t * Complex.I) • ↑c₀ z₀
+
+=== ITEM P1-12
+PRINTED
+Let $\varrho_t=\sigma_{-\tan(t/2)}\,\sigma'_{\sin t}\,\sigma_{-\tan(t/2)}$ for $|t|<\pi$, where $\sigma'_t$ is the shear with $Q^A(\sigma'_tz)=Q^A(z)+\ii t\Re Q^A(z)$ for $A$ at $z$, and $\sigma_t=\zeta^{-1}\sigma'_{-t}\zeta$. This defines a one-parameter group $\varrho_t$, $t\in\R$, of homeomorphisms of $\cM$ that is holomorphic on $\cM^\circ$, keeps the mirrors, and commutes with $W$ and with scaling, and $\overline{\varrho_t(\overline z)}=\varrho_{-t}(z)$. We have
+ [A.15] 
+&\text{if }e^{\ii t'}Q^A(z)\in(\R_{\ge0}+\ii\R)^A\text{ for all $t'$ between $0$ and $t$, $|t|<\pi/2$,}\\
+&\text{then }\varrho_tz\in\St(A)\text{ and }Q^A(\varrho_tz)=e^{\ii t}Q^A(z). We have $\varrho_{\pi/2}=\zeta$.
+
+COVERS
+the one-parameter group with all its properties, that it is the only one with them, and that it is holomorphic on $\cM^\circ$ (stated in flat charts).
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [DecidableEq B] [inst_2 : Group W] [Finite W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W),
+  D75 M →
+    ∀ (χ : D4 cs) (m : ℕ),
+      1 ≤ m →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            (∃! ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ), D86 cs χ st m ro) ∧
+              ∀ (ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+                D86 cs χ st m ro →
+                  ∀ (t : ℝ) (z₀ : (B →₀ ℝ) × (B →₀ ℝ)),
+                    ¬D77 cs z₀ →
+                      ¬D77 cs ((ro t) z₀) ∧
+                        ∃ (c : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)) (c' :
+                          OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+                          D110 χ st m ((ro t) z₀) c' ∧ D110 χ st m z₀ c ∧
+                              ∃ (L : (B → ℂ) →ₗ[ℂ] B → ℂ),
+                                ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds z₀,
+                                  z ∈ c.source ∧ (ro t) z ∈ c'.source ∧ ↑c' ((ro t) z) = L (↑c z)
+
+=== ITEM P1-13
+PRINTED
+For $t\in\R$ let $\sigma'_t(z)$ be the point of $\St(A)$, for $A$ at $z$, with $Q^A(\sigma'_tz)=Q^A(z)+\ii t\Re Q^A(z)$. In a change (A.11) at $a$ we have $\psi_a=0$, so the coordinate at $a$ does not change under $\sigma_t'$, and (A.11) is real linear. By (A.12) the definition does not depend on $A$. Let $\sigma_t=\zeta^{-1}\sigma'_{-t}\zeta$. By (A.14) it is $Q_{(B)}\mapsto Q_{(B)}+t\Im Q_{(B)}$. Both are one-parameter groups of homeomorphisms of $\cM$, and by another place of the paper they keep each mirror. For $|t|<\pi$ put
+\[
+\varrho_t=\sigma_{-\tan(t/2)}\,\sigma'_{\sin t}\,\sigma_{-\tan(t/2)} .
+\]
+
+COVERS
+the sentence that both shears keep each mirror, and that they commute with $W$.
+
+FORMAL
+∀ {B W : Type} [inst : Fintype B] [DecidableEq B] [inst_2 : Group W] [Finite W] {M : CoxeterMatrix B}
+  (cs : CoxeterSystem M W),
+  D75 M →
+    ∀ (χ : D4 cs) (m : ℕ),
+      1 ≤ m →
+        ∀ (st : B → B),
+          (∀ (i : B),
+              ((D24 cs) (D25 χ ↑χ.D7)) (D26 i) =
+                -D26 (st i)) →
+            ∀ (S Sd : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+              (∀ (t : ℝ) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                  ∀ z ∈ D92 χ st m A,
+                    (S t) z ∈ D92 χ st m A ∧
+                      ∀ a ∈ A,
+                        D100 χ st m A ((S t) z) a =
+                          D100 χ st m A z a + Complex.I * ↑t * ↑(D100 χ st m A z a).im) →
+                (∀ (t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)),
+                    (D123 χ m) ((Sd t) z) = (S (-t)) ((D123 χ m) z)) →
+                  ∀ (t : ℝ),
+                    ((∀ (w : W) (z : (B →₀ ℝ) × (B →₀ ℝ)),
+                          (S t) ((D117 cs w) z) = (D117 cs w) ((S t) z)) ∧
+                        ∀ (b : B →₀ ℝ),
+                          D78 cs b →
+                            ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), D76 M b ((S t) z) ↔ D76 M b z) ∧
+                      (∀ (w : W) (z : (B →₀ ℝ) × (B →₀ ℝ)),
+                          (Sd t) ((D117 cs w) z) = (D117 cs w) ((Sd t) z)) ∧
+                        ∀ (b : B →₀ ℝ),
+                          D78 cs b →
+                            ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), D76 M b ((Sd t) z) ↔ D76 M b z
+

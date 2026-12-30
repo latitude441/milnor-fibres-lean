@@ -37,7 +37,7 @@ FIDELITY STATEMENT
 `surface`: for a Coxeter system of type `A_2` a real good form of degree 8 exists, and for EACH good form `Q` of degree 8: `{Q = 1}` is homeomorphic to `{P = 1}` by the coordinates of the two nodes; the curve
 `P(x_0, x_1) - x_2^8` is homogeneous of degree 8 and its only singular point in `ℂ³` is `0`, so the plane curve is smooth; `(8-1)(8-2)/2 = 21`; the curve has 8 points with `x_2 = 0`; `49 = 2·21 + 8 - 1`, and `{Q = 1}` is
 homotopy equivalent to a wedge of 49 circles.
-LIMIT: the library has no genus of a complex curve. So the one classical fact "a smooth plane curve of degree `d` has genus `(d-1)(d-2)/2`" is NOT proved in Lean and is not a hypothesis; Lean states all that the formula needs. `GenusOfSurface.genus_twentyone` has this fact as a named hypothesis and states the genus.
+The genus is not in this module: `GenusOfSurface.genus_twentyone` has it, and it is proved there with `PlaneCurveHomology.curve_homology`.
 `good_forms_level_one`: for each irreducible `W` a good form of degree `h+2` with real coefficients exists; this is Theorem 5.1 for `m = 1`. No cited hypothesis.
 
 READER VERDICTS

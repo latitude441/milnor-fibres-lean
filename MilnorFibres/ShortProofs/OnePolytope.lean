@@ -20,11 +20,11 @@ HAND PROOF. Take the polytope `P` of `TypeATwo.example_shapes`, with the isomorp
 
 FIDELITY. `cs` is any Coxeter system with two nodes `a`, `b` and `m_ab = 3`; `χ` any two-colouring; `N` any number: the polytopes have more than `N` vertices. `combAut v` is the group of the automorphisms of the face lattice of the polytope with the vertex list `v`, `Cls v` is `M(P)`, `Cls0 v` is `M_0(P)`, `cl w` and `cl0 w` are the classes of the realization `w`.
 `Clauses` is the list of the clauses in the order of the text, for one polytope `v` and one isomorphism `s`. The degree is written `2 * χ.order + 2`, and the first line says that it is 8. `T hB hab z` is the pair `(z_1, z_2)`, `Zer` the set of the 8 zeros in `ℂ ∪ {∞}`, `SQ hB hab cs S` the quotient of `S` by `W`, `Ann` the open annulus.
-The genus has the hypothesis `DegreeGenus`, the degree-genus formula for smooth plane curves, which the paper cites: Hitchin, lecture notes Algebraic Curves (2009), Theorem 23, with Hatcher, Algebraic Topology, Example 2.36. All other clauses have no hypothesis.
+No clause has a cited hypothesis. The genus is proved in `GenusOfSurface` and `PlaneCurveHomology`; the paper cites the degree-genus formula for it (Hitchin, lecture notes Algebraic Curves (2009), Theorem 23).
 
 Reader verdicts:
-- `MilnorFibres.OnePolytope.one_polytope`: WEAKER than Example 10.4. All results are there. Missing: the genus 21 without the hypothesis `DegreeGenus`; the three printed reasons for the fixed points. For the reasons see `isRefl_iff`, `rf_rf` and `fix_type` in the module TypeATwo.
-The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
+- `MilnorFibres.OnePolytope.one_polytope`: WEAKER than Example 10.4. All results are there. Missing: the three printed reasons for the fixed points. For the reasons see `isRefl_iff`, `rf_rf` and `fix_type` in the module TypeATwo.
+The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text. The statement that was read had the degree-genus formula as a hypothesis of the clause on the genus; the hypothesis is now proved, and the rest did not change.
 -/
 set_option autoImplicit false
 set_option linter.all false
@@ -38,7 +38,7 @@ open PT4.G (Cls Cls0 cl cl0)
 open PU6 (IsPolytope)
 open PT4.Grp (combAut)
 open PT4.Mp (IsRes)
-open GenusOfSurface (Plane infinity HasGenus DegreeGenus)
+open GenusOfSurface (Plane infinity HasGenus)
 open ClosedSurface (IsClosedRiemannSurface)
 variable {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W] {a b : B}
 
@@ -49,8 +49,8 @@ def Clauses (hB : ∀ i, i = a ∨ i = b) (hab : a ≠ b) (cs : CoxeterSystem M 
   -- the shape space is the Milnor fibre `{Q = 1}` of each good form, equivariantly; good forms exist
   (∃ Q : MvPolynomial B ℂ, MILROT.IsGood cs D Q) ∧
   (∀ (Q : MvPolynomial B ℂ) (hQ : MILROT.IsGood cs D Q), ∃ Θ : Cls v ≃ₜ hQ.Lev, ∀ g c, Θ (s g • c) = g • Θ c) ∧
-  -- it is a closed Riemann surface of genus 21 without 8 points (with the cited degree-genus formula)
-  (DegreeGenus → ∃ j : Cls v → Plane, IsEmbedding j ∧ (∃ A : ChartedSpace ℂ (closure (Set.range j)), IsClosedRiemannSurface (closure (Set.range j)) A) ∧
+  -- it is a closed Riemann surface of genus 21 without 8 points
+  (∃ j : Cls v → Plane, IsEmbedding j ∧ (∃ A : ChartedSpace ℂ (closure (Set.range j)), IsClosedRiemannSurface (closure (Set.range j)) A) ∧
     HasGenus (closure (Set.range j)) 21 ∧ Set.range j = closure (Set.range j) \ infinity ∧ (closure (Set.range j) ∩ infinity).ncard = 8) ∧
   -- it is equivariantly homotopy equivalent to the complex
   (letI := CONN.viaS s; Cx (Cls v)) ∧
@@ -94,9 +94,9 @@ theorem clauses_of (hB : ∀ i, i = a ∨ i = b) (hab : a ≠ b) (cs : CoxeterSy
   subst hD
   obtain ⟨V, fV, v, s, h1, h2, k1, k2, k3, k4, k5, k6, k7, k8⟩ := h
   have hG := good_Q0 (cs := cs) hB hab h3
-  refine ⟨V, fV, v, s, h1, h2, k1, k2, k3, fun dg => ?_, k4, ?_, k5, k6, k7, k8⟩
+  refine ⟨V, fV, v, s, h1, h2, k1, k2, k3, ?_, k4, ?_, k5, k6, k7, k8⟩
   · obtain ⟨Θ, -⟩ := k3 _ hG
-    obtain ⟨j, j1, -, j2, -, j3, j4, j5⟩ := ClosedSurface.closed_surface dg cs χ hB hab h3 _ hG
+    obtain ⟨j, j1, -, j2, -, j3, j4, j5⟩ := ClosedSurface.closed_surface cs χ hB hab h3 _ hG
     have e : Set.range (j ∘ Θ) = Set.range j := Θ.surjective.range_comp j
     exact ⟨j ∘ Θ, j1.comp Θ.isEmbedding, by rw [e]; exact ⟨j2, j3, j4, j5⟩⟩
   · obtain ⟨Θ, hΘ⟩ := k3 _ hG
