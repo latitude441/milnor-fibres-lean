@@ -1,6 +1,6 @@
 # Verification guide, third part, continued: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.1`. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 724 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.2`. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 726 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
 
 ### File `Library/MilnorTools/RightForm.lean`
 
@@ -5964,3 +5964,41 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] {a 
 ```
 
 Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.TypeATwo.rot`](#def-milnorfibres-typeatwo-rot), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`MilnorFibres.TypeATwo.T`](#def-milnorfibres-typeatwo-t).
+
+### File `MilnorFibres/ShortProofs/LinkedLifts.lean`
+
+<a id="def-milnorfibres-linkedlifts-islift"></a>
+**`MilnorFibres.LinkedLifts.IsLift`** (line 30). The place `x` is a lift of the label of the vertex `v`: `v = [x; y]` for some vector `y`.
+
+```lean
+def MilnorFibres.LinkedLifts.IsLift : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} → F16.Bicolouring cs → (B → B) → ℕ → Set ((ℤ × B) × (B →₀ ℝ)) → ℤ × B → Prop :=
+fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : F16.Bicolouring cs)
+    (st : B → B) (m : ℕ) (v : Set ((ℤ × B) × (B →₀ ℝ))) (x : ℤ × B) ↦
+  FUSSPL.IsPl χ x ∧ ∃ (y : B →₀ ℝ), v = VIII11M.cl χ st m x y
+```
+
+Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl), [`VIII11M.cl`](VERIFY.md#def-viii11m-cl).
+
+<a id="def-milnorfibres-linkedlifts-linkat"></a>
+**`MilnorFibres.LinkedLifts.LinkAt`** (line 34). The printed condition on two vertices `v`, `v'` for the given lifts `x`, `x'`: there is `w` in `W` with `v = [x; w l_x]` and `v' = [x'; w l_x']`, and `t_x' - t_x ≤ h` or `⟨x|x'⟩ = 0`.
+
+```lean
+def MilnorFibres.LinkedLifts.LinkAt : {B W : Type} →
+  [Fintype B] →
+    [inst : Group W] →
+      {M : CoxeterMatrix B} →
+        {cs : CoxeterSystem M W} →
+          F16.Bicolouring cs → (B → B) → ℕ → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) → ℤ × B → ℤ × B → Prop :=
+fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : F16.Bicolouring cs)
+    (st : B → B) (m : ℕ) (v v' : Set ((ℤ × B) × (B →₀ ℝ))) (x x' : ℤ × B) ↦
+  ∃ (w : W),
+    v = VIII11M.cl χ st m x (((F16.CoxeterSystem.geometricRepresentation cs) w) (FUSSPL.lv χ x)) ∧
+      v' = VIII11M.cl χ st m x' (((F16.CoxeterSystem.geometricRepresentation cs) w) (FUSSPL.lv χ x')) ∧
+        (x'.1 - x.1 ≤ ↑χ.order ∨ VIII11M.bk χ x x' = 0)
+```
+
+Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`VIII11M.cl`](VERIFY.md#def-viii11m-cl), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.lv`](VERIFY.md#def-fusspl-lv), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`VIII11M.bk`](VERIFY.md#def-viii11m-bk).

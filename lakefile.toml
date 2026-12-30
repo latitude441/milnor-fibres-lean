@@ -20,3 +20,8 @@ globs = ["Library.+"]
 [[lean_lib]]
 name = "MilnorFibres"
 globs = ["MilnorFibres.+"]
+
+# The two main theorems stated again from Mathlib alone, with proofs and tests.
+[[lean_lib]]
+name = "AuditExtra"
+globs = ["AuditExtra.+"]

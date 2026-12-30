@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # check.sh PAPER: build one paper folder and check the axioms of its theorems. It stops at the first failure.
 #   bash check.sh MilnorFibres
-# Step 1: `lake build PAPER` compiles the folder and every module of Library/ that it imports.
-# Step 2: every Lean name in PAPER/CLAIMS.tsv (column 4) and every theorem of PAPER/Solution.lean is looked up in the compiled files. A small
+# Step 1: `lake build PAPER` compiles the folder and every module of Library/ that it imports. If there is a folder AuditExtra/, it is built too.
+# Step 2: every Lean name in PAPER/CLAIMS.tsv (columns 4 and 5) and every theorem of PAPER/Solution.lean is looked up in the compiled files. A small
 #         Lean file lists the axioms of each one. Only propext, Classical.choice and Quot.sound are allowed; sorryAx or any other axiom is a failure.
 #         That file imports every module PAPER/*.lean, without Separate.lean and the modules of PAPER that Separate.lean imports.
 #         Names that these last modules state are looked up in a second file, because they cannot be imported together with the others.
@@ -16,12 +16,13 @@ paper=${1:?usage: bash check.sh PAPER [--write]}
 mode=${2:-}
 [ -f "$paper/CLAIMS.tsv" ] || { echo "FAIL: there is no folder $paper with a CLAIMS.tsv"; exit 2; }
 
-echo "step 1: lake build $paper (this can take an hour or more; to follow it: tail -f .lake/build-$paper.log)"
-lake build "$paper" > ".lake/build-$paper.log" 2>&1 || { grep -E '^error|✖' ".lake/build-$paper.log" | head -20; echo "FAIL: step 1 (full log: .lake/build-$paper.log)"; exit 3; }
+extra=""; [ ! -d AuditExtra ] || extra=AuditExtra
+echo "step 1: lake build $paper $extra (this can take an hour or more; to follow it: tail -f .lake/build-$paper.log)"
+lake build "$paper" $extra > ".lake/build-$paper.log" 2>&1 || { grep -E '^error|✖' ".lake/build-$paper.log" | head -20; echo "FAIL: step 1 (full log: .lake/build-$paper.log)"; exit 3; }
 tail -1 ".lake/build-$paper.log"
 
 echo "step 2: axioms"
-names=$( { tail -n +2 "$paper/CLAIMS.tsv" | cut -f4 | tr ' ' '\n' | grep -v '^-*$'
+names=$( { tail -n +2 "$paper/CLAIMS.tsv" | cut -f4,5 | tr ' \t' '\n\n' | grep -v '^-*$'
            [ ! -f "$paper/Solution.lean" ] || sed -n 's/^theorem \([A-Za-z0-9_]*\).*/\1/p' "$paper/Solution.lean" | sed "s/^/$paper.Solution./"; } | awk '!seen[$0]++')
 short=""; [ ! -d "$paper/ShortProofs" ] || short=$(tail -n +2 "$paper/CLAIMS.tsv" | cut -f8 | tr ' ' '\n' | grep -v '^-*$' | awk '!seen[$0]++' || true)
 modules=""; [ ! -d "$paper/ShortProofs" ] || modules=$(cd "$paper/ShortProofs" && ls *.lean | sed "s/\.lean$//; s/^/$paper.ShortProofs./")

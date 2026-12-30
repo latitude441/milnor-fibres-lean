@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.1`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.2`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 1.1 (after), text
 
@@ -2152,7 +2152,7 @@ Heading in `CORRESPONDENCE.md`: Section 4.1: the relations (4.1) and (4.2)
 > \]
 > with coefficients $\ge0$ and $>0$. So this point is in the cone for the pair $(A,A)$ and its second part is not $0$, and it is not in $C_1$. As $C_1$ is stable under $\mu_D$, (4.2) follows as before.
 
-**Status:** proved in part. **Assumptions:** none; the theorems of RotationAllLevels, rot_split and RotationArcs.arc are for every m >= 1, the others are for m >= 2; for m = 1 no theorem of this list states that C_1 is stable under mu_D.
+**Status:** proved. **Assumptions:** none; the theorems of RotationAllLevels, TwoTermAllLevels, rot_split and RotationArcs.arc are for every m >= 1, the others are for m >= 2.
 
 `MILROT.arc`, file `Library/MilnorTools/HopfGeTwo.lean`
 
@@ -2438,6 +2438,72 @@ theorem MilnorFibres.RotationAllLevels.first_part_all {B W : Type} [Fintype B] [
   - `1 ≤ m`
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
   - `x` is in `C1`, `0 ≤ β ≤ CONESEP.al χ m` (`= π/D`)
+
+`MilnorFibres.TwoTermAllLevels.two_term_all`, file `MilnorFibres/ShortProofs/TwoTermAllLevels.lean`
+
+```lean
+theorem MilnorFibres.TwoTermAllLevels.two_term_all {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
+  [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} (hm : 1 ≤ m)
+  {st : B → B}
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {x : B → ℂ} (hx : x ∈ CONESEP.C1 cs χ st m) :
+  (∀ (β : ℝ),
+      0 ≤ β →
+        β ≤ CONESEP.al χ m →
+          ∃ (a : ℝ) (b : ℝ),
+            a = Real.sin (CONESEP.al χ m - β) / Real.sin (CONESEP.al χ m) ∧
+              b = Real.sin β / Real.sin (CONESEP.al χ m) ∧
+                0 ≤ a ∧
+                  0 ≤ b ∧
+                    (0 < β → 0 < b) ∧
+                      Complex.exp (↑β * Complex.I) • x = ↑a • x + ↑b • Complex.exp (↑(CONESEP.al χ m) * Complex.I) • x ∧
+                        CONESEP.fp χ st m (Complex.exp (↑β * Complex.I) • x) = ↑a • x ∧
+                          (0 < β →
+                            x ≠ 0 →
+                              ↑b • Complex.exp (↑(CONESEP.al χ m) * Complex.I) • x ≠ 0 ∧
+                                Complex.exp (↑β * Complex.I) • x ∉ CONESEP.C1 cs χ st m)) ∧
+    ∀ (u : ℂ), u ^ (m * χ.order + 2) = 1 → u • x ∈ CONESEP.C1 cs χ st m
+```
+
+```text
+'MilnorFibres.TwoTermAllLevels.two_term_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `x` is in `C1`
+
+`MilnorFibres.TwoTermAllLevels.stable_all`, file `MilnorFibres/ShortProofs/TwoTermAllLevels.lean`
+
+```lean
+theorem MilnorFibres.TwoTermAllLevels.stable_all {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
+  [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} (hm : 1 ≤ m)
+  {st : B → B}
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {u : ℂ} (hu : u ^ (m * χ.order + 2) = 1) (x : B → ℂ) : u • x ∈ CONESEP.C1 cs χ st m ↔ x ∈ CONESEP.C1 cs χ st m
+```
+
+```text
+'MilnorFibres.TwoTermAllLevels.stable_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `u ^ (m * χ.order + 2) = 1`
 
 `MilnorFibres.RotationArcs.arc`: see the entry 9.3 in [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md).
 

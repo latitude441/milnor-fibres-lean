@@ -1,10 +1,10 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill, December 2026, [doi:10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630). The printed text in this file is quoted from the version of the paper that names the release `milnor-fibres-v1.1`; `[...]` marks an omission. The DOI of the paper is reserved: it answers "not found" until the paper is published. In the quotations the references have names and years in place of numbers. "The paper on the Strong Parking Conjecture" is W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, [doi:10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). "The paper on the doubled cluster fan" is W. J. Cahill, *Cluster parking functions and the doubled cluster fan*, a preprint, [doi:10.5281/zenodo.25729591](https://doi.org/10.5281/zenodo.25729591) (reserved in the same way). The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from it and does not print their proofs; here Theorem 2.1 is proved, and (F1) is proved as far as its entry says.
+Paper: *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill, December 2026, [doi:10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630). The printed text in this file is quoted from the version of the paper that names the release `milnor-fibres-v1.1`; `[...]` marks an omission. The DOI of the paper is reserved: it answers "not found" until the paper is published. In the quotations the references have names and years in place of numbers. "The paper on the Strong Parking Conjecture" is W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, [doi:10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). "The paper on the doubled cluster fan" is W. J. Cahill, *Cluster parking functions and the doubled cluster fan*, a preprint, [doi:10.5281/zenodo.25729591](https://doi.org/10.5281/zenodo.25729591) (reserved in the same way). The paper cites Theorem 2.1 and the statement on the maximal cones in (F1) from it and does not print their proofs; here Theorem 2.1 and (F1) are proved.
 
 This list has all numbered statements of the paper: Sections 1 to 10 and Appendix A, the facts (F1) to (F4) of the appendix with the paragraph before them, and claims in the text of Sections 1 to 11 and of Appendix A. Section 11 has open questions; only its statements of facts are listed.
 Remarks 6.9 and 6.10 compare the map $q$ with published theorems. The claims of the paper in them have Lean theorems. The theorems of Le that Remark 6.9 quotes are not proved here; they are named hypotheses of one theorem, `MilnorFibres.QuotedCycles.cycles`. The work of Ueda and the theorem of Terao that the remarks quote have no Lean statement here; the uniqueness theorem of Crass in Remark 6.9 is proved here.
-A listed statement can have parts that no theorem covers. The entry names them: see the notes, and each reader verdict that says "WEAKER". "Proved in part" says that a part of the printed text has no theorem. "Proved relative to a cited hypothesis" says that all of the printed text has theorems, and that a part of it has a published theorem as a named hypothesis.
+A listed statement can have parts that no theorem covers. The entry names them: see the notes, and each reader verdict that says "WEAKER". "Proved relative to a cited hypothesis" says that all of the printed text has theorems, and that a part of it has a published theorem as a named hypothesis.
 The module `ParabolicLength`, and `family_marked` in `ChainsInFamily` (Theorem 10.2 for a family of subgroups) prove statements that the paper does not print. So this list and `CLAIMS.tsv` do not have them.
 
 For each listed statement: the printed text, the Lean names, and the notes on the Lean statement with every difference that a reading of the two texts found. `CLAIMS.tsv` is
@@ -15,9 +15,9 @@ of 9.1 and 9.2 (2), where the paper cites the same theorems; and `DegreeGenus` (
 Lemma A.17; the entry of Proposition A.13 says why. `MilnorFibres.LoopProjection.projW_new` has as hypotheses the data of Lemma A.6 on the star of a vertex
 (`LABELS`, `FACETS`, `WALLS`), which `star_new` proves; `proj_full_new` has the same conclusion without them. `MilnorFibres.BaseLoops.loop_mono_new` is stated for a given period map.
 
-Levels: the names that start with `LV1.`, `AllLevels.` and `RealForms.` are theorems for every `m ≥ 1`. `LV1.X` is the theorem `X` with `1 ≤ m` in the place of `2 ≤ m` (Corollary 8.2: every odd `m ≥ 1`). They are in `ShortProofs/`. Most of them are made by the command `port_level` of `ShortProofs/LevelPort.lean`: it takes the proof term of `X` with the weaker hypothesis, and the kernel checks it as any other proof. The next paragraph lists the texts that have theorems for `m ≥ 2` only. The names that end in `_all` in the files `LinkedFanAllLevels`, `FanFactsAllLevels`, `NearPosAllLevels`, `RotationAllLevels` and `OddFormulaAllLevels` are also for every level.
+Levels: the names that start with `LV1.`, `AllLevels.` and `RealForms.` are theorems for every `m ≥ 1`. `LV1.X` is the theorem `X` with `1 ≤ m` in the place of `2 ≤ m` (Corollary 8.2: every odd `m ≥ 1`). They are in `ShortProofs/`. Most of them are made by the command `port_level` of `ShortProofs/LevelPort.lean`: it takes the proof term of `X` with the weaker hypothesis, and the kernel checks it as any other proof. The names that end in `_all` in the files `LinkedFanAllLevels`, `FanFactsAllLevels`, `NearPosAllLevels`, `RotationAllLevels`, `OddFormulaAllLevels`, `TwoTermAllLevels` and `SymmetriesAllLevels`, and `linked_lifts` in `LinkedLifts`, are also for every level.
 
-Level one, not covered: the text of Section A.6 is for every `m ≥ 1`, and its Lean theorems are for `m ≥ 2`. In Section 4.1 one step, that `C_1` is stable under `μ_D`, has a theorem for `m ≥ 2` only (a clause of `CONESEP.two_term`). All other texts of this list have theorems for every level of the print. The release `milnor-fibres-v1.1` added those for the second sentence of Lemma 4.4, for (4.1), (4.2) and the same relation for `C_1`, for the sentence after Theorem 8.1 at `m = 1`, and for the facts (F1), (F2) and (F3); Definition 3.6 now names the theorem for every `m ≥ 1` also.
+Level one: all texts of this list have theorems for every level of the print. The release `milnor-fibres-v1.1` added those for the second sentence of Lemma 4.4, for (4.1), (4.2) and the same relation for `C_1`, for the sentence after Theorem 8.1 at `m = 1`, and for the facts (F1), (F2) and (F3). The release `milnor-fibres-v1.2` added the last three: that `C_1` is stable under `μ_D` (Section 4.1), that "linked" does not depend on the lifts ((F1)), and the shears, rotations and translations of Section A.6.
 
 Proofs: a name that starts with `MilnorFibres.` is in `ShortProofs/`, and its proof follows the printed one, with the differences that the entry names. The other names are in
 `Library/`; their proofs need not follow the printed ones. Theorems 1.1 and 7.1 have two proofs. `MilnorFibres.OddUniform.uniform` (Theorem 1.1) and `MilnorFibres.OddUniform.odd_uniform` (Theorem 7.1) are the same for all `W`: for odd `m` they use `PLUF.odd_level`, the theorem for the action by `R`.
@@ -25,7 +25,7 @@ The proofs of `MilnorFibres.MainTheorem.main` (Theorem 1.1) and of `PLZ1M.main_t
 
 The quotations in this list were compared with the text of the paper, sentence by sentence. The numbers in this list, in `CLAIMS.tsv` and in the comments of the Lean files are those of the paper.
 
-Reader verdicts: the entries of Sections 1 to 11 and the theorems of Appendix A have a line for each Lean theorem that says what an independent reader found. The independent reader is a separate AI reader. The words are SAME, STRONGER, WEAKER and DIFFERENT. A verdict is on one theorem, so WEAKER can also mean that other theorems of the entry have the other parts; the line "Coverage" in an entry judges all its theorems together. Some entries have a second reading. The readers of the theorems that the release `milnor-fibres-v1.1` added used the words FAITHFUL and FAITHFUL ON A SMALLER SCOPE; the second says that the theorem agrees with a part of the printed text or under a named condition, and the entry says which. These readers had the quoted sentences and the Lean statements, and not the proofs or the whole paper. The last section of this file lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
+Reader verdicts: the entries of Sections 1 to 11 and the theorems of Appendix A have a line for each Lean theorem that says what an independent reader found. The independent reader is a separate AI reader. The words are SAME, STRONGER, WEAKER and DIFFERENT. A verdict is on one theorem, so WEAKER can also mean that other theorems of the entry have the other parts; the line "Coverage" in an entry judges all its theorems together. Some entries have a second reading. The readers of the theorems that the release `milnor-fibres-v1.1` added used the words FAITHFUL and FAITHFUL ON A SMALLER SCOPE; the second says that the theorem agrees with a part of the printed text or under a named condition, and the entry says which. These readers had the quoted sentences and the Lean statements, and not the proofs or the whole paper. No separate reader has read the ten theorems that the release `milnor-fibres-v1.2` added in `TwoTermAllLevels`, `LinkedLifts` and `SymmetriesAllLevels`; their entries say so. For Theorems 1.1 and 1.2, which were stated again from Mathlib alone, two AI readers of different families judged a list in which half of the statements were altered; the folder `AuditExtra/readers/` has their reports. The last section of this file lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
 
 Notation of the printed text: `\VC` is $V_{\mathbb C}$, `\cM` is $\mathcal M$, `\Kper` is $\mathcal K$, `\Sig` is $\Sigma^{(m)}$, `\ip ab` is $\langle a,b\rangle$, `\bk xy` is $\langle x\,|\,y\rangle$,
 `\CPF` is $\mathrm{CPF}$, `\Dih` is $\mathrm{Dih}_{2D}$, `\M` is $\mathbf M$, `\id` is the identity, `\ii` is $\mathrm i$, `\eps` is $\varepsilon$, `\cO` is $\mathcal O$, `\sh` is the shift, `\St` is the star, `\inter` is the interior, `\C`, `\R`, `\PP` are $\mathbb C$, $\mathbb R$, $\mathbb P$.
@@ -44,7 +44,7 @@ Printed text:
 > \item Let $Q$ be a good form, and let $e^{2\pi\ii/D}$ act on $\CPF^{(m)}(W)$ as $R$ or as $R^{-1}$. Then $|\CPF^{(m)}(W)|$ and $\{Q=1\}$ are $W\times\mu_D$-homotopy equivalent.
 > \end{enumerate}
 
-Status: proved. Lean: `MilnorFibres.MainTheorem.main`, `PLUF.odd_level`, `MilnorFibres.OddUniform.uniform`.
+Status: proved. Lean: `MilnorFibres.AuditSolution.printed_1_1`, `MilnorFibres.MainTheorem.main`, `PLUF.odd_level`, `MilnorFibres.OddUniform.uniform`.
 
 Hypotheses: none; the proof of main goes by the types of W for odd m; PLUF.odd_level is the proof without the types for odd m >= 3 and the action by R.
 
@@ -58,11 +58,14 @@ both signs, and it is unique, so the statement is for each such action. `CpfEqui
 
 `OddUniform.uniform`: the statement of `MainTheorem.main` word for word. Its proof does not go by the types of `W`: for odd `m` it uses `PLUF.odd_level`, for even `m` Theorem 6.2. The group of the action by `R⁻¹` is obtained from the action by `R`.
 
+`printed_1_1` (`AuditExtra/Solution.lean`): the printed theorem, stated from Mathlib alone. The definitions are in `AuditExtra/Challenge.lean`: the group with its action on `V` and the two-colouring, the places, the shift, the labels, the clusters, the classes `[x; y]`, the facets, the rotation `R`, the realization, the good forms. The file was written from the printed text before the theorems of this repository were read. Part 1: the diagram is a tree. Part 2: a two-colouring exists. Part 3: the parts (1) and (2) of the theorem, with `e^(2πi/D)` acting as `R` or as `R⁻¹`. The parts 2 and 3 are `Theorem_1_1_colouring` and `Theorem_1_1` of `AuditExtra/Challenge.lean`, written out; `theorem_1_1_colouring` and `theorem_1_1` prove these two definitions. The proof goes from `main` through the identity of the two descriptions of the complex, by coloured roots and by places. No difference from the paper.
+
 Reader verdicts:
 
 - `MilnorFibres.MainTheorem.main`: SAME as the printed statement 1.1: Existence of a good form, and for each good form and both signs of the rotation a W x mu_D-homotopy equivalence, m >= 2; no hypothesis beyond the printed ones. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `PLUF.odd_level`: WEAKER than the printed statement 1.1: Missing: even m, the sign R^{-1}, the existence of a good form. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.OddUniform.uniform`: SAME as the printed statement 1.1: m >= 2, a good form exists, every good form, both signs of the rotation; no hypothesis. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.AuditSolution.printed_1_1`: MATCH with the printed statement 1.1, from both readers of `AuditExtra/readers/`. They had the printed text, the Lean statement and all its definitions with neutral names, and not the proof.
 
 
 ## Text after Theorem 1.1
@@ -96,7 +99,7 @@ Printed text:
 > \end{enumerate}
 > In particular $|\CPF^{(m)}(W)|$ and $\{P=1\}$ are $W\times\Dih$-homotopy equivalent.
 
-Status: proved. Lean: `MilnorFibres.EvenLevels.even_levels`, `PLDIH.dihev`.
+Status: proved. Lean: `MilnorFibres.AuditSolution.theorem_1_2`, `MilnorFibres.EvenLevels.even_levels`, `PLDIH.dihev`.
 
 The Lean statement, and every difference that a reading found:
 
@@ -107,10 +110,15 @@ clause of the paper, and the statement has both signs. The bilinear form `⟨ , 
 
 `PLDIH.dihev`: the same theorem for the group `W × Dih` with conjugation, for both signs of the rotation; the entry of Remark 6.7 explains it.
 
+That the conjugation of the statement is the printed `S_1[(t,i);y] = [(-t,i);y]` is proved, for all groups and all `m ≥ 1`: it is a clause of `FUSSPL.unitProof_FUSSPL` (see the entry of Theorem 2.1), and `th_cj` in `AuditExtra/Solution.lean` carries it to the classes `[x; y]`.
+
+`theorem_1_2` (`AuditExtra/Solution.lean`): the printed theorem, stated from Mathlib alone; it proves the definition `Theorem_1_2` of `AuditExtra/Challenge.lean`, which was written from the printed text as for Theorem 1.1. There the rotation is the printed `R`, the conjugation is the printed `S_1`, and the roots have the square length 2, as in the paper. No difference from the paper.
+
 Reader verdicts:
 
-- `MilnorFibres.EvenLevels.even_levels`: SAME as the printed statement 1.2: All printed properties of q, P and Z, with both group actions; roots have length 1, so q and P differ from the print by a positive scale only. The conjugation on the complex is given by a formula and not named S_1; a numeric check agrees with S_1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.EvenLevels.even_levels`: SAME as the printed statement 1.2: All printed properties of q, P and Z, with both group actions; roots have length 1, so q and P differ from the print by a positive scale only. The conjugation on the complex is given by a formula and not named S_1; that it is the printed S_1 is proved: see the note above. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `PLDIH.dihev`: STRONGER than the printed statement 1.2: All of 1.2, for both signs of the rotation. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.AuditSolution.theorem_1_2`: MATCH with the printed statement 1.2, from both readers of `AuditExtra/readers/`. They had the printed text, the Lean statement and all its definitions with neutral names, and not the proof.
 
 
 ## Text after Theorem 1.2
@@ -892,7 +900,7 @@ Printed text:
 > \]
 > with coefficients $\ge0$ and $>0$. So this point is in the cone for the pair $(A,A)$ and its second part is not $0$, and it is not in $C_1$. As $C_1$ is stable under $\mu_D$, (4.2) follows as before.
 
-Status: proved for `m ≥ 2`. For `m = 1` proved with the exception of one step: that `C_1` is stable under `μ_D` is a clause of `CONESEP.two_term`, which is for `m ≥ 2`. Lean, for every `m ≥ 1`: `MilnorFibres.RotationAllLevels.arc_all`, `MilnorFibres.RotationAllLevels.circ_all`, `MilnorFibres.RotationAllLevels.separation_all`, `MilnorFibres.RotationAllLevels.first_part_all`, `MilnorFibres.RotationArcs.arc`. Lean, for `m ≥ 2` (`rot_split` for every `m`): `MILROT.arc`, `MILROT.circ`, `CONESEP.separation`, `CONESEP.fp_rot`, `CONESEP.rot_split`, `CONESEP.two_term`.
+Status: proved. Lean, for every `m ≥ 1`: `MilnorFibres.RotationAllLevels.arc_all`, `MilnorFibres.RotationAllLevels.circ_all`, `MilnorFibres.RotationAllLevels.separation_all`, `MilnorFibres.RotationAllLevels.first_part_all`, `MilnorFibres.RotationArcs.arc`, `MilnorFibres.TwoTermAllLevels.two_term_all`, `MilnorFibres.TwoTermAllLevels.stable_all`. Lean, for `m ≥ 2` (`rot_split` for every `m`): `MILROT.arc`, `MILROT.circ`, `CONESEP.separation`, `CONESEP.fp_rot`, `CONESEP.rot_split`, `CONESEP.two_term`.
 
 The Lean statement, and every difference that a reading found:
 
@@ -906,6 +914,8 @@ DIFFERENCES. The cone `C1` contains `0`, so `x` is assumed to be not `0`. `st` i
 
 For every `m ≥ 1`, in `ShortProofs/RotationAllLevels.lean`: `arc_all` is (4.1), read through `Ψ⁻¹` at a point of the period cone; `circ_all` is (4.2); `separation_all` is the relation for `C_1` without `0`; `first_part_all` is the formula for the first part. They are the four statements above with `1 ≤ m`. In `arc_all` and `circ_all` the period map is any homeomorphism with the properties `IsHolForm`; that one exists for every `m ≥ 1` is Theorem 3.5 (`K1.Z3Per.thm_period`), and these two theorems do not state it. The two-term formula with the signs of its coefficients, and that the point is in the cone of the pair `(A,A)`, are clauses of `MilnorFibres.RotationArcs.arc` for every `m ≥ 1`; see the entry of Remark 9.3.
 
+In `ShortProofs/TwoTermAllLevels.lean`, for every `m ≥ 1`: `two_term_all` has the conclusions of `CONESEP.two_term`, word for word, with `1 ≤ m` in the place of `2 ≤ m`: the two-term formula with both signs, the first part, that `e^{iβ}z` is not in `C_1` for `z ≠ 0`, and `u z ∈ C_1` for each `u` with `u^D = 1`. `stable_all`: for `u^D = 1` the point `u z` is in `C_1` if and only if `z` is; this is the printed "`C_1` is stable under `μ_D`".
+
 Reader verdicts:
 
 - `MILROT.arc`: SAME, (4.1): The printed equation read through the inverse of Psi, for 0 <= t <= pi/2; the omitted point z = 0 is trivial. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -918,6 +928,8 @@ Reader verdicts:
 - `MilnorFibres.RotationAllLevels.circ_all`: FAITHFUL ON A SMALLER SCOPE, (4.2), every `m ≥ 1`: the period map is a hypothesis. Not in it: that a complex line which meets the cone meets it in exactly `D` rays. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
 - `MilnorFibres.RotationAllLevels.separation_all`: FAITHFUL, the relation (4.2) for `C_1` without `0`, every `m ≥ 1`; no period map occurs. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
 - `MilnorFibres.RotationAllLevels.first_part_all`: FAITHFUL ON A SMALLER SCOPE: only the first part of the rotated point, for `0 ≤ β ≤ π/D`; the two-term formula and its signs are not in it. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+
+No separate reader has read `MilnorFibres.TwoTermAllLevels.two_term_all` and `MilnorFibres.TwoTermAllLevels.stable_all`.
 
 
 ## Lemma 4.2
@@ -3173,7 +3185,7 @@ Printed text:
 > w\,\tau(A,B)=\tau(wA,wB),\qquad\zeta\,\tau(A,B)=\tau(RB,A),\qquad\overline{\tau(A,B)}=\tau(S_1A,S_2B).
 > \]
 
-Status: proved in part, for every `m ≥ 1`: all but the remark "This does not depend on $x$", which no theorem states. Lean: `MilnorFibres.LinkedFanAllLevels.linked_fan_all` (every `m ≥ 1`), `PLZ5.linked_fan` (`m ≥ 2`).
+Status: proved. Lean: `MilnorFibres.LinkedFanAllLevels.linked_fan_all` (every `m ≥ 1`), `MilnorFibres.LinkedLifts.linked_lifts` (the remark "This does not depend on $x$", every `m ≥ 1`), `PLZ5.linked_fan` (`m ≥ 2`).
 
 The Lean statement, and every difference that a reading found:
 
@@ -3183,6 +3195,8 @@ the three symmetries (`Wa w`, `Rm`, `S1`, `S2` are the maps of the vertices; `ze
 
 `linked_fan_all` (`ShortProofs/LinkedFanAllLevels.lean`) has the conclusions of `linked_fan`, word for word, with `1 ≤ m` in the place of `2 ≤ m`: the maximal cones, the cone determines the pair, `(A,A)` is linked, and the three formulas.
 
+`linked_lifts` (`ShortProofs/LinkedLifts.lean`), every `m ≥ 1`. `IsLift v x` says that the place `x` is a lift of the label of the vertex `v`, and `LinkAt v v' x x'` is the printed condition for the given lifts `x`, `x'`. The theorem says: (1) if we shift both places by `k` windows and replace `w` by `wγ^(-k)`, then the vertex, the difference of the times and `⟨x|x'⟩` stay; `k = 1` is the printed sentence. (2) The condition is the same for all lifts `x`, `x'` of the two labels with `0 ≤ t_x' - t_x ≤ D - 1`. (3) A vertex of a facet has a lift `x`, and for each `x` there is exactly one `x'` in this range. (4) The relation `Linked A A'` of `linked_fan_all` is the printed definition for all lifts in the range, and it is the same as the definition with one choice of the lifts. `Lp χ m` is `D`, `shk χ st m k` is the shift by `k` windows, `lv χ x` is `l_x`, `bk χ x x'` is `⟨x|x'⟩`. No difference from the print.
+
 A second description of the fan for every `m ≥ 1`, in `ShortProofs/RotationArcs.lean`:
 
 ```lean
@@ -3190,7 +3204,7 @@ theorem xi_fan (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (hm : 
     FANONE.IsFan cs χ m (FUSSFAN.Xi cs χ m vt)
 ```
 
-This is the text of the source file with the variables of its section written in front; it is not a print of Lean. `vt x y` is the vertex `[x; y]`; `FUSSFAN.Mdl` lists the properties of this description of the vertices, and the library theorem `FUSSFAN.mdl_ex` says that one exists. `FUSSFAN.Pr` says that a pair of facets, each with `n` vertices, is linked. `FUSSFAN.LK` is the condition on two vertices; it asks for one choice of the lifts `x`, `x'` and of `w`, and the print has the condition for the lifts `x`, `x'` as given. `FUSSFAN.Xi` has all subsets of the sets `ρ_1(A) ∪ ρ_2(B)` for the linked pairs. `FANONE.IsFan` says that these sets span the cones of a complete simplicial fan in `V_ℂ`, and that the cones of each copy are the faces of `Δ`.
+This is the text of the source file with the variables of its section written in front; it is not a print of Lean. `vt x y` is the vertex `[x; y]`; `FUSSFAN.Mdl` lists the properties of this description of the vertices, and the library theorem `FUSSFAN.mdl_ex` says that one exists. `FUSSFAN.Pr` says that a pair of facets, each with `n` vertices, is linked. `FUSSFAN.LK` is the condition on two vertices; it asks for one choice of the lifts `x`, `x'` and of `w`, and the print has the condition for the lifts `x`, `x'` as given; `linked_lifts` shows that the two agree for `Linked`. `FUSSFAN.Xi` has all subsets of the sets `ρ_1(A) ∪ ρ_2(B)` for the linked pairs. `FANONE.IsFan` says that these sets span the cones of a complete simplicial fan in `V_ℂ`, and that the cones of each copy are the faces of `Δ`.
 `xi_fan` does not state that the cones `τ(A,B)` are the maximal ones, that a cone determines its pair, and the three formulas; `linked_fan_all` has them.
 `xi_fan` is not in the column `lean` of `CLAIMS.tsv`, so `check.sh` does not list its axioms by name. The theorem `MilnorFibres.RotationArcs.self_cone` of Remark 9.3 is in that column, and its proof uses `xi_fan`. So the axioms of `xi_fan` are among the three that `AXIOMS.txt` has for `self_cone`.
 No separate reader has read `xi_fan`.
@@ -3198,7 +3212,9 @@ No separate reader has read `xi_fan`.
 Reader verdicts:
 
 - `PLZ5.linked_fan`: STRONGER than the cited fact (F1) of Appendix A: Linked pairs give exactly the maximal cones of a complete simplicial fan, (A,A) is linked, and the three printed symmetries hold. More: the cone determines the pair. That the cited paper's fan is this fan (these cones with their faces) is a reading of the definition, not a Lean statement. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `MilnorFibres.LinkedFanAllLevels.linked_fan_all`: FAITHFUL ON A SMALLER SCOPE, every `m ≥ 1`: all of (F1) but the remark that "linked" does not depend on the lift `x`. The Lean relation asks for some lifts `x`, `x'`, the print for chosen ones, and the two agree by that remark. The fan is defined in Lean as the set of the faces of these cones; if the paper defines it in another way, the equality of the two is not in the statement. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+- `MilnorFibres.LinkedFanAllLevels.linked_fan_all`: FAITHFUL ON A SMALLER SCOPE, every `m ≥ 1`: all of (F1) but the remark that "linked" does not depend on the lift `x`. The Lean relation asks for some lifts `x`, `x'`, the print for chosen ones, and the two agree by that remark. (`MilnorFibres.LinkedLifts.linked_lifts`, which was added later, proves the remark and that the two agree.) The fan is defined in Lean as the set of the faces of these cones; if the paper defines it in another way, the equality of the two is not in the statement. The reader had the quoted sentence and the Lean statement with its definitions, and not the proof.
+
+No separate reader has read `MilnorFibres.LinkedLifts.linked_lifts`.
 
 
 ## Appendix A, fact (F2)
@@ -3593,7 +3609,7 @@ Printed text:
 >
 > *Translations.* Let $A_0$ be a face and $u\in\C^{A_0}$. On the open set of the $z$ with $\supp\psi(z)\supset A_0$ and $\psi_a+\Re u_a>0$ for $a\in A_0$ the formula $Q^A\mapsto Q^A+u$, $A\supset A_0$, defines in the same way a homeomorphism $\tau_u$ onto an open set. It keeps the mirrors, is affine in the flat functions and commutes with the elements of $W$ that fix $A_0$.
 
-Status: proved in part: for `m ≥ 2`. Lean: `MilnorFibres.ShearProduct.shear_product`, `MilnorFibres.Translations.translations`, `MilnorFibres.ShearMirrors.shears_keep`, `MilnorFibres.ShearMirrors.rotation_group`, `MilnorFibres.FlatSymmetries.translation_affine`, `MilnorFibres.FlatSymmetries.rotation_continued`, `MilnorFibres.ChartContinuation.continued_chart`.
+Status: proved. Lean, for every `m ≥ 1`: `MilnorFibres.SymmetriesAllLevels.shear_product_all`, `MilnorFibres.SymmetriesAllLevels.shears_keep_all`, `MilnorFibres.SymmetriesAllLevels.rotation_group_all`, `MilnorFibres.SymmetriesAllLevels.rotation_continued_all`, `MilnorFibres.SymmetriesAllLevels.continued_chart_all`, `MilnorFibres.SymmetriesAllLevels.translations_all`, `MilnorFibres.SymmetriesAllLevels.translation_affine_all`. Lean, for `m ≥ 2`: `MilnorFibres.ShearProduct.shear_product`, `MilnorFibres.Translations.translations`, `MilnorFibres.ShearMirrors.shears_keep`, `MilnorFibres.ShearMirrors.rotation_group`, `MilnorFibres.FlatSymmetries.translation_affine`, `MilnorFibres.FlatSymmetries.rotation_continued`, `MilnorFibres.ChartContinuation.continued_chart`.
 
 The Lean statement, and every difference that a reading found:
 
@@ -3618,6 +3634,8 @@ The translations are affine, and the rotations multiply the continued chart (`tr
 
 The continuation exists (`continued_chart`): The definitions are those of the module FlatSymmetries. `continued_chart`: for the group `ro` of the rotations, each regular `z₀` and each flat chart `c₀` at `z₀` there is a family `c s`, `s` real, of flat charts at `ϱ_s z₀` such that `c 0` is `c₀` near `z₀`, for `s'` near `s` the charts `c s'` and `c s` agree near `ϱ_(s')z₀`, and `c_t(ϱ_t z₀) = e^(it) c₀(z₀)` for all real `t`. With `FlatSymmetries.rotation_continued` the last formula holds for each such family. `W` finite irreducible, `m ≥ 2`. No cited theorem.
 
+For every `m ≥ 1`, in `ShortProofs/SymmetriesAllLevels.lean`: `shear_product_all`, `shears_keep_all`, `rotation_group_all`, `rotation_continued_all`, `continued_chart_all`, `translations_all` and `translation_affine_all` are the seven statements above, word for word, with `1 ≤ m` in the place of `2 ≤ m`. The notes above hold for them too. The command `port_level` makes the proofs from those for `m ≥ 2`, and the kernel checks them. No cited theorem.
+
 Reader verdicts:
 
 - `MilnorFibres.ShearProduct.shear_product`: WEAKER, Section A.6, shears and rotations: Both shear groups and their formulas agree. Missing: they keep the mirrors; the rotation group exists and has the listed properties (here a flow with them is a premise). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
@@ -3627,6 +3645,8 @@ Reader verdicts:
 - `MilnorFibres.FlatSymmetries.translation_affine`: SAME, Section A.6, translations, "is affine in the flat functions": One complex affine map near each regular point, for all flat charts; tau is any map with Q^A -> Q^A + u, which is the printed definition of tau_u. The other clauses of the sentence are in `MilnorFibres.Translations.translations`. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.FlatSymmetries.rotation_continued`: SAME, Section A.6, rotations, Q(rho_t z) = e^(it) Q(z): The printed formula for every continuation of Q along the orbit and all real t. The group rho is a premise; `MilnorFibres.ShearMirrors.rotation_group` gives its existence. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.ChartContinuation.continued_chart`: SAME, Section A.6, rotations, Q is continued along the path: The continuation exists from each flat chart at a regular point, with the formula of `rotation_continued`; the same premise on rho. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+No separate reader has read the seven theorems of `SymmetriesAllLevels`. The verdicts above are on the same statements for `m ≥ 2`.
 
 
 ## Lemma A.11
@@ -4027,4 +4047,10 @@ The release `milnor-fibres-v1.1` added these theorems, whose readers found a sma
 - `MilnorFibres.RotationAllLevels.first_part_all` (Section 4.1). Not in it: the two-term formula and its signs. It is in: `CONESEP.rot_split`, `MilnorFibres.RotationArcs.arc`.
 - `MilnorFibres.NearPosAllLevels.near_pos_all` (4.4). Not in it: the first sentence; the existence of the period map. It is in: `MilnorFibres.GoodForms.near_all`; `K1.Z3Per.thm_period`.
 - `MilnorFibres.OddFormulaAllLevels.odd_formula_all` (text after 8.1). Not in it: Theorem 8.1 itself. It is in: `K1.LevelOneForms.form_ex`.
-- `MilnorFibres.LinkedFanAllLevels.linked_fan_all` ((F1)). Not in it: the remark that "linked" does not depend on the lift. No theorem states it.
+- `MilnorFibres.LinkedFanAllLevels.linked_fan_all` ((F1)). Not in it: the remark that "linked" does not depend on the lift. It is in: `MilnorFibres.LinkedLifts.linked_lifts`.
+
+The release `milnor-fibres-v1.2` added these theorems, which state a part of their entry only; this is our own reading:
+
+- `MilnorFibres.TwoTermAllLevels.stable_all` (Section 4.1). Not in it: all but the stability of `C_1` under `μ_D`. It is in: `MilnorFibres.TwoTermAllLevels.two_term_all`, `MilnorFibres.RotationAllLevels.separation_all`.
+- `MilnorFibres.LinkedLifts.linked_lifts` ((F1)). Not in it: the fan and the symmetries. It is in: `MilnorFibres.LinkedFanAllLevels.linked_fan_all`.
+- `MilnorFibres.SymmetriesAllLevels.shear_product_all`, `MilnorFibres.SymmetriesAllLevels.translations_all`, `MilnorFibres.SymmetriesAllLevels.rotation_group_all` (Section A.6). Not in them: what is not in the theorems `shear_product`, `translations` and `rotation_group` above. It is in: the other theorems of `SymmetriesAllLevels`.

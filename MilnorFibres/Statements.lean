@@ -194,15 +194,19 @@ import MilnorFibres.ShortProofs.LinkedFanAllLevels
 import MilnorFibres.ShortProofs.NearPosAllLevels
 import MilnorFibres.ShortProofs.RotationAllLevels
 import MilnorFibres.ShortProofs.OddFormulaAllLevels
+import MilnorFibres.ShortProofs.TwoTermAllLevels
+import MilnorFibres.ShortProofs.LinkedLifts
+import MilnorFibres.ShortProofs.SymmetriesAllLevels
+import AuditExtra.Solution
 
 /-!
 # The listed statements of the paper
 
 This file imports the modules with the theorems that `CLAIMS.tsv` names, and it has no theorem of its own. The number in the paper and the Lean names:
 
-  1.1: MilnorFibres.MainTheorem.main, PLUF.odd_level, MilnorFibres.OddUniform.uniform
+  1.1: MilnorFibres.AuditSolution.printed_1_1, MilnorFibres.AuditSolution.theorem_1_1, MilnorFibres.AuditSolution.theorem_1_1_colouring, MilnorFibres.MainTheorem.main, PLUF.odd_level, MilnorFibres.OddUniform.uniform
   1.1 (after): MilnorFibres.FixedSetMaps.main_fixed, MilnorFibres.FixedSetMaps.fixed_sets
-  1.2: MilnorFibres.EvenLevels.even_levels, PLDIH.dihev
+  1.2: MilnorFibres.AuditSolution.theorem_1_2, MilnorFibres.EvenLevels.even_levels, PLDIH.dihev
   1.2 (after): MilnorFibres.RealQuadric.least_degree, MilnorFibres.RealQuadric.sphere_retract, MilnorFibres.SphereComplex.sphere_complex, MilnorFibres.CoxeterSphere.coxeter_sphere
   1.2 (after): MilnorFibres.EvenEveryForm.even_every_form, LV1.RetractLevelOne.retract_families
   1.3: MilnorFibres.RankTwoComplex.complex_graph, MilnorFibres.RankTwoForm.form_and_types, MilnorFibres.RankTwoEuler.euler_48, MilnorFibres.RankTwoQuotient.quotient_picture, MilnorFibres.RankTwoGraph.graph, MilnorFibres.RankTwoDiscs.discs, MilnorFibres.RankTwoEven.even_picture, MilnorFibres.GenusOfSurface.genus_twentyone, MilnorFibres.ClosedSurface.closed_surface, MilnorFibres.ClosedSurface.smooth_curve, MilnorFibres.PlaceLink.place_link, MilnorFibres.PlaceLink.complex_counts, MilnorFibres.TypeATwo.isRefl_iff
@@ -228,7 +232,7 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   3.7: MilnorFibres.PeriodCone.period_cone, LV1.MilnorFibres.PeriodCone.period_cone
   3.7: K1.LevelOneForms.cone_sig
   4.1: MilnorFibres.CriterionPrinted.criterion_printed, MilnorFibres.CriterionPrinted.criterion_all, LV1.MilnorFibres.CriterionPrinted.criterion_printed, LV1.MilnorFibres.CriterionPrinted.criterion_all
-  Section 4.1: MILROT.arc, MILROT.circ, CONESEP.separation, CONESEP.fp_rot, CONESEP.rot_split, CONESEP.two_term, MilnorFibres.RotationAllLevels.arc_all, MilnorFibres.RotationAllLevels.circ_all, MilnorFibres.RotationAllLevels.separation_all, MilnorFibres.RotationAllLevels.first_part_all, MilnorFibres.RotationArcs.arc
+  Section 4.1: MILROT.arc, MILROT.circ, CONESEP.separation, CONESEP.fp_rot, CONESEP.rot_split, CONESEP.two_term, MilnorFibres.RotationAllLevels.arc_all, MilnorFibres.RotationAllLevels.circ_all, MilnorFibres.RotationAllLevels.separation_all, MilnorFibres.RotationAllLevels.first_part_all, MilnorFibres.RotationArcs.arc, MilnorFibres.TwoTermAllLevels.two_term_all, MilnorFibres.TwoTermAllLevels.stable_all
   4.2: MilnorFibres.GoodForms.retract, LV1.MilnorFibres.GoodForms.retract
   4.3: MilnorFibres.GoodForms.hopf
   4.4: MilnorFibres.GoodForms.near_all, MilnorFibres.GoodForms.near_pos, MilnorFibres.NearPosAllLevels.near_pos_all
@@ -312,7 +316,7 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   Section 11 (9): MilnorFibres.RealGoodForms.good_forms_hypersurface, MilnorFibres.RealHypersurface.hypersurface
   Section 11 (11): MilnorFibres.NoSymmetricForm.no_symmetric_form
   A.0 (signs): PLZ5.sign_rules, PLZ5.pair_gamma, PLZ5.compat_iff, PLZ5.window_independent, PLZ5.root_clock, PLZ5.positive_times, PLZ5.positive_times_shifted
-  A.0 (F1): PLZ5.linked_fan, MilnorFibres.LinkedFanAllLevels.linked_fan_all
+  A.0 (F1): PLZ5.linked_fan, MilnorFibres.LinkedFanAllLevels.linked_fan_all, MilnorFibres.LinkedLifts.linked_lifts
   A.0 (F2): PLZ5.linked_matrices, MilnorFibres.FanFactsAllLevels.linked_matrices_all
   A.0 (F3): PLZ5.next_complement, MilnorFibres.FacetDescriptions.next_facet, SignRule.next_facet, MilnorFibres.FanFactsAllLevels.next_complement_all
   A.0 (F4): SignRule.linked_flip, SignRule.sign_rule, PLZ5.linked_flip
@@ -327,7 +331,7 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   A.8: MilnorFibres.PeriodAppendix.wall_roots, AllLevels.wall_roots
   A.9: MilnorFibres.PeriodAppendix.mirror_criterion, AllLevels.mirror_criterion
   A.10: MilnorFibres.FlatCoordinates.flatchart_new, MilnorFibres.PeriodAppendix.flat_chart, AllLevels.flat_chart, LV1.MilnorFibres.FlatCoordinates.flatchart_new
-  Section A.6: MilnorFibres.ShearProduct.shear_product, MilnorFibres.Translations.translations, MilnorFibres.ShearMirrors.shears_keep, MilnorFibres.ShearMirrors.rotation_group, MilnorFibres.FlatSymmetries.translation_affine, MilnorFibres.FlatSymmetries.rotation_continued, MilnorFibres.ChartContinuation.continued_chart
+  Section A.6: MilnorFibres.ShearProduct.shear_product, MilnorFibres.Translations.translations, MilnorFibres.ShearMirrors.shears_keep, MilnorFibres.ShearMirrors.rotation_group, MilnorFibres.FlatSymmetries.translation_affine, MilnorFibres.FlatSymmetries.rotation_continued, MilnorFibres.ChartContinuation.continued_chart, MilnorFibres.SymmetriesAllLevels.shear_product_all, MilnorFibres.SymmetriesAllLevels.shears_keep_all, MilnorFibres.SymmetriesAllLevels.rotation_group_all, MilnorFibres.SymmetriesAllLevels.rotation_continued_all, MilnorFibres.SymmetriesAllLevels.continued_chart_all, MilnorFibres.SymmetriesAllLevels.translations_all, MilnorFibres.SymmetriesAllLevels.translation_affine_all
   A.11: MilnorFibres.PeriodAppendix.tilt_flat, AllLevels.tilt_flat
   A.12: MilnorFibres.BaseComplements.base_new, MilnorFibres.PeriodAppendix.base_complements
   A.13: MilnorFibres.BaseLoops.full_loops_new, MilnorFibres.BaseLoops.full_c_new, MilnorFibres.BaseLoops.qc_path_new, MilnorFibres.BaseLoops.loopO_new, MilnorFibres.BaseLoops.loop_mono_new, MilnorFibres.BaseLoops.hf_dj_new, MilnorFibres.PeriodAppendix.full_period_map, RealForms.full_period_map_real, AllLevels.full_period_map, LV1.MilnorFibres.BaseLoops.full_loops_new, LV1.MilnorFibres.BaseLoops.full_c_new, LV1.MilnorFibres.BaseLoops.qc_path_new, LV1.MilnorFibres.BaseLoops.loopO_new, LV1.MilnorFibres.BaseLoops.loop_mono_new

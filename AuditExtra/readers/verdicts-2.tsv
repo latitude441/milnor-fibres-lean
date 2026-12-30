@@ -1,0 +1,12 @@
+I001	MATCH	none
+I002	MATCH	none
+I003	MISMATCH	The generator clause covers R only. The alternative R⁻¹ is omitted by restricting z to S.D32 m.
+I004	MISMATCH	The requirement that q map every real input to a real output is omitted. Reality of q(x) appears only in Z.
+I005	MISMATCH	The hypothesis Even m is omitted, so the assertion includes odd levels m ≥ 3.
+I006	MISMATCH	The hypothesis 2 < m excludes m = 2 from both conclusions. The printed bound is 2 ≤ m.
+I007	MATCH	none
+I008	MATCH	none
+I009	MISMATCH	Clause 3 uses D4 for an equivariant homotopy equivalence between Z and the realization. The printed homeomorphism requires D2.
+I010	MATCH	none
+I011	MISMATCH	The comparison quantifies over every polynomial Q without the good-form hypothesis S.D10 m Q.
+I012	MATCH	none

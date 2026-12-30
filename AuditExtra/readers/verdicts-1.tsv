@@ -1,0 +1,12 @@
+I001	MATCH	none
+I002	MATCH	none
+I003	MISMATCH	clause (2): the formal text covers only z = e^{2 pi i/D} (action as R); the case "or as R^{-1}" (z = (S.D32 m)^{-1}) is missing
+I004	MISMATCH	the clause "q real on V" (D6 x -> D6 (D50 q x)) is missing from the conclusion
+I005	MISMATCH	the hypothesis "m even" (Even m) is missing; the formal text claims the result for every m >= 2
+I006	MISMATCH	hypothesis on the level: the formal text has 2 < m where the print has m >= 2, so m = 2 is not covered
+I007	MATCH	none
+I008	MATCH	none
+I009	MISMATCH	clause (3): Z and the complex are only equivariantly homotopy equivalent (D4) in the formal text; the print says homeomorphic (D2)
+I010	MATCH	none
+I011	MISMATCH	clause (2): the hypothesis "Q is a good form" (S.D10 m Q) is missing; the formal text quantifies over every polynomial Q
+I012	MATCH	none

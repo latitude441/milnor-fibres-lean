@@ -1,6 +1,6 @@
 # Verification guide, second part, continued: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.1`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.2`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 8.9, proposition
 
@@ -2526,7 +2526,7 @@ Heading in `CORRESPONDENCE.md`: Appendix A, fact (F1)
 > w\,\tau(A,B)=\tau(wA,wB),\qquad\zeta\,\tau(A,B)=\tau(RB,A),\qquad\overline{\tau(A,B)}=\tau(S_1A,S_2B).
 > \]
 
-**Status:** proved in part. **Assumptions:** none; linked_fan_all is for every m >= 1, linked_fan is for m >= 2; no theorem states the remark that "linked" does not depend on the lift x.
+**Status:** proved. **Assumptions:** none; linked_fan_all and linked_lifts are for every m >= 1, linked_fan is for m >= 2.
 
 `PLZ5.linked_fan`, file `Library/MilnorSteps/LinkedFan.lean`
 
@@ -2631,7 +2631,74 @@ theorem MilnorFibres.LinkedFanAllLevels.linked_fan_all {B W : Type} [Fintype B] 
   - `1 ≤ m`
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
 
-Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`VIII11J.IsCSFan`](VERIFY-DEFINITIONS.md#def-viii11j-iscsfan), [`VIII11M.Fanm`](VERIFY-DEFINITIONS.md#def-viii11m-fanm), [`VIII11J.maxC`](VERIFY-DEFINITIONS.md#def-viii11j-maxc), [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`VIII11M.Linked`](VERIFY.md#def-viii11m-linked), [`VIII11M.tau`](VERIFY-DEFINITIONS.md#def-viii11m-tau), [`VIII11M.Wa`](VERIFY-DEFINITIONS.md#def-viii11m-wa), [`FUSSRAY.wL`](VERIFY.md#def-fussray-wl), [`VIII11M.Rm`](VERIFY-DEFINITIONS.md#def-viii11m-rm), [`VIII11M.ze`](VERIFY-DEFINITIONS.md#def-viii11m-ze), [`VIII11M.S1`](VERIFY-DEFINITIONS.md#def-viii11m-s1), [`VIII11M.S2`](VERIFY-DEFINITIONS.md#def-viii11m-s2), [`VIII11M.cjL`](VERIFY-DEFINITIONS.md#def-viii11m-cjl).
+`MilnorFibres.LinkedLifts.linked_lifts`, file `MilnorFibres/ShortProofs/LinkedLifts.lean`
+
+```lean
+theorem MilnorFibres.LinkedLifts.linked_lifts {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i)) :
+  (∀ (x x' : ℤ × B) (k : ℤ) (w : W),
+      VIII11M.cl χ st m (FUSSPL.shk χ st m k x)
+            (((F16.CoxeterSystem.geometricRepresentation cs) (w * (χ.prod false * χ.prod true) ^ (-k)))
+              (FUSSPL.lv χ (FUSSPL.shk χ st m k x))) =
+          VIII11M.cl χ st m x (((F16.CoxeterSystem.geometricRepresentation cs) w) (FUSSPL.lv χ x)) ∧
+        (FUSSPL.shk χ st m k x').1 - (FUSSPL.shk χ st m k x).1 = x'.1 - x.1 ∧
+          VIII11M.bk χ (FUSSPL.shk χ st m k x) (FUSSPL.shk χ st m k x') = VIII11M.bk χ x x') ∧
+    (∀ (v v' : Set ((ℤ × B) × (B →₀ ℝ))) (x x' z z' : ℤ × B),
+        MilnorFibres.LinkedLifts.IsLift χ st m v x →
+          MilnorFibres.LinkedLifts.IsLift χ st m v' x' →
+            MilnorFibres.LinkedLifts.IsLift χ st m v z →
+              MilnorFibres.LinkedLifts.IsLift χ st m v' z' →
+                0 ≤ x'.1 - x.1 →
+                  x'.1 - x.1 ≤ VIII11M.Lp χ m - 1 →
+                    0 ≤ z'.1 - z.1 →
+                      z'.1 - z.1 ≤ VIII11M.Lp χ m - 1 →
+                        (MilnorFibres.LinkedLifts.LinkAt χ st m v v' x x' ↔
+                          MilnorFibres.LinkedLifts.LinkAt χ st m v v' z z')) ∧
+      ∀ A ∈ VIII11M.Fcs χ st m,
+        ∀ A' ∈ VIII11M.Fcs χ st m,
+          (∀ v ∈ A,
+              ∀ v' ∈ A',
+                (∃ (x : ℤ × B), MilnorFibres.LinkedLifts.IsLift χ st m v x) ∧
+                  ∀ (x : ℤ × B),
+                    MilnorFibres.LinkedLifts.IsLift χ st m v x →
+                      ∃! x' : ℤ × B,
+                        MilnorFibres.LinkedLifts.IsLift χ st m v' x' ∧
+                          0 ≤ x'.1 - x.1 ∧ x'.1 - x.1 ≤ VIII11M.Lp χ m - 1) ∧
+            (VIII11M.Linked χ st m A A' ↔
+                ∀ v ∈ A,
+                  ∀ v' ∈ A',
+                    ∀ (x x' : ℤ × B),
+                      MilnorFibres.LinkedLifts.IsLift χ st m v x →
+                        MilnorFibres.LinkedLifts.IsLift χ st m v' x' →
+                          0 ≤ x'.1 - x.1 →
+                            x'.1 - x.1 ≤ VIII11M.Lp χ m - 1 → MilnorFibres.LinkedLifts.LinkAt χ st m v v' x x') ∧
+              (VIII11M.Linked χ st m A A' ↔
+                ∀ v ∈ A,
+                  ∀ v' ∈ A',
+                    ∃ (x : ℤ × B) (x' : ℤ × B),
+                      MilnorFibres.LinkedLifts.IsLift χ st m v x ∧
+                        MilnorFibres.LinkedLifts.IsLift χ st m v' x' ∧
+                          0 ≤ x'.1 - x.1 ∧
+                            x'.1 - x.1 ≤ VIII11M.Lp χ m - 1 ∧ MilnorFibres.LinkedLifts.LinkAt χ st m v v' x x')
+```
+
+```text
+'MilnorFibres.LinkedLifts.linked_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+
+Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`VIII11J.IsCSFan`](VERIFY-DEFINITIONS.md#def-viii11j-iscsfan), [`VIII11M.Fanm`](VERIFY-DEFINITIONS.md#def-viii11m-fanm), [`VIII11J.maxC`](VERIFY-DEFINITIONS.md#def-viii11j-maxc), [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`VIII11M.Linked`](VERIFY.md#def-viii11m-linked), [`VIII11M.tau`](VERIFY-DEFINITIONS.md#def-viii11m-tau), [`VIII11M.Wa`](VERIFY-DEFINITIONS.md#def-viii11m-wa), [`FUSSRAY.wL`](VERIFY.md#def-fussray-wl), [`VIII11M.Rm`](VERIFY-DEFINITIONS.md#def-viii11m-rm), [`VIII11M.ze`](VERIFY-DEFINITIONS.md#def-viii11m-ze), [`VIII11M.S1`](VERIFY-DEFINITIONS.md#def-viii11m-s1), [`VIII11M.S2`](VERIFY-DEFINITIONS.md#def-viii11m-s2), [`VIII11M.cjL`](VERIFY-DEFINITIONS.md#def-viii11m-cjl), [`VIII11M.cl`](VERIFY.md#def-viii11m-cl), [`FUSSPL.shk`](VERIFY.md#def-fusspl-shk), [`F16.Bicolouring.prod`](VERIFY.md#def-f16-bicolouring-prod), [`FUSSPL.lv`](VERIFY.md#def-fusspl-lv), [`VIII11M.bk`](VERIFY.md#def-viii11m-bk), [`MilnorFibres.LinkedLifts.IsLift`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-linkedlifts-islift), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`MilnorFibres.LinkedLifts.LinkAt`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-linkedlifts-linkat).
 
 ### A.0 (F2), fact
 
@@ -3958,7 +4025,7 @@ Heading in `CORRESPONDENCE.md`: Section A.6: shears, rotations and translations
 >
 > *Translations.* Let $A_0$ be a face and $u\in\C^{A_0}$. On the open set of the $z$ with $\supp\psi(z)\supset A_0$ and $\psi_a+\Re u_a>0$ for $a\in A_0$ the formula $Q^A\mapsto Q^A+u$, $A\supset A_0$, defines in the same way a homeomorphism $\tau_u$ onto an open set. It keeps the mirrors, is affine in the flat functions and commutes with the elements of $W$ that fix $A_0$.
 
-**Status:** proved in part. **Assumptions:** none; for m >= 2, no theorem for m = 1.
+**Status:** proved. **Assumptions:** none; the theorems of SymmetriesAllLevels are for every m >= 1, the others are for m >= 2.
 
 `MilnorFibres.ShearProduct.shear_product`, file `MilnorFibres/ShortProofs/ShearProduct.lean`
 
@@ -4237,6 +4304,275 @@ theorem MilnorFibres.ChartContinuation.continued_chart {B W : Type} [Fintype B] 
   - `PLZ5.IsRot cs χ st m ro` (named `hR`)
   - `¬FLATCHARTS.OnMir cs z₀` (named `hz`)
   - `EXTENDM.FCh χ st m z₀ c₀` (named `h₀`)
+
+`MilnorFibres.SymmetriesAllLevels.shear_product_all`, file `MilnorFibres/ShortProofs/SymmetriesAllLevels.lean`
+
+```lean
+theorem MilnorFibres.SymmetriesAllLevels.shear_product_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i)) :
+  ∃ (S : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+    MilnorFibres.ShearProduct.IsShearR cs χ st m S ∧
+      (∀ (S' : ℝ → (B →₀ ℝ) × (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ)),
+          (∀ (t : ℝ) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+              ∀ z ∈ FLATCHARTS.Stc χ st m A,
+                S' t z ∈ FLATCHARTS.Stc χ st m A ∧
+                  ∀ a ∈ A,
+                    FLATCHARTS.QU χ st m A (S' t z) a =
+                      FLATCHARTS.QU χ st m A z a + Complex.I * ↑t * ↑(FLATCHARTS.QU χ st m A z a).re) →
+            ∀ (t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)), S' t z = (S t) z) ∧
+        ∃ (Sd : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+          (∀ (t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)), (VIII11M.ze χ m) ((Sd t) z) = (S (-t)) ((VIII11M.ze χ m) z)) ∧
+            Function.Injective ⇑(VIII11M.ze χ m) ∧
+              (∀ (t : ℝ) (A' : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                  ∀ z ∈ FLATCHARTS.Std χ st m A',
+                    (Sd t) z ∈ FLATCHARTS.Std χ st m A' ∧
+                      ∀ b ∈ A',
+                        FLATCHARTS.QL χ st m A' ((Sd t) z) b =
+                          FLATCHARTS.QL χ st m A' z b + ↑t * ↑(FLATCHARTS.QL χ st m A' z b).im) ∧
+                ∀ (ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+                  PLZ5.IsRot cs χ st m ro →
+                    ∀ (t : ℝ),
+                      |t| < Real.pi →
+                        ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)),
+                          (ro t) z = (Sd (-Real.tan (t / 2))) ((S (Real.sin t)) ((Sd (-Real.tan (t / 2))) z))
+```
+
+```text
+'MilnorFibres.SymmetriesAllLevels.shear_product_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+
+`MilnorFibres.SymmetriesAllLevels.shears_keep_all`, file `MilnorFibres/ShortProofs/SymmetriesAllLevels.lean`
+
+```lean
+theorem MilnorFibres.SymmetriesAllLevels.shears_keep_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  (S Sd : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ))
+  (hS :
+    ∀ (t : ℝ) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+      ∀ z ∈ FLATCHARTS.Stc χ st m A,
+        (S t) z ∈ FLATCHARTS.Stc χ st m A ∧
+          ∀ a ∈ A,
+            FLATCHARTS.QU χ st m A ((S t) z) a =
+              FLATCHARTS.QU χ st m A z a + Complex.I * ↑t * ↑(FLATCHARTS.QU χ st m A z a).re)
+  (hSd : ∀ (t : ℝ) (z : (B →₀ ℝ) × (B →₀ ℝ)), (VIII11M.ze χ m) ((Sd t) z) = (S (-t)) ((VIII11M.ze χ m) z)) (t : ℝ) :
+  ((∀ (w : W) (z : (B →₀ ℝ) × (B →₀ ℝ)), (S t) ((FUSSRAY.wL cs w) z) = (FUSSRAY.wL cs w) ((S t) z)) ∧
+      ∀ (b : B →₀ ℝ), PLZ5.IsRoot cs b → ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), PLZ5.OnM M b ((S t) z) ↔ PLZ5.OnM M b z) ∧
+    (∀ (w : W) (z : (B →₀ ℝ) × (B →₀ ℝ)), (Sd t) ((FUSSRAY.wL cs w) z) = (FUSSRAY.wL cs w) ((Sd t) z)) ∧
+      ∀ (b : B →₀ ℝ), PLZ5.IsRoot cs b → ∀ (z : (B →₀ ℝ) × (B →₀ ℝ)), PLZ5.OnM M b ((Sd t) z) ↔ PLZ5.OnM M b z
+```
+
+```text
+'MilnorFibres.SymmetriesAllLevels.shears_keep_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `S` has the printed formula of `σ'`, and `Sd` the relation `ζ σ_t = σ'_(-t) ζ`
+
+`MilnorFibres.SymmetriesAllLevels.rotation_group_all`, file `MilnorFibres/ShortProofs/SymmetriesAllLevels.lean`
+
+```lean
+theorem MilnorFibres.SymmetriesAllLevels.rotation_group_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i)) :
+  (∃! ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ), PLZ5.IsRot cs χ st m ro) ∧
+    ∀ (ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)),
+      PLZ5.IsRot cs χ st m ro →
+        ∀ (t : ℝ) (z₀ : (B →₀ ℝ) × (B →₀ ℝ)),
+          ¬FLATCHARTS.OnMir cs z₀ →
+            ¬FLATCHARTS.OnMir cs ((ro t) z₀) ∧
+              ∃ (c : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)) (c' :
+                OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+                EXTENDM.FCh χ st m z₀ c ∧
+                  EXTENDM.FCh χ st m ((ro t) z₀) c' ∧
+                    ∃ (L : (B → ℂ) →ₗ[ℂ] B → ℂ),
+                      ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds z₀,
+                        z ∈ c.source ∧ (ro t) z ∈ c'.source ∧ ↑c' ((ro t) z) = L (↑c z)
+```
+
+```text
+'MilnorFibres.SymmetriesAllLevels.rotation_group_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+
+`MilnorFibres.SymmetriesAllLevels.rotation_continued_all`, file `MilnorFibres/ShortProofs/SymmetriesAllLevels.lean`
+
+```lean
+theorem MilnorFibres.SymmetriesAllLevels.rotation_continued_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)} (hR : PLZ5.IsRot cs χ st m ro) {z₀ : (B →₀ ℝ) × (B →₀ ℝ)}
+  (hz : ¬FLATCHARTS.OnMir cs z₀) (c : ℝ → OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ))
+  (hc : ∀ (s : ℝ), EXTENDM.FCh χ st m ((ro s) z₀) (c s))
+  (hcc : ∀ (s : ℝ), ∀ᶠ (s' : ℝ) in nhds s, ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds ((ro s') z₀), ↑(c s') z = ↑(c s) z)
+  (t : ℝ) : ↑(c t) ((ro t) z₀) = Complex.exp (↑t * Complex.I) • ↑(c 0) z₀
+```
+
+```text
+'MilnorFibres.SymmetriesAllLevels.rotation_continued_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `ro` is the group of the rotations; `z₀` is on no mirror; `c` is a continuation of a flat chart along the path
+
+`MilnorFibres.SymmetriesAllLevels.continued_chart_all`, file `MilnorFibres/ShortProofs/SymmetriesAllLevels.lean`
+
+```lean
+theorem MilnorFibres.SymmetriesAllLevels.continued_chart_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {ro : ℝ → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B →₀ ℝ) × (B →₀ ℝ)} (hR : PLZ5.IsRot cs χ st m ro) {z₀ : (B →₀ ℝ) × (B →₀ ℝ)}
+  (hz : ¬FLATCHARTS.OnMir cs z₀) {c₀ : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)}
+  (h₀ : EXTENDM.FCh χ st m z₀ c₀) :
+  ∃ (c : ℝ → OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+    (∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds z₀, ↑(c 0) z = ↑c₀ z) ∧
+      (∀ (s : ℝ), EXTENDM.FCh χ st m ((ro s) z₀) (c s)) ∧
+        (∀ (s : ℝ), ∀ᶠ (s' : ℝ) in nhds s, ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds ((ro s') z₀), ↑(c s') z = ↑(c s) z) ∧
+          ∀ (t : ℝ), ↑(c t) ((ro t) z₀) = Complex.exp (↑t * Complex.I) • ↑c₀ z₀
+```
+
+```text
+'MilnorFibres.SymmetriesAllLevels.continued_chart_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `ro` is the group of the rotations; `z₀` is on no mirror; `c₀` is a flat chart at `z₀`
+
+`MilnorFibres.SymmetriesAllLevels.translations_all`, file `MilnorFibres/ShortProofs/SymmetriesAllLevels.lean`
+
+```lean
+theorem MilnorFibres.SymmetriesAllLevels.translations_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {A₀ : Finset (Set ((ℤ × B) × (B →₀ ℝ)))} {u : Set ((ℤ × B) × (B →₀ ℝ)) → ℂ} (hu : ∀ a ∉ A₀, u a = 0) :
+  IsOpen (MilnorFibres.Translations.Tr χ st m A₀ u) ∧
+    ∃ (τ : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) ((B →₀ ℝ) × (B →₀ ℝ))),
+      τ.source = MilnorFibres.Translations.Tr χ st m A₀ u ∧
+        τ.target = MilnorFibres.Translations.Tr χ st m A₀ (-u) ∧
+          ∀ z ∈ MilnorFibres.Translations.Tr χ st m A₀ u,
+            (∀ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))), z ∈ FLATCHARTS.Stc χ st m A → A₀ ⊆ A) ∧
+              (∀ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                  (↑τ z ∈ FLATCHARTS.Stc χ st m A ↔ z ∈ FLATCHARTS.Stc χ st m A) ∧
+                    (z ∈ FLATCHARTS.Stc χ st m A →
+                      ∀ a ∈ A, FLATCHARTS.QU χ st m A (↑τ z) a = FLATCHARTS.QU χ st m A z a + u a)) ∧
+                (∀ (z' : (B →₀ ℝ) × (B →₀ ℝ)) (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+                    z ∈ FLATCHARTS.Stc χ st m A →
+                      z' ∈ FLATCHARTS.Stc χ st m A →
+                        (∀ a ∈ A, FLATCHARTS.QU χ st m A z' a = FLATCHARTS.QU χ st m A z a + u a) → z' = ↑τ z) ∧
+                  (∀ (b : B →₀ ℝ), PLZ5.IsRoot cs b → (PLZ5.OnM M b (↑τ z) ↔ PLZ5.OnM M b z)) ∧
+                    (∀ (w : W),
+                        (∀ a ∈ A₀, VIII11M.Wa cs w a = a) →
+                          (FUSSRAY.wL cs w) z ∈ MilnorFibres.Translations.Tr χ st m A₀ u ∧
+                            ↑τ ((FUSSRAY.wL cs w) z) = (FUSSRAY.wL cs w) (↑τ z)) ∧
+                      EXTENDM.Aff χ st m (↑τ) z
+```
+
+```text
+'MilnorFibres.SymmetriesAllLevels.translations_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `u` is `0` outside `A₀`
+
+`MilnorFibres.SymmetriesAllLevels.translation_affine_all`, file `MilnorFibres/ShortProofs/SymmetriesAllLevels.lean`
+
+```lean
+theorem MilnorFibres.SymmetriesAllLevels.translation_affine_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
+  {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (m : ℕ)
+  (hm : 1 ≤ m) (st : B → B)
+  (hst :
+    ∀ (i : B),
+      ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) =
+        -F16.simpleRoot (st i))
+  {A₀ : Finset (Set ((ℤ × B) × (B →₀ ℝ)))} {u : Set ((ℤ × B) × (B →₀ ℝ)) → ℂ} (hu : ∀ a ∉ A₀, u a = 0)
+  (τ : (B →₀ ℝ) × (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ))
+  (hτ :
+    ∀ z ∈ MilnorFibres.Translations.Tr χ st m A₀ u,
+      ∀ (A : Finset (Set ((ℤ × B) × (B →₀ ℝ)))),
+        z ∈ FLATCHARTS.Stc χ st m A →
+          τ z ∈ FLATCHARTS.Stc χ st m A ∧ ∀ a ∈ A, FLATCHARTS.QU χ st m A (τ z) a = FLATCHARTS.QU χ st m A z a + u a)
+  (z₀ : (B →₀ ℝ) × (B →₀ ℝ)) :
+  z₀ ∈ MilnorFibres.Translations.Tr χ st m A₀ u →
+    ¬FLATCHARTS.OnMir cs z₀ →
+      ¬FLATCHARTS.OnMir cs (τ z₀) ∧
+        (∃ (c : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)), EXTENDM.FCh χ st m z₀ c) ∧
+          (∃ (c' : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)), EXTENDM.FCh χ st m (τ z₀) c') ∧
+            ∀ (c c' : OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ)),
+              EXTENDM.FCh χ st m z₀ c →
+                EXTENDM.FCh χ st m (τ z₀) c' →
+                  ∃ (L : (B → ℂ) →ₗ[ℂ] B → ℂ) (b : B → ℂ),
+                    ∀ᶠ (z : (B →₀ ℝ) × (B →₀ ℝ)) in nhds z₀, z ∈ c.source ∧ τ z ∈ c'.source ∧ ↑c' (τ z) = L (↑c z) + b
+```
+
+```text
+'MilnorFibres.SymmetriesAllLevels.translation_affine_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `1 ≤ m`
+  - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`; it fixes `st`)
+  - `u` is `0` outside `A₀`; `τ` has the printed formula on the open set
 
 Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`FLATCHARTS.vtop`](VERIFY-DEFINITIONS.md#def-flatcharts-vtop), [`MilnorFibres.ShearProduct.IsShearR`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-shearproduct-isshearr), [`FLATCHARTS.Stc`](VERIFY-DEFINITIONS.md#def-flatcharts-stc), [`FLATCHARTS.QU`](VERIFY-DEFINITIONS.md#def-flatcharts-qu), [`VIII11M.ze`](VERIFY-DEFINITIONS.md#def-viii11m-ze), [`FLATCHARTS.Std`](VERIFY-DEFINITIONS.md#def-flatcharts-std), [`FLATCHARTS.QL`](VERIFY-DEFINITIONS.md#def-flatcharts-ql), [`PLZ5.IsRot`](VERIFY-DEFINITIONS.md#def-plz5-isrot), [`MilnorFibres.Translations.Tr`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-translations-tr), [`PLZ5.IsRoot`](VERIFY-DEFINITIONS.md#def-plz5-isroot), [`PLZ5.OnM`](VERIFY-DEFINITIONS.md#def-plz5-onm), [`VIII11M.Wa`](VERIFY-DEFINITIONS.md#def-viii11m-wa), [`FUSSRAY.wL`](VERIFY.md#def-fussray-wl), [`EXTENDM.Aff`](VERIFY-DEFINITIONS.md#def-extendm-aff), [`FLATCHARTS.OnMir`](VERIFY-DEFINITIONS-2.md#def-flatcharts-onmir), [`EXTENDM.FCh`](VERIFY-DEFINITIONS.md#def-extendm-fch).
 
