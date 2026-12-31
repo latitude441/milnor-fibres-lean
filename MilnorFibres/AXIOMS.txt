@@ -127,6 +127,7 @@ MilnorFibres.EvenConj.even_conj: Classical.choice, Quot.sound, propext
 MilnorFibres.ConjugationExamples.real_level_sets: Classical.choice, Quot.sound, propext
 MilnorFibres.ConjugationExamples.even_example: Classical.choice, Quot.sound, propext
 MilnorFibres.ConjugationExamples.odd_example: Classical.choice, Quot.sound, propext
+MilnorFibres.PeriodicPoints.periodic_points_printed: Classical.choice, Quot.sound, propext
 MilnorFibres.EvenMapRemarks.projective_map: Classical.choice, Quot.sound, propext
 MilnorFibres.EvenMapRemarks.iterate_euler: Classical.choice, Quot.sound, propext
 MilnorFibres.TypeAMap.type_a: Classical.choice, Quot.sound, propext
@@ -137,6 +138,7 @@ MilnorFibres.QuotedCycles.postcrit_eq: Classical.choice, Quot.sound, propext
 MilnorFibres.QuotedCycles.lift_periodic: Classical.choice, Quot.sound, propext
 MilnorFibres.EvenMapRemarks.line: Classical.choice, Quot.sound, propext
 MilnorFibres.EvenMapRemarks.quasi_invariant: Classical.choice, Quot.sound, propext
+MilnorFibres.PeriodicPoints.subgroup_counts_printed: Classical.choice, Quot.sound, propext
 MilnorFibres.PeriodicPoints.subgroup_counts: Classical.choice, Quot.sound, propext
 MilnorFibres.ReversibleFamilies.family_regular: Classical.choice, Quot.sound, propext
 MilnorFibres.ReversibleFamilies.sigma_family: Classical.choice, Quot.sound, propext

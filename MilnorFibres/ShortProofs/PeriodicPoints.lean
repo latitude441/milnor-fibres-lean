@@ -20,15 +20,15 @@ Put `f = q^r`, in orthonormal coordinates of `V_C`, and let `p` be a fixed point
 
 WHAT LEAN STATES (`periodic_points`)
 
-`cs` is a Coxeter system of a finite group `W` with irreducible matrix `M`; `χ.order` is the order `h` of the Coxeter element; `k = j + 1`, so `m = 2k` and `kappa = (j+1) h + 1`; `pmap q` is the polynomial map with the components `q i`. `EVEN.IsQ` is the list of the properties of the map of Proposition 6.1. The theorem says:
+`cs` is a Coxeter system of a finite group `W` with irreducible matrix `M`; `χ.order` is the order `h` of the Coxeter element; `k = j + 1`, so `m = 2k` and `kappa = (j+1) h + 1`; `pmap q` is the polynomial map with the components `q i`. `EVEN.IsQ` is the list of the properties of the map of Proposition 6.1, with one clause more (`chm`), which fixes the signs of the coordinates of `q` on the chamber. The theorem says:
 * there is such a map `q` with homogeneous components of degree `kappa`;
 * for each such `q` and each `r >= 1`, each `z` with `q^r(z) = z` and each `v` with `d(q^r)(z) v = v` satisfy `v = 0`;
 * there are orthonormal coordinates `R` of the reflection representation, and for each such `R` the map `q^r` in these coordinates is a system of degree `(l+1) h + 1 = kappa^r` whose fixed points are all simple (`Reduced`), and `PaperP.IsoR c l`, the equivariant bijection of the paper on the Strong Parking Conjecture with `Park_c((kappa^r - 1)/h)`, holds for each Coxeter element `c`.
 
-DIFFERENCES. The theorem holds for each map with the properties of Proposition 6.1, not for one chosen map. The parameter `(kappa^r-1)/h` is `l + 1`. No theorem is assumed.
+DIFFERENCES. The theorem holds for each map with the properties `EVEN.IsQ`, so for the maps `q` with the sign of the construction only; `periodic_points_printed` in the module `PeriodicPointsSigns` is for each map of Proposition 6.1, with either sign. The parameter `(kappa^r-1)/h` is `l + 1`. No theorem is assumed.
 
 Reader verdict:
-- `MilnorFibres.PeriodicPoints.periodic_points`: SAME, Theorem 6.8: For each r >= 1 no fixed point of q^r has the eigenvalue 1, and there is a bijection onto Park_c((kappa^r-1)/h) that commutes with W and with the cyclic group; the noncrossing parking functions, the rotation and the root of unity agree with the paper on the Strong Parking Conjecture. Extra: q exists, and each Coxeter element c is covered.
+- `MilnorFibres.PeriodicPoints.periodic_points`: SAME for the maps `q` with the sign of the construction in the paper, and only for them (corrected after a second comparison), Theorem 6.8: For each r >= 1 no fixed point of q^r has the eigenvalue 1, and there is a bijection onto Park_c((kappa^r-1)/h) that commutes with W and with the cyclic group; the noncrossing parking functions, the rotation and the root of unity agree with the paper on the Strong Parking Conjecture. Extra: q exists, and each Coxeter element c is covered.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 

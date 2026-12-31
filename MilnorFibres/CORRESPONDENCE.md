@@ -25,7 +25,7 @@ The proofs of `MilnorFibres.MainTheorem.main` (Theorem 1.1) and of `PLZ1M.main_t
 
 The quotations in this list were compared with the text of the paper, sentence by sentence. The numbers in this list, in `CLAIMS.tsv` and in the comments of the Lean files are those of the paper.
 
-Reader verdicts: the entries of Sections 1 to 11 and the theorems of Appendix A have a line for each Lean theorem that says what an independent reader found. The independent reader is a separate AI reader. The words are SAME, STRONGER, WEAKER and DIFFERENT. A verdict is on one theorem, so WEAKER can also mean that other theorems of the entry have the other parts; the line "Coverage" in an entry judges all its theorems together. Some entries have a second reading. The readers of the theorems that the release `milnor-fibres-v1.1` added used the words FAITHFUL and FAITHFUL ON A SMALLER SCOPE; the second says that the theorem agrees with a part of the printed text or under a named condition, and the entry says which. These readers had the quoted sentences and the Lean statements, and not the proofs or the whole paper. One more reader read the ten theorems that the release `milnor-fibres-v1.2` added in `TwoTermAllLevels`, `LinkedLifts` and `SymmetriesAllLevels`, and `curve_homology`, `schoenflies_faces` and the present form of `face_disc`, which the release `milnor-fibres-v1.3` added. It had each statement as it is, altered and reworded, and used the words MATCH and MISMATCH. MATCH says that the Lean statement says what the printed text says, or more, in the part that the line names; `AuditExtra/readers/README.md` has the result and its limits. For Theorems 1.1 and 1.2, which were stated again from Mathlib alone, two AI readers of different families judged a list in which half of the statements were altered; the folder `AuditExtra/readers/` has their reports. The last section of this file lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
+Reader verdicts: the entries of Sections 1 to 11 and the theorems of Appendix A have a line for each Lean theorem that says what an independent reader found. The independent reader is a separate AI reader. The words are SAME, STRONGER, WEAKER and DIFFERENT. A verdict is on one theorem, so WEAKER can also mean that other theorems of the entry have the other parts; the line "Coverage" in an entry judges all its theorems together. Some entries have a second reading. The readers of the theorems that the release `milnor-fibres-v1.1` added used the words FAITHFUL and FAITHFUL ON A SMALLER SCOPE; the second says that the theorem agrees with a part of the printed text or under a named condition, and the entry says which. These readers had the quoted sentences and the Lean statements, and not the proofs or the whole paper. One more reader read the ten theorems that the release `milnor-fibres-v1.2` added in `TwoTermAllLevels`, `LinkedLifts` and `SymmetriesAllLevels`, and `curve_homology`, `schoenflies_faces` and the present form of `face_disc`, which the release `milnor-fibres-v1.3` added. It had each statement as it is, altered and reworded, and used the words MATCH and MISMATCH. MATCH says that the Lean statement says what the printed text says, or more, in the part that the line names; `AuditExtra/readers/README.md` has the result and its limits. One more reader read `periodic_points_printed` and `subgroup_counts_printed`, which the release `milnor-fibres-v1.5` added; the entries of Theorems 6.8 and 6.11 say how. For Theorems 1.1 and 1.2, which were stated again from Mathlib alone, two AI readers of different families judged a list in which half of the statements were altered; the folder `AuditExtra/readers/` has their reports. The last section of this file lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
 
 Notation of the printed text: `\VC` is $V_{\mathbb C}$, `\cM` is $\mathcal M$, `\Kper` is $\mathcal K$, `\Sig` is $\Sigma^{(m)}$, `\ip ab` is $\langle a,b\rangle$, `\bk xy` is $\langle x\,|\,y\rangle$,
 `\CPF` is $\mathrm{CPF}$, `\Dih` is $\mathrm{Dih}_{2D}$, `\M` is $\mathbf M$, `\id` is the identity, `\ii` is $\mathrm i$, `\eps` is $\varepsilon$, `\cO` is $\mathcal O$, `\sh` is the shift, `\St` is the star, `\inter` is the interior, `\C`, `\R`, `\PP` are $\mathbb C$, $\mathbb R$, $\mathbb P$.
@@ -1156,7 +1156,7 @@ The Lean statement, and every difference that a reading found:
 * `V_ℂ = B → ℂ` in the coordinates of the simple roots; the invariant form has the value `1` at a simple root, and it has the value `2` in the text. So `EVMIL.sqQ M q` is `⟨q, q⟩ / 2` of the text. A positive scaling of `q` changes one into the other.
 * `two_sets` needs only that `q` is homogeneous of degree `kh + 1`. The other sentences of Remark 6.4 are in `QLINK.unitProof_QLINK` and `QLINK.iso_iff_reduced`.
 
-`PeriodicPoints.periodic_points` is Theorem 6.8. For `r = 1` it says that all solutions of `q(x) = x` are simple, for each `W` and `k`, and that the equivariant bijection exists. This is the sentence "For $q$ all solutions are simple, for all $W$ and $k$, by Theorem 6.8 below".
+`PeriodicPoints.periodic_points` is Theorem 6.8. For `r = 1` it says that all solutions of `q(x) = x` are simple, for each `W` and `k`, and that the equivariant bijection exists. It is for the maps `q` with the sign of the construction; `PeriodicPoints.periodic_points_printed` (Theorem 6.8) is for each `q` of Proposition 6.1. This is the sentence "For $q$ all solutions are simple, for all $W$ and $k$, by Theorem 6.8 below".
 
 `ParkingRemark.gradient_can_fail`: the witness for "can fail". `W` is the group of type `B_2` of the signed permutations of the plane, `h = 4`, `k = 2`, and the form is `Q` of Remark 2.7. Its gradient is a system of degree `kh + 1 = 9`, not all solutions of `∇Q(x) = x` are simple, and there is no equivariant bijection with the `2`-noncrossing parking functions.
 `ParkingRemark.mirrors_and_complex`: for each irreducible `W` and `k = j + 1`, for each map `q` with the properties of Proposition 6.1 (one exists): `dq_x` is invertible exactly off the mirrors, `q` maps each mirror to itself, and Theorem 1.2 holds for `q`, with the homeomorphism of the set `{q(x) ∈ V, ⟨q(x), q(x)⟩ = 1}` with the complex. No cited theorem.
@@ -1168,7 +1168,7 @@ Reader verdicts:
 - `QLINK.unitProof_QLINK`: it contains the sentences of the remark on the system, the surjective map, the count, the bijection and the small cases. The Lean statement was read alone, and later it was compared with the present printed text; at this comparison the reader knew the print.
 - `QLINK.iso_iff_reduced`: the equivalence of the remark for each system, read and compared in the same way.
 - `MilnorFibres.EvenLevels.two_sets`: SAME as the printed Remark 6.4, last sentences: the two sets differ (by the point 0), they are stable under the roots of unity of order kh and D = 2(kh+1), and kh is not D; the rest of the remark is not in this theorem. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
-- `MilnorFibres.PeriodicPoints.periodic_points`: SAME, Theorem 6.8: For each r >= 1 no fixed point of q^r has the eigenvalue 1, and there is a bijection onto Park_c((kappa^r-1)/h) that commutes with W and with the cyclic group; the noncrossing parking functions, the rotation and the root of unity agree with the paper on the Strong Parking Conjecture. Extra: q exists, and each Coxeter element c is covered. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.PeriodicPoints.periodic_points`: SAME for the maps `q` with the sign of the construction in the paper, and only for them; see the entry of Theorem 6.8, which has this verdict in full.
 - `MilnorFibres.ParkingRemark.gradient_can_fail`: WEAKER than the whole of Remark 6.4; the clause that it names is there without loss. The form is not named in the statement. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 - `MilnorFibres.ParkingRemark.mirrors_and_complex`: WEAKER than the whole of Remark 6.4; the clauses that it names are there without loss, for every k = j + 1. Missing in both theorems: the surjective map from Park_c(k) with the multiplicities; that a bijection exists if and only if all solutions are simple; that the solutions are simple for q; that the two sets and the orders kh and D are different. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
@@ -1306,20 +1306,36 @@ Printed text:
 >
 > (2) For each Coxeter element $c$ there is a bijection from $\{x\in\VC:q^r(x)=x\}$ to $\mathrm{Park}_c(l)$ that commutes with $W$ and carries the multiplication by $e^{2\pi\ii/(lh)}$ to the generator of the cyclic group of order $lh$.
 
-Status: proved. Lean: `MilnorFibres.PeriodicPoints.periodic_points`.
+Status: proved. Lean: `MilnorFibres.PeriodicPoints.periodic_points_printed`, `MilnorFibres.PeriodicPoints.periodic_points`.
 
 The Lean statement, and every difference that a reading found:
 
-`cs` is a Coxeter system of a finite group `W` with irreducible matrix `M`; `χ.order` is the order `h` of the Coxeter element; `k = j + 1`, so `m = 2k` and `kappa = (j+1) h + 1`; `pmap q` is the polynomial map with the components `q i`. `EVEN.IsQ` is the list of the properties of the map of Proposition 6.1. The theorem says:
+`periodic_points_printed`: `IsPrintedMap cs χ k q` is the first sentence of Proposition 6.1 for the level `m = 2k`: `q` is a polynomial map with components of degree `kh + 1`, commutes with `W`, is real on `V` (it commutes with the complex conjugation), and near each regular point the flat functions of level `m` are exactly the linear combinations of its components. No clause fixes the sign or the factor of `q`. The theorem says that there is a `q` such that `q` and `-q` are such maps, and that for each such map the last two statements below hold, word for word. `real_multiple`, in the same file: each such map is a real multiple, not `0`, of the map with `EVEN.IsQ`.
+
+`periodic_points`: `cs` is a Coxeter system of a finite group `W` with irreducible matrix `M`; `χ.order` is the order `h` of the Coxeter element; `k = j + 1`, so `m = 2k` and `kappa = (j+1) h + 1`; `pmap q` is the polynomial map with the components `q i`. `EVEN.IsQ` is the list of the properties of the map of Proposition 6.1, with one clause more (`chm`), which fixes the signs of the coordinates of `q` on the chamber. The theorem says:
 * there is such a map `q` with homogeneous components of degree `kappa`;
 * for each such `q` and each `r >= 1`, each `z` with `q^r(z) = z` and each `v` with `d(q^r)(z) v = v` satisfy `v = 0`;
 * there are orthonormal coordinates `R` of the reflection representation, and for each such `R` the map `q^r` in these coordinates is a system of degree `(l+1) h + 1 = kappa^r` whose fixed points are all simple (`Reduced`), and `PaperP.IsoR c l`, the equivariant bijection of the paper on the Strong Parking Conjecture with `Park_c((kappa^r - 1)/h)`, holds for each Coxeter element `c`.
 
-DIFFERENCES. The theorem holds for each map with the properties of Proposition 6.1, not for one chosen map. The parameter `(kappa^r-1)/h` is `l + 1`. No theorem is assumed.
+DIFFERENCES. `periodic_points_printed` is for each map as in Proposition 6.1, with either sign, as printed. `periodic_points` is for the maps with the sign of the construction only: `EVEN.IsQ` does not hold for both `q` and `-q` (`not_both_signs`). The parameter `(kappa^r-1)/h` is `l + 1`. No theorem is assumed.
 
 Reader verdicts:
 
-- `MilnorFibres.PeriodicPoints.periodic_points`: SAME, Theorem 6.8: For each r >= 1 no fixed point of q^r has the eigenvalue 1, and there is a bijection onto Park_c((kappa^r-1)/h) that commutes with W and with the cyclic group; the noncrossing parking functions, the rotation and the root of unity agree with the paper on the Strong Parking Conjecture. Extra: q exists, and each Coxeter element c is covered. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.PeriodicPoints.periodic_points`: SAME for the maps `q` with the sign of the construction in the paper, and only for them (corrected after a second comparison; `periodic_points_printed` has every `q`), Theorem 6.8: For each r >= 1 no fixed point of q^r has the eigenvalue 1, and there is a bijection onto Park_c((kappa^r-1)/h) that commutes with W and with the cyclic group; the noncrossing parking functions, the rotation and the root of unity agree with the paper on the Strong Parking Conjecture. Extra: q exists, and each Coxeter element c is covered. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+
+Reading for the release `milnor-fibres-v1.5` on 30 December 2026, by a separate AI reader:
+
+- `MilnorFibres.PeriodicPoints.periodic_points_printed`: STRONGER than the printed statement 6.8 (the reader: "says more"). Parts (1) and (2) are both there in full, and no clause of the theorem is missing or weaker. The extra clauses are:
+  - there is a map `q` such that `q` and `-q` both have the properties (in the paper: Proposition 6.1);
+  - `h` is the order of each Coxeter element `c`, and there is an integer `l` with `(l+1)h + 1 = kappa^r` (in the paper: before the theorem);
+  - `q^r` in orthonormal coordinates is homogeneous of the degree `kappa^r`, commutes with `W` and has the only zero `0`;
+  - `Park_c`, its action of `W` and the generator of its cyclic group are written out: the elements are `(C; t_0, ..., t_(l+1))` with the product `c`, where the reflection lengths add up and `C` is a coset of the stabilizer of the fixed space of `t_0`; with `t = c t_(l+1) c⁻¹` the generator carries this to `(C t⁻¹; t t_0 t⁻¹, t, t_1, ..., t_l)`. The `l` of the paper is `l + 1` here.
+
+The reader wrote down what the Lean statement and its definitions say, without the proof and the comments, and only then opened the printed text. The names were the real ones, and there were no altered statements.
+
+Differences of form in Theorems 6.8 and 6.11; none changes the content. Roots have the length 1 in Lean and the square length 2 in the paper. "The real flat functions are the `⟨a, q⟩`, `a` in `V`" is written as "the complex linear combinations of the `q_i` are all flat germs at each regular point" and "`q` commutes with the complex conjugation"; for even `m` the two are equivalent. The clauses of Proposition 6.1 on `b^(m+1)`, the determinant and the period cone are neither assumed nor stated.
+
+The paper cites the definition of `Park_c(l)`; the reader compared the Lean definition with that of Rhoades from memory, not with a printed text. In four cases of rank one the reader computed that the fixed points and the parking functions have the same number and orbit types.
 
 
 ## Remark 6.9
@@ -1406,7 +1422,7 @@ Printed text:
 >
 > Let $L$ be a subgroup of $\Gamma_r$. Let $e\ge1$ be the divisor of $r$ such that $t^e$ generates the image of $L$ in $\langle t\rangle$, and let $E$ be the space of the vectors of $\VC$ that all elements of $L\cap A_r$ fix. Then $L$ fixes exactly $\kappa^{e\dim E}$ points of $\{x\in\VC:q^r(x)=x\}$.
 
-Status: proved. Lean: `MilnorFibres.PeriodicPoints.subgroup_counts`.
+Status: proved. Lean: `MilnorFibres.PeriodicPoints.subgroup_counts_printed`, `MilnorFibres.PeriodicPoints.subgroup_counts`.
 
 The Lean statement, and every difference that a reading found:
 
@@ -1415,17 +1431,23 @@ The Lean statement, and every difference that a reading found:
 * for each subgroup `L` there is a divisor `d >= 1` of `r` such that `t^d` generates the image of `L`;
 * for each such `d`, the number of the points of `Fixed q r` that all elements of `L` fix is `kappa^(d dim E)`, where `E = fixE L` is the space of the vectors of `V_C` that all elements of `L ∩ A` fix.
 
-DIFFERENCES. None in content. If the image of `L` is trivial, then `d = r` is the only divisor with the property.
+DIFFERENCES. None in content for `subgroup_counts_printed`: it has the hypothesis `IsPrintedMap` (see Theorem 6.8), so it is for `q` with either sign, and the conclusion of `subgroup_counts` word for word. `subgroup_counts` is for the maps `q` with the sign of the construction only. If the image of `L` is trivial, then `d = r` is the only divisor with the property.
 
 The divisor `d` of the Lean statement is the printed `e`.
 
 Reader verdicts:
 
-- `MilnorFibres.PeriodicPoints.subgroup_counts`: SAME, Theorem 6.11: The same semidirect product of W x mu_{kappa^r-1} and the cyclic group of order r, where t acts as q and t zeta t^{-1} = zeta^kappa; for each subgroup L the number of the points that all of L fixes is kappa^(e dim E), with e and E as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+- `MilnorFibres.PeriodicPoints.subgroup_counts`: SAME for the maps `q` with the sign of the construction in the paper, and only for them (corrected after a second comparison; `subgroup_counts_printed` has every `q`), Theorem 6.11: The same semidirect product of W x mu_{kappa^r-1} and the cyclic group of order r, where t acts as q and t zeta t^{-1} = zeta^kappa; for each subgroup L the number of the points that all of L fixes is kappa^(e dim E), with e and E as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 
 Reader verdicts by a separate AI reader, against the printed text:
 
-- `MilnorFibres.PeriodicPoints.subgroup_counts`: SAME as the printed statement 6.11: the group, its action (now printed before the theorem) and the number kappa^(e dim E) of the points that L fixes. This is a later reading, against the present printed text; the proof was not read.
+- `MilnorFibres.PeriodicPoints.subgroup_counts`: SAME as the printed statement 6.11 (corrected later: only for the maps `q` with the sign of the construction in the paper): the group, its action (now printed before the theorem) and the number kappa^(e dim E) of the points that L fixes. This is a later reading, against the present printed text; the proof was not read.
+
+Reading for the release `milnor-fibres-v1.5` on 30 December 2026, by a separate AI reader:
+
+- `MilnorFibres.PeriodicPoints.subgroup_counts_printed`: SAME as the printed statement 6.11: the number `kappa^(e dim E)`, `e`, `E`, the group and its action agree. Lean also states the formulas of the action, `t(w,z)t⁻¹ = (w, z^kappa)`, and that `e` exists; the paper has these in the text before the theorem. `q` is a hypothesis here, as in the paper; that such a `q` exists is in `MilnorFibres.PeriodicPoints.periodic_points_printed`.
+
+See Theorem 6.8 for how the reader worked and for the differences of form.
 
 
 ## Text before Lemma 6.12
@@ -4087,3 +4109,8 @@ The release `milnor-fibres-v1.3` added these theorems, which state a part of the
 
 - `MilnorFibres.PlaneCurveHomology.curve_homology`, `MilnorFibres.AuditSolution.homology_of_curve` (1.3). Not in it: all but the first homology of the curve. It is in: `MilnorFibres.GenusOfSurface.genus_twentyone`, `MilnorFibres.ClosedSurface.closed_surface`, and the other theorems of the entry.
 - `MilnorFibres.PlaneGraph.schoenflies_faces`, `MilnorFibres.AuditSolution.faces_of_graphs` (Section 7.2). Not in it: the graph `𝒳` of the paper and the number of the faces. It is in: `MilnorFibres.PlaneGraph.face_disc`, `MilnorFibres.PlaneGraph.face_card`.
+
+The release `milnor-fibres-v1.5` corrected the verdicts on these two theorems, which are for one sign of `q`:
+
+- `MilnorFibres.PeriodicPoints.periodic_points` (6.8). Not in it: the maps `q` with the other sign. It is in: `MilnorFibres.PeriodicPoints.periodic_points_printed`.
+- `MilnorFibres.PeriodicPoints.subgroup_counts` (6.11). Not in it: the maps `q` with the other sign. It is in: `MilnorFibres.PeriodicPoints.subgroup_counts_printed`.

@@ -20,10 +20,10 @@ WHAT LEAN STATES (`subgroup_counts`)
 * for each subgroup `L` there is a divisor `d >= 1` of `r` such that `t^d` generates the image of `L`;
 * for each such `d`, the number of the points of `Fixed q r` that all elements of `L` fix is `kappa^(d dim E)`, where `E = fixE L` is the space of the vectors of `V_C` that all elements of `L ∩ A` fix.
 
-DIFFERENCES. None in content. If the image of `L` is trivial, then `d = r` is the only divisor with the property.
+DIFFERENCES. The theorem is for the maps `q` with the sign of the construction only; `subgroup_counts_printed` in the module `PeriodicCountsSigns` is for each map of Proposition 6.1, with either sign. If the image of `L` is trivial, then `d = r` is the only divisor with the property.
 
 Reader verdict:
-- `MilnorFibres.PeriodicPoints.subgroup_counts`: SAME, Theorem 6.11: The same semidirect product of W x mu_{kappa^r-1} and the cyclic group of order r, where t acts as q and t zeta t^{-1} = zeta^kappa; for each subgroup L the number of the points that all of L fixes is kappa^(e dim E), with e and E as printed.
+- `MilnorFibres.PeriodicPoints.subgroup_counts`: SAME for the maps `q` with the sign of the construction in the paper, and only for them (corrected after a second comparison), Theorem 6.11: The same semidirect product of W x mu_{kappa^r-1} and the cyclic group of order r, where t acts as q and t zeta t^{-1} = zeta^kappa; for each subgroup L the number of the points that all of L fixes is kappa^(e dim E), with e and E as printed.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 

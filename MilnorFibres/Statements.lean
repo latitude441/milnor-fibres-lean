@@ -106,6 +106,8 @@ import MilnorFibres.ShortProofs.SThreeAnnulus
 import MilnorFibres.ShortProofs.InverseBranches
 import MilnorFibres.ShortProofs.PeriodicPoints
 import MilnorFibres.ShortProofs.FixedCounts
+import MilnorFibres.ShortProofs.PeriodicPointsSigns
+import MilnorFibres.ShortProofs.PeriodicCountsSigns
 import MilnorFibres.ShortProofs.SmallDimensions
 import MilnorFibres.ShortProofs.EffectiveQuotient
 import MilnorFibres.ShortProofs.OddUniform
@@ -248,10 +250,10 @@ This file imports the modules with the theorems that `CLAIMS.tsv` names, and it 
   6.6: PLDIH.dihall, MilnorFibres.PeriodExistence.conj_exists, MilnorFibres.PeriodStages.stages
   6.6 (after): MilnorFibres.RankOneMap.rank_one_map, MilnorFibres.RankOneMap.rank_one, MilnorFibres.EvenConj.even_conj
   6.7: MilnorFibres.ConjugationExamples.real_level_sets, MilnorFibres.ConjugationExamples.even_example, MilnorFibres.ConjugationExamples.odd_example, PLDIH.dihev
-  6.8: MilnorFibres.PeriodicPoints.periodic_points
+  6.8: MilnorFibres.PeriodicPoints.periodic_points_printed, MilnorFibres.PeriodicPoints.periodic_points
   6.9: MilnorFibres.EvenMapRemarks.projective_map, MilnorFibres.EvenMapRemarks.iterate_euler, MilnorFibres.TypeAMap.type_a, MilnorFibres.CrassMap.crass_map, MilnorFibres.QuotedCycles.cycles, MilnorFibres.QuotedCycles.induced_pcf, MilnorFibres.QuotedCycles.postcrit_eq, MilnorFibres.QuotedCycles.lift_periodic
   6.10: MilnorFibres.EvenMapRemarks.line, MilnorFibres.EvenMapRemarks.quasi_invariant
-  6.11: MilnorFibres.PeriodicPoints.subgroup_counts
+  6.11: MilnorFibres.PeriodicPoints.subgroup_counts_printed, MilnorFibres.PeriodicPoints.subgroup_counts
   6.12 (before): MilnorFibres.ReversibleFamilies.family_regular, MilnorFibres.ReversibleFamilies.sigma_family
   6.12: ITRETRACT.gen_lift, ITRETRACT.Fam.lift, ITRETRACT.family_lift_unique
   6.13: ITRETRACT.iterates

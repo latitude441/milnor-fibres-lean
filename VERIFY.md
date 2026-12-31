@@ -1,6 +1,6 @@
 # Verification guide: *Cluster parking complexes and Milnor fibres of reflection groups*
 
-This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `milnor-fibres-v1.4` of https://github.com/latitude441/milnor-fibres-lean.
+This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `milnor-fibres-v1.5` of https://github.com/latitude441/milnor-fibres-lean.
 The paper: W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups*, December 2026, DOI [10.5281/zenodo.25704630](https://doi.org/10.5281/zenodo.25704630) (reserved; it answers "not found" until the paper is published).
 Lean printed the statements, the definitions and the axiom lists below from the compiled files. The printed text is quoted from `MilnorFibres/CORRESPONDENCE.md`, which also compares each statement with it. After this print only comments in the Lean files changed; the numbers of statements in the comments quoted here are those of the paper. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper. `CORRESPONDENCE.md` has a list of the LaTeX macros in the printed text, such as `\CPF` and `\Kper`.
 
@@ -11,9 +11,9 @@ What you must trust, and what you need not:
 
 | Section | Content |
 |---|---|
-| 1 | The main theorems: all 19 theorems and corollaries that have a number in the paper, with 46 Lean theorems |
+| 1 | The main theorems: all 19 theorems and corollaries that have a number in the paper, with 48 Lean theorems |
 | 2 | The other statements of the paper: in [`VERIFY-OTHER.md`](VERIFY-OTHER.md) and [`VERIFY-OTHER-2.md`](VERIFY-OTHER-2.md) |
-| 3 | The 333 definitions that the main theorems use; the 725 other ones are in [`VERIFY-DEFINITIONS.md`](VERIFY-DEFINITIONS.md) and [`VERIFY-DEFINITIONS-2.md`](VERIFY-DEFINITIONS-2.md) |
+| 3 | The 334 definitions that the main theorems use; the 725 other ones are in [`VERIFY-DEFINITIONS.md`](VERIFY-DEFINITIONS.md) and [`VERIFY-DEFINITIONS-2.md`](VERIFY-DEFINITIONS-2.md) |
 | 4 | Commit, toolchain and versions |
 | 5 | How to repeat the check |
 | 6 | What this does not show |
@@ -231,7 +231,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `F16.IsIrreducible M` (named `hM`)
   - `2 ≤ m` (named `hm`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.MainTheorem.main` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -425,7 +425,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `Even m`
   - `2 ≤ m`
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.EvenLevels.even_levels` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -795,7 +795,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `F16.IsIrreducible M`
   - `1 ≤ m`
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.LevelOneFan.fan_level` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -907,7 +907,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `Finite W` (instance)
   - `F16.IsIrreducible M` (named `hM`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.Fan.fixcomplex` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1167,7 +1167,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `2 ≤ m` (named `hm2`)
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms K1.Z3Per.thm_period` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1345,7 +1345,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `∀ (w : W) (z : B → ℂ), (MvPolynomial.eval ((LINEZ.gC cs w) z)) P₀ = (MvPolynomial.eval z) P₀` (named `h2`)
   - `∀ z ∈ SETCMP.KC cs χ st m Ψ.symm, 0 < ((MvPolynomial.eval z) P₀).re` (named `h3`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.CriterionPrinted.criterion_printed` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1399,7 +1399,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `F16.IsIrreducible M` (named `hM`)
   - `1 ≤ m` (named `hm`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.Existence.exists_good` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1457,7 +1457,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `N3LAST.ReflRep ρ` (named `hr`)
   - `h * n = 2 * (N3LAST.refs ρ).card` (named `hh`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.Existence.singular_polynomials` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1623,7 +1623,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `Even m` (named `he`)
   - `∀ (i : B), ((F16.CoxeterSystem.geometricRepresentation cs) (FUSSPL.Fw χ ↑χ.order)) (F16.simpleRoot i) = -F16.simpleRoot (st i)` (named `hst`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms Z2EVEN.even` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -1639,11 +1639,45 @@ The definitions of the project that the statements name; Section 3 has their tex
 
 **2. Lean names.**
 
+- `MilnorFibres.PeriodicPoints.periodic_points_printed`, file `MilnorFibres/ShortProofs/PeriodicPointsSigns.lean`
 - `MilnorFibres.PeriodicPoints.periodic_points`, file `MilnorFibres/ShortProofs/PeriodicPoints.lean`
 
 Status: proved.
 
 **3. Exact Lean statements**, printed by Lean.
+
+```lean
+theorem MilnorFibres.PeriodicPoints.periodic_points_printed {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B}
+  [Group W] [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (j : ℕ) :
+  (∃ (q : B → MvPolynomial B ℂ),
+      MilnorFibres.PeriodicPoints.IsPrintedMap cs χ (j + 1) q ∧
+        MilnorFibres.PeriodicPoints.IsPrintedMap cs χ (j + 1) fun (i : B) ↦ -q i) ∧
+    ∀ (q : B → MvPolynomial B ℂ),
+      MilnorFibres.PeriodicPoints.IsPrintedMap cs χ (j + 1) q →
+        ∀ (r : ℕ),
+          1 ≤ r →
+            (∀ (z : B → ℂ),
+                (MilnorFibres.PeriodicPoints.pmap q)^[r] z = z →
+                  ∀ (v : B → ℂ), (fderiv ℂ (MilnorFibres.PeriodicPoints.pmap q)^[r] z) v = v → v = 0) ∧
+              Nonempty (C86.Rlz cs (Fintype.card B)) ∧
+                ∀ (R : C86.Rlz cs (Fintype.card B)),
+                  NCCount.IsFinIrrRefl R.G ∧
+                    (∃ (c : ↥R.G), NCCount.IsCoxeterElt R.G c) ∧
+                      ∃ (f : Fin (Fintype.card B) → MvPolynomial (Fin (Fintype.card B)) ℂ),
+                        (∀ (z : B → ℂ),
+                            EVMIL.T R (MilnorFibres.PeriodicPoints.pmap q z) = EVRETRACT.val f (EVMIL.T R z)) ∧
+                          (∀ (x : Fin (Fintype.card B) → ℂ),
+                              EVRETRACT.val (MilnorFibres.PeriodicPoints.iter f r) x = (EVRETRACT.val f)^[r] x) ∧
+                            ∀ (c : ↥R.G),
+                              NCCount.IsCoxeterElt R.G c →
+                                orderOf c = χ.order ∧
+                                  ∃ (l : ℕ),
+                                    (l + 1) * orderOf c + 1 = ((j + 1) * χ.order + 1) ^ r ∧
+                                      PaperP.IsSys R.G ((l + 1) * orderOf c + 1)
+                                          (MilnorFibres.PeriodicPoints.iter f r) ∧
+                                        PaperP.Reduced (MilnorFibres.PeriodicPoints.iter f r) ∧
+                                          PaperP.IsoR c l (MilnorFibres.PeriodicPoints.iter f r)
+```
 
 ```lean
 theorem MilnorFibres.PeriodicPoints.periodic_points {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
@@ -1680,18 +1714,23 @@ theorem MilnorFibres.PeriodicPoints.periodic_points {B W : Type} [Fintype B] [De
 
 **4. The principal definitions.** What the statements say, and each difference from the print that a reading found (from `CORRESPONDENCE.md`):
 
-`cs` is a Coxeter system of a finite group `W` with irreducible matrix `M`; `χ.order` is the order `h` of the Coxeter element; `k = j + 1`, so `m = 2k` and `kappa = (j+1) h + 1`; `pmap q` is the polynomial map with the components `q i`. `EVEN.IsQ` is the list of the properties of the map of Proposition 6.1. The theorem says:
+`periodic_points_printed`: `IsPrintedMap cs χ k q` is the first sentence of Proposition 6.1 for the level `m = 2k`: `q` is a polynomial map with components of degree `kh + 1`, commutes with `W`, is real on `V` (it commutes with the complex conjugation), and near each regular point the flat functions of level `m` are exactly the linear combinations of its components. No clause fixes the sign or the factor of `q`. The theorem says that there is a `q` such that `q` and `-q` are such maps, and that for each such map the last two statements below hold, word for word. `real_multiple`, in the same file: each such map is a real multiple, not `0`, of the map with `EVEN.IsQ`.
+
+`periodic_points`: `cs` is a Coxeter system of a finite group `W` with irreducible matrix `M`; `χ.order` is the order `h` of the Coxeter element; `k = j + 1`, so `m = 2k` and `kappa = (j+1) h + 1`; `pmap q` is the polynomial map with the components `q i`. `EVEN.IsQ` is the list of the properties of the map of Proposition 6.1, with one clause more (`chm`), which fixes the signs of the coordinates of `q` on the chamber. The theorem says:
 * there is such a map `q` with homogeneous components of degree `kappa`;
 * for each such `q` and each `r >= 1`, each `z` with `q^r(z) = z` and each `v` with `d(q^r)(z) v = v` satisfy `v = 0`;
 * there are orthonormal coordinates `R` of the reflection representation, and for each such `R` the map `q^r` in these coordinates is a system of degree `(l+1) h + 1 = kappa^r` whose fixed points are all simple (`Reduced`), and `PaperP.IsoR c l`, the equivariant bijection of the paper on the Strong Parking Conjecture with `Park_c((kappa^r - 1)/h)`, holds for each Coxeter element `c`.
 
-DIFFERENCES. The theorem holds for each map with the properties of Proposition 6.1, not for one chosen map. The parameter `(kappa^r-1)/h` is `l + 1`. No theorem is assumed.
+DIFFERENCES. `periodic_points_printed` is for each map as in Proposition 6.1, with either sign, as printed. `periodic_points` is for the maps with the sign of the construction only: `EVEN.IsQ` does not hold for both `q` and `-q` (`not_both_signs`). The parameter `(kappa^r-1)/h` is `l + 1`. No theorem is assumed.
+
+**The blind reading of 30 December 2026.** A separate AI reader read `periodic_points_printed` and its definitions before the printed text, without the proof, and found that it says more than the print: no printed clause is missing or weaker. The extra clauses are the existence of a `q` such that `q` and `-q` both have the properties, that `h` is the order of each `c` and `(kappa^r-1)/h` is an integer, the properties of `q^r` as a system, and the definition of `Park_c` with its two actions written out. The entry of `CORRESPONDENCE.md` has the full list and the limits of this reading.
 
 The definitions of the project that the statements name; Section 3 has their text and the definitions behind them. Everything else is from Mathlib.
 
 - [`F16.IsIrreducible`](#def-f16-isirreducible): `M` is irreducible: the index set `B` is nonempty and the Coxeter graph (`i ~ j` iff `i ≠ j` and `M i j ≠ 2`) is connected.
 - [`F16.Bicolouring`](#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
 - [`F16.Bicolouring.order`](#def-f16-bicolouring-order): `h = orderOf (c_b * c_w)`, the order of the bipartite product.
+- [`MilnorFibres.PeriodicPoints.IsPrintedMap`](#def-milnorfibres-periodicpoints-isprintedmap): A map `q` as in the first sentence of Proposition 6.1, level `m = 2k`: a polynomial map, homogeneous of degree `kappa = kh + 1`, that commutes with `W`, is real on `V`, and whose components span the flat functions of level `2k` near each regular point. No clause fixes the sign of `q`.
 - [`EVEN.IsQ`](#def-even-isq): **`Q` is the equivariant flat map of the even level `m`**.
 - [`MilnorFibres.PeriodicPoints.pmap`](#def-milnorfibres-periodicpoints-pmap): The map of `ι → ℂ` with the components `f`.
 - [`C86.Rlz`](#def-c86-rlz): The geometric representation as a group of isometries of a Euclidean space.
@@ -1709,10 +1748,18 @@ The definitions of the project that the statements name; Section 3 has their tex
 **5. `#print axioms`.**
 
 ```text
+'MilnorFibres.PeriodicPoints.periodic_points_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MilnorFibres.PeriodicPoints.periodic_points' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 **6. Hypotheses.** Lean lists these.
+
+`MilnorFibres.PeriodicPoints.periodic_points_printed`:
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
 
 `MilnorFibres.PeriodicPoints.periodic_points`:
 
@@ -1721,9 +1768,9 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `Finite W` (instance)
   - `F16.IsIrreducible M` (named `hM`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
-**8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.PeriodicPoints.periodic_points` as in Section 5. The proof in words is in the comments of the file of each theorem.
+**8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.PeriodicPoints.periodic_points_printed` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
 ### 1.11 Theorem 6.11
 
@@ -1735,11 +1782,38 @@ The definitions of the project that the statements name; Section 3 has their tex
 
 **2. Lean names.**
 
+- `MilnorFibres.PeriodicPoints.subgroup_counts_printed`, file `MilnorFibres/ShortProofs/PeriodicCountsSigns.lean`
 - `MilnorFibres.PeriodicPoints.subgroup_counts`, file `MilnorFibres/ShortProofs/FixedCounts.lean`
 
 Status: proved.
 
 **3. Exact Lean statements**, printed by Lean.
+
+```lean
+theorem MilnorFibres.PeriodicPoints.subgroup_counts_printed {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B}
+  [Group W] [Finite W] {cs : CoxeterSystem M W} (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) (j : ℕ)
+  {q : B → MvPolynomial B ℂ} (hq : MilnorFibres.PeriodicPoints.IsPrintedMap cs χ (j + 1) q) (r : ℕ) [NeZero r] :
+  (∀ (w : W) (ζ : ↥(rootsOfUnity (((j + 1) * χ.order + 1) ^ r - 1) ℂ)) (x : MilnorFibres.PeriodicPoints.Fixed q r),
+      ↑(MilnorFibres.PeriodicPoints.el w ζ • x) = ↑↑ζ • (LINEZ.gC cs w) ↑x) ∧
+    (∀ (x : MilnorFibres.PeriodicPoints.Fixed q r),
+        ↑(MilnorFibres.PeriodicPoints.tt cs ((j + 1) * χ.order + 1) r • x) = MilnorFibres.PeriodicPoints.pmap q ↑x) ∧
+      (∀ (w : W) (ζ : ↥(rootsOfUnity (((j + 1) * χ.order + 1) ^ r - 1) ℂ)),
+          MilnorFibres.PeriodicPoints.tt cs ((j + 1) * χ.order + 1) r * MilnorFibres.PeriodicPoints.el w ζ *
+              (MilnorFibres.PeriodicPoints.tt cs ((j + 1) * χ.order + 1) r)⁻¹ =
+            MilnorFibres.PeriodicPoints.el w (ζ ^ ((j + 1) * χ.order + 1))) ∧
+        ∀ (L : Subgroup (MilnorFibres.PeriodicPoints.Big cs ((j + 1) * χ.order + 1) r)),
+          (∃ (d : ℕ),
+              1 ≤ d ∧
+                d ∣ r ∧
+                  Subgroup.map SemidirectProduct.rightHom L =
+                    Subgroup.zpowers (MilnorFibres.PeriodicPoints.gen ^ d)) ∧
+            ∀ (d : ℕ),
+              1 ≤ d →
+                d ∣ r →
+                  Subgroup.map SemidirectProduct.rightHom L = Subgroup.zpowers (MilnorFibres.PeriodicPoints.gen ^ d) →
+                    {x : MilnorFibres.PeriodicPoints.Fixed q r | ∀ l ∈ L, l • x = x}.ncard =
+                      ((j + 1) * χ.order + 1) ^ (d * Module.finrank ℂ ↥(MilnorFibres.PeriodicPoints.fixE L))
+```
 
 ```lean
 theorem MilnorFibres.PeriodicPoints.subgroup_counts {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W]
@@ -1775,15 +1849,18 @@ theorem MilnorFibres.PeriodicPoints.subgroup_counts {B W : Type} [Fintype B] [De
 * for each subgroup `L` there is a divisor `d >= 1` of `r` such that `t^d` generates the image of `L`;
 * for each such `d`, the number of the points of `Fixed q r` that all elements of `L` fix is `kappa^(d dim E)`, where `E = fixE L` is the space of the vectors of `V_C` that all elements of `L ∩ A` fix.
 
-DIFFERENCES. None in content. If the image of `L` is trivial, then `d = r` is the only divisor with the property.
+DIFFERENCES. None in content for `subgroup_counts_printed`: it has the hypothesis `IsPrintedMap` (see Theorem 6.8), so it is for `q` with either sign, and the conclusion of `subgroup_counts` word for word. `subgroup_counts` is for the maps `q` with the sign of the construction only. If the image of `L` is trivial, then `d = r` is the only divisor with the property.
 
 The divisor `d` of the Lean statement is the printed `e`.
+
+**The blind reading of 30 December 2026.** The same reader found that `subgroup_counts_printed` says the same as the print. Lean also states the formulas of the action and that `e` exists, which the paper has in the text before the theorem. That such a `q` exists is in `periodic_points_printed`.
 
 The definitions of the project that the statements name; Section 3 has their text and the definitions behind them. Everything else is from Mathlib.
 
 - [`F16.IsIrreducible`](#def-f16-isirreducible): `M` is irreducible: the index set `B` is nonempty and the Coxeter graph (`i ~ j` iff `i ≠ j` and `M i j ≠ 2`) is connected.
 - [`F16.Bicolouring`](#def-f16-bicolouring): A 2-colouring of the index set (`true` = black, `false` = white) whose two colour classes each consist of pairwise commuting simple reflections.
 - [`F16.Bicolouring.order`](#def-f16-bicolouring-order): `h = orderOf (c_b * c_w)`, the order of the bipartite product.
+- [`MilnorFibres.PeriodicPoints.IsPrintedMap`](#def-milnorfibres-periodicpoints-isprintedmap): A map `q` as in the first sentence of Proposition 6.1, level `m = 2k`: a polynomial map, homogeneous of degree `kappa = kh + 1`, that commutes with `W`, is real on `V`, and whose components span the flat functions of level `2k` near each regular point. No clause fixes the sign of `q`.
 - [`EVEN.IsQ`](#def-even-isq): **`Q` is the equivariant flat map of the even level `m`**.
 - [`MilnorFibres.PeriodicPoints.pmap`](#def-milnorfibres-periodicpoints-pmap): The map of `ι → ℂ` with the components `f`.
 - [`MilnorFibres.PeriodicPoints.Fixed`](#def-milnorfibres-periodicpoints-fixed): The set of the solutions of `q^r(z) = z`.
@@ -1802,10 +1879,20 @@ The definitions of the project that the statements name; Section 3 has their tex
 **5. `#print axioms`.**
 
 ```text
+'MilnorFibres.PeriodicPoints.subgroup_counts_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MilnorFibres.PeriodicPoints.subgroup_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 **6. Hypotheses.** Lean lists these.
+
+`MilnorFibres.PeriodicPoints.subgroup_counts_printed`:
+
+- Cited theorems: **none**.
+- Conditions of the statement itself:
+  - `Finite W` (instance)
+  - `F16.IsIrreducible M` (named `hM`)
+  - `MilnorFibres.PeriodicPoints.IsPrintedMap cs χ (j + 1) q` (named `hq`)
+  - `NeZero r` (instance)
 
 `MilnorFibres.PeriodicPoints.subgroup_counts`:
 
@@ -1817,9 +1904,9 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `EVEN.IsQ cs χ (j + 1 + (j + 1)) (MilnorFibres.PeriodicPoints.pmap q)` (named `hQ`)
   - `NeZero r` (instance)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
-**8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.PeriodicPoints.subgroup_counts` as in Section 5. The proof in words is in the comments of the file of each theorem.
+**8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms MilnorFibres.PeriodicPoints.subgroup_counts_printed` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
 ### 1.12 Theorem 6.13
 
@@ -1916,7 +2003,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `FLATMAP.DetF W k f` (named `hd`)
   - `FLATMAP.RealOn f` (named `hr`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms ITRETRACT.iterates` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2059,7 +2146,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `3 ≤ m` (named `hm`)
   - `Odd m` (named `ho`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms PLZ1M.main_thm` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2206,7 +2293,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `3 ≤ m` (named `hm3`)
   - `Odd m` (named `hm`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms K1.LevelOneForms.form_ex` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2310,7 +2397,7 @@ The definitions of the project that the statements name; Section 3 has their tex
 - Conditions of the statement itself:
   - `Odd m`
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms PLF5.unit_sdrodd` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2377,7 +2464,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `F16.IsIrreducible M` (named `hM`)
   - `PLZ1S.OddType B (THMRED.gramOf M)` (named `hT`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms K1.LevelOneForms.level_one_types` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2508,7 +2595,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `4 ≤ d` (named `hd`)
   - `CONN.DimOK cs d` (named `hdim`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms CONN.main` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2657,7 +2744,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `PU6.IsPolytope q` (named `hq`)
   - `∃ (ρ : ↥(PT4.Grp.combAut q) →* PT4.Abs.Ed r ≃ₗᵢ[ℝ] PT4.Abs.Ed r), Function.Injective ⇑ρ` (named `h`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms CONN.subgroup_diagram` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -2806,7 +2893,7 @@ The definitions of the project that the statements name; Section 3 has their tex
   - `MILROT.IsGood cs (m * χ.order + 2) Q` (named `hQ`)
   - `∀ (g : MILROT.GG cs (m * χ.order + 2)) (c : PT4.G.Cls q), Θ (s₁ g • c) = g • Θ c` (named `hΘ`)
 
-**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.4` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
+**7. Commit and toolchain.** The commit of the tag `milnor-fibres-v1.5` (Section 4 says how to compare it), `leanprover/lean4:v4.36.0-rc1`.
 
 **8. Reproduction.** `bash check.sh MilnorFibres`, then `#print axioms CONN.parabolic` as in Section 5. The proof in words is in the comments of the file of each theorem.
 
@@ -8067,6 +8154,47 @@ def MilnorFibres.PeriodicPoints.pmap : {ι : Type} → (ι → MvPolynomial ι �
 fun {ι : Type} (f : ι → MvPolynomial ι ℂ) (x : ι → ℂ) (i : ι) ↦ (MvPolynomial.eval x) (f i)
 ```
 
+### File `MilnorFibres/ShortProofs/PeriodicPointsSigns.lean`
+
+<a id="def-milnorfibres-periodicpoints-isprintedmap"></a>
+**`MilnorFibres.PeriodicPoints.IsPrintedMap`** (line 58). A map `q` as in the first sentence of Proposition 6.1, level `m = 2k`: a polynomial map, homogeneous of degree `kappa = kh + 1`, that commutes with `W`, is real on `V`, and whose components span the flat functions of level `2k` near each regular point. No clause fixes the sign of `q`.
+
+```lean
+structure MilnorFibres.PeriodicPoints.IsPrintedMap {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W]
+  (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs) (k : ℕ) (q : B → MvPolynomial B ℂ) : Prop
+number of parameters: 10
+fields:
+  MilnorFibres.PeriodicPoints.IsPrintedMap.hom : ∀ (i : B), (q i).IsHomogeneous (k * χ.order + 1)
+  MilnorFibres.PeriodicPoints.IsPrintedMap.equi : ∀ (g : W) (z : B → ℂ),
+      MilnorFibres.PeriodicPoints.pmap q (EVEN.wC cs g z) = EVEN.wC cs g (MilnorFibres.PeriodicPoints.pmap q z)
+  MilnorFibres.PeriodicPoints.IsPrintedMap.real : ∀ (z : B → ℂ),
+      (MilnorFibres.PeriodicPoints.pmap q fun (i : B) ↦ (starRingEnd ℂ) (z i)) = fun (i : B) ↦
+        (starRingEnd ℂ) (MilnorFibres.PeriodicPoints.pmap q z i)
+  MilnorFibres.PeriodicPoints.IsPrintedMap.flat : ∀ z₀ ∈ EVEN.Rg cs,
+      ∀ (f : (B → ℂ) → ℂ),
+        SOLM.IsSolm cs χ (k + k) f z₀ ↔
+          ∃ (c : B → ℂ), ∀ᶠ (z : B → ℂ) in nhds z₀, f z = ∑ i : B, c i * MilnorFibres.PeriodicPoints.pmap q z i
+constructor:
+  MilnorFibres.PeriodicPoints.IsPrintedMap.mk {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W]
+    {cs : CoxeterSystem M W} {χ : F16.Bicolouring cs} {k : ℕ} {q : B → MvPolynomial B ℂ}
+    (hom : ∀ (i : B), (q i).IsHomogeneous (k * χ.order + 1))
+    (equi :
+      ∀ (g : W) (z : B → ℂ),
+        MilnorFibres.PeriodicPoints.pmap q (EVEN.wC cs g z) = EVEN.wC cs g (MilnorFibres.PeriodicPoints.pmap q z))
+    (real :
+      ∀ (z : B → ℂ),
+        (MilnorFibres.PeriodicPoints.pmap q fun (i : B) ↦ (starRingEnd ℂ) (z i)) = fun (i : B) ↦
+          (starRingEnd ℂ) (MilnorFibres.PeriodicPoints.pmap q z i))
+    (flat :
+      ∀ z₀ ∈ EVEN.Rg cs,
+        ∀ (f : (B → ℂ) → ℂ),
+          SOLM.IsSolm cs χ (k + k) f z₀ ↔
+            ∃ (c : B → ℂ), ∀ᶠ (z : B → ℂ) in nhds z₀, f z = ∑ i : B, c i * MilnorFibres.PeriodicPoints.pmap q z i) :
+    MilnorFibres.PeriodicPoints.IsPrintedMap cs χ k q
+```
+
+Uses: [`EVEN.Rg`](#def-even-rg), [`SOLM.IsSolm`](#def-solm-issolm), [`EVEN.wC`](#def-even-wc), [`F16.Bicolouring`](#def-f16-bicolouring), [`MilnorFibres.PeriodicPoints.pmap`](#def-milnorfibres-periodicpoints-pmap), [`F16.Bicolouring.order`](#def-f16-bicolouring-order).
+
 ### File `MilnorFibres/ShortProofs/SmallDimensions.lean`
 
 <a id="def-conn-small-q"></a>
@@ -8205,7 +8333,7 @@ Uses: [`MilnorFibres.StrongRetraction.IsSDR`](#def-milnorfibres-strongretraction
 
 | What | Value |
 |---|---|
-| Release tag | `milnor-fibres-v1.4` |
+| Release tag | `milnor-fibres-v1.5` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 
@@ -8228,13 +8356,13 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If the paper or an archive record of the release prints a hash, compare the two:
 
 ```bash
-git rev-parse 'milnor-fibres-v1.4^{commit}'
+git rev-parse 'milnor-fibres-v1.5^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the three folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MilnorFibres AuditExtra; do echo "$(git rev-parse "milnor-fibres-v1.4:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library MilnorFibres AuditExtra; do echo "$(git rev-parse "milnor-fibres-v1.5:$f")  $f"; done
 ```
 
 ```text
@@ -8243,16 +8371,16 @@ f8323898fbdb6fd99635ccfa17ce828c4e8185d0  check.sh
 da0698d092ddb2acf46b3fb10f36f3e121713bf4  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 14e61f7d10074ea3abdb57cb87451d2215d2a84e  Library
-211b5f31b3b5c17172b80ee583c211a54e823fcf  MilnorFibres
+6f8a7d9164124e4c6b2304162ae2a198bfcad222  MilnorFibres
 5a25a30c2aeb92334f03efa368da137eb06a369e  AuditExtra
 ```
 
 These hashes do not cover this guide, `README.md` and the licences; only the commit hash covers them.
 
 If step 2 agrees, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. If only step 1 fails, the tag was moved
-or a different revision was cited; `git log --oneline milnor-fibres-v1.4` and the changes of this file show what is new. A later revision gets a new tag (`-v1.5`, `-v2`); a published tag is not moved.
+or a different revision was cited; `git log --oneline milnor-fibres-v1.5` and the changes of this file show what is new. A later revision gets a new tag (`-v1.6`, `-v2`); a published tag is not moved.
 
-This release changes text pages only. All Lean files, the settings and the check script are those of `milnor-fibres-v1.3`, byte for byte. Where Sections 5 and 6 say "this release" for a run or for Lean theorems and files that were added or changed, they mean `milnor-fibres-v1.3`.
+What is new in this release: it adds two Lean files, `PeriodicPointsSigns.lean` and `PeriodicCountsSigns.lean`. The earlier theorems `periodic_points` and `subgroup_counts` for Theorems 6.8 and 6.11 have a hypothesis that fixes the sign of the map `q`, and the print does not fix it. The new theorems `periodic_points_printed` and `subgroup_counts_printed` are for each map `q` of Proposition 6.1, with either sign. No earlier Lean statement or proof changed; the first comments of `PeriodicPoints.lean` and `FixedCounts.lean` now say that these theorems are for one sign. The verdict SAME on the two earlier theorems is corrected in the same way. The folders `Library/` and `AuditExtra/`, the settings and the check script are those of `milnor-fibres-v1.4`, byte for byte, and the Lean files of `milnor-fibres-v1.4` are those of `milnor-fibres-v1.3`.
 
 ## 5. How to repeat the check
 
@@ -8263,21 +8391,21 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # installs ela
 . "$HOME/.elan/env"                                                # puts lake and lean on the PATH
 git clone https://github.com/latitude441/milnor-fibres-lean
 cd milnor-fibres-lean
-git checkout milnor-fibres-v1.4
+git checkout milnor-fibres-v1.5
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
 bash check.sh MilnorFibres
 ```
 
-The last line must be `CHECK PASS: MilnorFibres`. The script builds the paper and its library, lists the axioms of the 391 Lean names in `CLAIMS.tsv`, and compares the list with `MilnorFibres/AXIOMS.txt`.
+The last line must be `CHECK PASS: MilnorFibres`. The script builds the paper and its library, lists the axioms of the 393 Lean names in `CLAIMS.tsv`, and compares the list with `MilnorFibres/AXIOMS.txt`.
 
-The build compiles all 2,622 Lean files of `Library/`, `MilnorFibres/` and `AuditExtra/`. Measured on 28 December 2026 for the release `milnor-fibres-v1.1`, which had 155 files fewer, from an empty home folder and an empty build folder, on a shared Linux machine with 32 processors and `LEAN_NUM_THREADS=16`: elan and the toolchain 18 seconds, the compiled Mathlib 69 seconds, the build 45 minutes. The largest single Lean process had 8.9 GB of resident memory (`MilnorFibres/ShortProofs/RankTwoComplex.lean`), and all Lean processes together at most 60 GB (shared pages are counted once for each process). Disk: 26.0 GB in all: toolchain 3.0 GB, Mathlib and its packages 7.2 GB, download cache 0.5 GB, build folder 15.3 GB.
+The build compiles all 2,624 Lean files of `Library/`, `MilnorFibres/` and `AuditExtra/`. Measured on 28 December 2026 for the release `milnor-fibres-v1.1`, which had 157 files fewer, from an empty home folder and an empty build folder, on a shared Linux machine with 32 processors and `LEAN_NUM_THREADS=16`: elan and the toolchain 18 seconds, the compiled Mathlib 69 seconds, the build 45 minutes. The largest single Lean process had 8.9 GB of resident memory (`MilnorFibres/ShortProofs/RankTwoComplex.lean`), and all Lean processes together at most 60 GB (shared pages are counted once for each process). Disk: 26.0 GB in all: toolchain 3.0 GB, Mathlib and its packages 7.2 GB, download cache 0.5 GB, build folder 15.3 GB.
 
 To use less memory, limit the number of Lean processes: `LEAN_NUM_THREADS=4 bash check.sh MilnorFibres`. Without this, `lake` starts one process for each processor. Only the setting of 16 was measured.
 
-`leanchecker`, which runs the kernel again on compiled files, passed on 29 December 2026 on 153 of the 154 Lean files that this release adds or changes or that import a changed file; the other one is `Library/ThirdParty/JordanCurve.lean`. On the same day it passed on the modules of `milnor-fibres-v1.2` that declare something and are not among the three files named next; those that this release did not change were not run again. On four copied third-party files it stops with a segmentation fault, also when one file is run alone: `Library/ThirdParty/AlgebraicTopology/Cohomology/UniversalCoefficient.lean`, `Library/ThirdParty/Analysis/Normed/Module/Ball.lean`, `Library/ThirdParty/CategoryTheory/ObjectProperty.lean`, which are written in the `module` style, and `Library/ThirdParty/JordanCurve.lean`, which is not. Copies of these four files under other module names, with only the `module` header words removed, pass; `replay-three.sh` makes the copies and runs the check.
+`leanchecker`, which runs the kernel again on compiled files, passed on 29 December 2026 on 153 of the 154 Lean files that `milnor-fibres-v1.3` added or changed or that import a changed file; the other one is `Library/ThirdParty/JordanCurve.lean`. On the same day it passed on the modules of `milnor-fibres-v1.2` that declare something and are not among the three files named next; those that `milnor-fibres-v1.3` did not change were not run again. On 31 December 2026 it passed on the two Lean files that `milnor-fibres-v1.5` adds, on `PeriodicPoints.lean` and `FixedCounts.lean`, whose comments it changes, and on the two files that import one of these (`IterateComplex.lean` and `Statements.lean`); the other files did not change and were not run again. On four copied third-party files it stops with a segmentation fault, also when one file is run alone: `Library/ThirdParty/AlgebraicTopology/Cohomology/UniversalCoefficient.lean`, `Library/ThirdParty/Analysis/Normed/Module/Ball.lean`, `Library/ThirdParty/CategoryTheory/ObjectProperty.lean`, which are written in the `module` style, and `Library/ThirdParty/JordanCurve.lean`, which is not. Copies of these four files under other module names, with only the `module` header words removed, pass; `replay-three.sh` makes the copies and runs the check.
 
-While step 1 runs, `check.sh` prints nothing more. In a second terminal, `tail -f .lake/build-MilnorFibres.log` shows the progress. The count starts near 18,200, because it includes the files of Mathlib, and its second number grows during the build (at the end 23,405). Warnings on deprecated names are expected; errors are not.
+While step 1 runs, `check.sh` prints nothing more. In a second terminal, `tail -f .lake/build-MilnorFibres.log` shows the progress. The count starts near 18,200, because it includes the files of Mathlib, and its second number grows during the build (at the end 23,409). Warnings on deprecated names are expected; errors are not.
 
 **In a container.** The check needs no sandbox and no special rights: it is `lake build` and a list of axioms. The optional comparison (`lake comparator`) needs the program `bwrap` and user namespaces; most containers do not allow them, and Section 5 of `VERIFY.md` says what to do. If elan warns that `$HOME` differs from the home folder of the user, this is harmless.
 
@@ -8335,15 +8463,15 @@ lake comparator --config .lake/compare/comparator.json --challenge-from-export .
 
 We ran this on 29 December 2026 on the files of the release `milnor-fibres-v1.2`, with the further option `--paranoid`, which runs the other checkers of this Lean version too. The 1,594 files of this repository that `AuditExtra/Solution.lean` needs did not change after that. The run ended with `Your solution is okay!`, and each of the six kernels accepted the solution: the paranoid and the default kernel of Lean, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. As a test we gave `theorem_1_1_colouring` the statement of Theorem 1.1 in the first file; the program refused it ("Challenge and solution theorem statement do not match"). The exported files need 2.3 GB of disk. With `--paranoid` the comparison took 67 minutes on a machine that also did other work. It does not cover the theorems that are not in `AuditExtra/Solution.lean`.
 
-**The statements that this release adds or changes.** On 29 December 2026 we compared, on the files of this release, two more lists of statements in the same way. The first list is `Faces_of_graphs` and `Homology_of_curve` of `AuditExtra/ChallengeFaces.lean`; to repeat it, use the commands above with `import AuditExtra.ChallengeFaces`, the theorems `MilnorFibres.AuditSolution.faces_of_graphs` and `MilnorFibres.AuditSolution.homology_of_curve`, and `AuditExtra.SolutionFaces` as the solution module. The second list has `genus_twentyone`, `closed_surface`, `one_polytope` and `face_disc` as they are written in `milnor-fibres-v1.2`, without the hypothesis that is now proved and with nothing else changed; it uses the definitions of this repository. Both runs ended with `Your solution is okay!`, and the kernel accepted the two solutions. As a test we put a wrong statement in each list: the genus 20 in the place of 21, and the statement on faces in the place of the one on homology. The program refused both.
+**The statements that `milnor-fibres-v1.3` added or changed.** On 29 December 2026 we compared, on the files of that release, two more lists of statements in the same way. The first list is `Faces_of_graphs` and `Homology_of_curve` of `AuditExtra/ChallengeFaces.lean`; to repeat it, use the commands above with `import AuditExtra.ChallengeFaces`, the theorems `MilnorFibres.AuditSolution.faces_of_graphs` and `MilnorFibres.AuditSolution.homology_of_curve`, and `AuditExtra.SolutionFaces` as the solution module. The second list has `genus_twentyone`, `closed_surface`, `one_polytope` and `face_disc` as they are written in `milnor-fibres-v1.2`, without the hypothesis that is now proved and with nothing else changed; it uses the definitions of this repository. Both runs ended with `Your solution is okay!`, and the kernel accepted the two solutions. As a test we put a wrong statement in each list: the genus 20 in the place of 21, and the statement on faces in the place of the one on homology. The program refused both.
 
-**The sandbox, and containers.** In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). In most containers `bwrap` cannot start: "No permissions to create new namespace", and then the last line is `Lean default kernel rejected the solution`, although no kernel has looked at the proof. Then use a real or virtual machine that allows unprivileged user namespaces, or add the option `--inadvisably-no-sandbox`. For the comparison of Theorems 1.1 and 1.2 we could only do the second. Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. The two comparisons for this release ran with the sandbox, in a container where plain `bwrap` does not start. There a small wrapper opens a new mount and process namespace with its own `/proc` first, and then it calls `bwrap` with the options that Lean gives; only `--proc /proc` is replaced by a read-only view of that `/proc`.
+**The sandbox, and containers.** In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (package `bubblewrap`). In most containers `bwrap` cannot start: "No permissions to create new namespace", and then the last line is `Lean default kernel rejected the solution`, although no kernel has looked at the proof. Then use a real or virtual machine that allows unprivileged user namespaces, or add the option `--inadvisably-no-sandbox`. For the comparison of Theorems 1.1 and 1.2 we could only do the second. Lean then prints that the run is not trustworthy, because the sandbox protects the verdict against hostile files. The two comparisons for `milnor-fibres-v1.3` ran with the sandbox, in a container where plain `bwrap` does not start. There a small wrapper opens a new mount and process namespace with its own `/proc` first, and then it calls `bwrap` with the options that Lean gives; only `--proc /proc` is replaced by a read-only view of that `/proc`.
 
 ## 6. What this does not show
 
 **No program checks the meaning.** Lean shows that the statements above follow from the definitions above. Whether they say what the paper says is a question for a reader. `CORRESPONDENCE.md` is our answer; it is not a proof.
 
-**Who read the statements.** The reader verdicts in `CORRESPONDENCE.md` (SAME, STRONGER, WEAKER, DIFFERENT) are those of AI systems that compared the Lean statement with the printed text without the proof. For Theorems 1.1 and 1.2 the folder `AuditExtra/readers/` has the reports of two AI readers from different families. Each judged twelve items, without the proofs and without a hint which items were altered: the two statements, four rewordings and six altered statements. Both accepted the statements and the rewordings and refused the six altered ones. One more AI reader judged thirteen theorems in the same way, each as it is, altered and reworded: the ten that `milnor-fibres-v1.2` added in `TwoTermAllLevels`, `LinkedLifts` and `SymmetriesAllLevels`, and `schoenflies_faces`, `curve_homology` and the present form of `face_disc`, which this release adds. It accepted the 13 statements and the 13 rewordings and refused the 13 altered ones. This is one reader, and it judged only the part of the printed text that a line of ours names; `AuditExtra/readers/README.md` has the details and the limits. No separate reader has read `AuditExtra/ChallengeFaces.lean`. This repository does not record a comparison by a person, and nobody outside has repeated the check as far as we know. Compare the statements yourself. The last section of `CORRESPONDENCE.md` lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
+**Who read the statements.** The reader verdicts in `CORRESPONDENCE.md` (SAME, STRONGER, WEAKER, DIFFERENT) are those of AI systems that compared the Lean statement with the printed text without the proof. For Theorems 1.1 and 1.2 the folder `AuditExtra/readers/` has the reports of two AI readers from different families. Each judged twelve items, without the proofs and without a hint which items were altered: the two statements, four rewordings and six altered statements. Both accepted the statements and the rewordings and refused the six altered ones. One more AI reader judged thirteen theorems in the same way, each as it is, altered and reworded: the ten that `milnor-fibres-v1.2` added in `TwoTermAllLevels`, `LinkedLifts` and `SymmetriesAllLevels`, and `schoenflies_faces`, `curve_homology` and the present form of `face_disc`, which `milnor-fibres-v1.3` added. It accepted the 13 statements and the 13 rewordings and refused the 13 altered ones. This is one reader, and it judged only the part of the printed text that a line of ours names; `AuditExtra/readers/README.md` has the details and the limits. One more AI reader read the two theorems that this release adds, `periodic_points_printed` and `subgroup_counts_printed`: first the Lean statements and their definitions, without the proofs, and then the printed text. It found the first stronger than the print and the second the same. It had the real names of the definitions and no altered statements, and it compared the definition of `Park_c` with the standard one from memory, because the paper only cites it. No separate reader has read `AuditExtra/ChallengeFaces.lean`. This repository does not record a comparison by a person, and nobody outside has repeated the check as far as we know. Compare the statements yourself. The last section of `CORRESPONDENCE.md` lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
 
 **Published theorems that are assumed.** Some statements in `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have a published theorem as a named hypothesis: Remark 6.9, Remark 9.1 and Proposition 9.2 (2). One of these theorems, for all cycles in Remark 6.9, is from a preprint that is not refereed. Earlier releases also assumed two theorems, for Examples 1.3 and 10.4 and for the text of Section 7.2; they are now proved as far as the paper needs them. No main theorem uses a published theorem as a hypothesis.
 
