@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step47.Main
-import Library.ParkingComplex.Step47.OrdApi
-import Library.ParkingComplex.Step47.OptApi
+module
+
+public import Library.ParkingComplex.Step47.Main
+public import Library.ParkingComplex.Step47.OrdApi
+public import Library.ParkingComplex.Step47.OptApi
+
+@[expose] public section
 
 /-!
 # The order of `R`, and diagram automorphisms commute with `R` and `S`

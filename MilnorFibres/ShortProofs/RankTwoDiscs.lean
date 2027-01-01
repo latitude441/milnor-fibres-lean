@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RankTwoGraph
+module
+
+public import MilnorFibres.ShortProofs.RankTwoGraph
+
+@[expose] public section
 
 /-!
 # Example 1.3, fifth part: the graph divides the sphere into 8 discs with one zero of `P` in each
@@ -22,7 +26,6 @@ READER VERDICTS
 * `discs`: SAME as its part of the printed statement 1.3: the complement of the graph in the sphere is 8 disjoint open discs with one zero of P in each. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RankTwoDiscs
 open Topology Filter Set
@@ -526,4 +529,3 @@ theorem discs : ∃ D : Fin 8 → Set (OnePoint ℂ), (∀ i, IsOpen (D i)) ∧ 
   rw [← Dd_cov]; exact e.surjective.iUnion_comp Dd
 end MilnorFibres.RankTwoDiscs
 end
-#print axioms MilnorFibres.RankTwoDiscs.discs

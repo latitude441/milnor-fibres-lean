@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FlatHomeo
-import Library.MilnorTools.CopiesBridge
-import Library.MilnorTools.FlipBEx
-import Library.MilnorTools.StcEq
-import Library.MilnorTools.FixIff
+module
+
+public import Library.MilnorTools.FlatHomeo
+public import Library.MilnorTools.CopiesBridge
+public import Library.MilnorTools.FlipBEx
+public import Library.MilnorTools.StcEq
+public import Library.MilnorTools.FixIff
+
+@[expose] public section
 
 /-!
 # The flat charts at a point that is not on a mirror

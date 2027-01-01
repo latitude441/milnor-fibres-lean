@@ -2,9 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
-import Library.ParkingComplex.Step26.MainOpt
+module
+
+import all Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+public import Mathlib
+public import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+public import Library.ParkingComplex.Step26.MainOpt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Basic invariants have degree at least two

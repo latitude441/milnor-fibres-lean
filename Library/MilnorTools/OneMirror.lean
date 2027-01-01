@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.InvOfInj
-import Library.MilnorTools.NearRoot
-import Library.MilnorTools.PlanCloses
-import Library.MilnorTools.CoordSelf
-import Library.MilnorTools.CellSmul
-import Library.MilnorTools.BasisApply
+module
+
+public import Library.MilnorTools.InvOfInj
+public import Library.MilnorTools.NearRoot
+public import Library.MilnorTools.PlanCloses
+public import Library.MilnorTools.CoordSelf
+public import Library.MilnorTools.CellSmul
+public import Library.MilnorTools.BasisApply
+
+@[expose] public section
 
 /-!
 # One wall of a cell has one neighbour
@@ -24,7 +28,6 @@ HAND PROOF. `Q` is the flat map of `W` for an even `m ≥ 2`, `Z` a cell (a comp
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

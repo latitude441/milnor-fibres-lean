@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Example 1.3, third part: the map `q` and the quotient by the 8th roots of unity
@@ -28,7 +32,6 @@ READER VERDICTS
 * `quotient_picture`: SAME as its part of the printed statement 1.3: q, the formula of P, the quotient by mu_8 as the sphere without the 8 zeros, and Z given by equal absolute values and by the printed equation. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RankTwoQuotient
 open Topology Filter Set
@@ -401,4 +404,3 @@ theorem quotient_picture {c : ℝ} (hc : 0 < c) :
     exact ⟨z, (mem_Z hc z).1.2 ((mem_Z hc z).2.2 (by rw [h2]; exact ht)), h2⟩
 end MilnorFibres.RankTwoQuotient
 end
-#print axioms MilnorFibres.RankTwoQuotient.quotient_picture

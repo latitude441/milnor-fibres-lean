@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step49.Basic
-import Library.MilnorTools.FormNonnegOfNonneg
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.GammaPEqGammaMSwap
+module
+
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step49.Basic
+public import Library.MilnorTools.FormNonnegOfNonneg
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.GammaPEqGammaMSwap
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # A vector is the difference of two colour actions on its weight vector

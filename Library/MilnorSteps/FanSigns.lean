@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.VecAgree
+module
+
+public import Library.MilnorTools.VecAgree
+
+@[expose] public section
 
 /-! # Signs, compatibility, independence and the root clock at places
 
@@ -93,7 +97,7 @@ Source: paper on parking complexes and Milnor fibres, Appendix A, subsection "Wh
 
 Hand proof. For a place `x = (t, i)` the number `⟨d_y, l_x⟩ = ⟨d_y, F_t ω_i⟩` is the coefficient of `d_y` at `F_t α_i` in the basis `F_t α_j`, `j ∈ I`. If `t_y = t`, then `d_y` is a vector of this basis, and the coefficient is `δ`. The roots of the times `t, …, t + h - 1` are the roots that are nonnegative in this basis (see `root_clock`). This is the first rule. For the third rule let `y = (s, j)` and use `⟨y|x⟩ = -⟨d_x, γ l_y⟩` (`pair_gamma`). Here `γ l_y = F_(s+2) ω_j = F_(s+1) ω_j`, as `c_(s+1)` fixes `ω_j`. So `⟨y|x⟩` is the negative of the coefficient of `d_x` at `F_(s+1) α_j` in the basis of the time `s + 1`. For `s + 1 ≤ t_x ≤ s + h` this coefficient is `≥ 0`. For `t_x = s + h + 1` the root `-d_x` is a vector `F_(s+1) α_k` with `k ∈ I_(s+1)`, so `k ≠ j` and the coefficient is `0`. For the fourth rule pass from `x` to `x[-1]`, `h` times before `x`: `l` changes its sign, and the third rule applies.
 
-Reader verdict: SAME as the paragraph before (F1) in Appendix A: The four ranges and signs agree term by term, with the last range from h+1 to 2h+1; <y|x> = <d_y, l_x> in both. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+AI reader verdict: SAME as the paragraph before (F1) in Appendix A: The four ranges and signs agree term by term, with the last range from h+1 to 2h+1; <y|x> = <d_y, l_x> in both. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "For places [CahillFan, Lemma 2.1 and Section 11.1] ⟨y|x⟩ ≥ 0 if 0 ≤ t_y - t_x ≤ h - 1, ⟨y|x⟩ = δ_xy if t_x = t_y, ⟨y|x⟩ ≤ 0 if 1 ≤ t_x - t_y ≤ h + 1, ⟨y|x⟩ ≥ 0 if h + 1 ≤ t_x - t_y ≤ 2h + 1".
 Lean: the four rules in this order, for all places `x` and `y`. No difference. Objects: `χ` is the colouring, `I_0` is the colour `false`, `c_0 = χ.prod false`, `γ = χ.prod false * χ.prod true`, `h = χ.order` (the order of the Coxeter element), `IsPl χ x` says that `x = (t, i)` is a place, `t_x = x.1`, `d_x = dv χ x`, `l_x = lv χ x`, `⟨y|x⟩ = bk χ y x = ⟨d_y, l_x⟩`, `ip M` is the form with `⟨α, α⟩ = 2`. -/
 theorem sign_rules (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring cs) (x y : ℤ × B) (hx : IsPl χ x) (hy : IsPl χ y) :
@@ -117,7 +121,7 @@ Source: the same paper, Appendix A, the sentence that ends the display (eq:signs
 
 Hand proof. `d_z = (1 - γ) l_z` for each place `z`. So `⟨d_x, γ l_y⟩ = ⟨l_x, γ l_y⟩ - ⟨γ l_x, γ l_y⟩ = ⟨l_x, γ l_y⟩ - ⟨l_x, l_y⟩ = -⟨l_x, d_y⟩ = -⟨y|x⟩`.
 
-Reader verdict: SAME as the paragraph before (F1) in Appendix A: Same identity for all places x, y; gamma = c_0 c_1 is prod false * prod true. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+AI reader verdict: SAME as the paragraph before (F1) in Appendix A: Same identity for all places x, y; gamma = c_0 c_1 is prod false * prod true. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "and ⟨d_x, γ l_y⟩ = -⟨y|x⟩".
 Lean: the same equation for all places `x` and `y`. No difference. Objects: `χ` is the colouring, `I_0` is the colour `false`, `c_0 = χ.prod false`, `γ = χ.prod false * χ.prod true`, `h = χ.order` (the order of the Coxeter element), `IsPl χ x` says that `x = (t, i)` is a place, `t_x = x.1`, `d_x = dv χ x`, `l_x = lv χ x`, `⟨y|x⟩ = bk χ y x = ⟨d_y, l_x⟩`, `ip M` is the form with `⟨α, α⟩ = 2`. -/
 theorem pair_gamma (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring cs) (x y : ℤ × B) (hx : IsPl χ x) (hy : IsPl χ y) :
@@ -129,7 +133,7 @@ Source: the same paper, Appendix A, the sentence after (eq:signs); the definitio
 
 Hand proof. Shift `a` by a multiple of `D` into the window `[t_b, t_b + D - 1]`: this gives lifts with `0 ≤ t_x - t_y ≤ D - 1`. Let `x, y` and `x' = sh^j x, y' = sh^k y` be two such choices. The two differences are in `[0, D - 1]` and differ by `(j - k) D`, so `j = k`. As `⟨sh y|sh x⟩ = ⟨y|x⟩`, the two brackets are equal. The symmetry in `a` and `b`: let the bracket vanish for lifts `x` of `a`, `y` of `b` with `0 ≤ t_x - t_y ≤ D - 1`, and let now `0 ≤ t_y - t_x ≤ D - 1`. If the times are equal, both brackets are `δ`. If `t_y > t_x`, then `1 ≤ t_(sh x) - t_y ≤ D - 1`, so `⟨x|y⟩ = ±⟨y|sh x⟩ = 0`.
 
-Reader verdict: SAME as the paragraph before (F1) in Appendix A: One pair of lifts in the range decides; adds that such a pair exists and symmetry, for m >= 1. Hypothesis hst fixes st as i -> i* through F_h = w_0, a fact of the setting that `compat_iff` does not prove. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+AI reader verdict: SAME as the paragraph before (F1) in Appendix A: One pair of lifts in the range decides; adds that such a pair exists and symmetry, for m >= 1. Hypothesis hst fixes st as i -> i* through F_h = w_0, a fact of the setting that `compat_iff` does not prove. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "Two different m-labels are compatible if and only if ⟨y|x⟩ = 0 for lifts with 0 ≤ t_x - t_y ≤ D - 1."
 Lean: `Cp χ st m a b` is compatibility of the labels of `a` and `b` (the bracket is `0` for ALL lifts `x` of `a`, `y` of `b` in the range). Three clauses: lifts in the range exist; for EACH ONE choice `x`, `y` in the range, compatible `↔ ⟨y|x⟩ = 0`; the relation is symmetric, so either label may give `x`. Differences: the labels need not be different (stronger; for one label both sides are false). `D = Lp χ m = mh + 2`, `st` is `i ↦ i*` (hypothesis `hst`: `w_0 α_i = -α_(i*)`), `SL χ st m a x` says that `x` is a lift of the label of `a`. Objects: `χ` is the colouring, `I_0` is the colour `false`, `c_0 = χ.prod false`, `γ = χ.prod false * χ.prod true`, `h = χ.order` (the order of the Coxeter element), `IsPl χ x` says that `x = (t, i)` is a place, `t_x = x.1`, `d_x = dv χ x`, `l_x = lv χ x`, `⟨y|x⟩ = bk χ y x = ⟨d_y, l_x⟩`, `ip M` is the form with `⟨α, α⟩ = 2`. -/
 theorem compat_iff (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring cs) (m : ℕ) (hm : 1 ≤ m) (st : B → B)
@@ -155,7 +159,7 @@ Source: the same paper, Appendix A, the paragraph before F1.
 
 Hand proof. For two different lifts `a`, `z` in the window with `t_z ≤ t_a` we have `⟨z|a⟩ = 0`, and `⟨a|a⟩ = 1`. Let `∑ g_z d_z = 0` with a coefficient `≠ 0`, and take `a` of greatest time with `g_a ≠ 0`. Pair with `l_a`: all other terms vanish, so `g_a = 0`, a contradiction. If `∑ g_z l_z = 0`, apply `1 - γ` and use `d_z = (1 - γ) l_z`.
 
-Reader verdict: STRONGER than the paragraph before (F1) in Appendix A: Gives both independence claims for every window; also allows m = 0 and any index map st, so the paper's case st = * is included without a hypothesis on st. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+AI reader verdict: STRONGER than the paragraph before (F1) in Appendix A: Gives both independence claims for every window; also allows m = 0 and any index map st, so the paper's case st = * is included without a hypothesis on st. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "The roots d_a of the lifts a of an m-cluster in a window of D consecutive times are independent, and so are the l_a."
 Lean: the two families over the lifts in the window `[s, s + D - 1]`, for every `s`. No difference. `IsCl χ st m C` says that `C` is an `m`-cluster, given as the set of all its lifts; `D = Lp χ m = mh + 2`. Objects: `χ` is the colouring, `I_0` is the colour `false`, `c_0 = χ.prod false`, `γ = χ.prod false * χ.prod true`, `h = χ.order` (the order of the Coxeter element), `IsPl χ x` says that `x = (t, i)` is a place, `t_x = x.1`, `d_x = dv χ x`, `l_x = lv χ x`, `⟨y|x⟩ = bk χ y x = ⟨d_y, l_x⟩`, `ip M` is the form with `⟨α, α⟩ = 2`. -/
 theorem window_independent (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring cs) (m : ℕ) (st : B → B)
@@ -173,7 +177,7 @@ Source: the same paper, Appendix A, the paragraph before F1.
 
 Hand proof. By the reduced word `c_0 c_1 c_0 ⋯` (`h` blocks) of the longest element, the roots of the `h` times from `s` are exactly the roots that are positive in the basis of the time `s`. The roots of the next `h` times are their negatives. So each root occurs. A root that occurs at two times less than `2h` apart would be positive and negative in one basis, so the times agree; at one time different indices give different basis vectors.
 
-Reader verdict: SAME as the paragraph before (F1) in Appendix A: Exactly one place in each window s..s+2h-1, for every integer s; also says that each d_x is a root. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+AI reader verdict: SAME as the paragraph before (F1) in Appendix A: Exactly one place in each window s..s+2h-1, for every integer s; also says that each d_x is a root. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "Among 2h consecutive times each root is d_x for exactly one place x."
 Lean: for every `s` and every root `β` there is exactly one place `x` with `s ≤ t_x ≤ s + 2h - 1` and `d_x = β`; also each `d_x` is a root (more than the print). `roots cs` is the set of the `w α_i`, all of square length 2. Objects: `χ` is the colouring, `I_0` is the colour `false`, `c_0 = χ.prod false`, `γ = χ.prod false * χ.prod true`, `h = χ.order` (the order of the Coxeter element), `IsPl χ x` says that `x = (t, i)` is a place, `t_x = x.1`, `d_x = dv χ x`, `l_x = lv χ x`, `⟨y|x⟩ = bk χ y x = ⟨d_y, l_x⟩`, `ip M` is the form with `⟨α, α⟩ = 2`. -/
 theorem root_clock (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring cs) (s : ℤ) :
@@ -207,7 +211,7 @@ Source: the same paper, Appendix A, the paragraph before F1.
 
 Hand proof. At the time `0` the basis `F_0 α_i` is the basis of the simple roots, as `F_0 = 1`. So the first half of the proof of `root_clock` at `s = 0` gives the positive roots, each once.
 
-Reader verdict: SAME as the paragraph before (F1) in Appendix A: x -> d_x is a bijection from the places of these times onto the positive roots; 'once' follows in the paper from the sentence before. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+AI reader verdict: SAME as the paragraph before (F1) in Appendix A: x -> d_x is a bijection from the places of these times onto the positive roots; 'once' follows in the paper from the sentence before. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "The times 0, …, h - 1 give the positive roots".
 Lean: `x ↦ d_x` is a bijection from the places with `0 ≤ t_x ≤ h - 1` onto the set of the positive roots. Stronger than the print only in that each occurs once, which is the sentence before. Objects: `χ` is the colouring, `I_0` is the colour `false`, `c_0 = χ.prod false`, `γ = χ.prod false * χ.prod true`, `h = χ.order` (the order of the Coxeter element), `IsPl χ x` says that `x = (t, i)` is a place, `t_x = x.1`, `d_x = dv χ x`, `l_x = lv χ x`, `⟨y|x⟩ = bk χ y x = ⟨d_y, l_x⟩`, `ip M` is the form with `⟨α, α⟩ = 2`. -/
 theorem positive_times (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring cs) :
@@ -225,7 +229,7 @@ Source: the same paper, Appendix A, the last sentence before F1.
 
 Hand proof. At the time `1` the basis `c_0 F_1 α_i` is the basis of the simple roots, as `F_1 = c_0` and `c_0² = 1`. Apply `c_0` to the first half of the proof of `root_clock` at `s = 1`.
 
-Reader verdict: SAME as the paragraph before (F1) in Appendix A: x -> c_0 d_x is a bijection from the places of these times onto the positive roots; c_0 is prod false. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+AI reader verdict: SAME as the paragraph before (F1) in Appendix A: x -> c_0 d_x is a bijection from the places of these times onto the positive roots; c_0 is prod false. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 Printed: "and for 1 ≤ t ≤ h the roots c_0 d_x with t_x = t run through the positive roots once."
 Lean: `x ↦ c_0 d_x` is a bijection from the places with `1 ≤ t_x ≤ h` onto the set of the positive roots. No difference. Objects: `χ` is the colouring, `I_0` is the colour `false`, `c_0 = χ.prod false`, `γ = χ.prod false * χ.prod true`, `h = χ.order` (the order of the Coxeter element), `IsPl χ x` says that `x = (t, i)` is a place, `t_x = x.1`, `d_x = dv χ x`, `l_x = lv χ x`, `⟨y|x⟩ = bk χ y x = ⟨d_y, l_x⟩`, `ip M` is the form with `⟨α, α⟩ = 2`. -/
 theorem positive_times_shifted (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring cs) :

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorSteps.OneZeNe
+module
+
+public import Mathlib
+public import Library.MilnorSteps.OneZeNe
+
+@[expose] public section
 
 /-!
 # The model fibre: two spheres, their dual maps, and the transport of a nearby fibre

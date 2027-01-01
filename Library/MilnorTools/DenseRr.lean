@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FrameSymm
+module
+
+public import Library.MilnorTools.FrameSymm
+
+@[expose] public section
 
 /-!
 # Extension of holomorphic functions over finitely many hyperplanes
@@ -18,7 +22,6 @@ limits of one function on a dense set, so they agree and give one global extensi
 FIDELITY. Support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter Set
 

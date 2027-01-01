@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.OddeqLow
-import Library.MilnorTools.IsMapToCycle
-import Library.MilnorTools.RepSimpleRo
+module
+
+public import Mathlib
+public import Library.MilnorTools.OddeqLow
+public import Library.MilnorTools.IsMapToCycle
+public import Library.MilnorTools.RepSimpleRo
+
+@[expose] public section
 
 /-!
 # Two regular summands at the fixed spaces of dimension at least 3, for the exceptional types

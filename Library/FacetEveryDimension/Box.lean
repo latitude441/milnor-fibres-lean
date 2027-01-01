@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.Known
-import Library.FacetEveryDimension.Whole
-import Library.FacetEveryDimension.Base
-import Library.FacetAllDim.Arc
+module
+
+public import Library.FacetEveryDimension.Known
+public import Library.FacetEveryDimension.Whole
+public import Library.FacetEveryDimension.Base
+public import Library.FacetAllDim.Arc
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

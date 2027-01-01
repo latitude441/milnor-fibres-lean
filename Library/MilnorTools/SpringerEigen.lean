@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.StELe
-import Library.MilnorTools.RealConj
-import Library.MilnorTools.DlSmulSelf
+module
+
+public import Library.MilnorTools.StELe
+public import Library.MilnorTools.RealConj
+public import Library.MilnorTools.DlSmulSelf
+
+@[expose] public section
 
 /-!
 # Two consequences of Springer's theorem and the fixed spaces of `E₈`

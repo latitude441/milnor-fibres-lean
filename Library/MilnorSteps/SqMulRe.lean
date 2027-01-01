@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorSteps.TendInfty
+module
+
+public import Mathlib
+public import Library.MilnorSteps.TendInfty
+
+@[expose] public section
 
 /-!
 # Square roots with positive real part, and the tube round the disc

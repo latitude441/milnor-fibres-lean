@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.EvenLevelRays
-import Library.MilnorTools.DactFaithful
+module
+
+public import Library.MilnorSteps.EvenLevelRays
+public import Library.MilnorTools.DactFaithful
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -18,7 +22,7 @@ The complex has a point that the conjugation fixes. An equivariant map would tak
 FIDELITY STATEMENT
 
 * `PLDIH.dihev` (Remark 6.7). `real_level_sets` is the general argument, `even_example` the example for even `m`, `odd_example` the example with `𝔖_3` and `m = 3`. The number of arcs is given by a homeomorphism with 3 or 9 disjoint lines. `PLDIH.dihev` is more: for even `m` the set `Z` of Theorem 6.2 is a `W × Dih`-equivariant strong deformation retract and `W × Dih`-homeomorphic to the complex, as the text says after Proposition 6.6, and no continuous map from the complex to `{-P = 1}` carries the action of the conjugation to the conjugation.
-  Reader verdict: STRONGER than the printed statement 1.2: All of 1.2, for both signs of the rotation. WEAKER than the printed statement 6.7: Even m, P and -P only, with the conjugation S_1. Missing: any other action of conjugation on the complex, and the odd example (S_3, m = 3, 3 and 9 arcs). The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: STRONGER than the printed statement 1.2: All of 1.2, for both signs of the rotation. WEAKER than the printed statement 6.7: Even m, P and -P only, with the conjugation S_1. Missing: any other action of conjugation on the complex, and the odd example (S_3, m = 3, 3 and 9 arcs). The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 set_option maxHeartbeats 1000000

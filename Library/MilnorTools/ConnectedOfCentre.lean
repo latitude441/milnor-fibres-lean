@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ProjOnLine
+module
+
+public import Library.MilnorTools.ProjOnLine
+
+@[expose] public section
 
 /-!
 # Root systems of types E₈, E₆ and D₆, and transport by isometries
@@ -469,6 +473,7 @@ theorem connected_of_centre {ι : Type*} {Z : ι → ι → ℤ} (i₀ : ι)
   have h1 := h p fun i j hij => ⟨fun h => hp i j h hij, fun h => hp j i h (by rwa [hs])⟩
   exact (h1 j).2 ((h1 i).1 hi)
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 /-- There is a root system of type `E₈`. -/
 theorem exists_E8 : ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V) (_ : FiniteDimensional ℝ V)
@@ -481,6 +486,7 @@ theorem exists_E8 : ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductS
       intro i; fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> tauto) (by decide))
   exact ⟨_, _, _, inferInstance, Φ, a, h⟩
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 /-- There is a root system of type `E₆`. -/
 theorem exists_E6 : ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V) (_ : FiniteDimensional ℝ V)
@@ -497,6 +503,7 @@ theorem exists_E6 : ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductS
       intro i; fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> tauto) (by decide))
   exact ⟨_, _, _, inferInstance, Φ, a, h⟩
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 /-- There is a root system of type `D₆`. -/
 theorem exists_D6 : ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V) (_ : FiniteDimensional ℝ V)

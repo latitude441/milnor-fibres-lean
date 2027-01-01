@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RelNonneg
-import Library.MilnorTools.FlipInj
+module
+
+public import Library.MilnorTools.RelNonneg
+public import Library.MilnorTools.FlipInj
+
+@[expose] public section
 
 /-!
 # The flip rule for the colours of an `m`-cluster

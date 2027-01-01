@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.SphereComplex
+module
+
+public import MilnorFibres.ShortProofs.SphereComplex
+
+@[expose] public section
 
 /-!
 # After Theorem 1.2: the mirrors cut the unit sphere of `V` into the Coxeter complex, and the sphere is a retract of the quadric
@@ -18,12 +22,11 @@ FIDELITY. `RealSphere M` is `S(V)` as a subset of `V_ℂ = B → ℂ`: real coor
 The theorem gives a finite simplicial complex `L` with a `W × {1, -1}`-equivariant homeomorphism `e` of its realization to `S(V)`, where `e(x)` is `∑ x_v ρ_v` divided by its length, such that: the vectors `ρ_v` are exactly the vectors `w ω_i`, `ω_i` the dual basis of the simple roots; a set of vertices is a face if and only if one `w` maps all its members into the closed chamber; and two points of `|L|` are in the same open simplex (the same coordinates are `0`) if and only if their images in `S(V)` have for each root `b` the same sign of `(b, ·)`, that is, they are on the same mirrors and on the same side of each other mirror. The last clause says that the open simplices are the pieces into which the mirrors cut the sphere; this complex of pieces is the Coxeter complex.
 Last clause: a homotopy `H` of the quadric in itself along the printed paths (`H t (a + ib)` is a positive multiple of `a + itb`) with `H 1 = id`, `H 0` in the sphere, `H t` the identity on the sphere, which commutes with `W`, `-1` and the conjugation (the parameter of the print is `1 - t`). `W` finite irreducible. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.CoxeterSphere.coxeter_sphere`: STRONGER, Section 1.1, the sentence after Theorem 1.2 (sphere, Coxeter complex, retract of the quadric): It gives the triangulation of S(V) by the Coxeter complex (cells = sign patterns of the roots) and the retraction along the positive multiples of a+i(1-t)b (Lean runs t backwards); it adds the compatibility with W, -1 and the conjugation.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.CoxeterSphere
 open Topology Filter Set
@@ -312,4 +315,3 @@ theorem coxeter_sphere (hM : F16.IsIrreducible M) (χ : Bicolouring cs) :
   rw [ek, ek, sg, len_G, smul_comm g]
 end MilnorFibres.CoxeterSphere
 end
-#print axioms MilnorFibres.CoxeterSphere.coxeter_sphere

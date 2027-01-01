@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step78.Basic
-import Library.ParkingComplex.Tool42.Main
-import Library.ParkingComplex.Tool43.Main
-import Library.ParkingComplex.Tool44.Main
+module
+
+public import Library.ParkingComplex.Step78.Basic
+public import Library.ParkingComplex.Tool42.Main
+public import Library.ParkingComplex.Tool43.Main
+public import Library.ParkingComplex.Tool44.Main
+
+@[expose] public section
 
 /-!
 # Decorations exist, and the condition on real points

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.FixedSetDiagram
-import Library.MilnorLevels.ShapeFibres
+module
+
+public import Library.MilnorLevels.FixedSetDiagram
+public import Library.MilnorLevels.ShapeFibres
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -18,7 +22,7 @@ FIDELITY STATEMENT
 
 * `CONN.fibre_diagram` (the text after Theorem 10.2). `cs` is the Coxeter system of the finite irreducible group `W`, `B` the set of its simple reflections, `B → ℂ` is `V_ℂ` in the basis of the simple roots, `n = card B`, `h = χ.order` for the two-colouring `χ`. `MILROT.GG cs D` is `W × μ_D` with `(w,ζ)z = ζ·wz`. `MILROT.IsGood cs D Q`: `Q` is homogeneous of degree `D`, `W`-invariant, and `0` is its only critical point. `hQ.Lev` is `{Q = 1}` with its topology and action.
 `IsPolytope v`: `v` is the list of the vertices of a `d`-polytope. `Cls v` is `M(P)` and `Cls0 v` is `M_0(P)`, with the quotient topologies; `combAut v` is `Aut(P)`, which acts on `Cls v` by the change of names. `q` is any polytope of dimension `d_1 ≥ 4` with an isomorphism `s₁ : W × μ_D → Aut(q)`, and `X` is any space with an action that is `W × μ_D`-homotopy equivalent to `M(q)`. By Theorem 10.1 the Milnor fibre and, for `m ≥ 2`, the complex are such spaces. `Sb`, `Nod` and `Fcs` are explained in `FixedSetDiagram.lean`.
-  Reader verdict: WEAKER, the text after Theorem 10.2: The homotopy equivalence with the fixed complex is there. Missing in the statement: M(P_H) is homeomorphic to {Q=1}^H; this follows from the embedding in this theorem and the homeomorphism of Theorem 10.1. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: WEAKER, the text after Theorem 10.2: The homotopy equivalence with the fixed complex is there. Missing in the statement: M(P_H) is homeomorphic to {Q=1}^H; this follows from the embedding in this theorem and the homeomorphism of Theorem 10.1. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 noncomputable section

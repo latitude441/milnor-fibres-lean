@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.Rim
-import Library.FacetEveryDimension.Link
-import Library.FacetEveryDimension.HostRank
+module
+
+public import Library.FacetFamilyDim.Rim
+public import Library.FacetEveryDimension.Link
+public import Library.FacetEveryDimension.HostRank
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

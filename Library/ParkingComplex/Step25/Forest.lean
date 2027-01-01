@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step25.Glue
-import Library.ParkingComplex.Step25.Defs
+module
+
+public import Library.ParkingComplex.Step25.Glue
+public import Library.ParkingComplex.Step25.Defs
+
+@[expose] public section
 
 /-!
 # Distances in a forest with a proper 2-colouring

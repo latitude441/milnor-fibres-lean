@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LemSigclosed
-import Library.MilnorTools.PlanQmap
-import Library.MilnorTools.LocClosed
-import Library.MilnorTools.LcESBridge
-import Library.MilnorTools.BeltFull
-import Library.MilnorTools.RootSign
-import Library.MilnorTools.CellsLin
-import Library.MilnorTools.TLStar
+module
+
+public import Library.MilnorSteps.LemSigclosed
+public import Library.MilnorTools.PlanQmap
+public import Library.MilnorTools.LocClosed
+public import Library.MilnorTools.LcESBridge
+public import Library.MilnorTools.BeltFull
+public import Library.MilnorTools.RootSign
+public import Library.MilnorTools.CellsLin
+public import Library.MilnorTools.TLStar
+
+@[expose] public section
 
 /-!
 # The wall functions and their half turns (Lemma 3.2)
@@ -30,7 +34,6 @@ READER VERDICTS. No separate reader has a line for `lem_wall`.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

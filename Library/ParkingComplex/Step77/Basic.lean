@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step71.Basic
-import Library.ParkingComplex.Step73.Main
-import Library.ParkingComplex.Step62.Basic
-import Library.ParkingComplex.Tool39.Main
-import Library.ParkingComplex.Tool50.Main
-import Library.ParkingComplex.Tool53.Main
-import Library.ParkingComplex.Tool54.Main
+module
+
+public import Library.ParkingComplex.Step71.Basic
+public import Library.ParkingComplex.Step73.Main
+public import Library.ParkingComplex.Step62.Basic
+public import Library.ParkingComplex.Tool39.Main
+public import Library.ParkingComplex.Tool50.Main
+public import Library.ParkingComplex.Tool53.Main
+public import Library.ParkingComplex.Tool54.Main
+
+@[expose] public section
 
 attribute [-instance] CompleteLattice.toCompletePartialOrder
 

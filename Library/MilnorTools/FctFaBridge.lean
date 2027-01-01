@@ -2,29 +2,33 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DehnSommerville
-import Mathlib
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.BiUnionMapAtomEmb
-import Library.MilnorTools.ColOmOther
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step53.Shared
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step16.MainOpt
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.MilnorTools.ProvedCorollaries
-import Library.MilnorTools.MemGammaM
-import Library.ParkingComplex.Tool84.Main
-import Library.ParkingComplex.Tool41.Main
-import Library.MilnorTools.ZtZtNe
-import Library.MilnorTools.AbsSinAddPi
-import Library.MilnorTools.PolyEqOfDeriv
-import Library.MilnorTools.NonnegIff
-import Library.MilnorTools.FanPerron
-import Library.MilnorTools.DistinctWordFixedIff
-import Library.ParkingComplex.Step73.Bridge
-import Library.MilnorTools.MulAp
-import Library.MilnorTools.FacesOne
+module
+
+public import Library.MilnorTools.DehnSommerville
+public import Mathlib
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.BiUnionMapAtomEmb
+public import Library.MilnorTools.ColOmOther
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step53.Shared
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.MilnorTools.ProvedCorollaries
+public import Library.MilnorTools.MemGammaM
+public import Library.ParkingComplex.Tool84.Main
+public import Library.ParkingComplex.Tool41.Main
+public import Library.MilnorTools.ZtZtNe
+public import Library.MilnorTools.AbsSinAddPi
+public import Library.MilnorTools.PolyEqOfDeriv
+public import Library.MilnorTools.NonnegIff
+public import Library.MilnorTools.FanPerron
+public import Library.MilnorTools.DistinctWordFixedIff
+public import Library.ParkingComplex.Step73.Bridge
+public import Library.MilnorTools.MulAp
+public import Library.MilnorTools.FacesOne
+
+@[expose] public section
 
 /-!
 # The complex of the linked pairs is a complete simplicial fan, for every `m ≥ 1`

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ChooseEta
-import Library.MilnorTools.MassNarrow
-import Library.MilnorTools.IsCoord
+module
+
+public import Library.MilnorTools.ChooseEta
+public import Library.MilnorTools.MassNarrow
+public import Library.MilnorTools.IsCoord
+
+@[expose] public section
 
 /-!
 # The metric estimate for stability conditions with the same heart

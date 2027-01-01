@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step77.Trace
-import Library.ParkingComplex.Tool19.Main
-import Library.ParkingComplex.Tool38.Main
+module
+
+public import Library.ParkingComplex.Step77.Trace
+public import Library.ParkingComplex.Tool19.Main
+public import Library.ParkingComplex.Tool38.Main
+
+@[expose] public section
 
 /-!
 # The index bound for each frame

@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step36.Cryst
-import Mathlib
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.EqOfClusterPairings
-import Library.MilnorTools.ProdOtherColourFundW
-import Library.MilnorTools.NegSimpleCoord
-import Library.MilnorTools.PropositionOfAir
+module
+
+public import Library.ParkingComplex.Step36.Cryst
+public import Mathlib
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.EqOfClusterPairings
+public import Library.MilnorTools.ProdOtherColourFundW
+public import Library.MilnorTools.NegSimpleCoord
+public import Library.MilnorTools.PropositionOfAir
+
+@[expose] public section
 
 /-!
 # Reflection functors for a bipartite species, and one indecomposable module for each positive root

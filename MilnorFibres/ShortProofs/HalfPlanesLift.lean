@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.StDerivBdd
+module
+
+public import Library.MilnorSteps.StDerivBdd
+
+@[expose] public section
 
 /-! Lemma 8.8: the lift of one segment to `{u > 0}`, between arbitrary positive heights, and its uniqueness.
 HAND PROOF. Near a point of `{u > 0}` the function `F` with `Im F = u` is a local coordinate `G` (`chart`). A curve `γ` in `{u > 0}` with `F(γ(t)) = v + t w` is continued by the local inverse of `G` (`Part.extend`).
@@ -11,7 +15,6 @@ Let `T` be the supremum of the times in `[0, 1]` that have a lift. On the segmen
 Two lifts agree at the end: where they agree they are both `G⁻¹(v + t w)` for a short time (`lift_uniq`).
 FIDELITY STATEMENT. The sentence of the paper is: "finite |dF|-length precludes approaching poles since |w| → ∞, and any accumulation point at positive height permits continuation". `Pot φ Pole u`: `u` is locally `|Im G|`, `G'² = φ`; `Bnd`: the growth of `φ` where `u ≥ c` and at the poles.
 `LTr Pole u p₀ w γ`: `γ` is the lift of `t ↦ v + t w`, `0 ≤ t ≤ 1`, from `p₀`. No cited theorem. -/
-set_option linter.all false
 namespace MilnorFibres.HalfPlanes
 open Complex Set MeasureTheory Filter Topology Metric PLZ1
 open scoped NNReal

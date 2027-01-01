@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PushTend
-import Library.MilnorTools.PfSum
+module
+
+public import Library.MilnorTools.PushTend
+public import Library.MilnorTools.PfSum
+
+@[expose] public section
 
 /-!
 # The condition at the mirrors, for even `m`

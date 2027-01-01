@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step78.Basic
-import Library.ParkingComplex.Step76.MainOpt
+module
+
+public import Library.ParkingComplex.Step78.Basic
+public import Library.ParkingComplex.Step76.MainOpt
+
+@[expose] public section
 
 /-!
 # Walls of the doubled complex, from the sheet

@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FlatSpan
-import Library.MilnorSteps.CircCont
-import Library.MilnorTools.DenseRr
-import Library.MilnorTools.AtOfLnk
+module
+
+public import Library.MilnorSteps.FlatSpan
+public import Library.MilnorSteps.CircCont
+public import Library.MilnorTools.DenseRr
+public import Library.MilnorTools.AtOfLnk
+
+@[expose] public section
 
 /-!
 # `𝓜 ∖ {0}` is a complex manifold in exactly one way (Proposition A.16)

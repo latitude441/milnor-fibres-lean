@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.DegreeDefinitions
-import Library.MilnorSteps.StabOfSimple
-import Library.MilnorTools.ScalOfComm
-import Library.MilnorTools.InvOfInj
-import Library.MilnorTools.FixedIff
-import Library.MilnorTools.MovesOfPot
+module
+
+public import Library.MilnorSteps.DegreeDefinitions
+public import Library.MilnorSteps.StabOfSimple
+public import Library.MilnorTools.ScalOfComm
+public import Library.MilnorTools.InvOfInj
+public import Library.MilnorTools.FixedIff
+public import Library.MilnorTools.MovesOfPot
+
+@[expose] public section
 
 /-!
 # Power sums over an invariant set, and eigenspaces and degrees
@@ -21,7 +25,6 @@ FIDELITY. This file is a support file. It states no printed result of the paper.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

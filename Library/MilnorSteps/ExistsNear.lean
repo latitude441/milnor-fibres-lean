@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PowEqZeroIffOfPos
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+module
+
+public import Library.MilnorSteps.PowEqZeroIffOfPos
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+
+@[expose] public section
 
 /-!
 # Motion of a path with the branch points, and the derivative of its integral

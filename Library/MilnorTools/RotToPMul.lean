@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RowTToNMul
-import Library.MilnorTools.LPLenAll
-import Library.MilnorTools.CpfLComplex
+module
+
+public import Library.MilnorTools.RowTToNMul
+public import Library.MilnorTools.LPLenAll
+public import Library.MilnorTools.CpfLComplex
+
+@[expose] public section
 
 /-!
 # Orbit complexes of subgroups and characters of the level `m` complex, `m ≥ 2`

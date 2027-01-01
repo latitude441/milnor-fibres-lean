@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.OrdWord
+module
+
+public import Library.MilnorSteps.OrdWord
+
+@[expose] public section
 
 /-! Root systems with a small diagram (Lemma 7.17), used for Lemma 7.16 and Proposition 7.13. -/
 namespace MilnorFibres.Diagrams

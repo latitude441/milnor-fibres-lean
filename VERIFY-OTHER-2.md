@@ -1,6 +1,6 @@
 # Verification guide, second part, continued: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.5`. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.9`. Lean printed the statements for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 8.9, proposition
 

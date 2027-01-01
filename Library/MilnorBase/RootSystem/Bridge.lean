@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.Basic
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+module
+
+public import Library.MilnorBase.RootSystem.Basic
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+
+@[expose] public section
 
 /-!
 # First properties of the geometric representation

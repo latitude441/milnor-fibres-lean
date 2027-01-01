@@ -2,14 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.BasisFromLinkCycles
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.EqOfClusterPairings
-import Library.MilnorTools.NonnegOfReducedAppend
-import Library.MilnorTools.NegSimpleCoord
-import Library.MilnorTools.AppendSimpleRootNonneg
-import Library.MilnorTools.TauImageLabels
+module
+
+public import Mathlib
+public import Library.MilnorTools.BasisFromLinkCycles
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.EqOfClusterPairings
+public import Library.MilnorTools.NonnegOfReducedAppend
+public import Library.MilnorTools.NegSimpleCoord
+public import Library.MilnorTools.AppendSimpleRootNonneg
+public import Library.MilnorTools.TauImageLabels
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The order of the clusters, in the crystallographic case

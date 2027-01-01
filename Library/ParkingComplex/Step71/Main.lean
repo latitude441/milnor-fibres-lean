@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step71.Basic
-import Library.ParkingComplex.Step71.Dim
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step4.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step1.Sphere
+module
+
+public import Library.ParkingComplex.Step71.Basic
+public import Library.ParkingComplex.Step71.Dim
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step4.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step1.Sphere
+
+@[expose] public section
 
 /-!
 # The dimension of isomorphic complexes: collected statement

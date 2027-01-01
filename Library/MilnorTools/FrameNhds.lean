@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.UpdDerivP
-import Library.MilnorTools.CommZero
+module
+
+public import Library.MilnorTools.UpdDerivP
+public import Library.MilnorTools.CommZero
+
+@[expose] public section
 
 /-!
 # The flow of a real form of solutions

@@ -1,7 +1,15 @@
-import AuditExtra.Challenge
-import Library.MilnorTools.ColOmOther
-import MilnorFibres.ShortProofs.MainTheorem
-import MilnorFibres.ShortProofs.EvenLevelsTheorem
+/-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import AuditExtra.Challenge
+public import Library.MilnorTools.ColOmOther
+public import MilnorFibres.ShortProofs.MainTheorem
+public import MilnorFibres.ShortProofs.EvenLevelsTheorem
+
+@[expose] public section
 
 /-!
 # The printed Theorems 1.1 and 1.2 from the theorems of the release
@@ -11,7 +19,6 @@ file proves them from `MainTheorem.main` and `EvenLevels.even_levels`. It carrie
 and their classes in the Challenge file, coloured roots with a point in the release (`FUSSPL.unitProof_FUSSPL`).
 -/
 
-set_option linter.all false
 set_option autoImplicit false
 noncomputable section
 namespace MilnorFibres.AuditSolution

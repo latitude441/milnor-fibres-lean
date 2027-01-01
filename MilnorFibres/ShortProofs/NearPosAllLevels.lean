@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.LinkedFanAllLevels
-import MilnorFibres.ShortProofs.GoodForms
+module
+
+import all Library.MilnorTools.HopfGeTwo
+import all MilnorFibres.ShortProofs.GoodForms
+public import MilnorFibres.ShortProofs.LinkedFanAllLevels
+public import MilnorFibres.ShortProofs.GoodForms
+
+@[expose] public section
 
 /-!
 # Lemma 4.4, second sentence, for every level `m ≥ 1`
@@ -21,7 +27,7 @@ What it does not say: that a map `Φ'` exists (this is the period theorem, `K1.Z
 The import of `LinkedFanAllLevels` is for the names only: the command `port_level` uses the `LV1.*` theorems that the imported files have, so no name is made twice.
 -/
 set_option autoImplicit false
-set_option linter.all false
+-- No time limit in this file: `port_level` rewrites long proof terms, and the kernel checks each result.
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 port_level MilnorFibres.GoodForms.near_pos
@@ -39,4 +45,3 @@ theorem near_pos_all {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix
   LV1.MilnorFibres.GoodForms.near_pos hM χ hm hst hH hP hQ hpos
 end MilnorFibres.NearPosAllLevels
 end
-#print axioms MilnorFibres.NearPosAllLevels.near_pos_all

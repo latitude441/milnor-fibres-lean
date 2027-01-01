@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SmulRealNorm
-import Library.MilnorTools.DenseRr
-import Library.MilnorTools.SecOConvex
-import Library.MilnorTools.SeedAt
-import Library.MilnorTools.AtOfLnk
-import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+module
+
+public import Library.MilnorTools.SmulRealNorm
+public import Library.MilnorTools.DenseRr
+public import Library.MilnorTools.SecOConvex
+public import Library.MilnorTools.SeedAt
+public import Library.MilnorTools.AtOfLnk
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+
+@[expose] public section
 
 /-!
 # The fibre coordinate at a point of a ray, with one number `K`
@@ -27,7 +31,6 @@ FIDELITY. This is a support file. It states no printed result.
 
 section Part_TAU1
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -233,7 +236,6 @@ end Part_TAU1
 
 section Part_TAU2
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -325,7 +327,6 @@ end Part_TAU2
 
 section Part_TAU3
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -522,7 +523,6 @@ end Part_TAU3
 
 section Part_TAU4
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -624,7 +624,6 @@ end Part_TAU4
 
 section Part_TAU5
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -763,7 +762,6 @@ end Part_TAU5
 
 section Part_TAUV
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -850,7 +848,6 @@ end Part_TAUV
 
 section Part_SEQ1
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -939,7 +936,6 @@ end Part_SEQ1
 
 section Part_TAU6
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1082,7 +1078,6 @@ end Part_TAU6
 
 section Part_TAU7
 
-set_option linter.all false
 
 set_option maxHeartbeats 2000000
 
@@ -1245,7 +1240,6 @@ end Part_TAU7
 
 section Part_TAUK1
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1365,7 +1359,6 @@ end Part_TAUK1
 
 section Part_SCA
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1470,7 +1463,6 @@ end Part_SCA
 
 section Part_TAUK2
 
-set_option linter.all false
 
 set_option maxHeartbeats 4000000
 
@@ -1576,7 +1568,6 @@ end Part_TAUK2
 
 section Part_TAUK3
 
-set_option linter.all false
 
 set_option maxHeartbeats 4000000
 
@@ -1759,7 +1750,6 @@ end Part_TAUK3
 
 section Part_TAUK4
 
-set_option linter.all false
 
 set_option maxHeartbeats 4000000
 

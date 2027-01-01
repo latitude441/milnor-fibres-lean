@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step53.Shared
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step16.MainOpt
-import Library.MilnorBase.RootSystem.FormBBridge
-import Mathlib.Algebra.Module.Submodule.Union
+module
+
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step53.Shared
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Mathlib.Algebra.Module.Submodule.Union
+
+@[expose] public section
 
 /-!
 # The elements that fix a set of vectors are a conjugate of a parabolic subgroup

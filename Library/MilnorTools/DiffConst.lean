@@ -2,10 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.AngOfPos
-import Library.MilnorTools.HopfGeTwo
-import Library.MilnorTools.InnerSmulSmul
-import Library.MilnorTools.HeqOfHomotopic
+module
+
+import all Library.ThirdParty.Extra.Bouq
+public import Library.MilnorTools.AngOfPos
+public import Library.MilnorTools.HopfGeTwo
+public import Library.MilnorTools.InnerSmulSmul
+public import Library.MilnorTools.HeqOfHomotopic
+
+@[expose] public section
 
 /-!
 # Fixed planes at odd level: the logarithm on the faces and the count of the faces
@@ -28,7 +33,6 @@ FIDELITY. Support file. It states no printed result of the paper.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 section
 

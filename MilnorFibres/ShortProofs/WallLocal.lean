@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SimpleRR
-import Library.MilnorTools.LcESBridge
+module
+
+public import Library.MilnorSteps.SimpleRR
+public import Library.MilnorTools.LcESBridge
+
+@[expose] public section
 
 /-!
 # Lemma 3.2, step: the local data of the normal model (Lemma A.1)
@@ -18,7 +22,6 @@ and with `b(π_K(x)) = b(x) u_b(x)`, `u_b(z) = 1`, for the roots `b` of `W_K`.
 FIDELITY STATEMENT. A support file of Lemma 3.2. The structure `Red` lists the clauses of Lemma A.1 that are used, and `red_ex` proves them from the proved form of Lemma A.1. `tube M` is `C + iV`, `re2c x` a real point as a point of `V_ℂ`. No published theorem is a hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace MilnorFibres.WallLocal
@@ -166,8 +169,3 @@ theorem red_ex (hM : IsIrreducible M) (χ : Bicolouring cs) (hm : 1 ≤ m) {N : 
       · simp only [dif_neg h]
         exact SOLM.isSol_zero (pcs cs (P d)) (pchi χ (P d)) m _
 end MilnorFibres.WallLocal
-#print axioms MilnorFibres.WallLocal.red_ex
-#print axioms MilnorFibres.WallLocal.hom_cl
-#print axioms MilnorFibres.WallLocal.Red.real
-#print axioms MilnorFibres.WallLocal.seg_eq
-#print axioms MilnorFibres.WallLocal.into_lim

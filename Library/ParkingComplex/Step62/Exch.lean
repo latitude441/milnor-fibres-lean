@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step62.Basic
-import Library.ParkingComplex.Step62.Shared
-import Library.ParkingComplex.Step62.Iso
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.JoinApi
-import Library.ParkingComplex.Step20.Main
-import Library.ParkingComplex.Step20.Glue
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.MainOpt
+module
+
+public import Library.ParkingComplex.Step62.Basic
+public import Library.ParkingComplex.Step62.Shared
+public import Library.ParkingComplex.Step62.Iso
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.JoinApi
+public import Library.ParkingComplex.Step20.Main
+public import Library.ParkingComplex.Step20.Glue
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.MainOpt
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The change of the colours exchanges the two reflections

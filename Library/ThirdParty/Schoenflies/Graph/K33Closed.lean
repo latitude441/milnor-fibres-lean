@@ -8,8 +8,13 @@ The upstream copyright and author notices are retained below.
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Authors: Álvaro Begué
 -/
-import Library.ThirdParty.Schoenflies.Realization
-import Library.ThirdParty.Schoenflies.Graph.K33Planar
+module
+
+public import Library.ThirdParty.Schoenflies.Realization
+public import Library.ThirdParty.Schoenflies.Graph.K33Planar
+
+@[expose] public section
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/SchoenfliesTheorem/Graph/K33Closed.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

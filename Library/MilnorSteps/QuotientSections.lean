@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.DimTwo
+module
+
+public import Library.MilnorSteps.DimTwo
+
+@[expose] public section
 
 /-! # The quotient of a flat by the free action of `ℂ^*`, with its line bundles
 
@@ -19,7 +23,6 @@ READER VERDICTS
 None, because no numbered statement of the paper is in this file.
 -/
 
-set_option linter.all false
 
 namespace PLZ5
 

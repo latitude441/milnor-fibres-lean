@@ -1,5 +1,3 @@
-/- leanprover/lean4:v4.33.0  mathlib v4.33.0 -/
-
 /-
 Released under the Apache License 2.0.
 These region lemmas adapt the Jordan curve formalization already included
@@ -14,7 +12,12 @@ b141748187099368d1b564de5fc6601026255378, vendored in
 Wikipedia.JordanCurveTheorem.Core.
 -/
 
-import Library.ThirdParty.JordanCurve.Core
+module
+
+public import Library.ThirdParty.JordanCurveParts.Core
+
+@[expose] public section
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/JordanCurveTheorem/Regions.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

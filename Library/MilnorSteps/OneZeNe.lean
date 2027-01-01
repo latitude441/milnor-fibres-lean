@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorSteps.TwoSubSq
+module
+
+public import Mathlib
+public import Library.MilnorSteps.TwoSubSq
+
+@[expose] public section
 
 /-!
 # The first sphere of the model fibre and the points where the dual map is 0 on it

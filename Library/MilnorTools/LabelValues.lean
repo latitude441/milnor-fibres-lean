@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TwoOfCos
+module
+
+public import Library.MilnorTools.TwoOfCos
+
+@[expose] public section
 
 /-!
 # The flat coordinates at a vertex are those of the components
@@ -19,7 +23,6 @@ FIDELITY. A support file. It states no printed result. The data (the facets, the
 namespace HOLM
 end HOLM
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

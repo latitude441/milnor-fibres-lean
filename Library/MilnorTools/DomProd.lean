@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FrameSymm
+module
+
+public import Library.MilnorTools.FrameSymm
+
+@[expose] public section
 
 /-!
 # Germs of holomorphic functions: no zero divisors, removable singularities, one germ
@@ -20,7 +24,6 @@ one `G_i`, by continuity. By (2) `f` is holomorphic at `u₀`. The product of al
 FIDELITY. Support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 namespace ONEG
 

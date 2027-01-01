@@ -2,10 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RpCont
-import Library.MilnorSteps.LoopsExist
+module
 
-set_option linter.all false
+public import Library.MilnorSteps.RpCont
+public import Library.MilnorSteps.LoopsExist
+
+@[expose] public section
+
 
 open Topology Filter
 

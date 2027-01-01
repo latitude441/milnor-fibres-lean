@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ReDual
-import Library.MilnorTools.CopiesBridge
-import Library.MilnorTools.FlipBEx
+module
+
+public import Library.MilnorTools.ReDual
+public import Library.MilnorTools.CopiesBridge
+public import Library.MilnorTools.FlipBEx
+
+@[expose] public section
 
 /-!
 # The charts of the double fan, from the linked cones

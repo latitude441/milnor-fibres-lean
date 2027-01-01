@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FixStcMap
-import Library.MilnorTools.ExistsCoprimeAdd
-import Library.MilnorTools.FreeOfReduction
-import Mathlib
-import Library.MilnorTools.MemFilterAny
-import Library.MilnorTools.SingCMul
+module
+
+public import Library.MilnorTools.FixStcMap
+public import Library.MilnorTools.ExistsCoprimeAdd
+public import Library.MilnorTools.FreeOfReduction
+public import Mathlib
+public import Library.MilnorTools.MemFilterAny
+public import Library.MilnorTools.SingCMul
+
+@[expose] public section
 
 /-!
 # The basic degrees 2 and h, and an invariant form without a critical point

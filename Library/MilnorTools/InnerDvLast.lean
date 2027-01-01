@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OmRLin
-import Library.MilnorTools.PosoddOfBase
+module
+
+public import Library.MilnorTools.OmRLin
+public import Library.MilnorTools.PosoddOfBase
+
+@[expose] public section
 
 /-!
 # Type D_n, odd m: wall flat fields with real dual periods, and the positivity statement

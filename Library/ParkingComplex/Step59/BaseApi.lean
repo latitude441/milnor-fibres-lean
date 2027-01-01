@@ -2,21 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step59.Basic
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step16.MainOpt
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step13.Main
-import Library.ParkingComplex.Step13.MainOpt
-import Library.ParkingComplex.Step41.Main
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step44.Orth
-import Library.ParkingComplex.Step47.Main
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step49.BaseApi
+module
+
+public import Library.ParkingComplex.Step59.Basic
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step13.Main
+public import Library.ParkingComplex.Step13.MainOpt
+public import Library.ParkingComplex.Step41.Main
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step44.Orth
+public import Library.ParkingComplex.Step47.Main
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step49.BaseApi
+
+@[expose] public section
 
 /-!
 # Fundamental weights and longest elements

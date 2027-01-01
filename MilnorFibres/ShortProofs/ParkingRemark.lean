@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.EvenMap
-import MilnorFibres.ShortProofs.EvenLevelsTheorem
-import MilnorFibres.ShortProofs.Gradients
-import Library.MilnorSteps.ParkingSystem
+module
+
+public import MilnorFibres.ShortProofs.EvenMap
+public import MilnorFibres.ShortProofs.EvenLevelsTheorem
+public import MilnorFibres.ShortProofs.Gradients
+public import Library.MilnorSteps.ParkingSystem
+
+@[expose] public section
 
 /-!
 # Remark 6.4: the map `q` and the gradient of a good form
@@ -25,13 +29,12 @@ FIDELITY. In `gradient_can_fail`, `W` is a subgroup of the isometries of `Euclid
 In `mirrors_and_complex`, `m = 2k`, `k = j + 1`, `PR cs` is the set of the positive roots, `pr M u` the linear form of the root `u`, and `EvenLevels.Properties` is the list of Theorem 1.2, with the homeomorphism of `{q real, P = 1}` with the complex. The clause is for each map `q` with the properties of Proposition 6.1 (`EVEN.IsQ`), and such a map exists.
 The sentence on what the proof uses is not a claim. No hypothesis, no cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.ParkingRemark.gradient_can_fail`: WEAKER than the whole of Remark 6.4; the clause that it names is there without loss. The form is not named in the statement.
 - `MilnorFibres.ParkingRemark.mirrors_and_complex`: WEAKER than the whole of Remark 6.4; the clauses that it names are there without loss, for every k = j + 1. Missing in both theorems: the surjective map from Park_c(k) with the multiplicities; that a bijection exists if and only if all solutions are simple; that the solutions are simple for q; that the two sets and the orders kh and D are different. The missing parts are in `QLINK.unitProof_QLINK`, `QLINK.iso_iff_reduced`, `MilnorFibres.PeriodicPoints.periodic_points` and `MilnorFibres.EvenLevels.two_sets`.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.ParkingRemark
 open MvPolynomial Module Matrix

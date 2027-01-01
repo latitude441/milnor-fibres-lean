@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.RidgeTwoSided
-import Library.MilnorLevels.WeightPairing
-import Library.MilnorTools.SpanNegIm
+module
+
+public import Library.MilnorLevels.RidgeTwoSided
+public import Library.MilnorLevels.WeightPairing
+public import Library.MilnorTools.SpanNegIm
+
+@[expose] public section
 
 /-!
 # Uniqueness of a complete fan with two copies of a complex

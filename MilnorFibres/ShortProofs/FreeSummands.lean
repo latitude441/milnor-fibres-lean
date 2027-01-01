@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Section 11, item 5: the character bounds the number of free summands
@@ -13,7 +17,7 @@ HAND PROOF. Let `A` be `ℤ` or `ℚ`. A free module `A[Γ]^r` is a direct summa
 
 FIDELITY. `H` is a finitely generated abelian group with an action `ρ` of the finite group `Γ` (in the paper the homology of `{Q = 1}` in degree `n - 1`); its homology over `ℚ` is `ℚ ⊗ H` with the representation `overQ ρ`, since `ℚ` is flat over `ℤ`. The module `A[Γ]^r` is written as the functions on `Fin r × Γ` with `(g f)(j, x) = f(j, g⁻¹x)`. `FreeSummand A ρ r`: there are equivariant `A`-linear maps `i : A[Γ]^r → H` and `p : H → A[Γ]^r` with `p i = 1`. `character_bound`: the numbers `r` over `ℚ` are bounded and there is a largest one `r_0`; each `r` over `ℤ` is at most `r_0`; and `r_0` is the same for each representation over `ℚ` with the same character. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `character_bound`: STRONGER, Section 11, item (5): The rational number exists, bounds the integral one and depends only on the character, for each finite group and each finitely generated module.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -226,4 +230,3 @@ theorem character_bound {Γ H : Type} [Group Γ] [Finite Γ] [AddCommGroup H] [M
     rw [e.apply_symm_apply, he, e.apply_symm_apply]
 end MilnorFibres.FreeSummands
 end
-#print axioms MilnorFibres.FreeSummands.character_bound

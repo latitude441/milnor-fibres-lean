@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.AreaSteps
+module
+
+public import MilnorFibres.ShortProofs.AreaSteps
+
+@[expose] public section
 
 /-!
 # Section 8.2: the function `u` along paths from a fixed zero, and the graph `{u = 0}`
@@ -18,12 +22,11 @@ NO CITED THEOREM.
 
 FIDELITY. `phi m x` is `φ_x`, `pole x` is `𝒫`, `PiSet n m` is `Π_{n,m}`; `m ≥ 1`, `x ≠ 0`. The section assumes also `r_1(x) = r_2(x) = 0`; the theorem does not need it. `IsPath φ Pole δ g s t` is a path `δ` on `[s, t]` in `ℂ \ 𝒫` without zeros in its interior, with a continuous branch `g` of `√φ` on it, and `val` is the integral. `Chain φ Pole z₀ p v` says that `v` is a value of `F(p)` along a path from `z₀` to `p`: a finite sequence of such pieces, each next one from a zero, with any choice of the sign on each piece. `upot` is the function `u` of the module AreaSteps, there defined by the paths from any zero without a zero in the interior; the first clause shows that it is `|Im F(p)|` for each fixed `z₀`. Its continuity is in `MilnorFibres.AreaSteps.height`; here it gives that `Gam` is closed in `ℂ \ 𝒫`. `Zer` are the vertices, `Gam` is `{u = 0}`, `Edges` are the components of `Gam` without `Zer`. `height_graph` says: values of `F(p)` exist, `u(p) = |Im v|` for each value, two values differ by `v' = ± v + r` with `r` real; there is a zero, there are finitely many, and `u = 0` there; at a zero of the order `d` there is a holomorphic coordinate `e` onto a disc in which `{u = 0}` is the union of `d + 2` segments from `0`; at each other point of `{u = 0}` there is a holomorphic coordinate `e` onto a disc with `e'² = φ` and `u = |Im e|`, so `{u = 0}` is there an analytic arc and `u > 0` on its two sides; and each point of `ℂ \ 𝒫` has a neighbourhood that meets finitely many edges. This is the meaning of "locally finite graph with analytic edges and with its vertices at the zeros"; an edge can end at a zero, at a point of `𝒫` or at infinity, and the text does not exclude this. The words "Outside the zeros `F` is a local coordinate" at the points with `u ≠ 0` are in `MilnorFibres.AreaSteps.height`.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.HeightGraph.height_graph`: WEAKER than the text of Section 8.2 on the function u. Missing: that u is continuous on the complement of the pole; that F is a local coordinate at the points with u > 0. The conditions n >= 2, m odd and r_1 = r_2 = 0 of the text are not needed. Both missing parts are in `MilnorFibres.AreaSteps.height`.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.HeightGraph
 open DNPOS hiding phi

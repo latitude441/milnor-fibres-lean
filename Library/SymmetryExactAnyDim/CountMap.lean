@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SymmetryExactAnyDim.HostFacts
-import Library.FacetFamilyNameless.Same
-import Library.FacetFamilyNameless.Sym
+module
+
+public import Library.SymmetryExactAnyDim.HostFacts
+public import Library.FacetFamilyNameless.Same
+public import Library.FacetFamilyNameless.Sym
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

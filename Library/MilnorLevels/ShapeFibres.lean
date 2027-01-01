@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.BasicModel
-import Library.MilnorLevels.CartanDieudonne
-import Library.MilnorLevels.LevelHomeo
-import Library.MilnorSteps.MainLevels
-import Library.NamelessSpaces.NamelessIntro
+module
+
+public import Library.MilnorLevels.BasicModel
+public import Library.MilnorLevels.CartanDieudonne
+public import Library.MilnorLevels.LevelHomeo
+public import Library.MilnorSteps.MainLevels
+public import Library.NamelessSpaces.NamelessIntro
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -25,7 +29,7 @@ FIDELITY STATEMENT
 * `CONN.main` (Theorem 10.1). `cs` is the Coxeter system of the finite irreducible group `W`, `B` the set of its simple reflections, `B → ℂ` is `V_ℂ` in the basis of the simple roots, `n = card B`, `h = χ.order` for the two-colouring `χ`. `MILROT.GG cs D` is `W × μ_D` with `(w,ζ)z = ζ·wz`. `MILROT.IsGood cs D Q`: `Q` is homogeneous of degree `D`, `W`-invariant, and `0` is its only critical point. `hQ.Lev` is `{Q = 1}` with its topology and action.
 `IsPolytope v`: `v` is the list of the vertices of a `d`-polytope. `Cls v` is `M(P)` and `Cls0 v` is `M_0(P)`, with the quotient topologies; `combAut v` is `Aut(P)`, which acts on `Cls v` by the change of names. `DimOK cs d` is the hypothesis on `d`: `d ≥ n + 3`, or `-1 ∉ W` and `d ≥ 2n`.
 `CONN.main` is both parts for `m ≥ 2`; `CONN.all_levels` (`KeptFacets.lean`) is part (1) for each `m ≥ 1`. The polytope and `s` are chosen before the form `Q`. `Θ₀` is the map that `Θ` induces on the quotients. `MILROT.CpfEquiv χ m a _ Y`: the realization of the complex with the action `a` and `Y` are `W × μ_D`-homotopy equivalent. `IsRot χ m b a`: `W` acts as in the paper and `e^{2πi/D}` as the rotation or as its inverse, for the two values of `b`. The Lean theorem also says that a good form exists. No published theorem is a hypothesis. Part (2) uses Theorem 1.1, whose proof goes by the types of `W` for odd `m`.
-  Reader verdict: WEAKER than the printed statement 10.1: The parts (1) and (2) for one polytope, m >= 2. Missing: part (1) at m = 1, which `CONN.all_levels` gives. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: WEAKER than the printed statement 10.1: The parts (1) and (2) for one polytope, m >= 2. Missing: part (1) at m = 1, which `CONN.all_levels` gives. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 noncomputable section

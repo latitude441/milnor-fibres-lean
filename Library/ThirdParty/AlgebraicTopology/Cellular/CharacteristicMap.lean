@@ -8,7 +8,7 @@ module
 public import Library.ThirdParty.AlgebraicTopology.Cellular.SkeletonNeighborhood
 public import Library.ThirdParty.AlgebraicTopology.Singular.Excision
 public import Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Excision
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Radial.Push
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Radial.Push
 public import Library.ThirdParty.Topology.CWComplex.Classical.OpenCells
 
 /-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/AlgebraicTopology/Cellular/CharacteristicMap.lean). -/

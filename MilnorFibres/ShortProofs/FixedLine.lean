@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.GoodForms
-import Library.MilnorSteps.DvdOfMem
+module
+
+public import MilnorFibres.ShortProofs.GoodForms
+public import Library.MilnorSteps.DvdOfMem
+
+@[expose] public section
 
 /-!
 # Section 7.1, after Lemma 7.2: the case `s = 1`
@@ -19,14 +23,13 @@ FIDELITY. `G = GG cs D = W × μ_D`, `D = mh + 2`, acts on `V_ℂ = B → ℂ`; 
 `cone_meets`: `K_per ∩ E` is not empty if `E ≠ 0`. `scalars`: if an element of the normalizer of `H` acts on `E ≠ 0` as a scalar `u`, then `u^D = 1`; and each such `u` occurs, for an element of the normalizer that is central in `G`.
 `line`: let `E` have dimension `1`. (1) Each element of the normalizer acts on `E` as a unique scalar `u`, with `u^D = 1`; with `scalars` this says `Γ = μ_D` (the elements that act as `1` on `E` are `H` if `H` is closed). (2) `K_per ∩ E` is not empty, and for `z`, `z'` in it there is exactly one `u` with `u^D = 1` such that `z'` is on the ray of `u z`: the set `X_E` of the rays is free and transitive under `μ_D`. (3) `Y_E = {z in E : P(z) = 1}` is not empty, and for `z`, `z'` in it there is exactly one `u` with `u^D = 1` and `z' = u z`. That `X_E = |Δ|^H` is the set of the rays of `K_per ∩ E` is the embedding of `|Δ|` from the start of Section 7.1; it is in the library and not in this statement. `m ≥ 2`, `W` finite irreducible. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.FixedLine.line`: WEAKER, Section 7.1, the case s = 1: Missing: X_E = |Delta|^H itself; the orbit is stated for the rays of the period cone in E, and the passage to |Delta|^H (Prop. 3.7(2)) is not in the statement. Y_E and the scalars by which N_G(H) acts are complete.
 - `MilnorFibres.FixedLine.cone_meets`: SAME, Section 7.1, the period cone meets E: The period cone meets each fixed space that is not 0.
 - `MilnorFibres.FixedLine.scalars`: SAME, Section 7.1, the scalars: The scalars given by N_G(H) on a fixed space that is not 0 are exactly the D-th roots of unity.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FixedLine
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP FUSSPL VIII11M FLATCHARTS HOMEON CONFN ENDN
@@ -191,6 +194,3 @@ theorem line (H : Subgroup (GG cs (m * χ.order + 2))) (hE : Module.finrank ℂ 
     rw [hc, MILROT.ev_smul hP.hom, h1, mul_one] at h1'; exact h1'
 end MilnorFibres.FixedLine
 end
-#print axioms MilnorFibres.FixedLine.cone_meets
-#print axioms MilnorFibres.FixedLine.scalars
-#print axioms MilnorFibres.FixedLine.line

@@ -8,9 +8,16 @@ The upstream copyright and author notices are retained below.
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Authors: Álvaro Begué
 -/
-import Library.ThirdParty.Schoenflies.Concatenate
-import Library.ThirdParty.Schoenflies.CrosscutAtMostTwo
-import Library.ThirdParty.Schoenflies.StripLocal
+module
+
+public import Library.ThirdParty.Schoenflies.Concatenate
+public import Library.ThirdParty.Schoenflies.CrosscutAtMostTwo
+public import Library.ThirdParty.Schoenflies.StripLocal
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/SchoenfliesTheorem/ArcCollars.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

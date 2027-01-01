@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.SubMemMov
-import Library.MilnorTools.LayerCounts
-import Library.MilnorTools.PCEqInterHOfIsComp
-import Library.MilnorTools.MonicDegreeOfUniqueTop
+module
+
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.SubMemMov
+public import Library.MilnorTools.LayerCounts
+public import Library.MilnorTools.PCEqInterHOfIsComp
+public import Library.MilnorTools.MonicDegreeOfUniqueTop
+
+@[expose] public section
 
 /-!
 # The characteristic polynomial of a flat is monic of degree `dim X`

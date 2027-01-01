@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OddeqLow
-import Library.MilnorTools.JoinAt
-import Library.MilnorTools.HopfGeTwo
-import Library.MilnorTools.MSignOfReindex
-import Library.MilnorTools.HasTypeOfPath
+module
+
+public import Library.MilnorTools.OddeqLow
+public import Library.MilnorTools.JoinAt
+public import Library.MilnorTools.HopfGeTwo
+public import Library.MilnorTools.MSignOfReindex
+public import Library.MilnorTools.HasTypeOfPath
+
+@[expose] public section
 
 /-!
 # Transport of the equivariant equivalence for odd m
@@ -21,7 +25,6 @@ HAND PROOF. The property `OddAt` of a system says: a good form of degree mh + 2 
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

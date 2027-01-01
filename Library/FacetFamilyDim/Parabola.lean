@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.Cap
-import Library.FacetEveryDimension.Parabola
+module
+
+public import Library.FacetFamilyDim.Cap
+public import Library.FacetEveryDimension.Parabola
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

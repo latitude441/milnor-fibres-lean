@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step84.Opt
-import Library.MilnorTools.LptLinearIndependentOfFace
+module
+
+public import Library.ParkingComplex.Step84.Opt
+public import Library.MilnorTools.LptLinearIndependentOfFace
+
+@[expose] public section
 
 /-!
 # Partners of two clusters: uniqueness and the change across a wall

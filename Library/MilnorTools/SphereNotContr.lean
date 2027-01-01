@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.SimplexSignEq
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorBase.ComplexReflection.Groups
-import Library.ThirdParty.AlgebraicTopology.Singular.Sphere
+module
+
+public import Mathlib
+public import Library.MilnorTools.SimplexSignEq
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorBase.ComplexReflection.Groups
+public import Library.ThirdParty.AlgebraicTopology.Singular.Sphere
+
+@[expose] public section
 
 /-!
 # Milnor fibres of weighted homogeneous polynomials: the cited theorems and the case of one variable

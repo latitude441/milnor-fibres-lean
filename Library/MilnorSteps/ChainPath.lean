@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PlFct
-import Library.MilnorSteps.CoordWall
+module
+
+public import Library.MilnorSteps.PlFct
+public import Library.MilnorSteps.CoordWall
+
+@[expose] public section
 
 /-!
 # The path in the fan round a wall of the chamber
@@ -15,7 +19,6 @@ imaginary, and the points of the two neighbour facets agree. By (1) this gives a
 FIDELITY. This is a support file; it states no printed result by itself. The path is the one that defines the loop of a wall in the appendix of the paper on parking complexes and Milnor fibres.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.HomologyOfCovers
+module
+
+public import MilnorFibres.ShortProofs.HomologyOfCovers
+
+@[expose] public section
 
 /-!
 # The first homology of the affine curve `y^d = ∏ (x - a)`
@@ -16,7 +20,6 @@ HAND PROOF. Let `A` be a finite set of complex numbers with different real parts
 FIDELITY STATEMENT. These are lemmas for the genus of a plane curve (`PlaneCurveHomology`). They are not in the paper. No cited theorem.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.BranchedCover
 open MilnorFibres.HomologyOfCovers Set Topology
@@ -269,4 +272,3 @@ theorem strip (hd : 1 ≤ d) (A : Finset ℂ) (hA : ∀ a ∈ A, ∀ b ∈ A, a.
     rw [Nat.succ_mul]; exact key
 end MilnorFibres.BranchedCover
 end
-#print axioms MilnorFibres.BranchedCover.strip

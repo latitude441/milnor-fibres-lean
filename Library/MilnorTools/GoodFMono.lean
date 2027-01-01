@@ -2,46 +2,50 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step1.Basic
-import Library.MilnorTools.MapMemFacesPush
-import Library.MilnorTools.FormSimpleEmbPos
-import Library.MilnorTools.CardLeOfShelling
-import Library.ParkingComplex.Step49.Main
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.WindowMatrixEqShear
-import Library.MilnorTools.PureMinusOne
-import Library.MilnorTools.AbsSinAddPi
-import Batteries.Tactic.OpenPrivate
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Tactic.DeriveFintype
-import Mathlib.Tactic
-import Library.MilnorTools.DiameterData
-import Library.MilnorTools.PolyCompat
-import Library.MilnorTools.TransCond
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.ParkingComplex.Step16.CpfApi
-import Library.MilnorTools.LinearOrder
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step11.Main
-import Library.ParkingComplex.Step10.Glueing
-import Library.ParkingComplex.Step10.PureConn
-import Library.MilnorTools.CmOfVertexLinks
-import Library.MilnorTools.RelOfAct
-import Library.MilnorTools.ReachZero
-import Library.MilnorTools.HasTypeOfPath
-import Library.MilnorTools.TEEqNegSimpleRoot
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step18.OptApi
-import Library.ParkingComplex.Step43.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Library.MilnorTools.TradeReflEqFpp
+module
+
+public import Mathlib
+public import Library.ParkingComplex.Step1.Basic
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.MilnorTools.FormSimpleEmbPos
+public import Library.MilnorTools.CardLeOfShelling
+public import Library.ParkingComplex.Step49.Main
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.WindowMatrixEqShear
+public import Library.MilnorTools.PureMinusOne
+public import Library.MilnorTools.AbsSinAddPi
+public import Batteries.Tactic.OpenPrivate
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Tactic.DeriveFintype
+public import Mathlib.Tactic
+public import Library.MilnorTools.DiameterData
+public import Library.MilnorTools.PolyCompat
+public import Library.MilnorTools.TransCond
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.ParkingComplex.Step16.CpfApi
+public import Library.MilnorTools.LinearOrder
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step11.Main
+public import Library.ParkingComplex.Step10.Glueing
+public import Library.ParkingComplex.Step10.PureConn
+public import Library.MilnorTools.CmOfVertexLinks
+public import Library.MilnorTools.RelOfAct
+public import Library.MilnorTools.ReachZero
+public import Library.MilnorTools.HasTypeOfPath
+public import Library.MilnorTools.TEEqNegSimpleRoot
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step18.OptApi
+public import Library.ParkingComplex.Step43.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.MilnorTools.TradeReflEqFpp
+
+@[expose] public section
 
 /-!
 # Folds of coloured Coxeter systems, and Coxeter numbers from tables

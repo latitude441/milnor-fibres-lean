@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.DvdDetOfComb
-import Library.MilnorTools.ExistsPreMem
+module
+
+public import Mathlib
+public import Library.MilnorTools.DvdDetOfComb
+public import Library.MilnorTools.ExistsPreMem
+
+@[expose] public section
 
 /-!
 # For even level the level set retracts onto its real points

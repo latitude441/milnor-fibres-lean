@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.KappaOneNobranch
-import Library.MilnorTools.TradeReflEqFpp
-import Library.MilnorTools.CosNonnegOfNeOne
+module
+
+public import Library.MilnorTools.KappaOneNobranch
+public import Library.MilnorTools.TradeReflEqFpp
+public import Library.MilnorTools.CosNonnegOfNeOne
+
+@[expose] public section
 
 /-!
 # The diagrams of the types `A`, `B`, `F₄`, `H₃`, `H₄`, `I₂` have no branch node

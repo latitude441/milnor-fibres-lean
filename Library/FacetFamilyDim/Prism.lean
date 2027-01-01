@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.Prism
-import Library.FacetFamilyEveryType.Depth
+module
+
+public import Library.FacetEveryDimension.Prism
+public import Library.FacetFamilyEveryType.Depth
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

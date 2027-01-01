@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.EvenMap
+module
+
+public import MilnorFibres.ShortProofs.EvenMap
+
+@[expose] public section
 
 /-!
 # Remarks 6.9 and 6.10: the even map on the projective space, and as a vector field
@@ -27,7 +31,7 @@ FIDELITY. `q` is any polynomial map with the properties `IsQ` of Proposition 6.1
 `line`: a homogeneous vector field `θ` of the degree `kh+1` is in `D^(m+1)` if and only if it is a multiple of `q`, and `q ≠ 0`; so these fields form a line, spanned by `q`. No cited hypothesis. Also for `n = 1`. For `m = 2` it is also the uniqueness that the text of 6.9 takes from Crass in type `A`, if "doubly critical on each mirror" is read as the divisibility by `b³`.
 `quasi_invariant`: the printed formula, and the quotient by `u^(m+1)` as a polynomial. The history and the names of the theories in the two remarks need no theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.EvenMapRemarks.projective_map`: SAME, Remark 6.9, the map on the projective space: Well defined, holomorphic, singular only on the mirrors, each mirror is kept, so post-critically finite. The map q of Proposition 6.1 enters as a premise by its properties.
 - `MilnorFibres.EvenMapRemarks.iterate_euler`: STRONGER, Remark 6.9, dq^r_p(p) = kappa^r p: The formula and the step to the eigenvalue 1, for every homogeneous map of this degree.
 - `MilnorFibres.EvenMapRemarks.line`: STRONGER, Remark 6.10, the line of vector fields: The fields of degree kh+1 with b^(m+1) dividing theta(b) are the multiples of q, and q is not 0; without the theorem of Terao, rank one included. The map q of Proposition 6.1 enters as a premise by its properties.
@@ -35,7 +39,6 @@ Reader verdicts:
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
 open MvPolynomial (eval pderiv X C homogeneousComponent)
@@ -419,7 +422,3 @@ theorem iterate_euler (hM : F16.IsIrreducible M) (hm : 2 ≤ m) {q : B → MvPol
   rw [h7, zero_smul]
 end MilnorFibres.EvenMapRemarks
 end
-#print axioms MilnorFibres.EvenMapRemarks.line
-#print axioms MilnorFibres.EvenMapRemarks.quasi_invariant
-#print axioms MilnorFibres.EvenMapRemarks.projective_map
-#print axioms MilnorFibres.EvenMapRemarks.iterate_euler

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.SmallDimensions
+module
+
+public import MilnorFibres.ShortProofs.SmallDimensions
+
+@[expose] public section
 
 /-!
 # Theorem 10.2 for a family of subgroups, from the dimension 3 on
@@ -20,14 +24,13 @@ by `g` takes a chain in `F` for `K` to a chain in `F` for `gKg^{-1}`, because `F
 FIDELITY STATEMENT. `Sb q` is the type of the subgroups `K ≠ 1` of `Aut(q)` with `M(q)^K` not empty; `F` is a set of subgroups, all of this type (`hF`). `Nod N δ K` is a polytope of dimension `r + δ K` with more than `N` vertices, its closed
 embedding in `M(q)` with the image `M(q)^K`, and its group `N(K)`; `Fcs` lists the marked faces with their restriction maps, disjointness and the action of `N(K)`, only for subgroups in `F`. These are the definitions of
 `CONN.Small.marked_small`. `family_marked` is the statement; `marked_three` is Theorem 10.2 itself, all subgroups, for `d_0 ≥ 3`. No cited hypothesis.
-Reader verdicts:
+AI reader verdicts:
 - `CONN.Small.Family.marked_three`: STRONGER, Theorem 10.2: All of the printed theorem, and from d_0 = 3 on (printed: d_0 >= 4). It adds a clause on the regularity of the closed embeddings.
 - `family_marked`: SAME as the form for a family.
 The statements and their definitions were read alone, without the proof, and then compared with the text. CLAIMS.tsv has no row for `family_marked`, because the paper does not print that form.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 open Module Set
 open PU6 (IsPolytope)
@@ -120,5 +123,3 @@ theorem marked_three [Finite I] (hr : 3 ≤ r) (hq : IsPolytope q) (h : ∃ ρ :
 
 end CONN.Small.Family
 end
-#print axioms CONN.Small.Family.family_marked
-#print axioms CONN.Small.Family.marked_three

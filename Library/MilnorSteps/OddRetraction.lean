@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.ExplicitSdr
+module
+
+public import Library.MilnorSteps.ExplicitSdr
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -20,7 +24,7 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLF5.unit_sdrodd` (Corollary 8.2). The theorem is for odd `m ≥ 3` and the types of Theorem 8.1. It says also that a good form and both actions of the rotation exist. The complex is the library model: its vertices are the coloured almost positive roots.
-  Reader verdict: SAME, Corollary 8.2: The same types and ranges, all two-colourings, odd m >= 3, each good form, both signs of the rotation, the closed copy and the equivariant strong deformation retraction; it also proves that good forms exist. The complex is given by labels (positive root, colour), and the paper defines it by places; this theorem does not state that the two are isomorphic. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME, Corollary 8.2: The same types and ranges, all two-colourings, odd m >= 3, each good form, both signs of the rotation, the closed copy and the equivariant strong deformation retraction; it also proves that good forms exist. The complex is given by labels (positive root, colour), and the paper defines it by places; this theorem does not state that the two are isomorphic. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 set_option maxHeartbeats 4000000

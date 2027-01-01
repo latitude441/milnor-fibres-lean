@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ConeDense
-import Library.MilnorTools.SegSwapE
-import Library.MilnorTools.InnerDvLast
-import Library.MilnorTools.InnerSmulSmul
+module
+
+public import Library.MilnorTools.ConeDense
+public import Library.MilnorTools.SegSwapE
+public import Library.MilnorTools.InnerDvLast
+public import Library.MilnorTools.InnerSmulSmul
+
+@[expose] public section
 
 /-!
 # An invariant form with positive real part on the period cone, type D_n and odd level
@@ -27,7 +31,6 @@ and is constant on rays.
 FIDELITY. Support file: it states no printed result of a paper.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

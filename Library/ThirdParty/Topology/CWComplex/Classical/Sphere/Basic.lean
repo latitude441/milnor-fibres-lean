@@ -6,7 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Homeomorph
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
 public import Library.ThirdParty.Topology.Compactification.OnePoint.UnitBall
 public import Library.ThirdParty.Topology.CWComplex.Classical.FiniteCWType
 

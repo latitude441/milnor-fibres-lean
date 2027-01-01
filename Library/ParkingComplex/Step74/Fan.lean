@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step74.Equivar
+module
+
+public import Library.ParkingComplex.Step74.Equivar
+
+@[expose] public section
 
 /-!
 # The trace of the doubled fan is a complete fan

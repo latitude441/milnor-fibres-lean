@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step32.Glue
-import Library.ParkingComplex.Step20.Main
-import Library.ParkingComplex.Step26.Main
+module
+
+public import Library.ParkingComplex.Step32.Glue
+public import Library.ParkingComplex.Step20.Main
+public import Library.ParkingComplex.Step26.Main
+
+@[expose] public section
 
 /-!
 # Walks of almost positive roots, without hypotheses

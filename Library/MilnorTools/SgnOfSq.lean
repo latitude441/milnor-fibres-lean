@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ParamDeriv
+module
+
+public import Library.MilnorTools.ParamDeriv
+
+@[expose] public section
 
 /-!
 # Local models of a quadratic differential and the height of its primitive

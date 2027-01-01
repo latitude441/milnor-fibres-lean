@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.WallLocal
+module
+
+public import MilnorFibres.ShortProofs.WallLocal
+
+@[expose] public section
 
 /-!
 # Lemma 3.2, step: the wall functions near a point of a face
@@ -17,7 +21,6 @@ at a positive maximum of `p` on the part of a sphere in an open face the gradien
 `St` collects the data at `z`; `st_ex` says that they exist. No published theorem is a hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace MilnorFibres.WallCompare
@@ -356,5 +359,3 @@ theorem st_ex (hM : IsIrreducible M) (χ : Bicolouring cs) (hm : 1 ≤ m) {ω : 
   choose p' q' E' using h2
   exact ⟨n, P, π, ω', p', q', hM, hm, hω, E, hP, D, hω', E', eqv, fun c l => loc hM hm hω E hP D hR honto hω' E' c l⟩
 end MilnorFibres.WallCompare
-#print axioms MilnorFibres.WallCompare.loc
-#print axioms MilnorFibres.WallCompare.st_ex

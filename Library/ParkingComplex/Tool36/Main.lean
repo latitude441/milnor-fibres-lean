@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step1.Main
-import Mathlib
+module
+
+public import Library.ParkingComplex.Step1.Main
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # A local certificate for a complete simplicial fan: each point is covered

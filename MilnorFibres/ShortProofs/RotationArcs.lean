@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.FanLevelOne
-import Library.MilnorTools.FctFaBridge
+module
+
+public import Library.MilnorLevels.FanLevelOne
+public import Library.MilnorTools.FctFaBridge
+
+@[expose] public section
 
 /-!
 # The pairs (A, A) and the rotation arcs in the doubled fan, for every level m ≥ 1
@@ -23,14 +27,13 @@ FIDELITY STATEMENT.
 the complete simplicial fan on these vectors in which each copy has the faces of `Δ` as its cones; `D = m h + 2` and `h = χ.order`.
 `xi_fan`: the sets `ρ_1(A) ∪ ρ_2(B)` for the linked pairs `(A, B)`, with all their subsets, span the cones of this fan; it does not state that these cones are the maximal ones, nor the three formulas of (F1). `self_cone`: for every face `s` of `Δ` the vectors `ρ_1(v), ρ_2(v)`, `v ∈ s`, span a cone of the fan. `arc`: the formula, the signs of the coefficients, the coordinates in the cone `(s, s)`, and the value of the first part.
 `r` is any map that deletes on each cone the coordinates of the second copy. Every `m ≥ 1` and every finite irreducible `W`. No cited hypothesis.
-Reader verdicts, against the last paragraph of Remark 9.3 (a retraction at level one):
+AI reader verdicts, against the last paragraph of Remark 9.3 (a retraction at level one):
 - `self_cone`: STRONGER; each face and every m >= 1.
 - `arc`: WEAKER; it has beta >= 0 only. The displayed formula for negative beta is `first_part` in the module EmbeddedRetract.
 The statements and their definitions were read first, without the proof, and then compared with the printed text, by a separate AI reader. The entry of Remark 9.3 in CORRESPONDENCE.md has the printed text and the full lines.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RotationArcs
 open F1 F16 F18 F74 FUSSRED
@@ -153,5 +156,3 @@ theorem arc (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (hm : 1 �
 
 end MilnorFibres.RotationArcs
 end
-#print axioms MilnorFibres.RotationArcs.self_cone
-#print axioms MilnorFibres.RotationArcs.arc

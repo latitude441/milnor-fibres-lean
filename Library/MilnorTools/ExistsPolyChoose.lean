@@ -2,19 +2,26 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step48.Main
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step47.Shared
-import Library.ParkingComplex.Step56.Rot
-import Library.ParkingComplex.Step60.StabFacAux
-import Library.ParkingComplex.Step47.HalfApi
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step59.Orb
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.ParkingComplex.Step52.Shared
+module
+
+import all Library.MilnorTools.OsignInsertDelete
+public import Mathlib
+public import Library.ParkingComplex.Step48.Main
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step47.Shared
+public import Library.ParkingComplex.Step56.Rot
+public import Library.ParkingComplex.Step60.StabFacAux
+public import Library.ParkingComplex.Step47.HalfApi
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step59.Orb
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.ParkingComplex.Step52.Shared
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The trace of a rotation times a group element on the homology of the cluster parking complex

@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorBase.Koszul.Deformation
-import Library.MilnorTools.SharpRealOfOne
-import Library.MilnorTools.TargetOfFlat
+module
+
+public import Mathlib
+public import Library.MilnorBase.Koszul.Deformation
+public import Library.MilnorTools.SharpRealOfOne
+public import Library.MilnorTools.TargetOfFlat
+
+@[expose] public section
 
 /-!
 # The product of the flat structure of a reflection group is associative

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SymmetryExactAnyDim.Main
-import Library.RestrictNoNames.Free
-import Library.Universal.Imp
+module
+
+public import Library.SymmetryExactAnyDim.Main
+public import Library.RestrictNoNames.Free
+public import Library.Universal.Imp
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step79.Basic
-import Library.ParkingComplex.Step60.Main
-import Library.ParkingComplex.Tool42.Main
-import Library.ParkingComplex.Tool43.Main
-import Library.ParkingComplex.Tool62.Main
-import Library.ParkingComplex.Tool63.Main
-import Library.ParkingComplex.Tool64.Main
+module
+
+public import Library.ParkingComplex.Step79.Basic
+public import Library.ParkingComplex.Step60.Main
+public import Library.ParkingComplex.Tool42.Main
+public import Library.ParkingComplex.Tool43.Main
+public import Library.ParkingComplex.Tool62.Main
+public import Library.ParkingComplex.Tool63.Main
+public import Library.ParkingComplex.Tool64.Main
+
+@[expose] public section
 
 /-!
 # Facts on levels, clusters and adjacent pairs

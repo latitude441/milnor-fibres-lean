@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step78.Basic
-import Library.ParkingComplex.Step78.SymPair
-import Library.ParkingComplex.Step78.SymTransport
+module
+
+public import Library.ParkingComplex.Step78.Basic
+public import Library.ParkingComplex.Step78.SymPair
+public import Library.ParkingComplex.Step78.SymTransport
+
+@[expose] public section
 
 /-!
 # The symmetry of the doubled complex

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SumPEval
+module
+
+public import Library.MilnorSteps.SumPEval
+
+@[expose] public section
 
 /-!
 # Degrees of the invariants on a fixed space that is not real
@@ -17,7 +21,6 @@ FIDELITY. The file is a support file for Proposition 7.13 on the degrees; the pr
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

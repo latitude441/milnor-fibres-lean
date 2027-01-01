@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.BasicPair
-import Library.MilnorTools.NegativeSimpleNotPos
+module
+
+public import Library.MilnorTools.BasicPair
+public import Library.MilnorTools.NegativeSimpleNotPos
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Transfer of the star property between two charts

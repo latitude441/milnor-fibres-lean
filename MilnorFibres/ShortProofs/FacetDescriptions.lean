@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FanFacts
+module
+
+public import Library.MilnorSteps.FanFacts
+
+@[expose] public section
 
 /-!
 # Fact (F3) of Appendix A: each facet has the description that the fact uses
@@ -16,13 +20,12 @@ HAND PROOF. A facet of the complex is, by definition, the set of the classes `[b
 FIDELITY. `Fcs χ st m` is the set of the facets, `Fct χ st m C y f A` the description: `C` is an `m`-cluster (all lifts), `A` is the set of the classes of `(b, y b)`, `y` changes by `(-1)^m` under the shift, and in the window from `s` the vectors are `f(s) l_b`. The theorem `described` says that a set is a facet if and only if it has a description. `next_facet` is then
 (F3) with "each facet `A`" in place of "each set `A` with a description"; `PLZ5.next_complement` is the same fact for a set with a description. The other clauses are those of `PLZ5.next_complement`.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.FacetDescriptions.next_facet`: STRONGER, A.2 (F3): Next complement, the bound h, the relation and the new vector as printed; also uniqueness and that the two facets are linked.
 - `MilnorFibres.FacetDescriptions.described`: SAME, Section 2.2, the independence of the window s: This is the printed sentence "does not depend on the choice of s".
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FacetDescriptions
 open F1 F16 FUSSPL VIII11M FIVEFLIPS PLZ5
@@ -48,5 +51,3 @@ theorem next_facet (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolou
   exact ⟨b₁, n1, n2, c, c1, y₁, f₁, E, fct_mem χ hM (by omega) hst e1, e1, e2, e3, e5, e6, e7⟩
 end MilnorFibres.FacetDescriptions
 end
-#print axioms MilnorFibres.FacetDescriptions.described
-#print axioms MilnorFibres.FacetDescriptions.next_facet

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HVOfC
-import Library.MilnorTools.ParamDeriv
-import Library.MilnorTools.SmallEx
+module
+
+public import Library.MilnorTools.HVOfC
+public import Library.MilnorTools.ParamDeriv
+public import Library.MilnorTools.SmallEx
+
+@[expose] public section
 
 /-!
 # The difference of two boundary values is constant along a dual flat field

@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step72.Par
-import Library.ParkingComplex.Step72.Lev
-import Library.ParkingComplex.Step48.RootApi
-import Library.ParkingComplex.Step9.Main
+module
+
+public import Library.ParkingComplex.Step72.Par
+public import Library.ParkingComplex.Step72.Lev
+public import Library.ParkingComplex.Step48.RootApi
+public import Library.ParkingComplex.Step9.Main
+
+@[expose] public section
 
 /-!
 # A bound for the fixed space of a product with a partial Coxeter element

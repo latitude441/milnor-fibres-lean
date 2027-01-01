@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step48.Basic
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Hermitian
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step48.Basic
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
+
+@[expose] public section
 
 namespace F83
 

@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step77.Basic
-import Library.ParkingComplex.Step82.Basic
-import Library.ParkingComplex.Step83.Basic
-import Library.ParkingComplex.Step84.Plugs
-import Library.ParkingComplex.Step84.Glue
+module
+
+public import Library.ParkingComplex.Step77.Basic
+public import Library.ParkingComplex.Step82.Basic
+public import Library.ParkingComplex.Step83.Basic
+public import Library.ParkingComplex.Step84.Plugs
+public import Library.ParkingComplex.Step84.Glue
+
+@[expose] public section
 
 /-!
 # Compatibility by a product, and the change of sign at a flip: collected statements

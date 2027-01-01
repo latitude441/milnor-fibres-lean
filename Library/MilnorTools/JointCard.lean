@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.VecAgree
+module
+
+public import Library.MilnorTools.VecAgree
+
+@[expose] public section
 
 /-!
 # Percolation: a closed set of m-clusters that holds the belts and the joints holds all

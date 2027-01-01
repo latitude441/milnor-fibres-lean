@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step1.Main
-import Mathlib.LinearAlgebra.Isomorphisms
+module
+
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Mathlib.LinearAlgebra.Isomorphisms
+
+@[expose] public section
 
 /-!
 # Homology of a complex with an acyclic matching

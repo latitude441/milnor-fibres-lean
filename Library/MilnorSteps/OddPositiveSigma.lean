@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.OrdWord
-import Library.MilnorSteps.OddPositive
-import Library.MilnorSteps.PeriodBounds
+module
+
+public import Library.MilnorSteps.OrdWord
+public import Library.MilnorSteps.OddPositive
+public import Library.MilnorSteps.PeriodBounds
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -60,9 +64,9 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLZ1S.oddpos_sig` (Theorem 8.1). The types are given by their Gram matrices, with the nodes numbered in the standard way. `m = 1` is allowed. `Σ(W)` is the set of Definition 3.3, with limits on a sector.
-  Reader verdict: STRONGER than the printed statement 8.1: all printed types and all two-colourings, and also m = 1. Sigma is taken for each R with `IsRl`; that such an R exists is Lemma 3.2 (`real_form`) and is not a clause of this theorem. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: STRONGER than the printed statement 8.1: all printed types and all two-colourings, and also m = 1. Sigma is taken for each R with `IsRl`; that such an R exists is Lemma 3.2 (`real_form`) and is not a clause of this theorem. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 * `PLZ1S.per_sig` (Lemma 8.6). In `PLZ1S.per_sig` the constants `τ` and `c` are chosen before the point of `Σ(W)`. `m = 1` is allowed. `PLZ1.per` is the same for a larger set, with limits along a path in place of limits on a sector.
-  Reader verdict: WEAKER than the printed statement 8.6: part (1) is there in full, also for m = 1. Missing in part (2): that c depends only on the colouring; here c is chosen after m. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: WEAKER than the printed statement 8.6: part (1) is there in full, also for m = 1. Missing in part (2): that c depends only on the colouring; here c is chosen after m. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 namespace PLZ1S

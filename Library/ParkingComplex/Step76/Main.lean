@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step76.Basic
-import Library.ParkingComplex.Step76.RayDef
-import Library.ParkingComplex.Step76.XiBase
-import Library.ParkingComplex.Step76.StarFork
-import Library.ParkingComplex.Step76.RealPoint
-import Library.ParkingComplex.Step76.StarOnly
-import Library.ParkingComplex.Step76.StCount
-import Library.ParkingComplex.Step76.FanCertXi
-import Library.ParkingComplex.Step76.Checks
+module
+
+public import Library.ParkingComplex.Step76.Basic
+public import Library.ParkingComplex.Step76.RayDef
+public import Library.ParkingComplex.Step76.XiBase
+public import Library.ParkingComplex.Step76.StarFork
+public import Library.ParkingComplex.Step76.RealPoint
+public import Library.ParkingComplex.Step76.StarOnly
+public import Library.ParkingComplex.Step76.StCount
+public import Library.ParkingComplex.Step76.FanCertXi
+public import Library.ParkingComplex.Step76.Checks
+
+@[expose] public section
 
 /-!
 # Facets of the doubled complex, and the reduction to checks: collected statements

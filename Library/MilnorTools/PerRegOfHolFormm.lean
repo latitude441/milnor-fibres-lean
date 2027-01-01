@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OffOfHalf
-import Library.MilnorTools.Place
-import Library.MilnorTools.PermOfHeart
-import Library.MilnorTools.FlatHomeo
-import Library.MilnorTools.CoordOfPer
-import Library.MilnorTools.HolFormm
+module
+
+public import Library.MilnorTools.OffOfHalf
+public import Library.MilnorTools.Place
+public import Library.MilnorTools.PermOfHeart
+public import Library.MilnorTools.FlatHomeo
+public import Library.MilnorTools.CoordOfPer
+public import Library.MilnorTools.HolFormm
+
+@[expose] public section
 
 /-!
 # The flat charts after the period map are frames of solutions

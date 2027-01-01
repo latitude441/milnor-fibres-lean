@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step25.Glue
-import Library.ParkingComplex.Step25.Defs
-import Library.ParkingComplex.Step25.TV
+module
+
+public import Library.ParkingComplex.Step25.Glue
+public import Library.ParkingComplex.Step25.Defs
+public import Library.ParkingComplex.Step25.TV
+
+@[expose] public section
 
 /-!
 # The labels of a crystallographic Coxeter graph

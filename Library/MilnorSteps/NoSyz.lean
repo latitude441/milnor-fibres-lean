@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.MonoSpan
-import Library.MilnorTools.EvalZeroOfHom
+module
+
+public import Library.MilnorSteps.MonoSpan
+public import Library.MilnorTools.EvalZeroOfHom
+
+@[expose] public section
 
 /-!
 # Relations of low degree between three forms in three variables
@@ -16,7 +20,6 @@ FIDELITY. This file is a support file. It states no printed result of the paper.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

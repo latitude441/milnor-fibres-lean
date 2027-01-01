@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LoopsExist
-import Library.MilnorSteps.NxtShift
+module
+
+public import Library.MilnorSteps.LoopsExist
+public import Library.MilnorSteps.NxtShift
+
+@[expose] public section
 
 /-!
 # The ring of facets round `O ∖ v_j`
@@ -14,7 +18,6 @@ HAND PROOF. (1) The simple reflection `s_j` changes the weight `ω_i` only for `
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

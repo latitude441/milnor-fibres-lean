@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.LevelOneReduction
+module
+
+public import Library.MilnorLevels.LevelOneReduction
+
+@[expose] public section
 
 /-!
 # Remark 9.3: the two steps of the proof for n = 2
@@ -42,7 +46,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.LevelOneSteps
 open F1 F16 F18 F74 CLCHART
@@ -313,4 +316,3 @@ theorem rank_two_steps (hM : F16.IsIrreducible M) (χ : Bicolouring cs) (hB : Fi
     exact hv
 end MilnorFibres.LevelOneSteps
 end
-#print axioms MilnorFibres.LevelOneSteps.rank_two_steps

@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DetOneSubSmul
-import Library.MilnorTools.BasisUnique
-import Library.MilnorTools.StAApply
-import Library.MilnorTools.NotTCol
-import Library.MilnorTools.MulColMatTransposeApply
+module
+
+public import Library.MilnorTools.DetOneSubSmul
+public import Library.MilnorTools.BasisUnique
+public import Library.MilnorTools.StAApply
+public import Library.MilnorTools.NotTCol
+public import Library.MilnorTools.MulColMatTransposeApply
+
+@[expose] public section
 
 /-!
 # Transition elements of two clusters and the jump at a flip

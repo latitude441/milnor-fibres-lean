@@ -2,9 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.FactorOfSplitQuotient
-import Library.MilnorTools.YUEqFixSub
+module
+
+import all Library.MilnorTools.FactorOfSplitQuotient
+public import Mathlib
+public import Library.MilnorTools.FactorOfSplitQuotient
+public import Library.MilnorTools.YUEqFixSub
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Zeros of the characteristic polynomial of a flat from the coefficients of the highest root

@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step72.Basic
-import Library.ParkingComplex.Step73.Main
-import Library.ParkingComplex.Step73.MainOpt
-import Mathlib.LinearAlgebra.Trace
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step72.Basic
+public import Library.ParkingComplex.Step73.Main
+public import Library.ParkingComplex.Step73.MainOpt
+public import Mathlib.LinearAlgebra.Trace
+
+@[expose] public section
 
 /-!
 # The component that causes equality in the bound for a face frame

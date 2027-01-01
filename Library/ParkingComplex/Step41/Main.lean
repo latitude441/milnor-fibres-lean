@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step41.Bridge
-import Library.ParkingComplex.Step41.WsApi
-import Library.ParkingComplex.Step41.W2Api
+module
+
+public import Library.ParkingComplex.Step41.Bridge
+public import Library.ParkingComplex.Step41.WsApi
+public import Library.ParkingComplex.Step41.W2Api
+
+@[expose] public section
 
 /-!
 # How `S` acts on the vectors `x_a`

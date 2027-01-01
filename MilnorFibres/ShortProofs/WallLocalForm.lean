@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.WallCompare
+module
+
+public import MilnorFibres.ShortProofs.WallCompare
+
+@[expose] public section
 
 /-!
 # Lemma 3.2, step: the local form at the open wall
@@ -16,7 +20,6 @@ So the factors join to one holomorphic function without zeros on the union `N` o
 FIDELITY STATEMENT. A support file of Lemma 3.2. `N` is an open set of `V_ℂ`, `e` a holomorphic function on `N` without zeros, and `p_j = α_j^(m+1) e` on `N ∩ (C + iV)`. The library roots have square `1`; the constant goes into `e`. `m ≥ 1`. No published theorem is a hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace MilnorFibres.WallLocalForm
@@ -298,6 +301,3 @@ theorem form (hM : IsIrreducible M) (hm : 1 ≤ m) {ω : B → B →₀ ℝ} (h�
   · obtain ⟨x, hx⟩ := mem_iUnion.1 hy.1
     rw [he' x y hx]; exact (he x y hx).1.2.2 hy.2
 end MilnorFibres.WallLocalForm
-#print axioms MilnorFibres.WallLocalForm.rank_one
-#print axioms MilnorFibres.WallLocalForm.form_at
-#print axioms MilnorFibres.WallLocalForm.form

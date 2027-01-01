@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.EvenPeriodRetraction
-import MilnorFibres.ShortProofs.EvenMap
+module
+
+public import Library.MilnorSteps.EvenPeriodRetraction
+public import MilnorFibres.ShortProofs.EvenMap
+
+@[expose] public section
 
 /-!
 # The clauses of the proposition on the flat map, for the period map of Theorem 3.5
@@ -20,7 +24,6 @@ None, because no numbered statement of the paper is in this file.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

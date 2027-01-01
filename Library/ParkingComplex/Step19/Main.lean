@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step19.Glue
-import Library.ParkingComplex.Step19.Defs
-import Library.ParkingComplex.Step19.Supp
-import Library.ParkingComplex.Step19.TProd
-import Library.ParkingComplex.Step19.FZ
+module
+
+public import Library.ParkingComplex.Step19.Glue
+public import Library.ParkingComplex.Step19.Defs
+public import Library.ParkingComplex.Step19.Supp
+public import Library.ParkingComplex.Step19.TProd
+public import Library.ParkingComplex.Step19.FZ
+
+@[expose] public section
 
 /-!
 # Almost positive roots: supports, and the compatibility degree

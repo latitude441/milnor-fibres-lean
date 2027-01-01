@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.OddZero
-import Library.MilnorTools.GcdEqOneOfDvdTwo
-import Library.MilnorTools.ReflApp
+module
+
+public import Library.MilnorSteps.OddZero
+public import Library.MilnorTools.GcdEqOneOfDvdTwo
+public import Library.MilnorTools.ReflApp
+
+@[expose] public section
 
 /-!
 # The degrees that occur on a stratum
@@ -20,7 +24,6 @@ FIDELITY. This is a support file; it states no printed result by itself. The cas
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step20.Basic
-import Library.ParkingComplex.Step20.Glue
+module
+
+public import Library.ParkingComplex.Step20.Basic
+public import Library.ParkingComplex.Step20.Glue
+
+@[expose] public section
 
 /-!
 # A diagram automorphism acts on the roots and on `CPF(W)`

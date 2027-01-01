@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.InverseBranches
+module
+
+public import MilnorFibres.ShortProofs.InverseBranches
+
+@[expose] public section
 
 /-!
 # Section 11, item 7: the inverse images of the cells for `S_3` and `m = 2`
@@ -15,12 +19,11 @@ HAND PROOF. In the coordinates of Example 1.3, `V` is `z_2 = conj z_1`, the refl
 
 FIDELITY. `q`, `V`, the reflections are those of Example 1.3; `RankTwoEven.even_picture` proves that they are the map `q` of Theorem 1.2 for `S_3` and `m = 2` in coordinates. `SV` is the unit sphere of `V` for the form for which `⟨w,w⟩ = w_1w_2`. `pt a` is the point with `u = exp(πia/3)`. `cells` says: the points on mirrors are `pt j`, `j = 0,…,5`; each other point of `SV` is in exactly one of the arcs `{pt (j+s) : 0 < s < 1}`; the inverse image of the points on mirrors has 48 points; the inverse image of each of the 6 arcs is homeomorphic over the arc to 16 copies of it, so there are 96 edges in all. The numbers 24 and 72 of the complex are Example 1.3; the module CountsForSThree has all four numbers in one theorem. This is a statement on one object. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `cells`: WEAKER, Section 11, item (7): Given: 48 points and 6 x 16 = 96 open arcs over the cells of S(V). Missing: the second half of the printed count, 24 vertices and 72 edges of CPF^(2)(S_3); that the explicit q is the map of Theorem 1.2 is not stated.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.CellCount
 open Topology Set Filter
@@ -414,4 +417,3 @@ theorem cells :
     exact ⟨φ, hφ⟩
 end MilnorFibres.CellCount
 end
-#print axioms MilnorFibres.CellCount.cells

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Universal.Col
-import Library.Universal.Normal
+module
+
+public import Library.Universal.Col
+public import Library.Universal.Normal
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

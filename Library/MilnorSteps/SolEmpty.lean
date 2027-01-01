@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SingleFlip
-import Library.MilnorSteps.SimpleRR
+module
+
+public import Library.MilnorSteps.SingleFlip
+public import Library.MilnorSteps.SimpleRR
+
+@[expose] public section
 
 /-!
 # The equation of Euler, and the flat functions in rank one (Section 3.1)
@@ -19,7 +23,6 @@ Differences: `euler_at` is the infinitesimal form of the law `f(e^t x) = e^(κt)
 The readers' verdicts are in CORRESPONDENCE.md at Section 3.1.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

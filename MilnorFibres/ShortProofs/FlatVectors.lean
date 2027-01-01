@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Integrable
+module
+
+public import MilnorFibres.ShortProofs.Integrable
+
+@[expose] public section
 
 /-!
 # Section 3.1: the flat vectors give the solutions
@@ -14,13 +18,12 @@ HAND PROOF. Let `dw = Ω w` on the open set `U`, which has no mirror point, and 
 FIDELITY. `IsFlatm cs m w U` says `dw = Ω w` on `U`; `IsSolm cs χ m f z` says that `f` solves near `z` the system of second order with the equation of Euler, which is the form of "flat function of level `m`" in the other Lean theorems (`Integrable.homogeneous`, `PLZ5.sol_one`). The roots have length `1` in Lean, so `bil` is half of `⟨ , ⟩`, on both sides of each equation, and `2/(mh+2) = 1/κ`.
 `flat_iff`: on an open set `U` without mirror points a function `f` is such a solution at each point of `U` if and only if `f = ⟨x, w⟩/κ` on `U` for a flat vector `w` on `U`. `flat_solution`: for each flat vector `w` on `U`, `f = ⟨x, w⟩/κ` is a solution at each point of `U`, and `df = ⟨w, dx⟩`. With `Integrable.homogeneous` this gives the second equation of the text for each flat vector. Both follow from `BOUNDM.of_flat`, `BOUNDM.grad_ex` and `BOUNDM.to_flat` of the library. `W` is finite and irreducible, each `m`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.FlatVectors.flat_iff`: SAME, Section 3.1: definition of a flat function, f(x)=<x,w(x)>/kappa for a flat vector w: Right side is the printed definition for one-valued w on an open set without mirrors, up to replacing w by 2w; left side is the second-order system, which the paper does not print; all m>=0.
 - `MilnorFibres.FlatVectors.flat_solution`: WEAKER, Section 3.1, equation (3.2): df=<w,dx> and f(e^t x)=e^{kappa t}f(x): df=<w,dx> matches; missing: the scaling law along the path e^{ut}x (only its derivative form Df(z)z=kappa f(z) is stated).
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FlatVectors
 open Topology Filter Set
@@ -49,5 +52,3 @@ theorem flat_iff (hM : IsIrreducible M) (χ : Bicolouring cs) (m : ℕ) {U : Set
     exact (BOUNDM.of_flat cs χ m hM hU hN h1 h2 z hz).1
 end MilnorFibres.FlatVectors
 end
-#print axioms MilnorFibres.FlatVectors.flat_solution
-#print axioms MilnorFibres.FlatVectors.flat_iff

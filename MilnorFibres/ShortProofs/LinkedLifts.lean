@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.LinkedFanAllLevels
+module
+
+public import MilnorFibres.ShortProofs.LinkedFanAllLevels
+
+@[expose] public section
 
 /-!
 # Fact (F1) of Appendix A: "linked" does not depend on the lifts, for every level `m ≥ 1`
@@ -20,7 +24,6 @@ FIDELITY. `W` is any finite irreducible Coxeter group, `χ` any two-colouring, `
 What the file does not say: the other sentences of (F1), which are in `LinkedFanAllLevels`. No cited theorem.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.LinkedLifts
 open F1 F16 FUSSPL VIII11M FLATCHARTS PLZ5
@@ -86,4 +89,3 @@ theorem linked_lifts {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite 
     exact (key v v' x x' hx hx' h0 h1).1 h2
 end MilnorFibres.LinkedLifts
 end
-#print axioms MilnorFibres.LinkedLifts.linked_lifts

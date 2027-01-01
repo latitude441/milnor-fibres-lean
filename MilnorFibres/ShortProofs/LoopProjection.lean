@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.InnConst
-import Library.MilnorSteps.LoopsExist
-import Library.MilnorSteps.QuoHty
+module
+
+public import Library.MilnorSteps.InnConst
+public import Library.MilnorSteps.LoopsExist
+public import Library.MilnorSteps.QuoHty
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Lemma A.14
@@ -49,7 +55,6 @@ The Lean statement:
 `IsLoop l γ`: `γ` starts in the interior of `St(O)`, `Q_l` turns by `(m+1)π`, the other coordinates of the first chart stay, all facets on the way contain `O ∖ {v_l}`, no point is on a mirror, the end is in the interior of `St(s_l O)`. It does not say that two loop paths are homotopic. `W` is irreducible, `m ≥ 2`; the print takes products for reducible groups. No theorem is cited.
 -/
 namespace MilnorFibres.LoopProjection
-set_option linter.all false
 set_option maxHeartbeats 2000000
 
 open Topology Filter
@@ -1691,7 +1696,4 @@ theorem loops_exist_new {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Fini
     (hst : ∀ i, F16.CoxeterSystem.geometricRepresentation cs (Fw χ χ.order) (simpleRoot i) = -simpleRoot (st i)) (l : B) : ∃ γ, IsLoop cs χ st m l γ := turnInduction _ cs hM χ m hm2 st hst l rfl
 end Final
 
-#print axioms projW_new
-#print axioms proj_full_new
-#print axioms loops_exist_new
 end MilnorFibres.LoopProjection

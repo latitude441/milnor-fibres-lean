@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step78.Basic
-import Library.ParkingComplex.Step78.FanPlug
-import Library.ParkingComplex.Step78.PointedGlue
-import Library.ParkingComplex.Step78.StarGlue
-import Library.ParkingComplex.Step78.OneSheetGlue
-import Library.ParkingComplex.Step78.ClosedGlue
-import Library.ParkingComplex.Step76.Main
-import Library.ParkingComplex.Tool42.Main
-import Library.ParkingComplex.Tool43.Main
+module
+
+public import Library.ParkingComplex.Step78.Basic
+public import Library.ParkingComplex.Step78.FanPlug
+public import Library.ParkingComplex.Step78.PointedGlue
+public import Library.ParkingComplex.Step78.StarGlue
+public import Library.ParkingComplex.Step78.OneSheetGlue
+public import Library.ParkingComplex.Step78.ClosedGlue
+public import Library.ParkingComplex.Step76.Main
+public import Library.ParkingComplex.Tool42.Main
+public import Library.ParkingComplex.Tool43.Main
+
+@[expose] public section
 
 /-!
 # The doubled complex is a complete fan, from the remaining parts

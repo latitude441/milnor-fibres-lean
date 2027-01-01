@@ -2,25 +2,35 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.IntervalRepresentative
-import Library.MilnorTools.TriangularOfRegions
-import Library.MilnorTools.RestrictedFlatSetEq
-import Library.MilnorTools.RankFromShelling
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
-import Library.MilnorTools.FacesInOppositeFrame
-import Library.MilnorTools.MapMemFacesPush
-import Library.MilnorTools.Tplus
-import Library.MilnorTools.MemCpfPosIffWhole
-import Library.ParkingComplex.Step4.RelChain
-import Library.ParkingComplex.Step1.Basic
-import Library.MilnorTools.BTopEqBot
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step49.Basic
-import Library.MilnorTools.PureMinusOne
-import Library.MilnorTools.FormNonnegOfNonneg
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.GammaPEqGammaMSwap
+module
+
+import all Library.MilnorTools.FacesInOppositeFrame
+import all Library.MilnorTools.IntervalRepresentative
+import all Library.MilnorTools.RankFromShelling
+import all Library.MilnorTools.TriangularOfRegions
+public import Mathlib
+public import Library.MilnorTools.IntervalRepresentative
+public import Library.MilnorTools.TriangularOfRegions
+public import Library.MilnorTools.RestrictedFlatSetEq
+public import Library.MilnorTools.RankFromShelling
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+public import Library.MilnorTools.FacesInOppositeFrame
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.MilnorTools.Tplus
+public import Library.MilnorTools.MemCpfPosIffWhole
+public import Library.ParkingComplex.Step4.RelChain
+public import Library.ParkingComplex.Step1.Basic
+public import Library.MilnorTools.BTopEqBot
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step49.Basic
+public import Library.MilnorTools.PureMinusOne
+public import Library.MilnorTools.FormNonnegOfNonneg
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.GammaPEqGammaMSwap
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The part of the complex in a flat is shellable

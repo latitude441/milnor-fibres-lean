@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step28.Glue
-import Library.ParkingComplex.Step28.GlueOpt
-import Library.ParkingComplex.Step28.SwapXOpt
+module
+
+public import Library.ParkingComplex.Step28.Glue
+public import Library.ParkingComplex.Step28.GlueOpt
+public import Library.ParkingComplex.Step28.SwapXOpt
+
+@[expose] public section
 
 /-!
 # The vectors `x_a` for the inverse Coxeter element

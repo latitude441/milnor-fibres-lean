@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Fan
-import Library.MilnorTools.RhoSimple
+module
+
+public import MilnorFibres.ShortProofs.Fan
+public import Library.MilnorTools.RhoSimple
+
+@[expose] public section
 
 /-!
 # Section 2.2: the number of the elements of an `m`-cluster, and the coordinates of a point in the fan
@@ -15,13 +19,12 @@ HAND PROOF. (Clusters) The roots `d_x` of the lifts `x` in a window of `D` conse
 
 FIDELITY. A label is given by its lift in the window `[s, s + D - 1]`, `D = mh + 2`, and `Cmp χ m s C` says that `C` is a set of such places that are pairwise compatible; the first theorem is for each `s`. `n = Fintype.card B`. In the second theorem `Φ` is the fan of Theorem 2.1 with the vectors `rho χ m ⟨false, v⟩ = ρ_1(v)` and `rho χ m ⟨true, v⟩ = ρ_2(v)`; `a ⟨false, v⟩ = ψ_v`, `a ⟨true, v⟩ = φ_v`. The step from `s` to `s+1` with the product `σ` of reflections is a step in the printed proof that the facets do not depend on `s`, which is `FacetDescriptions.described`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `cluster_card`: SAME, Section 2.2, "It has n elements": Maximal compatible sets have |B| = n elements, m >= 1; m-labels are given by their lifts in one window of length D.
 - `coordinates`: SAME, Section 2.2, the coordinates psi_v, phi_v: Existence and uniqueness of the nonnegative coordinates supported on one cone, m >= 2. The text on pairs of facets (A,B), which the paper cites, is not in the statement.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 open F1 F16 F18 F74 F16.Glue FUSS P1OF FUSSPL FUSSRAY FUSSRED R3EVEN ROTCM
 open Module Set VIII11M
 noncomputable section
@@ -70,5 +73,3 @@ theorem coordinates (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : Bi
   exact ⟨Φ, h1, h2, fun z => coord_unique h1 Submodule.mem_top⟩
 end MilnorFibres.SmallFacts
 end
-#print axioms MilnorFibres.SmallFacts.cluster_card
-#print axioms MilnorFibres.SmallFacts.coordinates

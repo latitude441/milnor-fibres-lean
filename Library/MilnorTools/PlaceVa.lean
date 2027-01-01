@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SeedAt
-import Library.MilnorTools.GoalOddOfVertexP
-import Library.MilnorTools.InAApply
+module
+
+public import Library.MilnorTools.SeedAt
+public import Library.MilnorTools.GoalOddOfVertexP
+public import Library.MilnorTools.InAApply
+
+@[expose] public section
 
 /-!
 # A chart at each place from the charts in smaller rank
@@ -18,7 +22,6 @@ HAND PROOF.
 FIDELITY STATEMENT. This is a support file. It states no printed result. The last two theorems have the four named statements as hypotheses.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

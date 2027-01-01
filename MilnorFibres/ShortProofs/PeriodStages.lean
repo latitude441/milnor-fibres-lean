@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PeriodExistence
-import Library.MilnorTools.GoodForm
-import Library.MilnorSteps.RealLevelSets
+module
+
+public import MilnorFibres.ShortProofs.PeriodExistence
+public import Library.MilnorTools.GoodForm
+public import Library.MilnorSteps.RealLevelSets
+
+@[expose] public section
 
 /-!
 # Proposition 6.6 and Lemmas 7.3, 7.4 and 7.6 for the period map of Theorem 3.5
@@ -29,7 +33,7 @@ FIDELITY. `IsPeriodMap cs χ st m R Ψ` has the clauses (1), (2), (3) of Theorem
 period cone of a map with the properties of Theorem 3.5; the earlier statements left this out. `Conj` (6.6) says also that the actions of `W × Dih` on `V_ℂ` and on the complex exist and are unique, for both signs of the rotation. `Models` says that the objects `E` and `A`, over which 7.3, 7.4 and 7.6 quantify, exist. In 7.6 `(w, k)` acts on the
 complex as the `k`-th power of the library rotation times `w`, and on `E` as `exp(-2πi k/D) w`. The library rotation is `R⁻¹` of the paper. So `exp(2πi/D)` acts as `R`, and this is the sign of the paper: Section 7 says that complex conjugation reduces the claim to the action by `R`. `st` is the map `i ↦ i*`.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.PeriodStages.stages`: SAME, the printed statement 6.6: All three parts, for the period homeomorphism that this theorem also shows to exist.
 - `MilnorFibres.PeriodStages.stages`: SAME, the printed statement 7.3: The statement of `Z3Planes.lem_onezero`, with the period homeomorphism shown to exist.
 - `MilnorFibres.PeriodStages.stages`: SAME, the printed statement 7.4: The statement of `Z3Planes.lem_special`, with the period homeomorphism shown to exist.
@@ -40,7 +44,6 @@ The Lean statements and their definitions were read alone, without the printed t
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -199,4 +202,3 @@ theorem stages {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [G
 end all
 end MilnorFibres.PeriodStages
 end
-#print axioms MilnorFibres.PeriodStages.stages

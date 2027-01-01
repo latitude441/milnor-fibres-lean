@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.CriterionSteps
+module
+
+public import MilnorFibres.ShortProofs.CriterionSteps
+
+@[expose] public section
 
 /-!
 # Theorem 4.1
@@ -281,5 +285,4 @@ theorem criterion_new {P₀ : MvPolynomial B ℂ} (h1 : P₀.IsHomogeneous (m * 
       rfl
 end Per
 
-#print axioms criterion_new
 end MilnorFibres.Criterion

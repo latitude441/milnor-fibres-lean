@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step49.OptStab
-import Library.ParkingComplex.Step49.OptColind
+module
+
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step49.OptStab
+public import Library.ParkingComplex.Step49.OptColind
+
+@[expose] public section
 
 /-!
 # Stabilisers of subspaces, and the other colouring: collected statements

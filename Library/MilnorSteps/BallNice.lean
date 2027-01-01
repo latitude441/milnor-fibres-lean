@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SigSub
+module
+
+public import Library.MilnorSteps.SigSub
+
+@[expose] public section
 
 /-!
 # Continuation of a real frame of solutions along a path

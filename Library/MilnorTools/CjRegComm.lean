@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FrameSymm
-import Library.MilnorTools.CopiesBridge
-import Library.MilnorTools.StarPos
-import Library.MilnorTools.FlipBEx
-import Library.MilnorTools.StcEq
-import Library.MilnorTools.FixIff
-import Library.MilnorTools.OffInt
-import Library.MilnorTools.FctS
-import Library.MilnorTools.PsiW
+module
+
+public import Library.MilnorTools.FrameSymm
+public import Library.MilnorTools.CopiesBridge
+public import Library.MilnorTools.StarPos
+public import Library.MilnorTools.FlipBEx
+public import Library.MilnorTools.StcEq
+public import Library.MilnorTools.FixIff
+public import Library.MilnorTools.OffInt
+public import Library.MilnorTools.FctS
+public import Library.MilnorTools.PsiW
+
+@[expose] public section
 
 /-!
 # The period map extends to a homeomorphism of the whole space

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SymmetryExactAnyDim.RigidAssembly
-import Library.SymmetryExactAnyDim.Subgroup
+module
+
+public import Library.SymmetryExactAnyDim.RigidAssembly
+public import Library.SymmetryExactAnyDim.Subgroup
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

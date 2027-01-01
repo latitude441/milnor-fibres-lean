@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PlaneCurveHomology
+module
+
+public import MilnorFibres.ShortProofs.PlaneCurveHomology
+
+@[expose] public section
 
 /-!
 # Example 10.4: the surface of genus 21 with 8 punctures
@@ -37,7 +41,6 @@ The earlier version of this theorem had the degree-genus formula as a hypothesis
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.GenusOfSurface
 open MvPolynomial (eval pderiv X C rename)
@@ -125,4 +128,3 @@ theorem genus_twentyone (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs) {a b 
   · rw [hc, infinity_card (by norm_num) hP, hz]
 end MilnorFibres.GenusOfSurface
 end
-#print axioms MilnorFibres.GenusOfSurface.genus_twentyone

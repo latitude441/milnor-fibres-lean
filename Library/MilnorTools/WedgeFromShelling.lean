@@ -2,41 +2,74 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.RankOfShelling
-import Library.MilnorTools.GrpCancelInv
-import Library.ParkingComplex.Step56.Rot
-import Library.MilnorTools.TradeReflEqFpp
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step56.Base
-import Library.ParkingComplex.Step16.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step52.Shared
-import Library.ParkingComplex.Step6.RelChain
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Data.Set.Card
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step6.Main
-import Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
-import Library.ThirdParty.Topology.Homotopy.Extension.Collapse
-import Library.ThirdParty.Topology.Homotopy.Extension.CWComplex
-import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
-import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
-import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+module
+
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Cell
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Cone
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Deformation
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.FaceCount
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Geometry
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Sequence
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.ElementaryCollapse
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.IsCone
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.LinkStar
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Maps
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Pure
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.CharacteristicMap
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Map
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Ball
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Realization
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.FaceVector.Basic
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.Shellability
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+public import Mathlib
+public import Library.MilnorTools.RankOfShelling
+public import Library.MilnorTools.GrpCancelInv
+public import Library.ParkingComplex.Step56.Rot
+public import Library.MilnorTools.TradeReflEqFpp
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step56.Base
+public import Library.ParkingComplex.Step16.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step52.Shared
+public import Library.ParkingComplex.Step6.RelChain
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Data.Set.Card
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step6.Main
+public import Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+public import Library.ThirdParty.Topology.Homotopy.Extension.Collapse
+public import Library.ThirdParty.Topology.Homotopy.Extension.CWComplex
+public import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
+public import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+
+@[expose] public section
 
 /-!
 # A shellable complex is a wedge of spheres, and its realization in coordinates

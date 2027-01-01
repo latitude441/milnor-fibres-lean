@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.GoodFormRestrictS
-import Library.MilnorTools.ReflMulSelf
+module
+
+public import Library.MilnorTools.GoodFormRestrictS
+public import Library.MilnorTools.ReflMulSelf
+
+@[expose] public section
 
 /-!
 # The angles between simple roots in a root system

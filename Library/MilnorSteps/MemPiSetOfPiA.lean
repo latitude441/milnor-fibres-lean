@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PowEqZeroIffOfPos
+module
+
+public import Library.MilnorSteps.PowEqZeroIffOfPos
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -20,7 +24,7 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLZ1.PiSet_isClosed` (Lemma 8.5). The theorem is for each `n` and each `m ≥ 1`.
-  Reader verdict: SAME, Lemma 8.5: Closed in C^n for all n and all m >= 1. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME, Lemma 8.5: Closed in C^n for all n and all m >= 1. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 namespace PLZ1

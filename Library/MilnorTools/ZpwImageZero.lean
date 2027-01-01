@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ImageCones
-import Library.ParkingComplex.Step78.StarGlue
-import Library.ParkingComplex.Step80.Opt96
+module
+
+public import Library.MilnorTools.ImageCones
+public import Library.ParkingComplex.Step78.StarGlue
+public import Library.ParkingComplex.Step80.Opt96
+
+@[expose] public section
 
 /-!
 # A vector is the sum of the weights with its pairings as coefficients

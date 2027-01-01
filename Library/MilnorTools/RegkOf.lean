@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SeedAt
+module
+
+public import Library.MilnorTools.SeedAt
+
+@[expose] public section
 
 /-!
 # The regular shear function, from two parts
@@ -15,7 +19,6 @@ HAND PROOF of `regk_of`. A vertex of the fan has the stabiliser `Π W_c`, a prod
 FIDELITY. This is a support file. It states no printed result. `UNIT_START` and `UNIT_GENI` are definitions of statements; here they are hypotheses, and other files prove them.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

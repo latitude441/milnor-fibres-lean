@@ -2,9 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.CharacteristicSign
-import Library.MilnorLevels.ClusterNumber
-import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+module
+
+import all Library.MilnorLevels.MobiusExists
+public import Library.MilnorLevels.CharacteristicSign
+public import Library.MilnorLevels.ClusterNumber
+public import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Remark 9.1 (the quotient by W): the number of the (m-1)-clusters
@@ -30,7 +37,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.ClusterCount
 open F1 F16 FUSS P1OF
@@ -99,5 +105,3 @@ theorem number_of_lower_clusters (hM : IsIrreducible M) (χ : Bicolouring cs) {m
   rw [Finset.prod_div_distrib, eq_div_iff (Finset.prod_ne_zero_iff.2 fun i _ => by have := hf i; positivity), h]
 end MilnorFibres.ClusterCount
 end
-#print axioms MilnorFibres.ClusterCount.number_of_clusters
-#print axioms MilnorFibres.ClusterCount.number_of_lower_clusters

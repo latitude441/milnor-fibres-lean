@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PuncturedSurface
-import Mathlib.Topology.Algebra.Projectivization
-import Mathlib.AlgebraicTopology.SingularHomology.Basic
+module
+
+public import MilnorFibres.ShortProofs.PuncturedSurface
+public import Mathlib.Topology.Algebra.Projectivization
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+
+@[expose] public section
 
 /-!
 # Examples 1.3 and 10.4: the closure of the Milnor fibre in the projective plane
@@ -18,7 +22,6 @@ FIDELITY STATEMENT. Lemmas for `GenusOfSurface.genus_twentyone`, and the definit
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.GenusOfSurface
 open MvPolynomial (eval pderiv X C rename)

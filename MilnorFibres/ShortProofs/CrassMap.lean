@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.TypeAMap
-import Library.MilnorTools.BoxCompact
+module
+
+public import MilnorFibres.ShortProofs.TypeAMap
+public import Library.MilnorTools.BoxCompact
+
+@[expose] public section
 
 /-!
 # Remark 6.9: the map of Crass is the map `q` for type `A` and `m = 2`
@@ -18,12 +22,11 @@ NO CITED THEOREM. The formula for the map is taken from the paper of Crass; all 
 
 FIDELITY. `CoxeterMatrix.A n` is the matrix of `S_N`, `N = n + 1`, `n ≥ 1`. `crass n l` is the printed formula of Crass for `g_l`, with `N - 2 - k = n - 1 - k`. `uc n z l = ∑_{i ≥ l} α_i(z)` is `x_l - x_N`, as `α_i = x_i - x_{i+1}`; the roots have the length one in Lean, so all `u_l` have a common factor, which changes only `c`. `crass_map` says: each `g_l` is homogeneous of the degree `N + 1`; `u_l³ | g_l` and `(u_k - u_l)³ | g_k - g_l`, that is, `g` is doubly critical on these hyperplanes; `uc` is a linear isomorphism and each root is `± u_l` or `u_k - u_l`, so the hyperplanes contain all mirrors; for each map `q` with the properties `EVEN.IsQ` of Proposition 6.1 for `m = 2` there is `c ≠ 0` with `g(u(z)) = c u(q(z))` for all `z`, and for `z ≠ 0` the points `[g(u(z))]` and `[u(q(z))]` of the projective space are defined and equal. The uniqueness and the exact order `3` are in `MilnorFibres.TypeAMap.type_a`. Together with that theorem no mathematical claim of the second paragraph of the remark rests on a citation. That Crass constructed this map is history.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.CrassMap.crass_map`: WEAKER than Remark 6.9. Missing: the uniqueness of the doubly critical map; the first paragraph of the remark. The identity with q is for each given q with the properties of Proposition 6.1, as in the text. The uniqueness is in `MilnorFibres.TypeAMap.type_a`. The first paragraph is in the modules EvenMapRemarks and QuotedCycles; the second one has the quoted theorems of Le as named hypotheses.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
 open MvPolynomial (eval X C esymm)

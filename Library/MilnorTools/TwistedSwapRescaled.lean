@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ScaledPositionIdentities
-import Library.ParkingComplex.Step76.OneSheet
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.Tactic.LinearCombination
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Logic.Relation
+module
+
+public import Library.MilnorTools.ScaledPositionIdentities
+public import Library.ParkingComplex.Step76.OneSheet
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-!
 # The graded swap of two cluster expansions

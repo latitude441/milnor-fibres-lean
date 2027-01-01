@@ -13,7 +13,7 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Library.ThirdParty.Analysis.Convex.CoordinateSimplex
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Homeomorph
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
 
 /-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/AlgebraicTopology/SimplicialComplex/Simplex/Ball.lean). -/
 

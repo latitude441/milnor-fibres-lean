@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step16.CpfApi
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.Orth
-import Library.ParkingComplex.Step72.Rot
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step16.CpfApi
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.Orth
+public import Library.ParkingComplex.Step72.Rot
+
+@[expose] public section
 
 /-!
 # The real rays of one facet are in one chamber in pairs

@@ -2,16 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LinkedFan
-import Library.MilnorSteps.LocalFan
-import Library.MilnorSteps.WallRoot
-import Library.MilnorSteps.NormalCoordinate
-import Library.MilnorSteps.Tilt
-import Library.MilnorSteps.QuotientSections
-import MilnorFibres.ShortProofs.FlatCoordinates
-import MilnorFibres.ShortProofs.BaseComplements
-import MilnorFibres.ShortProofs.BaseLoops
-import MilnorFibres.ShortProofs.StarProjection
+module
+
+public import Library.MilnorSteps.LinkedFan
+public import Library.MilnorSteps.LocalFan
+public import Library.MilnorSteps.WallRoot
+public import Library.MilnorSteps.NormalCoordinate
+public import Library.MilnorSteps.Tilt
+public import Library.MilnorSteps.QuotientSections
+public import MilnorFibres.ShortProofs.FlatCoordinates
+public import MilnorFibres.ShortProofs.BaseComplements
+public import MilnorFibres.ShortProofs.BaseLoops
+public import MilnorFibres.ShortProofs.StarProjection
+
+@[expose] public section
 
 /-! # The statements A.1 to A.13, A.16 and A.17 of the appendix on the period map
 
@@ -34,7 +38,6 @@ READER VERDICTS
 * `quotient_projective`: SAME as the printed statement A.17: For each flat: a homeomorphism of B(X) with P(X_C), dim X_C = dim X = k, which carries the sections of O(l) over each open set to the homogeneous holomorphic functions of degree l (l = 0 gives the complex structure, l = 1 the hyperplane bundle). B(X) and O(1) are given by functions and sections, as the print defines O(l), not as library manifold and bundle objects. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
-set_option linter.all false
 
 namespace MilnorFibres.PeriodAppendix
 

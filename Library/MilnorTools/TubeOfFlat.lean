@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PermOfSub
-import Library.MilnorTools.MutTNonlin
+module
+
+public import Library.MilnorTools.PermOfSub
+public import Library.MilnorTools.MutTNonlin
+
+@[expose] public section
 
 /-!
 # The tube maps and the flat one-to-one map are the same data

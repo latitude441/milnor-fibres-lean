@@ -2,18 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevelOne.FlipChain
-import Library.MilnorLevelOne.StartStep
-import Library.MilnorLevelOne.BeltSeeds
-import Library.MilnorLevelOne.WallCrossing
-import Library.MilnorLevelOne.WallExit
+module
+
+public import Library.MilnorLevelOne.FlipChain
+public import Library.MilnorLevelOne.StartStep
+public import Library.MilnorLevelOne.BeltSeeds
+public import Library.MilnorLevelOne.WallCrossing
+public import Library.MilnorLevelOne.WallExit
+
+@[expose] public section
 
 /-! Steps of the proof of the period theorem at every level `m ≥ 1`; `MilnorFibres/ShortProofs/PeriodAllLevels.lean` has the theorem and its hand proof.
 The declarations are the forms for `m ≥ 1` of declarations that `Library/MilnorTools/` has for `m ≥ 2`. They have the same names in the namespace `K1`. -/
 
 set_option linter.ambiguousOpen false
 namespace K1
-set_option linter.all false
 
 namespace MPO
 open _root_.MPO hiding start unitProof_CHN unitProof_XIT wall

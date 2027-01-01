@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.SparseWindow
-import Library.MilnorTools.EvalZeroOfHom
-import Library.MilnorTools.RankMapField
-import Library.MilnorTools.ImageCones
-import Library.MilnorTools.MemFacFalse
+module
+
+public import Mathlib
+public import Library.MilnorTools.SparseWindow
+public import Library.MilnorTools.EvalZeroOfHom
+public import Library.MilnorTools.RankMapField
+public import Library.MilnorTools.ImageCones
+public import Library.MilnorTools.MemFacFalse
+
+@[expose] public section
 
 namespace SIGROWS
 

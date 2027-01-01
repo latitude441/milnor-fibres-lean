@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step72.Prim
-import Library.MilnorBase.RootSystem.FormBBridge
+module
+
+public import Library.ParkingComplex.Step72.Prim
+public import Library.MilnorBase.RootSystem.FormBBridge
+
+@[expose] public section
 
 /-!
 # Two values in the group of type A_2

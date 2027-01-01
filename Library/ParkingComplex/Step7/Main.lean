@@ -2,24 +2,28 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step7.DC
-import Library.ParkingComplex.Step7.Defs
-import Library.ParkingComplex.Step7.Bridge
-import Library.MilnorBase.CoxeterGroups.ParabolicMembership
-import Library.ParkingComplex.Step2.CoxGeom
-import Library.ParkingComplex.Step7.W0
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Library.ParkingComplex.Step7.Bip
-import Library.ParkingComplex.Step7.CC
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step1.Glue
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step2.CsContract
+module
+
+public import Library.ParkingComplex.Step7.DC
+public import Library.ParkingComplex.Step7.Defs
+public import Library.ParkingComplex.Step7.Bridge
+public import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+public import Library.ParkingComplex.Step2.CoxGeom
+public import Library.ParkingComplex.Step7.W0
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Library.ParkingComplex.Step7.Bip
+public import Library.ParkingComplex.Step7.CC
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step1.Glue
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step2.CsContract
+
+@[expose] public section
 
 /-!
 # Longest elements, the opposition and the parity of the Coxeter number: collected statements

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.BaseHost
-import Library.FacetEveryDimension.BaseGhost
+module
+
+public import Library.FacetEveryDimension.BaseHost
+public import Library.FacetEveryDimension.BaseGhost
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

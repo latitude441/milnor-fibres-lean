@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.MemClTube
-import Library.MilnorTools.LiftEqOfPreconnected
+module
+
+public import Library.MilnorTools.MemClTube
+public import Library.MilnorTools.LiftEqOfPreconnected
+
+@[expose] public section
 
 /-!
 # The slice to the Coxeter plane

@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RegkOf
-import Library.MilnorTools.BeltFull
-import Library.MilnorTools.GoalOddPair
-import Library.MilnorTools.WallNear
-import Library.MilnorTools.TendsIff
-import Library.MilnorTools.SecOConvex
+module
+
+public import Library.MilnorTools.RegkOf
+public import Library.MilnorTools.BeltFull
+public import Library.MilnorTools.GoalOddPair
+public import Library.MilnorTools.WallNear
+public import Library.MilnorTools.TendsIff
+public import Library.MilnorTools.SecOConvex
+
+@[expose] public section
 
 /-!
 # The start value at a vertex: data, facet and values
@@ -25,7 +29,6 @@ FIDELITY. This is a support file. It states no printed result of the paper.
 namespace HOLM
 end HOLM
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

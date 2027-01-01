@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FrameSymm
-import Library.MilnorTools.PeriodOdd
-import Library.MilnorSteps.OrthZero
+module
+
+public import Library.MilnorTools.FrameSymm
+public import Library.MilnorTools.PeriodOdd
+public import Library.MilnorSteps.OrthZero
+
+@[expose] public section
 
 /-!
 # The action of `ℂ` on the fan side, the rotation, and its uniqueness

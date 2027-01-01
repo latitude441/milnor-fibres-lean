@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SqrtCont
+module
+
+public import Library.MilnorTools.SqrtCont
+
+@[expose] public section
 
 /-!
 # The sign of the explicit square root on the real axis, and a lower bound of one period

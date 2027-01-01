@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RealLevelSets
-import Library.MilnorSteps.WedgeFix
+module
+
+public import Library.MilnorSteps.RealLevelSets
+public import Library.MilnorSteps.WedgeFix
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -25,7 +29,7 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLDIH.dihall` (Proposition 6.6). The statement is for each finite irreducible `W`, each `m ≥ 2` and each period map. "Real coefficients" is written as `P(conj z) = conj P(z)`. In (3) the map, its homotopy inverse and both homotopies are written out; the map commutes with `W × Dih`, the inverse and the homotopies commute with `W × μ_D`, as in the text. Both signs of the rotation are covered. The complex is the library model: its vertices are the coloured almost positive roots.
-  Reader verdict: SAME as the printed statement 6.6: All three parts; the equivalence is for W x mu_D and the map is for W x Dih, as printed. Both signs. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME as the printed statement 6.6: All three parts; the equivalence is for W x mu_D and the map is for W x Dih, as printed. Both signs. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 noncomputable section
@@ -40,7 +44,6 @@ open Topology Function
 
 namespace PLDIH
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

@@ -2,58 +2,62 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PeriodOdd
-import Library.MilnorTools.CopiesBridge
-import Library.MilnorTools.AtOfLnk
-import Library.MilnorTools.RegOff
-import Library.MilnorTools.FixEven
-import Library.MilnorTools.FlipBEx
-import Library.MilnorTools.StcEq
-import Library.MilnorTools.FixIff
-import Library.MilnorTools.OffInt
-import Library.MilnorTools.FctS
-import Library.MilnorTools.LiftMem
-import Library.MilnorTools.LamZero
-import Library.MilnorTools.StarPos
-import Library.MilnorTools.CjRegComm
-import Library.MilnorTools.RegIff
-import Library.MilnorTools.FlatOfCoord
-import Library.MilnorTools.CritChain
-import Library.MilnorTools.JointCard
-import Library.MilnorTools.OverUniq
-import Library.MilnorTools.PlanOddOfOne
-import Library.MilnorTools.KSConvex
-import Library.MilnorTools.PerOfHol
-import Library.MilnorTools.ShWinInj
-import Library.MilnorTools.SinSmall
-import Library.MilnorTools.GermOfGood
-import Library.MilnorTools.PsiW
-import Library.MilnorTools.GoalOddPair
-import Library.MilnorTools.PlanOddRest
-import Library.MilnorTools.SectionEEx
-import Library.MilnorTools.WallNear
-import Library.MilnorTools.SeedAt
-import Library.MilnorTools.ChainPart
-import Library.MilnorTools.ShDnM
-import Library.MilnorTools.SmulSimple
-import Library.MilnorTools.GoalOddOfVertexP
-import Library.MilnorTools.LeOfExt
-import Library.MilnorTools.PlaceVa
-import Library.MilnorTools.InAApply
-import Library.MilnorTools.RegkOf
-import Library.MilnorTools.TwoOfCos
-import Library.MilnorTools.QfFlip
-import Library.MilnorTools.PcMClosed
-import Library.MilnorTools.GoalGeTwo
-import Library.MilnorTools.VrayVa
-import Library.MilnorTools.GoalGeTwoStart
-import Library.MilnorTools.RegBall
-import Library.MilnorTools.LabelValues
-import Library.MilnorTools.NearInv
-import Library.MilnorTools.RegOfTube
-import Library.MilnorTools.WallTrack
-import Library.MilnorTools.ExitPart
-import Library.MilnorTools.StarsCover
+module
+
+public import Library.MilnorTools.PeriodOdd
+public import Library.MilnorTools.CopiesBridge
+public import Library.MilnorTools.AtOfLnk
+public import Library.MilnorTools.RegOff
+public import Library.MilnorTools.FixEven
+public import Library.MilnorTools.FlipBEx
+public import Library.MilnorTools.StcEq
+public import Library.MilnorTools.FixIff
+public import Library.MilnorTools.OffInt
+public import Library.MilnorTools.FctS
+public import Library.MilnorTools.LiftMem
+public import Library.MilnorTools.LamZero
+public import Library.MilnorTools.StarPos
+public import Library.MilnorTools.CjRegComm
+public import Library.MilnorTools.RegIff
+public import Library.MilnorTools.FlatOfCoord
+public import Library.MilnorTools.CritChain
+public import Library.MilnorTools.JointCard
+public import Library.MilnorTools.OverUniq
+public import Library.MilnorTools.PlanOddOfOne
+public import Library.MilnorTools.KSConvex
+public import Library.MilnorTools.PerOfHol
+public import Library.MilnorTools.ShWinInj
+public import Library.MilnorTools.SinSmall
+public import Library.MilnorTools.GermOfGood
+public import Library.MilnorTools.PsiW
+public import Library.MilnorTools.GoalOddPair
+public import Library.MilnorTools.PlanOddRest
+public import Library.MilnorTools.SectionEEx
+public import Library.MilnorTools.WallNear
+public import Library.MilnorTools.SeedAt
+public import Library.MilnorTools.ChainPart
+public import Library.MilnorTools.ShDnM
+public import Library.MilnorTools.SmulSimple
+public import Library.MilnorTools.GoalOddOfVertexP
+public import Library.MilnorTools.LeOfExt
+public import Library.MilnorTools.PlaceVa
+public import Library.MilnorTools.InAApply
+public import Library.MilnorTools.RegkOf
+public import Library.MilnorTools.TwoOfCos
+public import Library.MilnorTools.QfFlip
+public import Library.MilnorTools.PcMClosed
+public import Library.MilnorTools.GoalGeTwo
+public import Library.MilnorTools.VrayVa
+public import Library.MilnorTools.GoalGeTwoStart
+public import Library.MilnorTools.RegBall
+public import Library.MilnorTools.LabelValues
+public import Library.MilnorTools.NearInv
+public import Library.MilnorTools.RegOfTube
+public import Library.MilnorTools.WallTrack
+public import Library.MilnorTools.ExitPart
+public import Library.MilnorTools.StarsCover
+
+@[expose] public section
 
 /-!
 # The period map is homogeneous for the positive reals

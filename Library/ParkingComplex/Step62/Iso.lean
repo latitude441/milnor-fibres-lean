@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step62.Basic
-import Library.ParkingComplex.Step62.Shared
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.JoinApi
-import Library.ParkingComplex.Step43.Shared
+module
+
+public import Library.ParkingComplex.Step62.Basic
+public import Library.ParkingComplex.Step62.Shared
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.JoinApi
+public import Library.ParkingComplex.Step43.Shared
+
+@[expose] public section
 
 /-!
 # The parking complexes of the two colourings are isomorphic

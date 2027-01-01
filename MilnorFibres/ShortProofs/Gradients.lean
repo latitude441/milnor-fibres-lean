@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RelNear
+module
+
+public import Library.MilnorSteps.RelNear
+
+@[expose] public section
 
 /-!
 # Remark 2.7: the fixed points of the gradient depend on the good form
@@ -43,7 +47,6 @@ READER VERDICTS
 * `gradient_remark`: SAME as the printed statement 2.7: The B_2 example in full: 81 simple and 49 not all simple fixed points, the two polynomials, 10 and 6 lines, 8 points on each line, the differentials, and the diffeomorphism. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 namespace MilnorFibres.Gradients
@@ -719,6 +722,3 @@ theorem gradient_remark :
 
 end MilnorFibres.Gradients
 end
-#print axioms MilnorFibres.Gradients.good_diffeo
-#print axioms MilnorFibres.Gradients.fix_crit
-#print axioms MilnorFibres.Gradients.gradient_remark

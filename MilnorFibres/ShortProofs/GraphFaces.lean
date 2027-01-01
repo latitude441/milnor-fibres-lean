@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FaceBase
-import MilnorFibres.ShortProofs.DiscArcs
-import MilnorFibres.ShortProofs.GraphQuotient
+module
+
+public import MilnorFibres.ShortProofs.FaceBase
+public import MilnorFibres.ShortProofs.DiscArcs
+public import MilnorFibres.ShortProofs.GraphQuotient
+
+@[expose] public section
 
 /-!
 # Section 7.2: the faces of a connected finite graph in the sphere
@@ -22,7 +26,6 @@ FIDELITY STATEMENT. `PFace X` is the set of the components of the complement of 
 `schoenflies_faces`: for each complex plane `V`, each face of each connected finite graph in the sphere `ℙ(V)` has this property. Loops and multiple edges are allowed, and the edges are only continuous. The paper cites Mohar and Thomassen, Graphs on Surfaces, 2001, Chapter 2, for it. No cited hypothesis: the theorem of Schoenflies is proved in `Library.ThirdParty.Schoenflies`.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PlaneGraph
 open Topology Set Metric Filter
@@ -615,4 +618,3 @@ theorem schoenflies_faces (h2 : Module.finrank ℂ V = 2) (X : Set (ℙ ℂ V)) 
 end Sphere
 end MilnorFibres.PlaneGraph
 end
-#print axioms MilnorFibres.PlaneGraph.schoenflies_faces

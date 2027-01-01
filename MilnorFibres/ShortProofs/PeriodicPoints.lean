@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.ParkingSystem
-import MilnorFibres.ShortProofs.InverseBranches
+module
+
+public import Library.MilnorSteps.ParkingSystem
+public import MilnorFibres.ShortProofs.InverseBranches
+
+@[expose] public section
 
 /-!
 # The periodic points of the map `q` are simple (Theorem 6.8)
@@ -27,7 +31,7 @@ WHAT LEAN STATES (`periodic_points`)
 
 DIFFERENCES. The theorem holds for each map with the properties `EVEN.IsQ`, so for the maps `q` with the sign of the construction only; `periodic_points_printed` in the module `PeriodicPointsSigns` is for each map of Proposition 6.1, with either sign. The parameter `(kappa^r-1)/h` is `l + 1`. No theorem is assumed.
 
-Reader verdict:
+AI reader verdict:
 - `MilnorFibres.PeriodicPoints.periodic_points`: SAME for the maps `q` with the sign of the construction in the paper, and only for them (corrected after a second comparison), Theorem 6.8: For each r >= 1 no fixed point of q^r has the eigenvalue 1, and there is a bijection onto Park_c((kappa^r-1)/h) that commutes with W and with the cyclic group; the noncrossing parking functions, the rotation and the root of unity agree with the paper on the Strong Parking Conjecture. Extra: q exists, and each Coxeter element c is covered.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -330,6 +334,3 @@ end Coxeter
 end MilnorFibres.PeriodicPoints
 end
 
-#print axioms MilnorFibres.PeriodicPoints.iterate_simple
-#print axioms MilnorFibres.PeriodicPoints.q_iterate_simple
-#print axioms MilnorFibres.PeriodicPoints.periodic_points

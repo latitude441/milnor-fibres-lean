@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RankTwoForm
+module
+
+public import MilnorFibres.ShortProofs.RankTwoForm
+
+@[expose] public section
 
 /-!
 # Example 1.3: the Euler characteristic `-48`, from the ranks of the homology
@@ -133,6 +137,3 @@ theorem exists_form : ∃ P : MvPolynomial (Fin 2) ℂ, P.IsHomogeneous 8 ∧ �
 
 end MilnorFibres.RankTwoEuler
 end
-#print axioms MilnorFibres.RankTwoEuler.homology_of_wedge
-#print axioms MilnorFibres.RankTwoEuler.euler_48
-#print axioms MilnorFibres.RankTwoEuler.exists_form

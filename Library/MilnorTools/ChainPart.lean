@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.QfFlip
-import Library.MilnorTools.ShDnM
+module
+
+public import Library.MilnorTools.QfFlip
+public import Library.MilnorTools.ShDnM
+
+@[expose] public section
 
 /-!
 # The facets round a wall, in the order of the flips
@@ -18,7 +22,6 @@ only. The vertex that leaves is `x_n`, by the last sentence of (1). So the new f
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.ShapeQuotientSphere
-import MilnorFibres.ShortProofs.ClosedSurface
+module
+
+public import MilnorFibres.ShortProofs.ShapeQuotientSphere
+public import MilnorFibres.ShortProofs.ClosedSurface
+
+@[expose] public section
 
 /-!
 # Example 10.4: all clauses for one polytope `P`
@@ -22,12 +26,11 @@ FIDELITY. `cs` is any Coxeter system with two nodes `a`, `b` and `m_ab = 3`; `χ
 `Clauses` is the list of the clauses in the order of the text, for one polytope `v` and one isomorphism `s`. The degree is written `2 * χ.order + 2`, and the first line says that it is 8. `T hB hab z` is the pair `(z_1, z_2)`, `Zer` the set of the 8 zeros in `ℂ ∪ {∞}`, `SQ hB hab cs S` the quotient of `S` by `W`, `Ann` the open annulus.
 No clause has a cited hypothesis. The genus is proved in `GenusOfSurface` and `PlaneCurveHomology`; the paper cites the degree-genus formula for it (Hitchin, lecture notes Algebraic Curves (2009), Theorem 23).
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.OnePolytope.one_polytope`: WEAKER than Example 10.4. All results are there. Missing: the three printed reasons for the fixed points. For the reasons see `isRefl_iff`, `rf_rf` and `fix_type` in the module TypeATwo.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text. The statement that was read had the degree-genus formula as a hypothesis of the clause on the genus; the hypothesis is now proved, and the rest did not change.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.OnePolytope
 open F1 F16 CLFOLDOPP MilnorFibres.TypeATwo MilnorFibres.SphereQuotient

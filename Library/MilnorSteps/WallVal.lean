@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.ProdInvOm
+module
+
+public import Library.MilnorSteps.ProdInvOm
+
+@[expose] public section
 
 /-!
 # The linear form of a real flat function in a star, and its change at a wall
@@ -12,7 +16,6 @@ HAND PROOF. (1) `J_exC`: the coordinates of a star have a continuous inverse on 
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.ProjectiveComplement
-import MilnorFibres.ShortProofs.PuncturedSurface
-import MilnorFibres.ShortProofs.RankTwoQuotient
-import Mathlib.Topology.Algebra.Projectivization
+module
+
+public import MilnorFibres.ShortProofs.ProjectiveComplement
+public import MilnorFibres.ShortProofs.PuncturedSurface
+public import MilnorFibres.ShortProofs.RankTwoQuotient
+public import Mathlib.Topology.Algebra.Projectivization
+
+@[expose] public section
 
 /-!
 # Remark 9.1: the quotient of the Milnor fibre by the rotation
@@ -24,7 +28,7 @@ FIDELITY STATEMENT.
 `complement_equivalence`: `W` irreducible, `m ≥ 2`, `Q` any good form of degree `D = mh + 2`, `b` one of the two directions of the rotation. The quotient of the complex by `μ_D`, whose generator `e^{2πi/D}` acts as `R` or `R⁻¹`, is `W`-homotopy equivalent to `Cpl Q`, where `w` maps the line `ℂz` to `ℂ(wz)`.
 `example_s3`: for each Coxeter system of type `A_2` and `m = 2`: `h = 3`, `D = 8`, and for each good form `Q` of degree `D` the hypersurface `{Q = 0}` in the projective line `ℙ(V_ℂ)` has exactly 8 points and the quotient of the complex is `W`-homotopy equivalent to its complement. That the projective line is the sphere `ℂ ∪ {∞}` by the ratio of the coordinates is `RankTwoQuotient.quotient_picture`.
 No cited theorem.
-Reader verdicts:
+AI reader verdicts:
 - `PROJQ.rotation_quotient`: STRONGER, Remark 9.1, the quotient by the rotation: The homeomorphism onto the subspace {Q not 0} of the projective space, exactly D solutions in one mu_D orbit, and the continuous local choice; also for reducible W and every degree D not 0.
 - `PROJQ.complement_equivalence`: SAME, Remark 9.1, the quotient of the complex: The W-homotopy equivalence with the complement for m >= 2, each good form and both signs of the rotation.
 - `PROJQ.example_s3`: SAME, Remark 9.1, the example of S_3: h = 3, D = 8, exactly 8 points, and the equivalence, for each good form of degree 8.
@@ -32,7 +36,6 @@ The statements and their definitions were read alone, without the printed text a
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace PROJQ
 open F1 F16
@@ -238,7 +241,3 @@ theorem example_s3 (cs : CoxeterSystem M W) (χ : Bicolouring cs) {a b : B} (hB 
   rw [h9, Set.ncard_image_of_injective _ (Projectivization.map_injective e.toLinearMap e.injective)]
 end PROJQ
 end
-#print axioms PROJQ.homeo
-#print axioms PROJQ.rotation_quotient
-#print axioms PROJQ.complement_equivalence
-#print axioms PROJQ.example_s3

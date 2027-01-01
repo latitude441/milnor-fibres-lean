@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.CompMul
-import Library.MilnorSteps.ToDApply
+module
+
+public import Library.MilnorSteps.CompMul
+public import Library.MilnorSteps.ToDApply
+
+@[expose] public section
 
 /-!
 # Forms with an `A₃` point from invariants, and general points
@@ -17,7 +21,6 @@ FIDELITY. This file is a support file. It states no printed result of the paper.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

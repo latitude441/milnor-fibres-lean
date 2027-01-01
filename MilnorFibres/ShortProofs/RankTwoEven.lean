@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.EvenLevelsTheorem
-import MilnorFibres.ShortProofs.RankTwoFlat
-import MilnorFibres.ShortProofs.RankTwoGraph
+module
+
+public import MilnorFibres.ShortProofs.EvenLevelsTheorem
+public import MilnorFibres.ShortProofs.RankTwoFlat
+public import MilnorFibres.ShortProofs.RankTwoGraph
+
+@[expose] public section
 
 /-!
 # Example 1.3, last part: the printed map has the properties of Theorem 1.2, and the retraction in the quotient
@@ -32,7 +36,6 @@ READER VERDICTS
 * `even_picture`: SAME as its part of the printed statement 1.3: coordinates with the printed reflections, q with the properties of 1.2, the retraction of the punctured sphere lifted to the fibre, and the quotient of the complex by the rotation. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RankTwoEven
 open F1 F16 CLFOLDOPP
@@ -229,4 +232,3 @@ theorem even_picture (cs : CoxeterSystem M W) (χ : Bicolouring cs) (hB : ∀ i,
         rw [he, hAY, ← map_smul, ← cj_pow hAC, ZMod.natCast_zmod_val]
 end MilnorFibres.RankTwoEven
 end
-#print axioms MilnorFibres.RankTwoEven.even_picture

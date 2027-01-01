@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OrthConvex
-import Library.MilnorTools.OneOfOpen
-import Library.MilnorTools.FrameIndep
+module
+
+public import Library.MilnorTools.OrthConvex
+public import Library.MilnorTools.OneOfOpen
+public import Library.MilnorTools.FrameIndep
+
+@[expose] public section
 
 /-!
 # From one base map and the quarter turns to the period map
@@ -1082,7 +1086,7 @@ theorem flip_k {c c' : B → B →₀ ℝ} {k : B} (hf : IsFlipAt χ c c' k) (u 
   have h2 := congrArg Complex.re h1
   rwa [rm_cx, cx_re, Complex.neg_re, cx_re] at h2
 
-variable {Γ : (B → B →₀ ℝ) → (B → ℂ) → Orb cs} (hfl : ∀ c, Lists χ c → FlatOn cs χ (Γ c) (HP B)) 
+variable {Γ : (B → B →₀ ℝ) → (B → ℂ) → Orb cs} (hfl : ∀ c, Lists χ c → FlatOn cs χ (Γ c) (HP B))
 
 include hfl
 

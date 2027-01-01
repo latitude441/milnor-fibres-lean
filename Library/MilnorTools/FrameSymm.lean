@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PerRegOfHolFormm
-import Library.MilnorTools.BoxCompact
-import Library.MilnorTools.PfSum
+module
+
+public import Library.MilnorTools.PerRegOfHolFormm
+public import Library.MilnorTools.BoxCompact
+public import Library.MilnorTools.PfSum
+
+@[expose] public section
 
 /-!
 # The period map: its symmetries, and its extension over the mirrors

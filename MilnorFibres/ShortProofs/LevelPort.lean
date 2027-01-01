@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Lean
+module
+
+public import Lean
+public meta import Lean
+
+public meta section
+
 /-! `port_level n`: for a declaration `n` with the hypothesis `2 ≤ m` on the level `m`, add the declaration `LV1.n`: the same statement and the same proof term
 with `1 ≤ m` in the place of `2 ≤ m`, where each used declaration with that hypothesis is replaced by its copy for `1 ≤ m` (`K1.*` where it exists, else `LV1.*`).
 The kernel checks each new declaration as any other one; nothing is assumed. A term that needs `2 ≤ m` in arithmetic fails here and is proved by hand. -/
@@ -156,7 +162,7 @@ partial def port (diag : Bool) (n : Name) : StateT (NameMap Name × Array Name) 
       | .defnDecl d => .defnDecl { d with value := v }
       | .thmDecl d => .thmDecl { d with value := v }
       | d => d
-    withOptions (Elab.async.set · false) (addDecl d)
+    withOptions (Elab.async.set · false) (addDecl d (forceExpose := true))
     if ci matches .defnInfo _ then
       if (← getReducibilityStatus n) == .reducible then setReducibilityStatus nn .reducible
   try add val

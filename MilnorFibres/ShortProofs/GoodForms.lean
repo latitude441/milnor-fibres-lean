@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FermatFibBouquet
-import Library.MilnorTools.PeriodOdd
+module
+
+public import Library.MilnorTools.FermatFibBouquet
+public import Library.MilnorTools.PeriodOdd
+
+@[expose] public section
 
 /-!
 # Lemma 2.5, Proposition 2.8, Remark 2.9, Lemma 2.10 (first sentence), Lemmas 4.2, 4.3 and 4.4
@@ -66,7 +70,6 @@ READER VERDICTS
 * `near_pos`: SAME as the printed statement 4.4: Second statement: one bound for |t| that holds on all of K, as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 open F1 F16 F18 F74 CLCHART VIII10A CLHALF CLFOLDOPP FUSSPL
@@ -386,13 +389,3 @@ theorem near_pos {P Q : MvPolynomial B ℂ} (h1 : P.IsHomogeneous (m * χ.order 
 end Per
 end MilnorFibres.GoodForms
 end
-#print axioms MilnorFibres.GoodForms.restrict
-#print axioms MilnorFibres.GoodForms.wedge
-#print axioms MilnorFibres.GoodForms.wedge_fix
-#print axioms MilnorFibres.GoodForms.complex_group
-#print axioms MilnorFibres.GoodForms.hopf
-#print axioms MilnorFibres.GoodForms.halfspace
-#print axioms MilnorFibres.GoodForms.near_all
-#print axioms MilnorFibres.GoodForms.near_pos
-#print axioms MilnorFibres.GoodForms.retract
-#print axioms MilnorFibres.GoodForms.real_good

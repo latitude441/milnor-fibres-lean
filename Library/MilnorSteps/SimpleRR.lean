@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FlatYUniq
-import Library.MilnorTools.InAApply
+module
+
+public import Library.MilnorSteps.FlatYUniq
+public import Library.MilnorTools.InAApply
+
+@[expose] public section
 
 /-!
 # The normal coordinate at a point: flat functions near `z` that vanish on the mirrors of `z`
@@ -17,7 +21,6 @@ FIDELITY. `NormalAt` writes the statement of the lemma on the normal coordinate 
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

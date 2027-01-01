@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step43.Shared
-import Library.ParkingComplex.Step43.Atom
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.Main
+module
+
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step43.Shared
+public import Library.ParkingComplex.Step43.Atom
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.Main
+
+@[expose] public section
 
 /-!
 # The link of a face in the complex of the atoms

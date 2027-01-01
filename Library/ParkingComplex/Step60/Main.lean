@@ -2,37 +2,41 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step18.OptApi
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step16.Opt
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step50.Faith
-import Library.ParkingComplex.Step50.Schur
-import Library.ParkingComplex.Step50.LemmaD
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step47.Main
-import Library.ParkingComplex.Step47.MainOpt
-import Library.ParkingComplex.Step20.Main
-import Library.ParkingComplex.Step20.Glue
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step51.XwApi
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Int.Order.Units
-import Library.ParkingComplex.Step52.Shared
-import Library.ParkingComplex.Step60.Gamma
-import Library.ParkingComplex.Step60.Sconn
-import Library.ParkingComplex.Step60.Stab
-import Library.ParkingComplex.Step60.Ridge
-import Library.ParkingComplex.Step48.MainOpt
-import Library.ParkingComplex.Step49.MainOpt
-import Library.ParkingComplex.Step60.StabFacAux
-import Library.ParkingComplex.Step60.StabAux3
+module
+
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step18.OptApi
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step16.Opt
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step50.Faith
+public import Library.ParkingComplex.Step50.Schur
+public import Library.ParkingComplex.Step50.LemmaD
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step47.Main
+public import Library.ParkingComplex.Step47.MainOpt
+public import Library.ParkingComplex.Step20.Main
+public import Library.ParkingComplex.Step20.Glue
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step51.XwApi
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Int.Order.Units
+public import Library.ParkingComplex.Step52.Shared
+public import Library.ParkingComplex.Step60.Gamma
+public import Library.ParkingComplex.Step60.Sconn
+public import Library.ParkingComplex.Step60.Stab
+public import Library.ParkingComplex.Step60.Ridge
+public import Library.ParkingComplex.Step48.MainOpt
+public import Library.ParkingComplex.Step49.MainOpt
+public import Library.ParkingComplex.Step60.StabFacAux
+public import Library.ParkingComplex.Step60.StabAux3
+
+@[expose] public section
 
 /-!
 # The cluster complex and the parking complex: collected statements

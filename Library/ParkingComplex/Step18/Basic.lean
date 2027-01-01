@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.FormB
-import Mathlib.Order.Sigma
-import Mathlib.Data.Finset.Sigma
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.End
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Algebra.BigOperators.Group.List.Defs
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+module
+
+public import Library.MilnorBase.RootSystem.FormB
+public import Mathlib.Order.Sigma
+public import Mathlib.Data.Finset.Sigma
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Algebra.BigOperators.Group.List.Defs
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+
+@[expose] public section
 
 namespace F18
 

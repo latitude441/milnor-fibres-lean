@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PlFct
+module
+
+public import Library.MilnorSteps.PlFct
+
+@[expose] public section
 
 /-!
 # The linear form of a real flat function in the stars, and its change along a chain of stars
@@ -13,7 +17,6 @@ HAND PROOF. (1) `lk_mem`: a point that is a sum with coefficients `≥ 0` of the
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

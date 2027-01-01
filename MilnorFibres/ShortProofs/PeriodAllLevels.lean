@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevelOne.OddLevels
+module
+
+public import Library.MilnorLevelOne.OddLevels
+
+@[expose] public section
 
 /-!
 # The period theorem at every level `m ≥ 1` (Theorem 3.5)
@@ -27,7 +31,6 @@ Reader. A separate AI reader compared each Lean statement, without its proof, wi
 `K1.Z3Per.thm_period`: STRONGER than Theorem 3.5: each clause has the printed meaning; that `R` exists and has the properties of the real structure, and `IsPR`, are more than the print.
 -/
 
-set_option linter.all false
 set_option autoImplicit false
 
 noncomputable section

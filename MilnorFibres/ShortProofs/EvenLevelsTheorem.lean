@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RealLevelSets
-import MilnorFibres.ShortProofs.FlatMap
-import Library.MilnorSteps.EvenRetraction
+module
+
+public import Library.MilnorSteps.RealLevelSets
+public import MilnorFibres.ShortProofs.FlatMap
+public import Library.MilnorSteps.EvenRetraction
+
+@[expose] public section
 
 /-!
 # Theorem 1.2: the complex as a deformation retract of a Milnor fibre at the even levels
@@ -37,7 +41,6 @@ READER VERDICTS
 NOTE ON THE MAP `S_1`. Section 2.2 of the paper prints `S_1[(t,i);y] = [(-t,i);y]`. The Lean conjugation on the complex is `R^(D-m) S` with the reflection automorphism `S` of the library. `FUSSPL.unitProof_FUSSPL` (`Library/MilnorTools/ColOmOther.lean`) has places `V x y` for the vertices `[x;y]`, with the printed vectors `ρ_1` and `ρ_2`, and one of its clauses is `R^(D-m) S (V (t,i) y) = V (-t,i) y`. This is the printed map.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.EvenLevels
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -169,4 +172,3 @@ theorem even_levels (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : Bi
   exact ⟨q, properties_of hM χ he hm hQ⟩
 end MilnorFibres.EvenLevels
 end
-#print axioms MilnorFibres.EvenLevels.even_levels

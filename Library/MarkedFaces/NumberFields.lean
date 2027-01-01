@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacesNoSymmetry.Main
-import Library.Polytopes.FacetShapeSets
-import Library.FieldCounts.Base
-import Library.KFields.Conv
-import Library.KFields.Fin
+module
+
+public import Library.FacesNoSymmetry.Main
+public import Library.Polytopes.FacetShapeSets
+public import Library.FieldCounts.Base
+public import Library.KFields.Conv
+public import Library.KFields.Fin
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

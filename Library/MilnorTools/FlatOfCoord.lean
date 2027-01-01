@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SinSmall
-import Library.MilnorTools.ShWinInj
+module
+
+public import Library.MilnorTools.SinSmall
+public import Library.MilnorTools.ShWinInj
+
+@[expose] public section
 
 /-!
 # The link of a vertex in the flat charts, and a frame from its coordinates

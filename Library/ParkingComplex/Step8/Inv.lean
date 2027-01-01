@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.Interfaces
-import Library.MilnorBase.RootSystem.Bridge
+module
+
+public import Library.MilnorBase.RootSystem.Interfaces
+public import Library.MilnorBase.RootSystem.Bridge
+
+@[expose] public section
 
 /-!
 # The number of inversion roots is the length

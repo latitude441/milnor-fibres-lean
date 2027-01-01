@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RemovableFinite
+module
+
+public import Library.MilnorTools.RemovableFinite
+
+@[expose] public section
 
 /-!
 # The invariant norm on `V_ℂ` and the terms of the connection

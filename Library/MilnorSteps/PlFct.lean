@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.WallVal
+module
+
+public import Library.MilnorSteps.WallVal
+
+@[expose] public section
 
 /-!
 # Facets that are given by places, and the ring of facets round a wall of the chamber facet
@@ -13,7 +17,6 @@ it, because a turn changes the vector only by a sign. So such places in one wind
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

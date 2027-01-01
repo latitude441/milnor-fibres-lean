@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import AuditExtra.ChallengeFaces
-import MilnorFibres.ShortProofs.GraphFaces
-import MilnorFibres.ShortProofs.PlaneCurveHomology
+module
+
+public import AuditExtra.ChallengeFaces
+public import MilnorFibres.ShortProofs.GraphFaces
+public import MilnorFibres.ShortProofs.PlaneCurveHomology
+
+@[expose] public section
 
 /-!
 # The two statements of `AuditExtra/ChallengeFaces.lean` from the theorems of the release

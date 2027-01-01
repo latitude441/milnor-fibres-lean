@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step60.Rot
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step48.MainOpt
-import Library.ParkingComplex.Step49.MainOpt
+module
+
+public import Library.ParkingComplex.Step60.Rot
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step48.MainOpt
+public import Library.ParkingComplex.Step49.MainOpt
+
+@[expose] public section
 
 /-!
 # Coxeter systems with a graph that is not connected

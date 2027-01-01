@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step2.Basic
-import Library.ParkingComplex.Step1.Defs
-import Mathlib.GroupTheory.Coxeter.Length
+module
+
+public import Library.ParkingComplex.Step2.Basic
+public import Library.ParkingComplex.Step1.Defs
+public import Mathlib.GroupTheory.Coxeter.Length
+
+@[expose] public section
 
 namespace F2
 

@@ -2,18 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.MultipleOfRidgeOrthogonal
-import Library.MilnorTools.ZeroPairingForCompat
-import Mathlib
-import Library.MilnorTools.PropositionOfAir
-import Library.MilnorTools.ThetaSurjective
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.NegSimpleCoord
-import Library.MilnorTools.ProdOtherColourFundW
-import Library.MilnorTools.ImageEraseOfInjOn
-import Library.MilnorTools.BasisFromLinkCycles
-import Library.MilnorTools.UniqueClusterOfCardEq
-import Library.MilnorTools.TauImageLabels
+module
+
+import all Library.MilnorTools.ZeroPairingForCompat
+public import Library.MilnorTools.MultipleOfRidgeOrthogonal
+public import Library.MilnorTools.ZeroPairingForCompat
+public import Mathlib
+public import Library.MilnorTools.PropositionOfAir
+public import Library.MilnorTools.ThetaSurjective
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.NegSimpleCoord
+public import Library.MilnorTools.ProdOtherColourFundW
+public import Library.MilnorTools.ImageEraseOfInjOn
+public import Library.MilnorTools.BasisFromLinkCycles
+public import Library.MilnorTools.UniqueClusterOfCardEq
+public import Library.MilnorTools.TauImageLabels
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Partner elements and the folding of the vectors `g^C_a` at a wall

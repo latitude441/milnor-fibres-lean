@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.MutMMutM
-import Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Triangulated
-import Library.ThirdParty.Algebra.Homology.Ginzburg.ThreeDimensional
+module
+
+public import Library.MilnorTools.MutMMutM
+public import Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Triangulated
+public import Library.ThirdParty.Algebra.Homology.Ginzburg.ThreeDimensional
+
+@[expose] public section
 
 /-!
 # Stability conditions of a quiver, and orientations of a tree

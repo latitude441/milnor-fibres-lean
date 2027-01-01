@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RankTwoForm
-import MilnorFibres.ShortProofs.Existence
+module
+
+public import MilnorFibres.ShortProofs.RankTwoForm
+public import MilnorFibres.ShortProofs.Existence
+
+@[expose] public section
 
 /-!
 # Example 10.4: genus 21 with 8 punctures; Remark 9.3: real good forms at m = 1
@@ -47,7 +51,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PuncturedSurface
 open MvPolynomial (eval pderiv X C rename)
@@ -128,5 +131,3 @@ theorem good_forms_level_one (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M)
   rwa [one_mul] at h
 end MilnorFibres.PuncturedSurface
 end
-#print axioms MilnorFibres.PuncturedSurface.surface
-#print axioms MilnorFibres.PuncturedSurface.good_forms_level_one

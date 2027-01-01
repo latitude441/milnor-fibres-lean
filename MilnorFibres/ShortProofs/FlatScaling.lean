@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FlatVectors
+module
+
+public import MilnorFibres.ShortProofs.FlatVectors
+
+@[expose] public section
 
 /-!
 # Section 3.1, equation (3.2): the differential of a flat function and its scaling law along the path
@@ -18,13 +22,12 @@ A multivalued solution along the path is written as its branches: `w u` is a fun
 `scaling`: (1) for each `u` in `[0, 1]` the branch `f_u` has at each point `z` of `O u` the differential `⟨w_u(z), dx⟩`; (2) the value at `e^t x` of the branch at the end of the path is `e^(κt)` times the value at `x` of the branch at the start. For each complex `t`.
 `branch_ex`: the hypothesis can be satisfied for each start: for each flat vector `w` on an open set `U` without mirror points, each `x` in `U` and each `t` there is such a family with `w 0 = w` near `x`. It is `w_u(z) = e^((κ-1)ut) w(e^(-ut) z)`. `W` finite irreducible, each `m`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.FlatScaling.scaling`: STRONGER, Section 3.1, equation (3.2): df = <w,dx> on each branch and f(e^t x) = e^(kappa t) f(x) along e^(ut)x, kappa = D/2, all complex t; the paper has m >= 1 here, Lean has every m >= 0.
 - `MilnorFibres.FlatScaling.branch_ex`: SAME, Section 3.1, equation (3.2), the branch along the path: Each local flat vector continues along e^(ut)x, u in [0,1]; this is what "multivalued solution" and "along the path" need, so `scaling` is not empty; every m >= 0.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FlatScaling
 open Topology Filter Set
@@ -140,5 +143,3 @@ theorem branch_ex (hM : IsIrreducible M) (χ : Bicolouring cs) (m : ℕ) {U : Se
   · funext z; simp
 end MilnorFibres.FlatScaling
 end
-#print axioms MilnorFibres.FlatScaling.branch_ex
-#print axioms MilnorFibres.FlatScaling.scaling

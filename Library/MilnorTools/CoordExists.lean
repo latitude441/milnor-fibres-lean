@@ -2,39 +2,43 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step26.MainOpt
-import Library.MilnorTools.RankMapField
-import Library.MilnorTools.ShellingOnFlats
-import Library.MilnorTools.BiUnionMapAtomEmb
-import Library.MilnorTools.OneMemOfInjective
-import Library.MilnorTools.PhOneRange
-import Library.MilnorBase.Koszul.Deformation
-import Library.MilnorTools.StSumZeroOfLt
-import Library.MilnorTools.InnerSmulSmul
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorTools.GrpCancelInv
-import Library.MilnorTools.WedgeFromShelling
-import Mathlib
-import Library.MilnorTools.RotToPMul
-import Library.ThirdParty.Extra.AlgebraicTopology.Sphere.BouquetCohomology
-import Library.ThirdParty.AlgebraicTopology.Singular.Contractible
-import Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Reduced
-import Library.ThirdParty.AlgebraicTopology.Singular.ModuleChains.Basic
-import Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Equiv
-import Library.ThirdParty.Analysis.Convex.CoordinateSimplex
-import Library.ThirdParty.Analysis.Normed.Module.Ball.Homeomorph
-import Library.ThirdParty.Topology.Homotopy.Extension.Ball
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Analytic.Binomial
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+module
+
+public import Library.ParkingComplex.Step26.MainOpt
+public import Library.MilnorTools.RankMapField
+public import Library.MilnorTools.ShellingOnFlats
+public import Library.MilnorTools.BiUnionMapAtomEmb
+public import Library.MilnorTools.OneMemOfInjective
+public import Library.MilnorTools.PhOneRange
+public import Library.MilnorBase.Koszul.Deformation
+public import Library.MilnorTools.StSumZeroOfLt
+public import Library.MilnorTools.InnerSmulSmul
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorTools.GrpCancelInv
+public import Library.MilnorTools.WedgeFromShelling
+public import Mathlib
+public import Library.MilnorTools.RotToPMul
+public import Library.ThirdParty.Extra.AlgebraicTopology.Sphere.BouquetCohomology
+public import Library.ThirdParty.AlgebraicTopology.Singular.Contractible
+public import Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Reduced
+public import Library.ThirdParty.AlgebraicTopology.Singular.ModuleChains.Basic
+public import Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+public import Library.ThirdParty.Analysis.Convex.CoordinateSimplex
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
+public import Library.ThirdParty.Topology.Homotopy.Extension.Ball
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Binomial
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+
+@[expose] public section
 
 /-!
 # Definitions for the homology of the part in a flat, and a permutation-space chart

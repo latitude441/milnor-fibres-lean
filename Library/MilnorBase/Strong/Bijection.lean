@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorBase.Strong.Range
-import Library.MilnorBase.Strong.RangeConclusion
-import Library.MilnorBase.Strong.EverySystem
-import Library.MilnorBase.ComplexReflection.GroupsForParking
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorBase.RootSystem.Fixer
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.Noncrossing.ReflectionLength
-import Library.MilnorBase.Koszul.DeformationForParking
-import Library.MilnorBase.Koszul.DualityForParking
+module
+
+public import Mathlib
+public import Library.MilnorBase.Strong.Range
+public import Library.MilnorBase.Strong.RangeConclusion
+public import Library.MilnorBase.Strong.EverySystem
+public import Library.MilnorBase.ComplexReflection.GroupsForParking
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.Noncrossing.ReflectionLength
+public import Library.MilnorBase.Koszul.DeformationForParking
+public import Library.MilnorBase.Koszul.DualityForParking
+
+@[expose] public section
 
 /-!
 # The bijection alone gives the strong form

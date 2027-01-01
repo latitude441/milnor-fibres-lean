@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DetNeReg
+module
+
+public import Library.MilnorTools.DetNeReg
+
+@[expose] public section
 
 /-!
 # The retraction for the iterates of `q`
@@ -32,7 +36,7 @@ Theorem 6.13 (`iterates`):
 
 DIFFERENCES. None in content. The existence of `q` is not part of this statement; it is Proposition 6.1.
 
-Reader verdicts:
+AI reader verdicts:
 - `ITRETRACT.gen_lift`: WEAKER, Lemma 6.12: Missing: that S is a reversible family, which `ITRETRACT.Fam.lift` gives. The existence of S is given for more families T than in the text: T needs only to keep regular points regular for t < 1.
 - `ITRETRACT.Fam.lift`: WEAKER, Lemma 6.12: Missing: the existence of S, which `ITRETRACT.gen_lift` gives. Given in full: a continuous lift S of a reversible family with S_0 = id is a reversible family, all three relations of the definition included.
 - `ITRETRACT.gen_equ`: WEAKER, the uniqueness step in the proofs of Lemma 6.12 and Theorem 6.13: Support statement. Missing: existence, uniqueness, reversibility. It gives the sentences 'S_t commutes with W / with conjugation / with the scalars' of the two proofs; it speaks of one lift S and does not give uniqueness.

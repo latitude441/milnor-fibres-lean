@@ -2,7 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.AppendixAllLevels
+module
+
+import all MilnorFibres.ShortProofs.BaseLoops
+public import MilnorFibres.ShortProofs.AppendixAllLevels
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The real flat functions under the period map, for every level `m ≥ 1`
@@ -12,7 +19,6 @@ The theorem is `RealForms.full_period_map_real`; words, hand proof and fidelity 
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 2400000
 noncomputable section
 namespace RealForms

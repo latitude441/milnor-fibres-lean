@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.GDfFaithful
-import Library.MilnorTools.BetOntoOf
-import Library.MilnorTools.IsoOfBij
-import Library.MilnorTools.BjZeroSrc
-import Library.MilnorTools.KapDArrow
-import Library.MilnorTools.SubEiMem
-import Library.MilnorTools.NoLoop
-import Library.MilnorTools.IsCoord
+module
+
+public import Library.MilnorTools.GDfFaithful
+public import Library.MilnorTools.BetOntoOf
+public import Library.MilnorTools.IsoOfBij
+public import Library.MilnorTools.BjZeroSrc
+public import Library.MilnorTools.KapDArrow
+public import Library.MilnorTools.SubEiMem
+public import Library.MilnorTools.NoLoop
+public import Library.MilnorTools.IsCoord
+
+@[expose] public section
 
 /-!
 # Spherical twists from their inputs

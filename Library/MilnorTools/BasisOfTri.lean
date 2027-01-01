@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.RootCoordinateDetSq
+module
+
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.RootCoordinateDetSq
+
+@[expose] public section
 
 /-!
 # The fundamental weights are dual to the simple roots
@@ -15,7 +19,6 @@ HAND PROOF. `G` is the invariant form of a finite Coxeter group, and `G(α_i, α
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 namespace FUSSORBAux
 

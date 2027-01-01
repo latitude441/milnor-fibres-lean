@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # An injective loop in a finite graph is a closed walk
@@ -37,7 +41,6 @@ FIDELITY. This is a support file. It states no printed result.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace DISCTOP
 open Topology Set Metric Filter Function
@@ -285,5 +288,3 @@ theorem Gr.walk (h : Gr X a b) {c : ℝ} (hc : 0 < c) {γ : ℝ → T} (hγ : Co
     fun s hs => ⟨hX s (sub (Ioo_subset_Icc_self hs)), fun h' => h4 s hs ⟨sub (Ioo_subset_Icc_self hs), h'⟩⟩
 end DISCTOP
 end
-#print axioms DISCTOP.Gr.walk
-#print axioms DISCTOP.Gr.vertex

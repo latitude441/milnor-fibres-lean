@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.ShapeTools
-import Library.MilnorSteps.WedgeFix
+module
+
+public import Library.MilnorLevels.ShapeTools
+public import Library.MilnorSteps.WedgeFix
+
+@[expose] public section
 
 /-!
 # A good form that is a rational combination of averages of monomials

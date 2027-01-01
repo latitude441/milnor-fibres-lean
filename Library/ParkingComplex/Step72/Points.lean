@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step72.Prim
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.Orth
-import Library.ParkingComplex.Step44.Bridge
-import Library.ParkingComplex.Step64.Xv
+module
+
+public import Library.ParkingComplex.Step72.Prim
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.Orth
+public import Library.ParkingComplex.Step44.Bridge
+public import Library.ParkingComplex.Step64.Xv
+
+@[expose] public section
 
 /-!
 # The points of the negative simple roots

@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step44.Bridge
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step44.RLift
-import Library.ParkingComplex.Step44.OptApi
+module
+
+public import Mathlib
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step44.Bridge
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step44.RLift
+public import Library.ParkingComplex.Step44.OptApi
+
+@[expose] public section
 
 /-!
 # The dihedral case: the almost positive roots of I₂(m) form a cycle

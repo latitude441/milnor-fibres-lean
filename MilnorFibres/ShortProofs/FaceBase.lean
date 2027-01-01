@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FaceCuts
-import MilnorFibres.ShortProofs.DiscForms
+module
+
+public import MilnorFibres.ShortProofs.FaceCuts
+public import MilnorFibres.ShortProofs.DiscForms
+
+@[expose] public section
 
 /-!
 # Section 7.2: the complement of an arc in the sphere
@@ -18,7 +22,6 @@ Thus `ψ ∘ Φ` presents the complement of `E` as an open disc.
 FIDELITY STATEMENT. Lemmas for `MilnorFibres.PlaneGraph.schoenflies_faces`. No cited hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FaceSteps
 open Set Metric Topology Filter DiscCuts Projectivization
@@ -529,4 +532,3 @@ theorem base [T2Space (ℙ ℂ V)] (h2 : Module.finrank ℂ V = 2) {e : ℝ → 
       rw [← h4, ← h5, hi ha hb' h]
 end MilnorFibres.FaceSteps
 end
-#print axioms MilnorFibres.FaceSteps.base

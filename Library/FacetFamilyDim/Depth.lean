@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyDim.Geo
-import Library.FacetFamilyEveryType.Depth
-import Library.FacetEveryDimension.CutLists
+module
+
+public import Library.FacetFamilyDim.Geo
+public import Library.FacetFamilyEveryType.Depth
+public import Library.FacetEveryDimension.CutLists
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

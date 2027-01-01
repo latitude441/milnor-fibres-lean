@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FixedSetLine
-import MilnorFibres.ShortProofs.PlaneGraph
+module
+
+public import MilnorFibres.ShortProofs.FixedSetLine
+public import MilnorFibres.ShortProofs.PlaneGraph
+
+@[expose] public section
 
 /-!
 # Section 7.1: the embedding of the complex by the printed formula, and a subdivision in which the fixed sets are subcomplexes
@@ -17,13 +21,12 @@ FIDELITY. `G = GG cs D = W × μ_D`, `D = mh+2`. `HXP3T95HT.R (Kx χ m)` is `|Δ
 `embedding`: the printed map is a closed embedding (`Topology.IsClosedEmbedding`) of `|Δ|` in `V_ℂ`, its values are in `K_per`, it commutes with `G`, and for each `z` in `K_per` exactly one point of its image is on the ray of `z`.
 `fixed_subcomplexes`: `chK (Kx χ m)` is the barycentric subdivision (finite set of the chains of nonempty faces; `Fc` is the type of the nonempty faces), a complex; there is a homeomorphism `s` of its realization to `|Δ|`, given by `(s y)_v = ∑_(q ∋ v) y_q/|q|`, that commutes with `G`, and for each subgroup `H` of `G` the chains of the faces that `H` fixes form a subcomplex, whose realization `s` maps onto the fixed set `|Δ|^H`. One subdivision serves for all `H`. `W` finite irreducible, `m ≥ 2`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.StageEmbedding.embedding`: STRONGER, Section 7.1, the embedding formula, one point on each ray of K_per: The printed formula with Psi the inverse of Phi; exactly one image point on each ray; it adds that the embedding is closed and G-equivariant. The period map is a premise; `MilnorFibres.PeriodExistence.period_map` gives its existence.
 - `MilnorFibres.StageEmbedding.fixed_subcomplexes`: STRONGER, Section 7.1, a subdivision in which all fixed sets are subcomplexes: One barycentric subdivision serves every subgroup H of G; it adds the explicit map and its G-equivariance; no hypothesis beyond W irreducible, a colouring and m >= 2.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.StageEmbedding
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -165,5 +168,3 @@ theorem embedding {Φ' : VC cs ≃ₜ VC cs} (hH : EXTENDM.IsHolForm cs χ st m 
 end Main
 end MilnorFibres.StageEmbedding
 end
-#print axioms MilnorFibres.StageEmbedding.embedding
-#print axioms MilnorFibres.StageEmbedding.fixed_subcomplexes

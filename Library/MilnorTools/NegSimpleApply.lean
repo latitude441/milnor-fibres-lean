@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.ParkingComplex.Step48.Main
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step49.MainOpt
-import Library.ParkingComplex.Step47.OptApi
-import Library.ParkingComplex.Step48.EdgeAux
-import Library.ParkingComplex.Step48.Levels
-import Library.ParkingComplex.Step48.RootApi
+module
+
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.ParkingComplex.Step48.Main
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step49.MainOpt
+public import Library.ParkingComplex.Step47.OptApi
+public import Library.ParkingComplex.Step48.EdgeAux
+public import Library.ParkingComplex.Step48.Levels
+public import Library.ParkingComplex.Step48.RootApi
+
+@[expose] public section
 
 /-!
 # The cluster complex does not depend on the order of the two colours

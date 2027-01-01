@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step77.Basic
-import Library.ParkingComplex.Step78.Basic
-import Library.ParkingComplex.Step79.Basic
-import Library.ParkingComplex.Step74.Basic
-import Library.ParkingComplex.Step75.Basic
-import Library.ParkingComplex.Tool95.Main
+module
+
+public import Library.ParkingComplex.Step77.Basic
+public import Library.ParkingComplex.Step78.Basic
+public import Library.ParkingComplex.Step79.Basic
+public import Library.ParkingComplex.Step74.Basic
+public import Library.ParkingComplex.Step75.Basic
+public import Library.ParkingComplex.Tool95.Main
+
+@[expose] public section
 
 /-!
 # The flag lemma for the Coxeter complex

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PositiveCore
+module
+
+public import Library.MilnorSteps.PositiveCore
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -20,7 +24,7 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLZ1.lemA0` (Lemma 8.7). The theorem is for `n ≥ 2` and each `m ≥ 1`. The expansions `g_0` and `g_∞` are given by their coefficients. If some `x_k` is `0`, all coefficients of `g_0` are `0` in Lean; in the print only those that enter the residue are. This gives the same `A_0`.
-  Reader verdict: STRONGER than the printed statement 8.7: all clauses, with the coefficients of p^(-1) as printed; m can also be even. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: STRONGER than the printed statement 8.7: all clauses, with the coefficients of p^(-1) as printed; m can also be even. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 namespace PLZ1

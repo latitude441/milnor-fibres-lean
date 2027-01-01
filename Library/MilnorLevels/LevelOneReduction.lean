@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.CircleCoordinates
-import Library.MilnorLevels.FanLevelOne
-import Library.MilnorLevels.RankTwoPlanes
-import Library.MilnorTools.HopfGeTwo
+module
+
+public import Library.MilnorLevels.CircleCoordinates
+public import Library.MilnorLevels.FanLevelOne
+public import Library.MilnorLevels.RankTwoPlanes
+public import Library.MilnorTools.HopfGeTwo
+
+@[expose] public section
 
 /-!
 # From a complete fan to the homotopy type of the Milnor fibre, with level one
@@ -21,7 +25,6 @@ cones.
 FIDELITY. This is a support file; it states no printed result.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RpUniq
-import Library.MilnorSteps.CoordWall
+module
+
+public import Library.MilnorSteps.RpUniq
+public import Library.MilnorSteps.CoordWall
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The set `𝒞` of points between the two chamber cones, and the two paths to its corners

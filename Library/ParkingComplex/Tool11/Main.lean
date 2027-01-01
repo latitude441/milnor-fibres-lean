@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step10.Main
-import Library.ParkingComplex.Step1.Sphere
+module
+
+public import Library.ParkingComplex.Step10.Main
+public import Library.ParkingComplex.Step1.Sphere
+
+@[expose] public section
 
 /-!
 # A complex is a homology sphere if a stellar subdivision of it is one

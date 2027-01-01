@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.DimFour.Defs
+module
+
+public import Mathlib
+public import Library.DimFour.Defs
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

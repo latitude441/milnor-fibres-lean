@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Gradients
+module
+
+public import MilnorFibres.ShortProofs.Gradients
+
+@[expose] public section
 
 /-!
 # Remark 2.7: the gradient of a good form is a `W`-equivariant polynomial map
@@ -17,12 +21,11 @@ Its zeros are the critical points of `P`, so only `0`. The differential of `P(x)
 FIDELITY. `cs` is any Coxeter system of a finite group `W` (it can be reducible), `V_ℂ = B → ℂ` in the coordinates of the simple roots, `LINEZ.gC cs w` is the action of `w`, `IsGood cs D P` is the definition of a good form for the degree `D`, here for each `D ≥ 2`. `bl M x y` is the bilinear form `⟨x, y⟩` on `V_ℂ`, for roots of length `1`;
 for roots of length `√2`, as in the paper, the form is multiplied by 2 and the gradient by `1/2`, which changes no clause. The gradient is not defined by a formula, but by its property: the first two clauses say that the polynomial map `g` has this property and is the only map with it.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.GradientMap.gradient_map`: WEAKER than the whole of Remark 2.7; the clauses that it names are there without loss. Missing: the equivariant diffeomorphism of the Milnor fibres, and the example of type B_2. The missing parts are in `MilnorFibres.Gradients.good_diffeo` and `MilnorFibres.Gradients.gradient_remark`.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.GradientMap
 open F1 F16 CLFOLDOPP EVEN

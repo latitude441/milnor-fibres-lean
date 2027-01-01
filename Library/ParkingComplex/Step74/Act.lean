@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step74.Def
+module
+
+public import Library.ParkingComplex.Step74.Def
+
+@[expose] public section
 
 /-!
 # The group action on mixed adjacency, and the facets of the parking complex

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.DimTwo
-import MilnorFibres.ShortProofs.LinearModel
+module
+
+public import Library.MilnorSteps.DimTwo
+public import MilnorFibres.ShortProofs.LinearModel
+
+@[expose] public section
 
 /-!
 # Proposition A.13, second step: the evaluation map in the form of `V_ℂ`
@@ -24,7 +28,6 @@ This is the first paragraph of the printed proof. Difference: the extension over
 -/
 
 namespace MilnorFibres.EvaluationMap
-set_option linter.all false
 open Topology Filter
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
 open FUSSPL VIII11M FLATCHARTS HOMEON CONFN ENDN EXTENDM PLZ5
@@ -260,4 +263,3 @@ theorem matched {ro : ℝ → (V × V) ≃ₜ (V × V)} {𝒜 : Set (OpenPartial
 end A
 end MilnorFibres.EvaluationMap
 
-#print axioms MilnorFibres.EvaluationMap.matched

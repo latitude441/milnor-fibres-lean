@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.AlPowSj
-import Library.MilnorTools.EquiSimple
-import Library.MilnorTools.PfFrame
-import Library.MilnorTools.LiftOfFlat
-import Library.MilnorTools.LmAddImNe
-import Library.MilnorTools.KSConvex
+module
+
+public import Library.MilnorTools.AlPowSj
+public import Library.MilnorTools.EquiSimple
+public import Library.MilnorTools.PfFrame
+public import Library.MilnorTools.LiftOfFlat
+public import Library.MilnorTools.LmAddImNe
+public import Library.MilnorTools.KSConvex
+
+@[expose] public section
 
 /-!
 # The half turn numbers at an odd level, the fit of the end tubes, and the belt maps

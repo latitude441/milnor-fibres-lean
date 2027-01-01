@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.WallTrack
-import Library.MilnorTools.ChainPart
-import Library.MilnorTools.ExitPart
-import Library.MilnorTools.TwoOfCos
-import Library.MilnorTools.FrameAt
-import Library.MilnorTools.GoalGeTwoStart
-import Library.MilnorTools.RegOfTube
+module
+
+public import Library.MilnorTools.WallTrack
+public import Library.MilnorTools.ChainPart
+public import Library.MilnorTools.ExitPart
+public import Library.MilnorTools.TwoOfCos
+public import Library.MilnorTools.FrameAt
+public import Library.MilnorTools.GoalGeTwoStart
+public import Library.MilnorTools.RegOfTube
+
+@[expose] public section
 
 /-!
 # The period map at each level m ≥ 2 (Theorem 3.5, existence)
@@ -27,7 +31,6 @@ Differences: `Φ` is the inverse of the printed `Ψ`. The statement does not giv
 READER VERDICTS. No separate reader has a line for `period`.
 -/
 
-set_option linter.all false
 
 namespace MPO
 

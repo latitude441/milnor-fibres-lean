@@ -2,15 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.BasicPair
-import Library.MilnorTools.RelVanishIffInclusion
-import Library.MilnorTools.FaceOfCone
-import Library.MilnorTools.ExistsAvoidingCover
-import Library.MilnorTools.TranslateIntoRelInt
-import Library.MilnorTools.NumberByKey
-import Library.MilnorTools.RealIffPartner
-import Library.MilnorTools.SegmentRelIntFace
-import Library.MilnorTools.SupportAddIff
+module
+
+public import Library.MilnorTools.BasicPair
+public import Library.MilnorTools.RelVanishIffInclusion
+public import Library.MilnorTools.FaceOfCone
+public import Library.MilnorTools.ExistsAvoidingCover
+public import Library.MilnorTools.TranslateIntoRelInt
+public import Library.MilnorTools.NumberByKey
+public import Library.MilnorTools.RealIffPartner
+public import Library.MilnorTools.SegmentRelIntFace
+public import Library.MilnorTools.SupportAddIff
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Relative shellability of a core block from two named hypotheses
@@ -659,7 +665,7 @@ theorem ds_sub (b0 : V) : C.ds b0 ⊆ walls C.n := by
 noncomputable def full (s : Fin C.n → ℝ) : Fin C.k → ℝ := Function.extend C.idx s (fun _ => 0)
 
 theorem full_at (s : Fin C.n → ℝ) (j : Fin C.n) : C.full s (C.idx j) = s j :=
-  C.idx_inj.extend_apply .. 
+  C.idx_inj.extend_apply ..
 
 theorem full_off (s : Fin C.n → ℝ) {i : Fin C.k} (hi : i ∉ Set.range C.idx) : C.full s i = 0 :=
   Function.extend_apply' _ _ _ hi

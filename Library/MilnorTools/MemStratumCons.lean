@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.CardNNeZero
-import Library.MilnorTools.MonicDegreeOfUniqueTop
-import Library.ParkingComplex.Step61.RankApi
-import Library.MilnorTools.YUEqFixSub
-import Library.MilnorTools.RegionSigns
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step70.Ncp
+module
+
+public import Mathlib
+public import Library.MilnorTools.CardNNeZero
+public import Library.MilnorTools.MonicDegreeOfUniqueTop
+public import Library.ParkingComplex.Step61.RankApi
+public import Library.MilnorTools.YUEqFixSub
+public import Library.MilnorTools.RegionSigns
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step70.Ncp
+
+@[expose] public section
 
 /-!
 # The faces of the chamber, the fundamental domain and stabilisers

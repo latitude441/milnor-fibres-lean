@@ -2,26 +2,30 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step79.Basic
-import Library.ParkingComplex.Step78.ClusterGlue
-import Library.ParkingComplex.Step72.Main
-import Library.ParkingComplex.Step49.Main
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.ThirdParty.Extra.Algebra.ClusterScattering.TropicalSeed
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Order.Sub.Prod
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FinCases
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Library.ParkingComplex.Step79.Basic
+public import Library.ParkingComplex.Step78.ClusterGlue
+public import Library.ParkingComplex.Step72.Main
+public import Library.ParkingComplex.Step49.Main
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.ThirdParty.Extra.Algebra.ClusterScattering.TropicalSeed
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Order.Sub.Prod
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # Flips of clusters and the mutation of their exchange matrices

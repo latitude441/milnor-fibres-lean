@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step44.Top
-import Library.ParkingComplex.Step44.SLift
+module
+
+public import Library.ParkingComplex.Step44.Top
+public import Library.ParkingComplex.Step44.SLift
+
+@[expose] public section
 
 /-!
 # `R` on the vertices of `CPF(W)`

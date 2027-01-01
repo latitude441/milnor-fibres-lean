@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.AcyclicOfFinrank
-import Library.MilnorTools.ChiDSimple
-import Library.MilnorTools.IsCoord
+module
+
+public import Library.MilnorTools.AcyclicOfFinrank
+public import Library.MilnorTools.ChiDSimple
+public import Library.MilnorTools.IsCoord
+
+@[expose] public section
 
 /-!
 # Vanishing of products of degree one, and the Euler form on the heart

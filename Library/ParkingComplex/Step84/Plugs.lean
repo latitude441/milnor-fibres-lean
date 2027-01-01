@@ -2,71 +2,75 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step77.Basic
-import Library.ParkingComplex.Step82.Basic
-import Library.ParkingComplex.Step83.Basic
-import Library.ParkingComplex.Step82.Main
-import Library.ParkingComplex.Tool41.Main
-import Library.ParkingComplex.Tool62.Main
-import Library.ParkingComplex.Tool63.Main
-import Library.ParkingComplex.Tool64.Main
-import Library.ParkingComplex.Tool65.Main
-import Library.ParkingComplex.Tool76.Main
-import Library.ParkingComplex.Tool77.Main
-import Library.ParkingComplex.Tool90.Main
-import Library.ParkingComplex.Tool103.Main
-import Library.ParkingComplex.Tool115.Main
-import Library.ParkingComplex.Step16.Main
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Library.ParkingComplex.Tool190.Main
-import Library.ParkingComplex.Tool191.Main
-import Library.ParkingComplex.Tool192.Main
-import Library.ParkingComplex.Tool193.Main
-import Library.ParkingComplex.Tool194.Main
-import Library.ParkingComplex.Tool195.Main
-import Library.ParkingComplex.Tool196.Main
-import Library.ParkingComplex.Tool197.Main
-import Library.ParkingComplex.Tool198.Main
-import Mathlib.Topology.NhdsWithin
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Order.AtTopBotIxx
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.InnerProductSpace.JointEigenspace
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.Data.Multiset.Fintype
-import Mathlib.Data.Fintype.Sum
-import Library.ParkingComplex.Step48.Basic
-import Library.ParkingComplex.Step16.MainOpt
-import Library.ParkingComplex.Step48.XApi
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import Library.ParkingComplex.Step77.Basic
+public import Library.ParkingComplex.Step82.Basic
+public import Library.ParkingComplex.Step83.Basic
+public import Library.ParkingComplex.Step82.Main
+public import Library.ParkingComplex.Tool41.Main
+public import Library.ParkingComplex.Tool62.Main
+public import Library.ParkingComplex.Tool63.Main
+public import Library.ParkingComplex.Tool64.Main
+public import Library.ParkingComplex.Tool65.Main
+public import Library.ParkingComplex.Tool76.Main
+public import Library.ParkingComplex.Tool77.Main
+public import Library.ParkingComplex.Tool90.Main
+public import Library.ParkingComplex.Tool103.Main
+public import Library.ParkingComplex.Tool115.Main
+public import Library.ParkingComplex.Step16.Main
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Library.ParkingComplex.Tool190.Main
+public import Library.ParkingComplex.Tool191.Main
+public import Library.ParkingComplex.Tool192.Main
+public import Library.ParkingComplex.Tool193.Main
+public import Library.ParkingComplex.Tool194.Main
+public import Library.ParkingComplex.Tool195.Main
+public import Library.ParkingComplex.Tool196.Main
+public import Library.ParkingComplex.Tool197.Main
+public import Library.ParkingComplex.Tool198.Main
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Fintype.Sum
+public import Library.ParkingComplex.Step48.Basic
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.ParkingComplex.Step48.XApi
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+
+@[expose] public section
 
 /-!
 # Facts on frames, windows and signs, in one notation

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.FormZero
-import Library.MilnorTools.BiUnionMapAtomEmb
-import Library.MilnorTools.ColOmOther
+module
+
+public import Library.MilnorLevels.FormZero
+public import Library.MilnorTools.BiUnionMapAtomEmb
+public import Library.MilnorTools.ColOmOther
+
+@[expose] public section
 
 /-!
 # The complex in rank two: a model with the vectors at the angles `iπ/h`

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RealLocus
-import Library.MilnorSteps.FacetBasis
-import Library.MilnorTools.FermatFibBouquet
+module
+
+public import MilnorFibres.ShortProofs.RealLocus
+public import Library.MilnorSteps.FacetBasis
+public import Library.MilnorTools.FermatFibBouquet
+
+@[expose] public section
 
 /-!
 # Proposition 3.7: the period cone
@@ -30,7 +34,6 @@ READER VERDICTS
 * `period_cone`: SAME as the printed statement 3.7: Items 2 to 4 are parts (1), (2), (3): the print also claims only the inclusion of K in Sigma. The maps are a hypothesis here, and `thm_period` gives them. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 namespace MilnorFibres.PeriodCone
@@ -331,4 +334,3 @@ theorem period_cone {R : Reg cs → Set ((B → ℂ) → ℂ)} {Φ' : VC cs ≃�
 end Main
 end MilnorFibres.PeriodCone
 end
-#print axioms MilnorFibres.PeriodCone.period_cone

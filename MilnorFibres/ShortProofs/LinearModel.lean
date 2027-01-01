@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RemovableFinite
-import Library.MilnorTools.FrameSymm
+module
+
+public import Library.MilnorTools.RemovableFinite
+public import Library.MilnorTools.FrameSymm
+
+@[expose] public section
 
 /-!
 # Proposition A.13, first step: the linear model of the reflection group
@@ -28,7 +32,6 @@ Difference: the print gets the codimension from the dimension of the fixed space
 -/
 
 namespace MilnorFibres.LinearModel
-set_option linter.all false
 open Topology Filter
 open F1 F16 F18
 
@@ -510,4 +513,3 @@ theorem linear_model (hd : Module.finrank ℝ R = Fintype.card B) (T : W → R �
 end Cox
 end MilnorFibres.LinearModel
 
-#print axioms MilnorFibres.LinearModel.linear_model

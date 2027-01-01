@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.AcyclicOfFinrank
-import Library.MilnorTools.ChiDSimple
-import Library.MilnorTools.TriZeroRight
-import Mathlib.Algebra.FiveLemma
+module
+
+public import Library.MilnorTools.AcyclicOfFinrank
+public import Library.MilnorTools.ChiDSimple
+public import Library.MilnorTools.TriZeroRight
+public import Mathlib.Algebra.FiveLemma
+
+@[expose] public section
 
 /-!
 # Hom spaces, perfect pairing and generation for the derived category of a Ginzburg algebra

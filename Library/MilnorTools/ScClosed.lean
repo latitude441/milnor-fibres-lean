@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HolFormm
-import Library.MilnorTools.SimpleApply
+module
+
+public import Library.MilnorTools.HolFormm
+public import Library.MilnorTools.SimpleApply
+
+@[expose] public section
 
 /-!
 # Rank one: a piecewise linear homeomorphism of the plane and the flat solution `z^(m+1)`
@@ -19,7 +23,6 @@ FIDELITY. This is a support file. It states no printed result of the paper. The 
 namespace HOLM
 end HOLM
 
-set_option linter.all false
 
 open Topology Filter
 

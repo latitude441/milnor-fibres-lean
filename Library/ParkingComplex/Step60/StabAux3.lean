@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step60.StabAux2
+module
+
+public import Library.ParkingComplex.Step60.StabAux2
+
+@[expose] public section
 
 /-!
 # The vectors of a facet and the reflection of a ridge

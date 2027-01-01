@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RankTwoQuotient
-import Library.MilnorTools.PlAddPi
-import Library.MilnorTools.RemovableFinite
+module
+
+public import MilnorFibres.ShortProofs.RankTwoQuotient
+public import Library.MilnorTools.PlAddPi
+public import Library.MilnorTools.RemovableFinite
+
+@[expose] public section
 
 /-!
 # Example 10.4: coordinates for the type A_2 (auxiliary module)
@@ -32,7 +36,6 @@ The reader is a separate AI reader. It read the Lean statements and their defini
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.TypeATwo
 open F1 F16 CLFOLDOPP
@@ -364,6 +367,3 @@ theorem fix_type (h3 : M a b = 3) {w : W} {ζ : ℂ} (hζ : ζ ^ 8 = 1) {z : B �
 end Group
 end MilnorFibres.TypeATwo
 end
-#print axioms MilnorFibres.TypeATwo.fix_type
-#print axioms MilnorFibres.TypeATwo.isRefl_iff
-#print axioms MilnorFibres.TypeATwo.card_W

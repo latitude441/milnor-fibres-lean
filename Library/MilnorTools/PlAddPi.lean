@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LocOfDeriv
+module
+
+public import Library.MilnorTools.LocOfDeriv
+
+@[expose] public section
 
 /-!
 # Rank two: the flip rule of the charts and a lower bound for the coordinates

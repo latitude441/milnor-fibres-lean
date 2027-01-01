@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DetOneSubSmul
-import Library.ParkingComplex.Step79.Kit
-import Library.ParkingComplex.Step76.OneSheet
-import Library.ParkingComplex.Step80.Opt77
+module
+
+public import Library.MilnorTools.DetOneSubSmul
+public import Library.ParkingComplex.Step79.Kit
+public import Library.ParkingComplex.Step76.OneSheet
+public import Library.ParkingComplex.Step80.Opt77
+
+@[expose] public section
 
 /-!
 # Two cost functions, and the end of the angle interval

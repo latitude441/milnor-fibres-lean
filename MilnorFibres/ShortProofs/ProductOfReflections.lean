@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.TypeATwo
+module
+
+public import MilnorFibres.ShortProofs.TypeATwo
+
+@[expose] public section
 
 /-!
 # Example 10.4: the product of two different reflections of S_3
@@ -87,5 +91,3 @@ theorem exists_two_reflections (hB : ∀ i, i = a ∨ i = b) (hab : a ≠ b) (h3
 
 end MilnorFibres.TypeATwo
 end
-#print axioms MilnorFibres.TypeATwo.product_of_two_reflections
-#print axioms MilnorFibres.TypeATwo.exists_two_reflections

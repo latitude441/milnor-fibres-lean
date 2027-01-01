@@ -1,16 +1,28 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The proof of `exists_regular_list` is a changed copy of the proof of `exists_isRegular_of_exists_subsingleton_ext` in Mathlib:
+Copyright (c) 2025 Nailin Guan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: Nailin Guan.
+Source: github.com/leanprover-community/mathlib4, file Mathlib/RingTheory/Depth/Rees.lean, commit 957aaac3eedba59f06dde6e25469a7a0c556097c.
+Changed: the members of the sequence are taken from a linear space that generates the ideal.
 -/
-import Mathlib
-import Library.MilnorBase.Koszul.Duality
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorBase.RootSystem.Fixer
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.Noncrossing.ReflectionLength
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.RankMapField
+module
+
+public import Mathlib
+public import Library.MilnorBase.Koszul.Duality
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.Noncrossing.ReflectionLength
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.RankMapField
+
+@[expose] public section
 
 /-!
 # n forms of one degree with 0 as the only common zero are a regular sequence

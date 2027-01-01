@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.RegularRestrict
-import Library.MilnorLevels.SmulContinuous
+module
+
+public import Library.MilnorLevels.RegularRestrict
+public import Library.MilnorLevels.SmulContinuous
+
+@[expose] public section
 
 /-!
 # A polytope whose shape space is a fixed set, with marked faces

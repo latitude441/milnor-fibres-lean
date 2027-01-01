@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step73.Basic
-import Library.ParkingComplex.Step73.Defs
-import Library.ParkingComplex.Step73.RootApi
-import Library.ParkingComplex.Step73.Fix
-import Library.ParkingComplex.Step73.Supp
-import Library.ParkingComplex.Step73.Canon
-import Library.ParkingComplex.Step73.All3
+module
+
+public import Library.ParkingComplex.Step73.Basic
+public import Library.ParkingComplex.Step73.Defs
+public import Library.ParkingComplex.Step73.RootApi
+public import Library.ParkingComplex.Step73.Fix
+public import Library.ParkingComplex.Step73.Supp
+public import Library.ParkingComplex.Step73.Canon
+public import Library.ParkingComplex.Step73.All3
+
+@[expose] public section
 
 /-!
 # Reflection subgroups and their canonical simple roots: collected statements

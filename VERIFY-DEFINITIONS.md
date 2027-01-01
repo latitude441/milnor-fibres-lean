@@ -1,11 +1,11 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.5`. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 725 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.9`. Lean printed the definitions for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The file names and the line numbers are those of this release. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 725 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
 
 ### File `Library/MilnorBase/ComplexReflection/Groups.lean`
 
 <a id="def-complexparking-mat"></a>
-**`ComplexParking.mat`** (line 5838). The matrix of an element of the group.
+**`ComplexParking.mat`** (line 5842 of `Library/MilnorBase/ComplexReflection/GroupsParts/Part1.lean`). The matrix of an element of the group.
 
 ```lean
 @[reducible] def ComplexParking.mat : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → Matrix (Fin n) (Fin n) ℂ :=
@@ -13,7 +13,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦ ↑↑w
 ```
 
 <a id="def-complexparking-isfinirr"></a>
-**`ComplexParking.IsFinIrr`** (line 5841). A finite irreducible group of complex matrices, not trivial.
+**`ComplexParking.IsFinIrr`** (line 5845 of `Library/MilnorBase/ComplexReflection/GroupsParts/Part1.lean`). A finite irreducible group of complex matrices, not trivial.
 
 ```lean
 structure ComplexParking.IsFinIrr {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) : Prop
@@ -32,7 +32,7 @@ constructor:
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-complexparking-basicinv"></a>
-**`ComplexParking.BasicInv`** (line 5847). `f` is a system of basic invariants of degrees `d`.
+**`ComplexParking.BasicInv`** (line 5851 of `Library/MilnorBase/ComplexReflection/GroupsParts/Part1.lean`). `f` is a system of basic invariants of degrees `d`.
 
 ```lean
 structure ComplexParking.BasicInv {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ)
@@ -62,7 +62,7 @@ constructor:
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-complexparking-isrefl"></a>
-**`ComplexParking.IsRefl`** (line 6013). `w` is a complex reflection: `1 - w` has rank one.
+**`ComplexParking.IsRefl`** (line 6017 of `Library/MilnorBase/ComplexReflection/GroupsParts/Part1.lean`). `w` is a complex reflection: `1 - w` has rank one.
 
 ```lean
 def ComplexParking.IsRefl : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → Prop :=
@@ -72,7 +72,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦ (1 - ComplexParking
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-complexparking-iscrg"></a>
-**`ComplexParking.IsCRG`** (line 10662). A finite irreducible complex reflection group, not trivial.
+**`ComplexParking.IsCRG`** (line 2619). A finite irreducible complex reflection group, not trivial.
 
 ```lean
 structure ComplexParking.IsCRG {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) : Prop
@@ -95,7 +95,7 @@ field notation resolution order:
 Uses: [`ComplexParking.IsFinIrr`](#def-complexparking-isfinirr), [`ComplexParking.IsRefl`](#def-complexparking-isrefl).
 
 <a id="def-complexparking-isdegrees"></a>
-**`ComplexParking.IsDegrees`** (line 10666). `d` is a list of the degrees of `W`.
+**`ComplexParking.IsDegrees`** (line 2623). `d` is a list of the degrees of `W`.
 
 ```lean
 def ComplexParking.IsDegrees : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → Prop :=
@@ -108,7 +108,7 @@ Uses: [`ComplexParking.BasicInv`](#def-complexparking-basicinv).
 ### File `Library/MilnorBase/Noncrossing/InvariantTheory.lean`
 
 <a id="def-ncl-dat-grad"></a>
-**`NCL.Dat.grad`** (line 4261). The source file has no comment on this definition; its meaning is the text below.
+**`NCL.Dat.grad`** (line 4267 of `Library/MilnorBase/Noncrossing/InvariantTheoryParts/Part1.lean`). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def NCL.Dat.grad : {σ : Type} → MvPolynomial σ ℂ → (σ → ℂ) → σ → ℂ :=
@@ -116,7 +116,7 @@ fun {σ : Type} (f : MvPolynomial σ ℂ) (x : σ → ℂ) (s : σ) ↦ (MvPolyn
 ```
 
 <a id="def-ncl-basicinv"></a>
-**`NCL.BasicInv`** (line 12901). Basic invariants of `W`, over the complex numbers.
+**`NCL.BasicInv`** (line 4997). Basic invariants of `W`, over the complex numbers.
 
 ```lean
 structure NCL.BasicInv {n : ℕ} (W : Subgroup (NCL.EV n ≃ₗᵢ[ℝ] NCL.EV n)) (p : Fin n → MvPolynomial (Fin n) ℂ)
@@ -150,7 +150,7 @@ Uses: [`NCL.cmat`](VERIFY.md#def-ncl-cmat), [`NCL.EV`](VERIFY.md#def-ncl-ev).
 ### File `Library/MilnorBase/RootSystem/FormB.lean`
 
 <a id="def-f16-parabolic"></a>
-**`F16.parabolic`** (line 96). The standard parabolic subgroup `W_J` of a Coxeter system: the subgroup generated by the simple reflections `s_j`, `j ∈ J`.
+**`F16.parabolic`** (line 100). The standard parabolic subgroup `W_J` of a Coxeter system: the subgroup generated by the simple reflections `s_j`, `j ∈ J`.
 
 ```lean
 def F16.parabolic.{u_1, u_2} : {B : Type u_1} →
@@ -160,7 +160,7 @@ fun {B : Type u_1} {W : Type u_2} [Group W] {M : CoxeterMatrix B} (cs : CoxeterS
 ```
 
 <a id="def-f16-isrootreflection"></a>
-**`F16.IsRootReflection`** (line 172). The source file has no comment on this definition; its meaning is the text below.
+**`F16.IsRootReflection`** (line 176). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def F16.IsRootReflection.{u_1, u_2} : {B : Type u_1} →
@@ -173,7 +173,7 @@ fun {B : Type u_1} {W : Type u_2} [Group W] {M : CoxeterMatrix B} (cs : CoxeterS
 Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-f16-rootrefl"></a>
-**`F16.rootRefl`** (line 317). The source file has no comment on this definition; its meaning is the text below.
+**`F16.rootRefl`** (line 321). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def F16.rootRefl : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → (B →₀ ℝ) → W :=
@@ -186,7 +186,7 @@ Uses: [`F16.IsRootReflection`](#def-f16-isrootreflection).
 ### File `Library/MilnorBase/Strong/Definitions.lean`
 
 <a id="def-parkstrong-pideal"></a>
-**`PARKSTRONG.pideal`** (line 41). The ideal `(Θ - x)`.
+**`PARKSTRONG.pideal`** (line 45). The ideal `(Θ - x)`.
 
 ```lean
 def PARKSTRONG.pideal : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → Ideal (MvPolynomial (Fin n) ℂ) :=
@@ -196,7 +196,7 @@ fun {n : ℕ} (θ : Fin n → MvPolynomial (Fin n) ℂ) ↦ Ideal.span (Set.rang
 ### File `Library/MilnorBase/Strong/EverySystem.lean`
 
 <a id="def-parkdegen-denom"></a>
-**`PARKDEGEN.denom`** (line 316). The denominators of the local ring at `v`: the classes, modulo the coordinates of `T - id`, of the polynomials that are not `0` at `v`.
+**`PARKDEGEN.denom`** (line 320). The denominators of the local ring at `v`: the classes, modulo the coordinates of `T - id`, of the polynomials that are not `0` at `v`.
 
 ```lean
 def PARKDEGEN.denom : {n : ℕ} →
@@ -210,7 +210,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) ↦
 Uses: [`PARKSTRONG.pideal`](#def-parkstrong-pideal).
 
 <a id="def-parkdegen-mult"></a>
-**`PARKDEGEN.mult`** (line 327). **the multiplicity** of `v` as a solution of `T(v) = v`: the dimension of the local ring at `v` of the quotient of `ℂ[V]` by the coordinates of `T - id`.
+**`PARKDEGEN.mult`** (line 331). **the multiplicity** of `v` as a solution of `T(v) = v`: the dimension of the local ring at `v` of the quotient of `ℂ[V]` by the coordinates of `T - id`.
 
 ```lean
 def PARKDEGEN.mult : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → ℕ :=
@@ -222,7 +222,7 @@ Uses: [`PARKSTRONG.pideal`](#def-parkstrong-pideal), [`PARKDEGEN.denom`](#def-pa
 ### File `Library/MilnorLevelOne/FlatNearVertex.lean`
 
 <a id="def-k1-fanvm-lnk"></a>
-**`K1.FANVM.lnk`** (line 277). The facet `A'_c` of the fan of `W_c`: the vertices whose image is in `A`.
+**`K1.FANVM.lnk`** (line 281). The facet `A'_c` of the fan of `W_c`: the vertices whose image is in `A`.
 
 ```lean
 def K1.FANVM.lnk : {B W : Type} →
@@ -267,7 +267,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMa
 Uses: [`FLATCHARTS.PM.V`](#def-flatcharts-pm-v), [`LINKM.ph`](VERIFY-DEFINITIONS-2.md#def-linkm-ph), [`FLATCHARTS.cdec`](#def-flatcharts-cdec), [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`FUSSLINK.pchi`](VERIFY-DEFINITIONS-2.md#def-fusslink-pchi), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`FUSSLINK.setFin`](VERIFY-DEFINITIONS-2.md#def-fusslink-setfin), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`TUBE.Vx`](#def-tube-vx), [`FUSSLINK.Comps`](VERIFY-DEFINITIONS-2.md#def-fusslink-comps), [`K1.FLATCHARTS.MP`](#def-k1-flatcharts-mp), [`FLATCHARTS.clo`](#def-flatcharts-clo), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-k1-fanvm-pz"></a>
-**`K1.FANVM.pz`** (line 538). **THE POINT MAP** `p_c : {ψ_u > 0} → V'_c` of Lemma FANV.
+**`K1.FANVM.pz`** (line 542). **THE POINT MAP** `p_c : {ψ_u > 0} → V'_c` of Lemma FANV.
 
 ```lean
 def K1.FANVM.pz : {B W : Type} →
@@ -323,7 +323,7 @@ Uses: [`LINKM.ph`](VERIFY-DEFINITIONS-2.md#def-linkm-ph), [`F16.IsIrreducible`](
 ### File `Library/MilnorLevels/InvariantFibres.lean`
 
 <a id="def-crgfib-isinvform"></a>
-**`CRGFIB.IsInvForm`** (line 712). `F` is invariant under `W`.
+**`CRGFIB.IsInvForm`** (line 724). `F` is invariant under `W`.
 
 ```lean
 def CRGFIB.IsInvForm : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → MvPolynomial (Fin n) ℂ → Prop :=
@@ -334,7 +334,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (F : MvPolynomial (Fin n) ℂ) ↦
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-crgfib-orb"></a>
-**`CRGFIB.orb`** (line 790). The orbits of `W` on `{F = 1}`.
+**`CRGFIB.orb`** (line 802). The orbits of `W` on `{F = 1}`.
 
 ```lean
 def CRGFIB.orb : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (F : MvPolynomial (Fin n) ℂ) → Setoid (CRGFIB.Fib F) :=
@@ -346,7 +346,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (F : MvPolynomial (Fin n) ℂ) ↦
 Uses: [`ComplexParking.mat`](#def-complexparking-mat), [`CRGFIB.Fib`](VERIFY-DEFINITIONS-2.md#def-crgfib-fib).
 
 <a id="def-crgfib-isreflgroup"></a>
-**`CRGFIB.IsReflGroup`** (line 853). A finite group that is generated by complex reflections; it can be reducible or trivial.
+**`CRGFIB.IsReflGroup`** (line 865). A finite group that is generated by complex reflections; it can be reducible or trivial.
 
 ```lean
 structure CRGFIB.IsReflGroup {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) : Prop
@@ -362,7 +362,7 @@ constructor:
 Uses: [`ComplexParking.IsRefl`](#def-complexparking-isrefl).
 
 <a id="def-crgfib-iscritform"></a>
-**`CRGFIB.IsCritForm`** (line 858). `F` is a `W`-invariant form of degree `N`, and `dF(v) = 0` only at `v = 0`.
+**`CRGFIB.IsCritForm`** (line 870). `F` is a `W`-invariant form of degree `N`, and `dF(v) = 0` only at `v = 0`.
 
 ```lean
 structure CRGFIB.IsCritForm {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (N : ℕ) (F : MvPolynomial (Fin n) ℂ) : Prop
@@ -380,7 +380,7 @@ constructor:
 Uses: [`NCL.Dat.grad`](#def-ncl-dat-grad), [`CRGFIB.IsInvForm`](#def-crgfib-isinvform).
 
 <a id="def-crgfib-iswedge"></a>
-**`CRGFIB.IsWedge`** (line 864). `X` has the homotopy type of a wedge of `m` spheres of dimension `d - 1`; for `d = 0` it is empty (the sphere of dimension -1).
+**`CRGFIB.IsWedge`** (line 876). `X` has the homotopy type of a wedge of `m` spheres of dimension `d - 1`; for `d = 0` it is empty (the sphere of dimension -1).
 
 ```lean
 def CRGFIB.IsWedge : (X : Type) → [TopologicalSpace X] → ℕ → ℕ → Prop :=
@@ -393,7 +393,7 @@ Uses: [`PaperIV.wedgeRelation`](VERIFY-DEFINITIONS-2.md#def-paperiv-wedgerelatio
 ### File `Library/MilnorLevels/LevelOneReduction.lean`
 
 <a id="def-levone-rep"></a>
-**`LEVONE.Rep`** (line 58). `x` has the coordinates `l` in the cone `c`.
+**`LEVONE.Rep`** (line 61). `x` has the coordinates `l` in the cone `c`.
 
 ```lean
 def LEVONE.Rep : {N ι : Type} →
@@ -404,7 +404,7 @@ fun {N ι : Type} [NormedAddCommGroup N] [NormedSpace ℝ N] (r : ι → N) (Φ 
 ```
 
 <a id="def-levone-half"></a>
-**`LEVONE.half`** (line 71). **the retraction**: keep the coordinates with `S`, drop the others.
+**`LEVONE.half`** (line 74). **the retraction**: keep the coordinates with `S`, drop the others.
 
 ```lean
 def LEVONE.half : {N ι : Type} →
@@ -421,7 +421,7 @@ fun {N ι : Type} [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional 
 Uses: [`LEVONE.Rep`](#def-levone-rep), [`F74.IsCompleteFan`](VERIFY.md#def-f74-iscompletefan).
 
 <a id="def-levone-ff"></a>
-**`LEVONE.FF`** (line 233). The fan.
+**`LEVONE.FF`** (line 236). The fan.
 
 ```lean
 def LEVONE.FF : {B W : Type} →
@@ -441,7 +441,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`FUSSRED.IsFussFan`](#def-fussred-isfussfan), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`FUSSRED.Cop`](VERIFY.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY.md#def-fuss-fussvtx).
 
 <a id="def-levone-rcv"></a>
-**`LEVONE.rcv`** (line 238). The ray of a vertex of a copy, in complex coordinates.
+**`LEVONE.rcv`** (line 241). The ray of a vertex of a copy, in complex coordinates.
 
 ```lean
 def LEVONE.rcv : {B W : Type} →
@@ -458,7 +458,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MILROT.kap`](#def-milrot-kap), [`FUSSRED.Cop`](VERIFY.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY.md#def-fuss-fussvtx), [`FUSSRAY.ray`](VERIFY.md#def-fussray-ray).
 
 <a id="def-levone-eta"></a>
-**`LEVONE.eta`** (line 241). `exp(πi/(mh+2))`.
+**`LEVONE.eta`** (line 244). `exp(πi/(mh+2))`.
 
 ```lean
 def LEVONE.eta : {B W : Type} →
@@ -470,7 +470,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-levone-cone"></a>
-**`LEVONE.Cone`** (line 280). The cone over the first copy of `CPF^(m)(W)`.
+**`LEVONE.Cone`** (line 283). The cone over the first copy of `CPF^(m)(W)`.
 
 ```lean
 def LEVONE.Cone : {B W : Type} →
@@ -487,7 +487,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`P1OF.cpfL`](VERIFY.md#def-p1of-cpfl), [`F74.coneOf`](VERIFY.md#def-f74-coneof), [`FUSSRED.Cop`](VERIFY.md#def-fussred-cop), [`LEVONE.rcv`](#def-levone-rcv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY.md#def-fuss-fussvtx).
 
 <a id="def-levone-rt0"></a>
-**`LEVONE.rt0`** (line 297). The retraction onto the cone.
+**`LEVONE.rt0`** (line 300). The retraction onto the cone.
 
 ```lean
 def LEVONE.rt0 : {B W : Type} →
@@ -506,7 +506,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`LEVONE.half`](#def-levone-half), [`FUSSRED.Cop.linearOrder`](VERIFY.md#def-fussred-cop-linearorder), [`LEVONE.FF`](#def-levone-ff), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`LEVONE.rcv`](#def-levone-rcv), [`FUSSRED.Cop`](VERIFY.md#def-fussred-cop), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSS.FussVtx`](VERIFY.md#def-fuss-fussvtx).
 
 <a id="def-levone-isinv"></a>
-**`LEVONE.IsInv`** (line 1035). A `W`-invariant form of degree `D`.
+**`LEVONE.IsInv`** (line 1038). A `W`-invariant form of degree `D`.
 
 ```lean
 structure LEVONE.IsInv {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (D : ℕ)
@@ -527,7 +527,7 @@ Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.gC`](VERIFY.md#def-linez
 ### File `Library/MilnorSteps/BallReg.lean`
 
 <a id="def-plz5-ispc"></a>
-**`PLZ5.IsPc`** (line 162). **`P` is the coordinate of the print at `z_v`** (paragraph before (eq:qPj)): admissible at `z_v`, it maps `C^j` near `z_v` into `C'^j`, and `q_l = q'_l ∘ P` there; `C^j = e C`, `C'^j = e' C'` with `e = 1` or `ζ^(-m)`.
+**`PLZ5.IsPc`** (line 163). **`P` is the coordinate of the print at `z_v`** (paragraph before (eq:qPj)): admissible at `z_v`, it maps `C^j` near `z_v` into `C'^j`, and `q_l = q'_l ∘ P` there; `C^j = e C`, `C'^j = e' C'` with `e = 1` or `ζ^(-m)`.
 
 ```lean
 structure PLZ5.IsPc {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMatrix B}
@@ -566,7 +566,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`VROT.IsLocC`](VERIFY
 ### File `Library/MilnorSteps/CKApply.lean`
 
 <a id="def-plz5-flatch"></a>
-**`PLZ5.FlatCh`** (line 65). The flat charts of the regular part: homeomorphisms `c` from an open set without mirror points onto an open set of `ℂ^B` such that on each star `c = T_A Q^A` and `Q^A = S_A c` with real matrices.
+**`PLZ5.FlatCh`** (line 69). The flat charts of the regular part: homeomorphisms `c` from an open set without mirror points onto an open set of `ℂ^B` such that on each star `c = T_A Q^A` and `Q^A = S_A c` with real matrices.
 
 ```lean
 def PLZ5.FlatCh : {B W : Type} →
@@ -583,7 +583,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`EXTENDM.FCh`](#def-extendm-fch), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FLATCHARTS.OnMir`](VERIFY-DEFINITIONS-2.md#def-flatcharts-onmir).
 
 <a id="def-plz5-compat"></a>
-**`PLZ5.Compat`** (line 69). `c` and `c'` are holomorphic in each other where both are defined.
+**`PLZ5.Compat`** (line 73). `c` and `c'` are holomorphic in each other where both are defined.
 
 ```lean
 def PLZ5.Compat : {B : Type} →
@@ -597,7 +597,7 @@ fun {B : Type} [Fintype B] (c c' : OpenPartialHomeomorph ((B →₀ ℝ) × (B �
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop).
 
 <a id="def-plz5-iscx"></a>
-**`PLZ5.IsCx`** (line 73). A structure of a complex manifold on `𝓜 ∖ {0}`, as a maximal holomorphic atlas, that extends the structure of the regular part.
+**`PLZ5.IsCx`** (line 77). A structure of a complex manifold on `𝓜 ∖ {0}`, as a maximal holomorphic atlas, that extends the structure of the regular part.
 
 ```lean
 structure PLZ5.IsCx {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W)
@@ -624,7 +624,7 @@ constructor:
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`PLZ5.Compat`](#def-plz5-compat), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.FlatCh`](#def-plz5-flatch).
 
 <a id="def-plz5-hol"></a>
-**`PLZ5.Hol`** (line 81). `f` is holomorphic for the atlas.
+**`PLZ5.Hol`** (line 85). `f` is holomorphic for the atlas.
 
 ```lean
 def PLZ5.Hol : {B : Type} →
@@ -638,7 +638,7 @@ fun {B : Type} [Fintype B] (𝒜 : Set (OpenPartialHomeomorph ((B →₀ ℝ) ×
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop).
 
 <a id="def-plz5-ahol"></a>
-**`PLZ5.AHol`** (line 85). `f` is antiholomorphic for the atlas: its composition with the complex conjugation of the coordinates is holomorphic.
+**`PLZ5.AHol`** (line 89). `f` is antiholomorphic for the atlas: its composition with the complex conjugation of the coordinates is holomorphic.
 
 ```lean
 def PLZ5.AHol : {B : Type} →
@@ -655,7 +655,7 @@ fun {B : Type} [Fintype B] (𝒜 : Set (OpenPartialHomeomorph ((B →₀ ℝ) ×
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop).
 
 <a id="def-plz5-um"></a>
-**`PLZ5.uM`** (line 89). The complex coordinates of the period map from the fan to the system.
+**`PLZ5.uM`** (line 93). The complex coordinates of the period map from the fan to the system.
 
 ```lean
 def PLZ5.uM : {B W : Type} →
@@ -670,7 +670,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`ENDN.tv`](#def-endn-tv), [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`CLFOLDOPP.vcH`](#def-clfoldopp-vch), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc).
 
 <a id="def-plz5-at0"></a>
-**`PLZ5.At0`** (line 92). The atlas of all charts that are holomorphic in the coordinates `u`.
+**`PLZ5.At0`** (line 96). The atlas of all charts that are holomorphic in the coordinates `u`.
 
 ```lean
 def PLZ5.At0 : {B : Type} →
@@ -685,7 +685,7 @@ fun {B : Type} [Fintype B] (u : (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B → �
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop).
 
 <a id="def-plz5-u0"></a>
-**`PLZ5.u0`** (line 109). The coordinates `u` outside of 0.
+**`PLZ5.u0`** (line 113). The coordinates `u` outside of 0.
 
 ```lean
 def PLZ5.u0 : {B : Type} → (B →₀ ℝ) × (B →₀ ℝ) ≃ₜ (B → ℂ) → OpenPartialHomeomorph ((B →₀ ℝ) × (B →₀ ℝ)) (B → ℂ) :=
@@ -697,7 +697,7 @@ Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop).
 ### File `Library/MilnorSteps/ConjugationActions.lean`
 
 <a id="def-pldih-unit-dihall"></a>
-**`PLDIH.UNIT_DIHALL`** (line 204). The proposition that `PLDIH.dihall` proves.
+**`PLDIH.UNIT_DIHALL`** (line 207). The proposition that `PLDIH.dihall` proves.
 
 ```lean
 def PLDIH.UNIT_DIHALL : Prop :=
@@ -763,7 +763,7 @@ Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdi
 ### File `Library/MilnorSteps/CoordWall.lean`
 
 <a id="def-plz5-xc"></a>
-**`PLZ5.Xc`** (line 154). The coordinate `x_l = ⟨α_l, ·⟩` of the first part of a point of the fan.
+**`PLZ5.Xc`** (line 157). The coordinate `x_l = ⟨α_l, ·⟩` of the first part of a point of the fan.
 
 ```lean
 def PLZ5.Xc : {B : Type} → CoxeterMatrix B → B → (B →₀ ℝ) × (B →₀ ℝ) → ℝ :=
@@ -775,7 +775,7 @@ Uses: [`VIII11M.ip`](VERIFY.md#def-viii11m-ip), [`F16.simpleRoot`](VERIFY.md#def
 ### File `Library/MilnorSteps/DecayTop.lean`
 
 <a id="def-plz1-scx"></a>
-**`PLZ1.scx`** (line 123). The coefficients of `S`.
+**`PLZ1.scx`** (line 127). The coefficients of `S`.
 
 ```lean
 def PLZ1.scx : {n : ℕ} → ℕ → (Fin n → ℂ) → ℤ → ℂ :=
@@ -785,7 +785,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) (k : ℤ) ↦ if 0 ≤ k then PLZ1.b
 Uses: [`PLZ1.bb`](#def-plz1-bb), [`PLZ1.aa`](#def-plz1-aa).
 
 <a id="def-plz1-mm"></a>
-**`PLZ1.MM`** (line 132). The range of the sums.
+**`PLZ1.MM`** (line 136). The range of the sums.
 
 ```lean
 def PLZ1.MM : ℕ → ℕ → ℤ :=
@@ -795,7 +795,7 @@ fun (n m : ℕ) ↦ 2 * ↑(m * (n - 1)) + 5
 ### File `Library/MilnorSteps/DimTwo.lean`
 
 <a id="def-plz5-sta"></a>
-**`PLZ5.stA`** (line 150). The action `e^t * z = ϱ_(κβ)(e^(κα) z)`, `t = α + iβ`, of `ℂ` on the fan side.
+**`PLZ5.stA`** (line 154). The action `e^t * z = ϱ_(κβ)(e^(κα) z)`, `t = α + iβ`, of `ℂ` on the fan side.
 
 ```lean
 def PLZ5.stA : {B W : Type} →
@@ -813,7 +813,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`EXTENDM.ka`](#def-extendm-ka).
 
 <a id="def-plz5-xr"></a>
-**`PLZ5.XR`** (line 153). The real flat given by a set `S` of roots.
+**`PLZ5.XR`** (line 157). The real flat given by a set `S` of roots.
 
 ```lean
 def PLZ5.XR : {B : Type} → CoxeterMatrix B → Set (B →₀ ℝ) → Submodule ℝ (B →₀ ℝ) :=
@@ -823,7 +823,7 @@ fun {B : Type} (M : CoxeterMatrix B) (S : Set (B →₀ ℝ)) ↦ ⨅ b ∈ S, (
 Uses: [`VIII11M.ip`](VERIFY.md#def-viii11m-ip).
 
 <a id="def-plz5-xc-2"></a>
-**`PLZ5.XC`** (line 156). Its complexification in the coordinates of `V_ℂ`.
+**`PLZ5.XC`** (line 160). Its complexification in the coordinates of `V_ℂ`.
 
 ```lean
 def PLZ5.XC : {B : Type} → [Fintype B] → CoxeterMatrix B → Set (B →₀ ℝ) → Submodule ℂ (B → ℂ) :=
@@ -833,7 +833,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (S : Set (B →₀ ℝ)) ↦ �
 Uses: [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr).
 
 <a id="def-plz5-xmo"></a>
-**`PLZ5.XMo`** (line 159). The points `≠ 0` of the flat on the fan side: `z` is on the mirrors of all `b ∈ S`.
+**`PLZ5.XMo`** (line 163). The points `≠ 0` of the flat on the fan side: `z` is on the mirrors of all `b ∈ S`.
 
 ```lean
 def PLZ5.XMo : {B : Type} → CoxeterMatrix B → Set (B →₀ ℝ) → Type :=
@@ -843,7 +843,7 @@ fun {B : Type} (M : CoxeterMatrix B) (S : Set (B →₀ ℝ)) ↦ { z : (B →�
 Uses: [`PLZ5.OnM`](#def-plz5-onm).
 
 <a id="def-plz5-insttopologicalspacexmo"></a>
-**`PLZ5.instTopologicalSpaceXMo`** (line 162). An instance: `TopologicalSpace (PLZ5.XMo M S)`.
+**`PLZ5.instTopologicalSpaceXMo`** (line 166). An instance: `TopologicalSpace (PLZ5.XMo M S)`.
 
 ```lean
 @[instance_reducible] def PLZ5.instTopologicalSpaceXMo : {B : Type} →
@@ -856,7 +856,7 @@ fun {B : Type} {M : CoxeterMatrix B} (S : Set (B →₀ ℝ)) ↦
 Uses: [`PLZ5.XMo`](#def-plz5-xmo).
 
 <a id="def-plz5-orbr"></a>
-**`PLZ5.OrbR`** (line 235). Two points of the flat are in one orbit of the action `*`.
+**`PLZ5.OrbR`** (line 239). Two points of the flat are in one orbit of the action `*`.
 
 ```lean
 def PLZ5.OrbR : {B W : Type} →
@@ -875,7 +875,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`PLZ5.OnM`](#def-plz5-onm), [`PLZ5.stA`](#def-plz5-sta), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.XMo`](#def-plz5-xmo).
 
 <a id="def-plz5-ux"></a>
-**`PLZ5.uX`** (line 238). The homeomorphism of the flat on the fan side onto the complex linear space without 0.
+**`PLZ5.uX`** (line 242). The homeomorphism of the flat on the fan side onto the complex linear space without 0.
 
 ```lean
 def PLZ5.uX : {B : Type} →
@@ -898,7 +898,7 @@ fun {B : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} (S : Set (B →
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`PLZ5.OnM`](#def-plz5-onm), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`PLZ5.XC`](#def-plz5-xc-2), [`PLZ5.XMo`](#def-plz5-xmo), [`PLZ5.instTopologicalSpaceXMo`](#def-plz5-insttopologicalspacexmo).
 
 <a id="def-plz5-exf"></a>
-**`PLZ5.exF`** (line 270). The function on the complex linear space that is `f` off 0.
+**`PLZ5.exF`** (line 274). The function on the complex linear space that is `f` off 0.
 
 ```lean
 def PLZ5.exF : {B : Type} →
@@ -921,7 +921,7 @@ Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`PLZ5.OnM`](#def-plz5-onm), [`
 ### File `Library/MilnorSteps/FanFacts.lean`
 
 <a id="def-plz5-compl"></a>
-**`PLZ5.Compl`** (line 24). `q` is a complement of `N` (a set of lifts of `m`-labels): `N` and the `m`-label of `q` form an `m`-cluster.
+**`PLZ5.Compl`** (line 28). `q` is a complement of `N` (a set of lifts of `m`-labels): `N` and the `m`-label of `q` form an `m`-cluster.
 
 ```lean
 def PLZ5.Compl : {B W : Type} →
@@ -937,7 +937,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FIVEFLIPS.Add`](VERIFY-DEFINITIONS-2.md#def-fiveflips-add), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl), [`VIII11M.IsCl`](VERIFY.md#def-viii11m-iscl).
 
 <a id="def-plz5-nextcompl"></a>
-**`PLZ5.NextCompl`** (line 27). `b₁` is the next complement of `b`, and `b` is the previous complement of `b₁`: both are complements of `N`, `t_b < t_(b₁) ≤ t_b + h`, and no complement of `N` other than `b` has a time in `[t_b, t_(b₁))`.
+**`PLZ5.NextCompl`** (line 31). `b₁` is the next complement of `b`, and `b` is the previous complement of `b₁`: both are complements of `N`, `t_b < t_(b₁) ≤ t_b + h`, and no complement of `N` other than `b` has a time in `[t_b, t_(b₁))`.
 
 ```lean
 structure PLZ5.NextCompl {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
@@ -959,7 +959,7 @@ constructor:
 Uses: [`PLZ5.Compl`](#def-plz5-compl), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-plz5-exrel"></a>
-**`PLZ5.ExRel`** (line 35). The numbers `c_e` of the relation `d_b + d_(b₁) = ∑ c_e d_e`, `c_e ≥ 0`, where `e` runs through the lifts of `N` with `t_b < t_e < t_(b₁)`; `c` is `0` at all other `e`.
+**`PLZ5.ExRel`** (line 39). The numbers `c_e` of the relation `d_b + d_(b₁) = ∑ c_e d_e`, `c_e ≥ 0`, where `e` runs through the lifts of `N` with `t_b < t_e < t_(b₁)`; `c` is `0` at all other `e`.
 
 ```lean
 structure PLZ5.ExRel {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
@@ -979,7 +979,7 @@ constructor:
 Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-plz5-hw"></a>
-**`PLZ5.Hw`** (line 42). The lifts `x ∈ C` with `s ≤ t_x ≤ s + h`.
+**`PLZ5.Hw`** (line 46). The lifts `x ∈ C` with `s ≤ t_x ≤ s + h`.
 
 ```lean
 def PLZ5.Hw : {B W : Type} →
@@ -994,7 +994,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-plz5-matg"></a>
-**`PLZ5.MatG`** (line 46). `G` is the matrix `G^(A,B)`: `d_b = ∑_a G_ab d_a` over the lifts `a` with `t_b - h ≤ t_a ≤ t_b`.
+**`PLZ5.MatG`** (line 50). `G` is the matrix `G^(A,B)`: `d_b = ∑_a G_ab d_a` over the lifts `a` with `t_b - h ≤ t_a ≤ t_b`.
 
 ```lean
 structure PLZ5.MatG {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
@@ -1013,7 +1013,7 @@ constructor:
 Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.Hw`](#def-plz5-hw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-plz5-math"></a>
-**`PLZ5.MatH`** (line 51). `H` is the matrix `H^(A,B)`: `d_a = ∑_b H_ba d_b` over the lifts `b` with `t_a ≤ t_b ≤ t_a + h`.
+**`PLZ5.MatH`** (line 55). `H` is the matrix `H^(A,B)`: `d_a = ∑_b H_ba d_b` over the lifts `b` with `t_a ≤ t_b ≤ t_a + h`.
 
 ```lean
 structure PLZ5.MatH {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
@@ -1034,7 +1034,7 @@ Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`VIII11M.Lp`](VERIFY.md#def-viii1
 ### File `Library/MilnorSteps/FctCongr.lean`
 
 <a id="def-plz5-lpc"></a>
-**`PLZ5.lpC`** (line 52). The loop `T_j` based at `C`: the path `κ` back to `int St(O)`, the turn `γ` with the join in `int St(s_j O)`, and `s_j κ`.
+**`PLZ5.lpC`** (line 55). The loop `T_j` based at `C`: the path `κ` back to `int St(O)`, the turn `γ` with the join in `int St(s_j O)`, and `s_j κ`.
 
 ```lean
 def PLZ5.lpC : {B W : Type} →
@@ -1052,7 +1052,7 @@ Uses: [`FUSSRAY.wL`](VERIFY.md#def-fussray-wl).
 ### File `Library/MilnorSteps/FibEx.lean`
 
 <a id="def-plz5-stv"></a>
-**`PLZ5.StV`** (line 49). The star `St(v)` of the vertex `v = v_i`.
+**`PLZ5.StV`** (line 52). The star `St(v)` of the vertex `v = v_i`.
 
 ```lean
 def PLZ5.StV : {B W : Type} →
@@ -1070,7 +1070,7 @@ Uses: [`PLZ5.vO`](#def-plz5-vo), [`FLATCHARTS.psiV`](#def-flatcharts-psiv), [`F1
 ### File `Library/MilnorSteps/FixedPlanes.lean`
 
 <a id="def-z3planes-face"></a>
-**`Z3Planes.Face`** (line 89). The faces of `K`: the components of the set of the nonzero vectors whose line does not meet `K`.
+**`Z3Planes.Face`** (line 92). The faces of `K`: the components of the set of the nonzero vectors whose line does not meet `K`.
 
 ```lean
 def Z3Planes.Face : {V : Type} → [inst : NormedAddCommGroup V] → [InnerProductSpace ℂ V] → Set V → Type :=
@@ -1081,7 +1081,7 @@ fun {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (K : Set V) ↦
 Uses: [`Fr1Pl.Uc`](#def-fr1pl-uc).
 
 <a id="def-z3planes-spl"></a>
-**`Z3Planes.SpL`** (line 308). `x` spans a special line of `E = E_H`: an element of the normalizer keeps the line of `x` and is not a scalar on `E`.
+**`Z3Planes.SpL`** (line 311). `x` spans a special line of `E = E_H`: an element of the normalizer keeps the line of `x` and is not a scalar on `E`.
 
 ```lean
 def Z3Planes.SpL : {G : Type} →
@@ -1097,7 +1097,7 @@ fun {G : Type} [Group G] {E : Type} [NormedAddCommGroup E] [InnerProductSpace �
 Uses: [`Fr1G3.ScalarOn`](VERIFY-DEFINITIONS-2.md#def-fr1g3-scalaron), [`N3RATL.EH`](#def-n3ratl-eh), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`Fr1G3.KeepL`](VERIFY-DEFINITIONS-2.md#def-fr1g3-keepl).
 
 <a id="def-z3planes-inx"></a>
-**`Z3Planes.InX`** (line 333). The line of `x` meets the period cone.
+**`Z3Planes.InX`** (line 336). The line of `x` meets the period cone.
 
 ```lean
 def Z3Planes.InX : {B W : Type} →
@@ -1123,7 +1123,7 @@ Uses: [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`F16.Bicolouring`](VERIFY.md#def-
 ### File `Library/MilnorSteps/FlatSpan.lean`
 
 <a id="def-plz5-inn"></a>
-**`PLZ5.Inn`** (line 72). `z` is an interior point of the star of `A`.
+**`PLZ5.Inn`** (line 76). `z` is an interior point of the star of `A`.
 
 ```lean
 def PLZ5.Inn : {B W : Type} →
@@ -1140,7 +1140,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FLATCHARTS.Stc`](#def-flatcharts-stc), [`FLATCHARTS.psiV`](#def-flatcharts-psiv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-plz5-isrot"></a>
-**`PLZ5.IsRot`** (line 214). **the rotation** of the fan: a one-parameter group of homeomorphisms with the property (eq:rotstar) of the paper, and its other properties.
+**`PLZ5.IsRot`** (line 218). **the rotation** of the fan: a one-parameter group of homeomorphisms with the property (eq:rotstar) of the paper, and its other properties.
 
 ```lean
 structure PLZ5.IsRot {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W)
@@ -1189,7 +1189,7 @@ Uses: [`VIII11M.cjL`](#def-viii11m-cjl), [`FLATCHARTS.vtop`](#def-flatcharts-vto
 ### File `Library/MilnorSteps/FlatYUniq.lean`
 
 <a id="def-z3sec-yc"></a>
-**`Z3Sec.YC`** (line 201). `Y_ℂ` for the smallest flat `Y` with `z ∈ Y_ℂ`: the points on all mirrors through `z`.
+**`Z3Sec.YC`** (line 204). `Y_ℂ` for the smallest flat `Y` with `z ∈ Y_ℂ`: the points on all mirrors through `z`.
 
 ```lean
 def Z3Sec.YC : {B W : Type} →
@@ -1203,7 +1203,7 @@ fun {B W : Type} [inst : Fintype B] {M : CoxeterMatrix B} [inst_1 : Group W] (cs
 Uses: [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`F16.roots`](VERIFY.md#def-f16-roots).
 
 <a id="def-z3sec-nz"></a>
-**`Z3Sec.Nz`** (line 364). The positive roots that are not `0` at `z`.
+**`Z3Sec.Nz`** (line 367). The positive roots that are not `0` at `z`.
 
 ```lean
 def Z3Sec.Nz : {B W : Type} →
@@ -1215,7 +1215,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`CLHREAL.PR`](VERIFY-DEFINITIONS-2.md#def-clhreal-pr).
 
 <a id="def-z3sec-omy"></a>
-**`Z3Sec.OmY`** (line 378). The right side of the restricted system `dw = m ∑_{b|_Y ≠ 0} dlog(b|_Y) π_b w` at the point `y` of `Y_ℂ`, as a linear map on `Y_ℂ`; the sum is over the positive roots `b` (of length 1) with `b(z) ≠ 0`, `π_b w = (b, w) b`.
+**`Z3Sec.OmY`** (line 381). The right side of the restricted system `dw = m ∑_{b|_Y ≠ 0} dlog(b|_Y) π_b w` at the point `y` of `Y_ℂ`, as a linear map on `Y_ℂ`; the sum is over the positive roots `b` (of length 1) with `b(z) ≠ 0`, `π_b w = (b, w) b`.
 
 ```lean
 def Z3Sec.OmY : {B W : Type} →
@@ -1234,7 +1234,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`Z3Sec.YC`](#def-z3sec-yc), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`Z3Sec.Nz`](#def-z3sec-nz), [`CLFOLDOPP.cv`](VERIFY.md#def-clfoldopp-cv).
 
 <a id="def-z3sec-isflaty"></a>
-**`Z3Sec.IsFlatY`** (line 382). `w` is a solution of the restricted system on `N`, with values in `Y_ℂ`.
+**`Z3Sec.IsFlatY`** (line 385). `w` is a solution of the restricted system on `N`, with values in `Y_ℂ`.
 
 ```lean
 def Z3Sec.IsFlatY : {B W : Type} →
@@ -1251,7 +1251,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`Z3Sec.YC`](#def-z3sec-yc), [`Z3Sec.OmY`](#def-z3sec-omy).
 
 <a id="def-z3sec-by"></a>
-**`Z3Sec.BY`** (line 431). The ball round `z` in `Y_ℂ`.
+**`Z3Sec.BY`** (line 434). The ball round `z` in `Y_ℂ`.
 
 ```lean
 def Z3Sec.BY : {B W : Type} →
@@ -1264,7 +1264,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem
 Uses: [`Z3Sec.YC`](#def-z3sec-yc).
 
 <a id="def-z3sec-zr"></a>
-**`Z3Sec.Zr`** (line 569). The flat function `f` on `S` vanishes on `Y_ℂ` near `z`.
+**`Z3Sec.Zr`** (line 572). The flat function `f` on `S` vanishes on `Y_ℂ` near `z`.
 
 ```lean
 def Z3Sec.Zr : {B W : Type} →
@@ -1278,7 +1278,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem
 Uses: [`Z3Sec.YC`](#def-z3sec-yc).
 
 <a id="def-z3sec-kz"></a>
-**`Z3Sec.Kz`** (line 1050). The space of the flat functions on `S` that vanish on `Y_ℂ` near `z`.
+**`Z3Sec.Kz`** (line 1053). The space of the flat functions on `S` that vanish on `Y_ℂ` near `z`.
 
 ```lean
 def Z3Sec.Kz : {B W : Type} →
@@ -1301,7 +1301,7 @@ Uses: [`SOLM.Sol`](#def-solm-sol), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolou
 ### File `Library/MilnorSteps/FullLoops.lean`
 
 <a id="def-plz5-zq-2"></a>
-**`PLZ5.zq`** (line 28). The factor of the end point of the path: `1` for the first line of (eq:QC), `ζ^(-m)` for the second.
+**`PLZ5.zq`** (line 29). The factor of the end point of the path: `1` for the first line of (eq:QC), `ζ^(-m)` for the second.
 
 ```lean
 def PLZ5.zq : {B W : Type} →
@@ -1317,7 +1317,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.orde
 ### File `Library/MilnorSteps/FullSt.lean`
 
 <a id="def-plz5-cham"></a>
-**`PLZ5.Cham`** (line 33). The open chamber `C ⊂ V ⊂ V_ℂ`.
+**`PLZ5.Cham`** (line 37). The open chamber `C ⊂ V ⊂ V_ℂ`.
 
 ```lean
 def PLZ5.Cham : {B' : Type} → [Fintype B'] → [DecidableEq B'] → CoxeterMatrix B' → (B' →₀ ℝ) × (B' →₀ ℝ) → Prop :=
@@ -1328,7 +1328,7 @@ fun {B' : Type} [Fintype B'] [DecidableEq B'] (M : CoxeterMatrix B') (z : (B' �
 Uses: [`VIII11M.ip`](VERIFY.md#def-viii11m-ip), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-plz5-fullst"></a>
-**`PLZ5.FullSt`** (line 42). The statements (a) and (b') of `prop:full` for the map `Ψ`.
+**`PLZ5.FullSt`** (line 46). The statements (a) and (b') of `prop:full` for the map `Ψ`.
 
 ```lean
 def PLZ5.FullSt : {B W : Type} →
@@ -1372,7 +1372,7 @@ Uses: [`VIII11M.cjL`](#def-viii11m-cjl), [`CLCHART.instAddCommGroupVC`](VERIFY.m
 ### File `Library/MilnorSteps/HalfO.lean`
 
 <a id="def-plz5-che"></a>
-**`PLZ5.chE`** (line 47). The end of the path: a point of `C` (`σ = false`) or of `ζ^(-m) C` (`σ = true`).
+**`PLZ5.chE`** (line 50). The end of the path: a point of `C` (`σ = false`) or of `ζ^(-m) C` (`σ = true`).
 
 ```lean
 def PLZ5.chE : {B W : Type} →
@@ -1389,7 +1389,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.chP`](#def-plz5
 ### File `Library/MilnorSteps/ImEqOfReal.lean`
 
 <a id="def-plz1-fromzero"></a>
-**`PLZ1.FromZero`** (line 60). A path from a zero to `p`.
+**`PLZ1.FromZero`** (line 64). A path from a zero to `p`.
 
 ```lean
 def PLZ1.FromZero : (ℂ → ℂ) → Set ℂ → ℂ → ℂ → Prop :=
@@ -1400,7 +1400,7 @@ fun (φ : ℂ → ℂ) (Pole : Set ℂ) (p v : ℂ) ↦
 Uses: [`PLZ1.IsPath`](#def-plz1-ispath), [`PLZ1.val`](#def-plz1-val).
 
 <a id="def-plz1-upot"></a>
-**`PLZ1.upot`** (line 65). `u(p) = |Im ∫ g|` over a path from a zero to `p`.
+**`PLZ1.upot`** (line 69). `u(p) = |Im ∫ g|` over a path from a zero to `p`.
 
 ```lean
 def PLZ1.upot : (ℂ → ℂ) → Set ℂ → ℂ → ℝ :=
@@ -1413,7 +1413,7 @@ Uses: [`PLZ1.FromZero`](#def-plz1-fromzero).
 ### File `Library/MilnorSteps/InnConst.lean`
 
 <a id="def-plz5-fl"></a>
-**`PLZ5.Fl`** (line 60). `g` is near `z₀` a real flat function of the fan: on each star `St(A)` a real linear combination of the `Q^A_a`.
+**`PLZ5.Fl`** (line 63). `g` is near `z₀` a real flat function of the fan: on each star `St(A)` a real linear combination of the `Q^A_a`.
 
 ```lean
 def PLZ5.Fl : {B W : Type} →
@@ -1433,7 +1433,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`FLATCHARTS.QU`](#def-flatcharts-qu), [`FLATCHARTS.Stc`](#def-flatcharts-stc), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-plz5-fct"></a>
-**`PLZ5.FCt`** (line 64). `G t`, `0 ≤ t ≤ 1`, is a continuation of real flat functions along `γ`.
+**`PLZ5.FCt`** (line 67). `G t`, `0 ≤ t ≤ 1`, is a continuation of real flat functions along `γ`.
 
 ```lean
 def PLZ5.FCt : {B W : Type} →
@@ -1450,7 +1450,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.Fl`](#def-plz5-fl).
 
 <a id="def-plz5-vo"></a>
-**`PLZ5.vO`** (line 68). The vertex `v_l = [v_l; ω_l]`.
+**`PLZ5.vO`** (line 71). The vertex `v_l = [v_l; ω_l]`.
 
 ```lean
 @[reducible] def PLZ5.vO : {B W : Type} →
@@ -1465,7 +1465,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`LINKM.vt`](VERIFY-DEFINITIONS-2.md#def-linkm-vt).
 
 <a id="def-plz5-of"></a>
-**`PLZ5.OF`** (line 71). The facet `O = {v_l : l ∈ I}`.
+**`PLZ5.OF`** (line 74). The facet `O = {v_l : l ∈ I}`.
 
 ```lean
 def PLZ5.OF : {B W : Type} →
@@ -1481,7 +1481,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem
 Uses: [`FLATCHARTS.cdec`](#def-flatcharts-cdec), [`PLZ5.vO`](#def-plz5-vo), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-plz5-isloop"></a>
-**`PLZ5.IsLoop`** (line 74). **the path of the loop `T_l`** of (eq:monoM): it starts in the interior of `St(O)`, it is on no mirror, all facets on the way contain `O ∖ v_l`; the continuation of the chart `Q^O` along it turns `Q_l` counterclockwise by the angle `(m+1)π` and keeps the other coordinates; it ends in the interior of `St(s_l O)`.
+**`PLZ5.IsLoop`** (line 77). **the path of the loop `T_l`** of (eq:monoM): it starts in the interior of `St(O)`, it is on no mirror, all facets on the way contain `O ∖ v_l`; the continuation of the chart `Q^O` along it turns `Q_l` counterclockwise by the angle `(m+1)π` and keeps the other coordinates; it ends in the interior of `St(s_l O)`.
 
 ```lean
 structure PLZ5.IsLoop {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W)
@@ -1526,7 +1526,7 @@ Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`FLATCHARTS.QU`](#def-flatchar
 ### File `Library/MilnorSteps/LemHBall.lean`
 
 <a id="def-plz5-reach"></a>
-**`PLZ5.Reach`** (line 119). Each point of `N_v°` is the end of a path in `N_v°` that starts in `C^j`.
+**`PLZ5.Reach`** (line 120). Each point of `N_v°` is the end of a path in `N_v°` that starts in `C^j`.
 
 ```lean
 def PLZ5.Reach : {B W : Type} →
@@ -1561,7 +1561,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMa
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`PLZ5.StV`](#def-plz5-stv), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`PLZ5.Ptv`](#def-plz5-ptv), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`FLATCHARTS.OnMir`](VERIFY-DEFINITIONS-2.md#def-flatcharts-onmir), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`PLZ5.chS`](#def-plz5-chs), [`VTX.US`](VERIFY-DEFINITIONS-2.md#def-vtx-us), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc).
 
 <a id="def-plz5-isbl"></a>
-**`PLZ5.IsBl`** (line 124). A small convex neighbourhood of `0` that is invariant under `W'`, for example a small ball for an invariant norm.
+**`PLZ5.IsBl`** (line 125). A small convex neighbourhood of `0` that is invariant under `W'`, for example a small ball for an invariant norm.
 
 ```lean
 structure PLZ5.IsBl {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} {r : ℕ} {P : Fin r → Set B}
@@ -1583,7 +1583,7 @@ Uses: [`PLZ5.aU`](#def-plz5-au), [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f
 ### File `Library/MilnorSteps/LemHPz.lean`
 
 <a id="def-plz5-act"></a>
-**`PLZ5.ACt`** (line 52). `H t`, `0 ≤ t ≤ 1`, is an analytic continuation along `δ`: each `H t` is analytic at `δ t`, and `H t' = H t` near `δ t'` for `t'` near `t`.
+**`PLZ5.ACt`** (line 53). `H t`, `0 ≤ t ≤ 1`, is an analytic continuation along `δ`: each `H t` is analytic at `δ t`, and `H t' = H t` near `δ t'` for `t'` near `t`.
 
 ```lean
 def PLZ5.ACt : {E : Type} → [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (ℝ → E) → (ℝ → E → ℂ) → Prop :=
@@ -1592,7 +1592,7 @@ fun {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (δ : ℝ → E) (H : 
 ```
 
 <a id="def-plz5-ptv"></a>
-**`PLZ5.Ptv`** (line 96). The map `P̃_v = Ψ' ∘ P_v` of the print, `Pv = P_v`.
+**`PLZ5.Ptv`** (line 97). The map `P̃_v = Ψ' ∘ P_v` of the print, `Pv = P_v`.
 
 ```lean
 def PLZ5.Ptv : {B W : Type} →
@@ -1615,7 +1615,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} {cs : Co
 Uses: [`PLZ5.uM`](#def-plz5-um), [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`FUSSLINK.setFin`](VERIFY-DEFINITIONS-2.md#def-fusslink-setfin), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`VTX.US`](VERIFY-DEFINITIONS-2.md#def-vtx-us), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc).
 
 <a id="def-plz5-au"></a>
-**`PLZ5.aU`** (line 108). The action of `W' = ∏ W_c` on `V'_ℂ`.
+**`PLZ5.aU`** (line 109). The action of `W' = ∏ W_c` on `V'_ℂ`.
 
 ```lean
 def PLZ5.aU : {B W : Type} →
@@ -1633,7 +1633,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} {cs : Co
 Uses: [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`FUSSLINK.setFin`](VERIFY-DEFINITIONS-2.md#def-fusslink-setfin), [`CLHREAL.wC`](VERIFY-DEFINITIONS-2.md#def-clhreal-wc), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`VTX.US`](VERIFY-DEFINITIONS-2.md#def-vtx-us).
 
 <a id="def-plz5-islemh"></a>
-**`PLZ5.IsLemH`** (line 182). **the statement of Lemma A.15** for the function `h` on `N_v = {z ∈ St(v) : P̃_v(z) ∈ N}`.
+**`PLZ5.IsLemH`** (line 183). **the statement of Lemma A.15** for the function `h` on `N_v = {z ∈ St(v) : P̃_v(z) ∈ N}`.
 
 ```lean
 structure PLZ5.IsLemH {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMatrix B} {r : ℕ}
@@ -1747,7 +1747,7 @@ Uses: [`PLZ5.QC`](#def-plz5-qc), [`F16.parabolic`](#def-f16-parabolic), [`PLZ5.a
 ### File `Library/MilnorSteps/LemSigclosed.lean`
 
 <a id="def-z3flat-iscont"></a>
-**`Z3Flat.IsCont`** (line 357). `G t` is the germ at `γ t` of the continuation along the path `γ`.
+**`Z3Flat.IsCont`** (line 360). `G t` is the germ at `γ t` of the continuation along the path `γ`.
 
 ```lean
 def Z3Flat.IsCont : {B W : Type} →
@@ -1766,7 +1766,7 @@ Uses: [`SOLM.IsSolm`](VERIFY.md#def-solm-issolm), [`F16.Bicolouring`](VERIFY.md#
 ### File `Library/MilnorSteps/LocalFan.lean`
 
 <a id="def-plz5-maxoffan"></a>
-**`PLZ5.MaxOfFan`** (line 41). `S` is the set of the maximal cones of a complete simplicial fan in the space `E`; the cones of the fan are the faces of the cones in `S`.
+**`PLZ5.MaxOfFan`** (line 45). `S` is the set of the maximal cones of a complete simplicial fan in the space `E`; the cones of the fan are the faces of the cones in `S`.
 
 ```lean
 def PLZ5.MaxOfFan : {E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → Set (Set E) → Prop :=
@@ -1779,7 +1779,7 @@ Uses: [`VIII11J.IsCSFan`](#def-viii11j-iscsfan), [`FLATCHARTS.FanOf`](#def-flatc
 ### File `Library/MilnorSteps/LoopsHtpy.lean`
 
 <a id="def-plz5-rg"></a>
-**`PLZ5.Rg`** (line 95). `V_ℂ^reg`: the points of `V_ℂ` on no mirror.
+**`PLZ5.Rg`** (line 101). `V_ℂ^reg`: the points of `V_ℂ` on no mirror.
 
 ```lean
 @[reducible] def PLZ5.Rg : {B W : Type} →
@@ -1793,7 +1793,7 @@ Uses: [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`F16.roots`](VERIFY.md#def-
 ### File `Library/MilnorSteps/NormalCoordinate.lean`
 
 <a id="def-plz5-normalpt"></a>
-**`PLZ5.NormalPt`** (line 140). **the statement of Lemma A.1 at the point `z`** itself.
+**`PLZ5.NormalPt`** (line 144). **the statement of Lemma A.1 at the point `z`** itself.
 
 ```lean
 def PLZ5.NormalPt : {B W : Type} →
@@ -1870,7 +1870,7 @@ Uses: [`Z3Flat.IsSector`](VERIFY.md#def-z3flat-issector), [`CLSOL.RR`](VERIFY-DE
 ### File `Library/MilnorSteps/NxtShift.lean`
 
 <a id="def-plz5-oc"></a>
-**`PLZ5.OC`** (line 34). The cluster of the facet `O`: the labels of the places `(0, i)`, `i ∈ I_0`, and `(-1, k)`, `k ∈ I_1`.
+**`PLZ5.OC`** (line 38). The cluster of the facet `O`: the labels of the places `(0, i)`, `i ∈ I_0`, and `(-1, k)`, `k ∈ I_1`.
 
 ```lean
 def PLZ5.OC : {B W : Type} →
@@ -1887,7 +1887,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`VIII11M.SL`](VERIFY.md#def-viii11m-sl).
 
 <a id="def-plz5-prev"></a>
-**`PLZ5.Prev`** (line 38). `p` is the previous complement of `b` among the complements of `N`, and the relation is `d_p + d_b = ∑_{i ∈ S} c_i d_{e i}`, also for the vectors `l`.
+**`PLZ5.Prev`** (line 42). `p` is the previous complement of `b` among the complements of `N`, and the relation is `d_p + d_b = ∑_{i ∈ S} c_i d_{e i}`, also for the vectors `l`.
 
 ```lean
 def PLZ5.Prev : {B W : Type} →
@@ -1906,7 +1906,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.lv`](VERIFY.md#def-fusspl-lv), [`PERC.Nxt`](#def-perc-nxt).
 
 <a id="def-plz5-gam"></a>
-**`PLZ5.Gam`** (line 42). `Γ_ik = -⟨α_i, α_k⟩`.
+**`PLZ5.Gam`** (line 46). `Γ_ik = -⟨α_i, α_k⟩`.
 
 ```lean
 def PLZ5.Gam : {B : Type} → CoxeterMatrix B → B → B → ℝ :=
@@ -1918,7 +1918,7 @@ Uses: [`VIII11M.ip`](VERIFY.md#def-viii11m-ip), [`F16.simpleRoot`](VERIFY.md#def
 ### File `Library/MilnorSteps/OddLevelOfTarget.lean`
 
 <a id="def-pluni-ky"></a>
-**`PLUNI.KY`** (line 384). The source file has no comment on this definition; its meaning is the text below.
+**`PLUNI.KY`** (line 388). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def PLUNI.KY : {B W : Type} →
@@ -1944,7 +1944,7 @@ Uses: [`N3RATL.lvAct`](VERIFY.md#def-n3ratl-lvact), [`N3REC.Nm`](#def-n3rec-nm),
 ### File `Library/MilnorSteps/OddPositiveSigma.lean`
 
 <a id="def-plz1s-unit-persig"></a>
-**`PLZ1S.UNIT_PERSIG`** (line 160). lem:per on the set of the print.
+**`PLZ1S.UNIT_PERSIG`** (line 164). lem:per on the set of the print.
 
 ```lean
 def PLZ1S.UNIT_PERSIG : Prop :=
@@ -1995,7 +1995,7 @@ Uses: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`
 ### File `Library/MilnorSteps/OrdWord.lean`
 
 <a id="def-plz1s-unit-foldsig"></a>
-**`PLZ1S.UNIT_FOLDSIG`** (line 21). The clauses of prop:fold on the sets `Σ`, with the sets of def:Sig.
+**`PLZ1S.UNIT_FOLDSIG`** (line 25). The clauses of prop:fold on the sets `Σ`, with the sets of def:Sig.
 
 ```lean
 def PLZ1S.UNIT_FOLDSIG : Prop :=
@@ -2041,7 +2041,7 @@ Uses: [`FOLDU.incl`](#def-foldu-incl), [`F16.IsIrreducible`](VERIFY.md#def-f16-i
 ### File `Library/MilnorSteps/OrthEm.lean`
 
 <a id="def-plz5-st1"></a>
-**`PLZ5.ST1`** (line 32). (st1): a place `x` of the window, of another label than `a = (0, i)`, is compatible with `a` if and only if `c_0 d_x` is orthogonal to `ω_i`.
+**`PLZ5.ST1`** (line 36). (st1): a place `x` of the window, of another label than `a = (0, i)`, is compatible with `a` if and only if `c_0 d_x` is orthogonal to `ω_i`.
 
 ```lean
 def PLZ5.ST1 : {B W : Type} →
@@ -2063,7 +2063,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem
 Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`VIII11M.Cp`](VERIFY.md#def-viii11m-cp), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`VIII11M.SL`](VERIFY.md#def-viii11m-sl), [`VIII11M.ip`](VERIFY.md#def-viii11m-ip), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl), [`TWM.fundW`](VERIFY.md#def-twm-fundw), [`F16.Bicolouring.prod`](VERIFY.md#def-f16-bicolouring-prod).
 
 <a id="def-plz5-dv"></a>
-**`PLZ5.DV`** (line 36). (st2): `d'_{x'} = s_i d_x`.
+**`PLZ5.DV`** (line 40). (st2): `d'_{x'} = s_i d_x`.
 
 ```lean
 def PLZ5.DV : {B W : Type} →
@@ -2086,7 +2086,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`FUSSLINK.pchi`](VERIFY-DEFINITIONS-2.md#def-fusslink-pchi), [`FUSSLINK.setFin`](VERIFY-DEFINITIONS-2.md#def-fusslink-setfin), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSLINK.em`](VERIFY-DEFINITIONS-2.md#def-fusslink-em), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl).
 
 <a id="def-plz5-blk"></a>
-**`PLZ5.BLK`** (line 40). (st2): the first and the last block, and `(0, i') ↦ (0, i')`.
+**`PLZ5.BLK`** (line 44). (st2): the first and the last block, and `(0, i') ↦ (0, i')`.
 
 ```lean
 def PLZ5.BLK : {B W : Type} →
@@ -2106,7 +2106,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 Uses: [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`FUSSLINK.pchi`](VERIFY-DEFINITIONS-2.md#def-fusslink-pchi), [`FUSSLINK.setFin`](VERIFY-DEFINITIONS-2.md#def-fusslink-setfin), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl).
 
 <a id="def-plz5-bkx"></a>
-**`PLZ5.BKX`** (line 43). (st3): the brackets of labels of different components are 0.
+**`PLZ5.BKX`** (line 47). (st3): the brackets of labels of different components are 0.
 
 ```lean
 def PLZ5.BKX : {B W : Type} →
@@ -2130,7 +2130,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 Uses: [`VIII11M.bk`](VERIFY.md#def-viii11m-bk), [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`FUSSLINK.pchi`](VERIFY-DEFINITIONS-2.md#def-fusslink-pchi), [`FUSSLINK.setFin`](VERIFY-DEFINITIONS-2.md#def-fusslink-setfin), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl).
 
 <a id="def-plz5-next"></a>
-**`PLZ5.NEXT`** (line 46). (st4) for clusters: next complement to next complement, the same coefficients, and 0 at the other components.
+**`PLZ5.NEXT`** (line 50). (st4) for clusters: next complement to next complement, the same coefficients, and 0 at the other components.
 
 ```lean
 def PLZ5.NEXT : {B W : Type} →
@@ -2165,7 +2165,7 @@ Uses: [`FIVEFLIPS.Rem`](VERIFY-DEFINITIONS-2.md#def-fiveflips-rem), [`F13.parabo
 ### File `Library/MilnorSteps/OrthZero.lean`
 
 <a id="def-plz5-isroot"></a>
-**`PLZ5.IsRoot`** (line 31). `b` is a root of `W`: `b = u α_i`.
+**`PLZ5.IsRoot`** (line 35). `b` is a root of `W`: `b = u α_i`.
 
 ```lean
 def PLZ5.IsRoot : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → (B →₀ ℝ) → Prop :=
@@ -2176,7 +2176,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (b : B
 Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-plz5-wallvec"></a>
-**`PLZ5.WallVec`** (line 34). `b` is orthogonal to the vectors of all vertices of `A` other than `v`, and not orthogonal to the vector of `v`.
+**`PLZ5.WallVec`** (line 38). `b` is orthogonal to the vectors of all vertices of `A` other than `v`, and not orthogonal to the vector of `v`.
 
 ```lean
 def PLZ5.WallVec : {B : Type} →
@@ -2189,7 +2189,7 @@ fun {B : Type} (M : CoxeterMatrix B) (A : Finset (Set ((ℤ × B) × (B →₀ �
 Uses: [`VIII11M.ip`](VERIFY.md#def-viii11m-ip).
 
 <a id="def-plz5-onm"></a>
-**`PLZ5.OnM`** (line 38). The point `z = p + i q` is on the mirror of `b`.
+**`PLZ5.OnM`** (line 42). The point `z = p + i q` is on the mirror of `b`.
 
 ```lean
 def PLZ5.OnM : {B : Type} → CoxeterMatrix B → (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ) → Prop :=
@@ -2202,7 +2202,7 @@ Uses: [`VIII11M.ip`](VERIFY.md#def-viii11m-ip).
 ### File `Library/MilnorSteps/PLIntegralsLoop.lean`
 
 <a id="def-plz1i-sg"></a>
-**`PLZ1I.sg`** (line 24). The sign.
+**`PLZ1I.sg`** (line 28). The sign.
 
 ```lean
 def PLZ1I.sg : Bool → ℂ :=
@@ -2212,7 +2212,7 @@ fun (b : Bool) ↦ if b = true then 1 else -1
 ### File `Library/MilnorSteps/ParkingSystem.lean`
 
 <a id="def-qlink-parkof"></a>
-**`QLINK.ParkOf`** (line 79). What the first paper gives for one system `T` of degree `k h + 1`, `k = j + 1`: a surjective equivariant map from `Park_c(k)` to the fixed points with `mult(v)` elements over `v`; a bijection exactly when all fixed points are simple; and this holds if `n = 1`, or `n = 2` and `k = 1`, or `n = 2`, `k = 2` and `h` is odd.
+**`QLINK.ParkOf`** (line 83). What the first paper gives for one system `T` of degree `k h + 1`, `k = j + 1`: a surjective equivariant map from `Park_c(k)` to the fixed points with `mult(v)` elements over `v`; a bijection exactly when all fixed points are simple; and this holds if `n = 1`, or `n = 2` and `k = 1`, or `n = 2`, `k = 2` and `h` is odd.
 
 ```lean
 def QLINK.ParkOf : {n : ℕ} →
@@ -2235,7 +2235,7 @@ fun {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 Uses: [`C86.RPark`](VERIFY.md#def-c86-rpark), [`PaperP.rot`](VERIFY.md#def-paperp-rot), [`PaperP.Reduced`](VERIFY.md#def-paperp-reduced), [`PaperP.lact`](VERIFY.md#def-paperp-lact), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`C86.cM`](VERIFY.md#def-c86-cm), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`PaperP.omR`](VERIFY.md#def-paperp-omr), [`PaperP.IsoR`](VERIFY.md#def-paperp-isor).
 
 <a id="def-qlink-unit-qlink"></a>
-**`QLINK.UNIT_QLINK`** (line 98). **QLINK**: the flat map `q` of the even level `m = 2 k` (`k = j + 1`) is a system of degree `k h + 1` of the parking paper, and the points of `{⟨q, q⟩ = 1}` with `q` real are a strong deformation retract of `{⟨q, q⟩ = 1}`.
+**`QLINK.UNIT_QLINK`** (line 102). **QLINK**: the flat map `q` of the even level `m = 2 k` (`k = j + 1`) is a system of degree `k h + 1` of the parking paper, and the points of `{⟨q, q⟩ = 1}` with `q` real are a strong deformation retract of `{⟨q, q⟩ = 1}`.
 
 ```lean
 def QLINK.UNIT_QLINK : Prop :=
@@ -2276,7 +2276,7 @@ Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdi
 ### File `Library/MilnorSteps/PeriodBounds.lean`
 
 <a id="def-plz1-unit-per"></a>
-**`PLZ1.UNIT_PER`** (line 159). The proposition that `PLZ1.per` proves.
+**`PLZ1.UNIT_PER`** (line 163). The proposition that `PLZ1.per` proves.
 
 ```lean
 def PLZ1.UNIT_PER : Prop :=
@@ -2308,7 +2308,7 @@ Uses: [`REDS.SIG1S`](#def-reds-sig1s), [`ANPOS.PhA`](#def-anpos-pha), [`DNPOS.Ph
 ### File `Library/MilnorSteps/PositiveCore.lean`
 
 <a id="def-plz1-unit-core"></a>
-**`PLZ1.UNIT_CORE`** (line 82). The proposition that `PLZ1.core` proves.
+**`PLZ1.UNIT_CORE`** (line 86). The proposition that `PLZ1.core` proves.
 
 ```lean
 def PLZ1.UNIT_CORE : Prop :=
@@ -2331,7 +2331,7 @@ Uses: [`PLZ1.PiSet`](#def-plz1-piset).
 ### File `Library/MilnorSteps/PowEqZeroIffOfPos.lean`
 
 <a id="def-plz1-ispath"></a>
-**`PLZ1.IsPath`** (line 34). `δ` on `[s,t]` is a piecewise `C¹` path that avoids `Pole`, has no zero of `φ` in its interior, and `g` is a continuous branch of `φ^(1/2)` along it.
+**`PLZ1.IsPath`** (line 38). `δ` on `[s,t]` is a piecewise `C¹` path that avoids `Pole`, has no zero of `φ` in its interior, and `g` is a continuous branch of `φ^(1/2)` along it.
 
 ```lean
 structure PLZ1.IsPath (φ : ℂ → ℂ) (Pole : Set ℂ) (δ g : ℝ → ℂ) (s t : ℝ) : Prop
@@ -2352,7 +2352,7 @@ constructor:
 ```
 
 <a id="def-plz1-val"></a>
-**`PLZ1.val`** (line 45). The integral of the branch `g` along the path.
+**`PLZ1.val`** (line 49). The integral of the branch `g` along the path.
 
 ```lean
 def PLZ1.val : (ℝ → ℂ) → (ℝ → ℂ) → ℝ → ℝ → ℂ :=
@@ -2360,7 +2360,7 @@ fun (δ g : ℝ → ℂ) (s t : ℝ) ↦ ∫ (τ : ℝ) in s..t, g τ * deriv δ
 ```
 
 <a id="def-plz1-zc"></a>
-**`PLZ1.zc`** (line 223). The number of the zero coordinates, `a(x)` in the paper.
+**`PLZ1.zc`** (line 227). The number of the zero coordinates, `a(x)` in the paper.
 
 ```lean
 def PLZ1.zc : {n : ℕ} → (Fin n → ℂ) → ℕ :=
@@ -2368,7 +2368,7 @@ fun {n : ℕ} (x : Fin n → ℂ) ↦ {k : Fin n | x k = 0}.card
 ```
 
 <a id="def-plz1-phi"></a>
-**`PLZ1.phi`** (line 226). `φ_x(p) = p^(-2m) ∏ (p² - x_k²)^m`, with its value at `p = 0` when `0` is not a pole.
+**`PLZ1.phi`** (line 230). `φ_x(p) = p^(-2m) ∏ (p² - x_k²)^m`, with its value at `p = 0` when `0` is not a pole.
 
 ```lean
 def PLZ1.phi : {n : ℕ} → ℕ → (Fin n → ℂ) → ℂ → ℂ :=
@@ -2379,7 +2379,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) (p : ℂ) ↦
 Uses: [`PLZ1.zc`](#def-plz1-zc).
 
 <a id="def-plz1-pole"></a>
-**`PLZ1.pole`** (line 230). The pole `0`, if there is one.
+**`PLZ1.pole`** (line 234). The pole `0`, if there is one.
 
 ```lean
 def PLZ1.pole : {n : ℕ} → (Fin n → ℂ) → Set ℂ :=
@@ -2389,7 +2389,7 @@ fun {n : ℕ} (x : Fin n → ℂ) ↦ {p : ℂ | p = 0 ∧ PLZ1.zc x = 0}
 Uses: [`PLZ1.zc`](#def-plz1-zc).
 
 <a id="def-plz1-piset"></a>
-**`PLZ1.PiSet`** (line 368). The set `Π_{n,m}` of the paper.
+**`PLZ1.PiSet`** (line 372). The set `Π_{n,m}` of the paper.
 
 ```lean
 def PLZ1.PiSet : (n : ℕ) → ℕ → Set (Fin n → ℂ) :=
@@ -2405,7 +2405,7 @@ Uses: [`PLZ1.phi`](#def-plz1-phi), [`PLZ1.IsPath`](#def-plz1-ispath), [`PLZ1.val
 ### File `Library/MilnorSteps/PrHasDerivAt.lean`
 
 <a id="def-plz1-de"></a>
-**`PLZ1.De`** (line 145). The source file has no comment on this definition; its meaning is the text below.
+**`PLZ1.De`** (line 149). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def PLZ1.De : ℤ → (ℤ → ℂ) → ℂ → ℂ :=
@@ -2415,7 +2415,7 @@ fun (M : ℤ) (a : ℤ → ℂ) (p : ℂ) ↦ ∑ i ∈ Finset.Icc (-M) M, a (i 
 ### File `Library/MilnorSteps/QuoHty.lean`
 
 <a id="def-plz5-chp"></a>
-**`PLZ5.chP`** (line 352). The point `∑ x_l ω_l` of the chamber `C`.
+**`PLZ5.chP`** (line 356). The point `∑ x_l ω_l` of the chamber `C`.
 
 ```lean
 def PLZ5.chP : {B : Type} → [Fintype B] → CoxeterMatrix B → (B → ℝ) → (B →₀ ℝ) × (B →₀ ℝ) :=
@@ -2425,7 +2425,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (x : B → ℝ) ↦ (∑ l : B,
 Uses: [`TWM.fundW`](VERIFY.md#def-twm-fundw).
 
 <a id="def-plz5-chz"></a>
-**`PLZ5.chZ`** (line 355). The point `ζ^(-m) ∑ x_l ω_l` of `ζ^(-m) C`; `ζ` is the multiplication by `e^(iπ/(mh+2))`.
+**`PLZ5.chZ`** (line 359). The point `ζ^(-m) ∑ x_l ω_l` of `ζ^(-m) C`; `ζ` is the multiplication by `e^(iπ/(mh+2))`.
 
 ```lean
 def PLZ5.chZ : {B W : Type} →
@@ -2440,7 +2440,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`ROTCM.rotL`](VERIFY.md#def-rotcm-rotl), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.chP`](#def-plz5-chp), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-plz5-qcc"></a>
-**`PLZ5.QCc`** (line 411). The factor of the branch `(eq:QC)` of `Q_l` on `C` (`σ = false`): `1` for `l ∈ I_0`, `i^m` for `l ∈ I_1`; and on `ζ^(-m) C` (`σ = true`): `i^(-m)` for `l ∈ I_0`, `1` for `l ∈ I_1`.
+**`PLZ5.QCc`** (line 415). The factor of the branch `(eq:QC)` of `Q_l` on `C` (`σ = false`): `1` for `l ∈ I_0`, `i^m` for `l ∈ I_1`; and on `ζ^(-m) C` (`σ = true`): `i^(-m)` for `l ∈ I_0`, `1` for `l ∈ I_1`.
 
 ```lean
 def PLZ5.QCc : {B W : Type} →
@@ -2453,7 +2453,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : 
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-plz5-qc"></a>
-**`PLZ5.QC`** (line 414). The branch `(eq:QC)` of `Q_l` on `C` (`σ = false`) or on `ζ^(-m) C` (`σ = true`), as a function of the point: the factor times the coordinate `x_l = ⟨α_l, ·⟩` of the point of `C`.
+**`PLZ5.QC`** (line 418). The branch `(eq:QC)` of `Q_l` on `C` (`σ = false`) or on `ζ^(-m) C` (`σ = true`), as a function of the point: the factor times the coordinate `x_l = ⟨α_l, ·⟩` of the point of `C`.
 
 ```lean
 def PLZ5.QC : {B W : Type} →
@@ -2470,7 +2470,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`ROTCM.rotL`](VERIFY.md#def-rotcm-rotl), [`VIII11M.ip`](VERIFY.md#def-viii11m-ip), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.QCc`](#def-plz5-qcc), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-plz5-sto"></a>
-**`PLZ5.StO`** (line 440). `St(v)°`: the points of `St(v)` that are on no mirror; `v` is any vertex.
+**`PLZ5.StO`** (line 444). `St(v)°`: the points of `St(v)` that are on no mirror; `v` is any vertex.
 
 ```lean
 @[reducible] def PLZ5.StO : {B W : Type} →
@@ -2485,7 +2485,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem
 Uses: [`FLATCHARTS.psiV`](#def-flatcharts-psiv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`TUBE.Vx`](#def-tube-vx), [`FLATCHARTS.OnMir`](VERIFY-DEFINITIONS-2.md#def-flatcharts-onmir).
 
 <a id="def-plz5-mpo"></a>
-**`PLZ5.MpO`** (line 443). `(𝓜')°`: the points of the product of the spaces of the components that are on no mirror of `W'`.
+**`PLZ5.MpO`** (line 447). `(𝓜')°`: the points of the product of the spaces of the components that are on no mirror of `W'`.
 
 ```lean
 @[reducible] def PLZ5.MpO : {B W : Type} →
@@ -2497,7 +2497,7 @@ fun {B W : Type} [Group W] [Finite W] {M : CoxeterMatrix B} {r : ℕ} (cs : Coxe
 Uses: [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`FLATCHARTS.OnMir`](VERIFY-DEFINITIONS-2.md#def-flatcharts-onmir).
 
 <a id="def-plz5-rst"></a>
-**`PLZ5.rSt`** (line 446). One orbit of `W' = W_(I - i)` in `St(v)°`.
+**`PLZ5.rSt`** (line 450). One orbit of `W' = W_(I - i)` in `St(v)°`.
 
 ```lean
 def PLZ5.rSt : {B W : Type} →
@@ -2515,7 +2515,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem
 Uses: [`F16.parabolic`](#def-f16-parabolic), [`FLATCHARTS.psiV`](#def-flatcharts-psiv), [`FUSSRAY.wL`](VERIFY.md#def-fussray-wl), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.StO`](#def-plz5-sto), [`TUBE.Vx`](#def-tube-vx), [`FLATCHARTS.OnMir`](VERIFY-DEFINITIONS-2.md#def-flatcharts-onmir).
 
 <a id="def-plz5-rmp"></a>
-**`PLZ5.rMp`** (line 449). One orbit of `W' = ∏ W_c` in `(𝓜')°`.
+**`PLZ5.rMp`** (line 453). One orbit of `W' = ∏ W_c` in `(𝓜')°`.
 
 ```lean
 def PLZ5.rMp : {B W : Type} →
@@ -2532,7 +2532,7 @@ fun {B W : Type} [Group W] [Finite W] {M : CoxeterMatrix B} {r : ℕ} (cs : Coxe
 Uses: [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`FUSSRAY.wL`](VERIFY.md#def-fussray-wl), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`FLATCHARTS.OnMir`](VERIFY-DEFINITIONS-2.md#def-flatcharts-onmir), [`PLZ5.MpO`](#def-plz5-mpo).
 
 <a id="def-plz5-chs"></a>
-**`PLZ5.chS`** (line 537). The point with the coordinates `x` of `C` (`σ = false`) or of `ζ^(-m) C` (`σ = true`).
+**`PLZ5.chS`** (line 541). The point with the coordinates `x` of `C` (`σ = false`) or of `ζ^(-m) C` (`σ = true`).
 
 ```lean
 def PLZ5.chS : {B W : Type} →
@@ -2550,7 +2550,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMa
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.chP`](#def-plz5-chp), [`PLZ5.chZ`](#def-plz5-chz).
 
 <a id="def-plz5-projst"></a>
-**`PLZ5.ProjSt`** (line 567). The statements of `lem:proj` other than the sentence on the loops: `e c x` is the vertex of `W` that belongs to the vertex `x` of the component `c`, `Lk c A` is the image `(A ∖ v)'` in the component `c`, `Pv` is `P_v`.
+**`PLZ5.ProjSt`** (line 571). The statements of `lem:proj` other than the sentence on the loops: `e c x` is the vertex of `W` that belongs to the vertex `x` of the component `c`, `Lk c A` is the image `(A ∖ v)'` in the component `c`, `Pv` is `P_v`.
 
 ```lean
 def PLZ5.ProjSt : {B W : Type} →
@@ -2663,7 +2663,7 @@ Uses: [`FLATCHARTS.MP`](#def-flatcharts-mp), [`PLZ5.QC`](#def-plz5-qc), [`F16.pa
 ### File `Library/MilnorSteps/QuotientSections.lean`
 
 <a id="def-plz5-holsub"></a>
-**`PLZ5.HolSub`** (line 35). `f` is holomorphic on the part `U` of the submanifold `X_𝓜`: near each point of `U` it is the restriction of a holomorphic function of the coordinates of a chart of the atlas `𝒜` of `𝓜 ∖ {0}`.
+**`PLZ5.HolSub`** (line 38). `f` is holomorphic on the part `U` of the submanifold `X_𝓜`: near each point of `U` it is the restriction of a holomorphic function of the coordinates of a chart of the atlas `𝒜` of `𝓜 ∖ {0}`.
 
 ```lean
 def PLZ5.HolSub : {B : Type} →
@@ -2682,7 +2682,7 @@ fun {B : Type} {M : CoxeterMatrix B} (𝒜 : Set (OpenPartialHomeomorph ((B →�
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`PLZ5.OnM`](#def-plz5-onm), [`PLZ5.XMo`](#def-plz5-xmo).
 
 <a id="def-plz5-secb"></a>
-**`PLZ5.SecB`** (line 39). `f` is a section of `𝒪(l)` over the part `U` of `𝓑(X) = X_𝓜 / ℂ^*`: holomorphic on the inverse image of `U`, with `f(e^t * z) = e^(lt) f(z)`.
+**`PLZ5.SecB`** (line 42). `f` is a section of `𝒪(l)` over the part `U` of `𝓑(X) = X_𝓜 / ℂ^*`: holomorphic on the inverse image of `U`, with `f(e^t * z) = e^(lt) f(z)`.
 
 ```lean
 def PLZ5.SecB : {B W : Type} →
@@ -2708,7 +2708,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`PLZ5.OnM`](#def-plz5-onm), [`PLZ5.stA`](#def-plz5-sta), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.HolSub`](#def-plz5-holsub), [`PLZ5.OrbR`](#def-plz5-orbr), [`PLZ5.XMo`](#def-plz5-xmo).
 
 <a id="def-plz5-cone"></a>
-**`PLZ5.Cone`** (line 44). The cone without 0 over a part `U` of a projective space.
+**`PLZ5.Cone`** (line 47). The cone without 0 over a part `U` of a projective space.
 
 ```lean
 def PLZ5.Cone : {E : Type} →
@@ -2718,7 +2718,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℂ E] (U : Set (Projectivization
 ```
 
 <a id="def-plz5-secp"></a>
-**`PLZ5.SecP`** (line 47). `F` is a section over `U` of the bundle `𝒪(l)` of a projective space, `𝒪(1)` the hyperplane bundle: holomorphic on the cone over `U` without 0 and homogeneous of degree `l`.
+**`PLZ5.SecP`** (line 50). `F` is a section over `U` of the bundle `𝒪(l)` of a projective space, `𝒪(1)` the hyperplane bundle: holomorphic on the cone over `U` without 0 and homogeneous of degree `l`.
 
 ```lean
 def PLZ5.SecP : {E : Type} →
@@ -2732,7 +2732,7 @@ Uses: [`PLZ5.Cone`](#def-plz5-cone).
 ### File `Library/MilnorSteps/RegAOpen.lean`
 
 <a id="def-plz1i-isflatfn"></a>
-**`PLZ1I.IsFlatFn`** (line 89). `F` is a flat function on `U` of the system `dw = Ω w` with the degree `k`: `dF = ⟨w, dx⟩` and `F = ⟨x, w⟩ / k` for a solution `w`.
+**`PLZ1I.IsFlatFn`** (line 93). `F` is a flat function on `U` of the system `dw = Ω w` with the degree `k`: `dF = ⟨w, dx⟩` and `F = ⟨x, w⟩ / k` for a solution `w`.
 
 ```lean
 def PLZ1I.IsFlatFn : {n : ℕ} →
@@ -2746,7 +2746,7 @@ fun {n : ℕ} (Sys : ((Fin n → ℂ) → Fin n → ℂ) → Set (Fin n → ℂ)
 ```
 
 <a id="def-plz1i-pa"></a>
-**`PLZ1I.PA`** (line 98). `P_x(t)^m`.
+**`PLZ1I.PA`** (line 102). `P_x(t)^m`.
 
 ```lean
 def PLZ1I.PA : (N : ℕ) → ℕ → (Fin N → ℂ) → ℂ → ℂ :=
@@ -2756,7 +2756,7 @@ fun (N m : ℕ) (x : Fin N → ℂ) (t : ℂ) ↦ (∏ k : Fin N, (t - x k)) ^ m
 ### File `Library/MilnorSteps/RegRg.lean`
 
 <a id="def-plz5-to"></a>
-**`PLZ5.TO`** (line 42). The form after `p` flips of the ring round `O ∖ v_j`.
+**`PLZ5.TO`** (line 45). The form after `p` flips of the ring round `O ∖ v_j`.
 
 ```lean
 def PLZ5.TO : {B W : Type} →
@@ -2777,7 +2777,7 @@ Uses: [`PLZ5.Gam`](#def-plz5-gam), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolou
 ### File `Library/MilnorSteps/RelNear.lean`
 
 <a id="def-z2pencil-fn"></a>
-**`Z2PENCIL.fn`** (line 386). The function of a polynomial on the Euclidean space `ℂ^N`.
+**`Z2PENCIL.fn`** (line 390). The function of a polynomial on the Euclidean space `ℂ^N`.
 
 ```lean
 def Z2PENCIL.fn : {N : ℕ} → MvPolynomial (Fin N) ℂ → EuclideanSpace ℂ (Fin N) → ℂ :=
@@ -2785,7 +2785,7 @@ fun {N : ℕ} (P : MvPolynomial (Fin N) ℂ) (x : EuclideanSpace ℂ (Fin N)) �
 ```
 
 <a id="def-z2pencil-onlycrit"></a>
-**`Z2PENCIL.OnlyCrit`** (line 389). `0` is the only critical point.
+**`Z2PENCIL.OnlyCrit`** (line 393). `0` is the only critical point.
 
 ```lean
 def Z2PENCIL.OnlyCrit : {N : ℕ} → MvPolynomial (Fin N) ℂ → Prop :=
@@ -2797,7 +2797,7 @@ Uses: [`Z2PENCIL.fn`](#def-z2pencil-fn).
 ### File `Library/MilnorSteps/ResSingle.lean`
 
 <a id="def-plz1-bb"></a>
-**`PLZ1.bb`** (line 32). `b_k`: the coefficient of `p^k` in `g_∞ = p^N ∏ (1 - x_k²/p²)^(m/2)`, `N = m (n - 1)`; it is `0` for `k > N`.
+**`PLZ1.bb`** (line 36). `b_k`: the coefficient of `p^k` in `g_∞ = p^N ∏ (1 - x_k²/p²)^(m/2)`, `N = m (n - 1)`; it is `0` for `k > N`.
 
 ```lean
 def PLZ1.bb : {n : ℕ} → ℕ → (Fin n → ℂ) → ℤ → ℂ :=
@@ -2808,7 +2808,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) (k : ℤ) ↦
 Uses: [`DNPOS.useries`](#def-dnpos-useries).
 
 <a id="def-plz1-aa"></a>
-**`PLZ1.aa`** (line 36). `a_k`: the coefficient of `p^k` in `g_0 = i^(nm) p^(-m) ∏ x_k^m (1 - p²/x_k²)^(m/2)` if no `x_k` is `0`; it is `0` for `k < -m`.
+**`PLZ1.aa`** (line 40). `a_k`: the coefficient of `p^k` in `g_0 = i^(nm) p^(-m) ∏ x_k^m (1 - p²/x_k²)^(m/2)` if no `x_k` is `0`; it is `0` for `k < -m`.
 
 ```lean
 def PLZ1.aa : {n : ℕ} → ℕ → (Fin n → ℂ) → ℤ → ℂ :=
@@ -2819,7 +2819,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) (k : ℤ) ↦
 Uses: [`DNPOS.vseries`](#def-dnpos-vseries), [`PLZ1.zc`](#def-plz1-zc).
 
 <a id="def-plz1-a0"></a>
-**`PLZ1.A0`** (line 41). `A_0`, the formula (eq:Psi).
+**`PLZ1.A0`** (line 45). `A_0`, the formula (eq:Psi).
 
 ```lean
 def PLZ1.A0 : {n : ℕ} → ℕ → (Fin n → ℂ) → ℂ :=
@@ -2832,7 +2832,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) ↦
 Uses: [`PLZ1.bb`](#def-plz1-bb), [`PLZ1.aa`](#def-plz1-aa).
 
 <a id="def-plz1-bl"></a>
-**`PLZ1.BL`** (line 47). The coefficients of `B = ∑_{k ≥ 0} b_k p^(k+1)/(k+1) + ∑_{k ≤ -2} a_k p^(k+1)/(k+1)`.
+**`PLZ1.BL`** (line 51). The coefficients of `B = ∑_{k ≥ 0} b_k p^(k+1)/(k+1) + ∑_{k ≤ -2} a_k p^(k+1)/(k+1)`.
 
 ```lean
 def PLZ1.BL : {n : ℕ} → ℕ → (Fin n → ℂ) → ℤ →₀ ℂ :=
@@ -2844,7 +2844,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) ↦
 Uses: [`PLZ1.bb`](#def-plz1-bb), [`PLZ1.aa`](#def-plz1-aa).
 
 <a id="def-plz1-res"></a>
-**`PLZ1.Res`** (line 52). The coefficient of `p^(-1)` in the product of a Laurent polynomial `B` and a series with the coefficients `c`.
+**`PLZ1.Res`** (line 56). The coefficient of `p^(-1)` in the product of a Laurent polynomial `B` and a series with the coefficients `c`.
 
 ```lean
 def PLZ1.Res : (ℤ →₀ ℂ) → (ℤ → ℂ) → ℂ :=
@@ -2852,7 +2852,7 @@ fun (B : ℤ →₀ ℂ) (c : ℤ → ℂ) ↦ B.sum fun (j : ℤ) (β : ℂ) �
 ```
 
 <a id="def-plz1-unit-a0"></a>
-**`PLZ1.UNIT_A0`** (line 181). The proposition that `PLZ1.lemA0` proves.
+**`PLZ1.UNIT_A0`** (line 185). The proposition that `PLZ1.lemA0` proves.
 
 ```lean
 def PLZ1.UNIT_A0 : Prop :=
@@ -2878,7 +2878,7 @@ Uses: [`PLZ1.bb`](#def-plz1-bb), [`PLZ1.Res`](#def-plz1-res), [`PLZ1.A0`](#def-p
 ### File `Library/MilnorSteps/RpCont.lean`
 
 <a id="def-plz5-rp"></a>
-**`PLZ5.rp`** (line 47). `e^(iθ) y` in `V_ℂ = V × V`, `y ∈ V`.
+**`PLZ5.rp`** (line 53). `e^(iθ) y` in `V_ℂ = V × V`, `y ∈ V`.
 
 ```lean
 def PLZ5.rp : {B : Type} → ℝ → (B →₀ ℝ) → (B →₀ ℝ) × (B →₀ ℝ) :=
@@ -2886,7 +2886,7 @@ fun {B : Type} (θ : ℝ) (y : B →₀ ℝ) ↦ (Real.cos θ • y, Real.sin θ
 ```
 
 <a id="def-plz5-pc"></a>
-**`PLZ5.pC`** (line 50). The point `∑ x_l e^(iθ_l) ω_l`.
+**`PLZ5.pC`** (line 56). The point `∑ x_l e^(iθ_l) ω_l`.
 
 ```lean
 def PLZ5.pC : {B : Type} → [Fintype B] → CoxeterMatrix B → (B → ℝ) → (B → ℝ) → (B →₀ ℝ) × (B →₀ ℝ) :=
@@ -2896,7 +2896,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (x θ : B → ℝ) ↦ ∑ l : 
 Uses: [`PLZ5.rp`](#def-plz5-rp), [`TWM.fundW`](VERIFY.md#def-twm-fundw).
 
 <a id="def-plz5-al"></a>
-**`PLZ5.al`** (line 53). The angle `π / D`, `D = mh + 2`.
+**`PLZ5.al`** (line 59). The angle `π / D`, `D = mh + 2`.
 
 ```lean
 def PLZ5.al : {B W : Type} →
@@ -2908,7 +2908,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-plz5-cc"></a>
-**`PLZ5.CC`** (line 56). **the set `𝒞`** of the paper: `∑ x_l e^(iθ_l) ω_l`, `x_l > 0`, `-πm/D ≤ θ_l ≤ 0`.
+**`PLZ5.CC`** (line 62). **the set `𝒞`** of the paper: `∑ x_l e^(iθ_l) ω_l`, `x_l > 0`, `-πm/D ≤ θ_l ≤ 0`.
 
 ```lean
 def PLZ5.CC : {B W : Type} →
@@ -2924,7 +2924,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.pC`](#def-plz5-pc), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-plz5-aq"></a>
-**`PLZ5.aQ`** (line 292). The number `θ_l D / π` at the time `s`.
+**`PLZ5.aQ`** (line 298). The number `θ_l D / π` at the time `s`.
 
 ```lean
 def PLZ5.aQ : {B W : Type} →
@@ -2937,7 +2937,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} (χ : 
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-plz5-zq"></a>
-**`PLZ5.ZQ`** (line 295). **the two paths**: `θ_l` goes from its value at `O` to `0` (`σ = false`, `I_1` moves), or to `-πm/D` (`σ = true`, `I_0` moves).
+**`PLZ5.ZQ`** (line 301). **the two paths**: `θ_l` goes from its value at `O` to `0` (`σ = false`, `I_1` moves), or to `-πm/D` (`σ = true`, `I_0` moves).
 
 ```lean
 def PLZ5.ZQ : {B W : Type} →
@@ -2954,7 +2954,7 @@ Uses: [`PLZ5.al`](#def-plz5-al), [`PLZ5.aQ`](#def-plz5-aq), [`F16.Bicolouring`](
 ### File `Library/MilnorSteps/StDerivBdd.lean`
 
 <a id="def-plz1-gp"></a>
-**`PLZ1.gp`** (line 35). The branch `g₊` of `φ^(1/2)` with `dF = g₊ dp` and `Im F = u`.
+**`PLZ1.gp`** (line 39). The branch `g₊` of `φ^(1/2)` with `dF = g₊ dp` and `Im F = u`.
 
 ```lean
 def PLZ1.gp : (ℂ → ℝ) → ℂ → ℂ :=
@@ -2962,7 +2962,7 @@ fun (u : ℂ → ℝ) (p : ℂ) ↦ ↑((fderiv ℝ u p) Complex.I) + Complex.I 
 ```
 
 <a id="def-plz1-up"></a>
-**`PLZ1.Up`** (line 45). The open set `{u > 0}`.
+**`PLZ1.Up`** (line 49). The open set `{u > 0}`.
 
 ```lean
 def PLZ1.Up : Set ℂ → (ℂ → ℝ) → Set ℂ :=
@@ -2972,7 +2972,7 @@ fun (Pole : Set ℂ) (u : ℂ → ℝ) ↦ {p : ℂ | p ∉ Pole ∧ 0 < u p}
 ### File `Library/MilnorSteps/StageLemma.lean`
 
 <a id="def-z3stage-gen"></a>
-**`Z3Stage.Gen`** (line 211). The closed subgroup `J` is generated, up to closure, by `H` and elements of `N_G(H)`: it contains a group `J₀` between `H` and `N_G(H)` with the same fixed space.
+**`Z3Stage.Gen`** (line 468). The closed subgroup `J` is generated, up to closure, by `H` and elements of `N_G(H)`: it contains a group `J₀` between `H` and `N_G(H)` with the same fixed space.
 
 ```lean
 def Z3Stage.Gen : {G : Type} →
@@ -2989,7 +2989,7 @@ fun {G : Type} [Group G] (E : Type) [NormedAddCommGroup E] [InnerProductSpace �
 Uses: [`N3RATL.EH`](#def-n3ratl-eh), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua).
 
 <a id="def-z3stage-stp"></a>
-**`Z3Stage.StP`** (line 214). **The condition of lem:stages at `H`**: each `N_G(H)/H`-map on the points of `X^H` with a nontrivial stabilizer in `N_G(H)/H`, which is a homotopy equivalence `X^J → Y^J` for each closed `J > H` that is generated up to closure by `H` and elements of `N_G(H)`, extends to an `N_G(H)/H`-map `X^H → Y^H` that is a homotopy equivalence.
+**`Z3Stage.StP`** (line 471). **The condition of lem:stages at `H`**: each `N_G(H)/H`-map on the points of `X^H` with a nontrivial stabilizer in `N_G(H)/H`, which is a homotopy equivalence `X^J → Y^J` for each closed `J > H` that is generated up to closure by `H` and elements of `N_G(H)`, extends to an `N_G(H)/H`-map `X^H → Y^H` that is a homotopy equivalence.
 
 ```lean
 def Z3Stage.StP : {G : Type} →
@@ -3023,7 +3023,7 @@ Uses: [`Z3Stage.Gen`](#def-z3stage-gen), [`N3REC.instMulActionNqElemFx`](#def-n3
 ### File `Library/MilnorSteps/Tilt.lean`
 
 <a id="def-plz5-flatof"></a>
-**`PLZ5.FlatOf`** (line 114). The smallest flat of the arrangement that contains `z`: the vectors orthogonal to each root whose mirror contains `z`.
+**`PLZ5.FlatOf`** (line 118). The smallest flat of the arrangement that contains `z`: the vectors orthogonal to each root whose mirror contains `z`.
 
 ```lean
 def PLZ5.FlatOf : {B W : Type} →
@@ -3037,7 +3037,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [inst : Group W] (cs : CoxeterSystem M W)
 Uses: [`PLZ5.IsRoot`](#def-plz5-isroot), [`PLZ5.OnM`](#def-plz5-onm), [`VIII11M.ip`](VERIFY.md#def-viii11m-ip).
 
 <a id="def-plz5-spany"></a>
-**`PLZ5.SpanY`** (line 121). The span of the vectors `y_v`, `v ∈ E` (a vertex `v` is a class of labelled vectors, all equal to `± y_v`).
+**`PLZ5.SpanY`** (line 125). The span of the vectors `y_v`, `v ∈ E` (a vertex `v` is a class of labelled vectors, all equal to `± y_v`).
 
 ```lean
 def PLZ5.SpanY : {B : Type} → Finset (Set ((ℤ × B) × (B →₀ ℝ))) → Submodule ℝ (B →₀ ℝ) :=
@@ -3047,7 +3047,7 @@ fun {B : Type} (E : Finset (Set ((ℤ × B) × (B →₀ ℝ)))) ↦ Submodule.s
 ### File `Library/MilnorSteps/TurnCongr.lean`
 
 <a id="def-z3wall-gam"></a>
-**`Z3Wall.Gam`** (line 67). `Γ_jk = -(α_j, α_k)`, for the roots with square 2.
+**`Z3Wall.Gam`** (line 70). `Γ_jk = -(α_j, α_k)`, for the roots with square 2.
 
 ```lean
 def Z3Wall.Gam : {B : Type} → CoxeterMatrix B → B → B → ℝ :=
@@ -3055,7 +3055,7 @@ fun {B : Type} (M : CoxeterMatrix B) (j k : B) ↦ 2 * Real.cos (Real.pi / ↑(M
 ```
 
 <a id="def-z3wall-tq"></a>
-**`Z3Wall.Tq`** (line 81). The half turn of `q_k` through the wall of `α_j`, in the form of the lemma.
+**`Z3Wall.Tq`** (line 84). The half turn of `q_k` through the wall of `α_j`, in the form of the lemma.
 
 ```lean
 def Z3Wall.Tq : {B W : Type} →
@@ -3073,7 +3073,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`Z3Wall.Gam`](#def-z3
 ### File `Library/MilnorSteps/TurnHtpy.lean`
 
 <a id="def-plz5-hf"></a>
-**`PLZ5.hf`** (line 46). **the half turn of `lem:wall`** from `y` to `s_j y`: `α_j` turns counterclockwise by `π`, the component in the mirror is constant.
+**`PLZ5.hf`** (line 49). **the half turn of `lem:wall`** from `y` to `s_j y`: `α_j` turns counterclockwise by `π`, the component in the mirror is constant.
 
 ```lean
 def PLZ5.hf : {B : Type} → [Fintype B] → CoxeterMatrix B → B → (B → ℂ) → ℝ → B → ℂ :=
@@ -3088,7 +3088,7 @@ Uses: [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`CLFOLDOPP.cv`](VERIFY.md#d
 ### File `Library/MilnorSteps/TurnSmul.lean`
 
 <a id="def-plz5-pnorm"></a>
-**`PLZ5.PNorm`** (line 61). The functions `p_l` of `lem:wall` with the common scale of the fan: `x_l = p_l ∘ Ψ` on `C`.
+**`PLZ5.PNorm`** (line 64). The functions `p_l` of `lem:wall` with the common scale of the fan: `x_l = p_l ∘ Ψ` on `C`.
 
 ```lean
 structure PLZ5.PNorm {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
@@ -3140,7 +3140,7 @@ Uses: [`PLZ5.Cham`](#def-plz5-cham), [`BOUNDM.BVm`](VERIFY.md#def-boundm-bvm), [
 ### File `Library/MilnorSteps/TwoFreeSummands.lean`
 
 <a id="def-plz4-isshear"></a>
-**`PLZ4.IsShear`** (line 45). A SHEAR of `N ⊕ R^r`: an automorphism that adds the image of one summand under an `R`-map to another summand; the summands are `N` and the `r` copies of `R`.
+**`PLZ4.IsShear`** (line 49). A SHEAR of `N ⊕ R^r`: an automorphism that adds the image of one summand under an `R`-map to another summand; the summands are `N` and the `r` copies of `R`.
 
 ```lean
 def PLZ4.IsShear : {R N : Type} →
@@ -3155,7 +3155,7 @@ fun {R N : Type} [Ring R] [AddCommGroup N] [_root_.Module R N] {r : ℕ} (T : (N
 ```
 
 <a id="def-plz4-isshearprod"></a>
-**`PLZ4.IsShearProd`** (line 52). A PRODUCT OF SHEARS: an element of the submonoid that the shears generate in the group of automorphisms (so a finite product of shears).
+**`PLZ4.IsShearProd`** (line 56). A PRODUCT OF SHEARS: an element of the submonoid that the shears generate in the group of automorphisms (so a finite product of shears).
 
 ```lean
 def PLZ4.IsShearProd : {R N : Type} →
@@ -3169,7 +3169,7 @@ fun {R N : Type} [Ring R] [AddCommGroup N] [_root_.Module R N] {r : ℕ} (T : (N
 Uses: [`PLZ4.IsShear`](#def-plz4-isshear).
 
 <a id="def-plz4-twofree"></a>
-**`PLZ4.TwoFree`** (line 183). `K` HAS A DIRECT SUMMAND ISOMORPHIC TO `R²`: `K` is the inner direct sum of two submodules `P`, `Q`, and `P` is isomorphic to `R²`.
+**`PLZ4.TwoFree`** (line 187). `K` HAS A DIRECT SUMMAND ISOMORPHIC TO `R²`: `K` is the inner direct sum of two submodules `P`, `Q`, and `P` is isomorphic to `R²`.
 
 ```lean
 def PLZ4.TwoFree : (R K : Type) → [inst : Ring R] → [inst_1 : AddCommGroup K] → [_root_.Module R K] → Prop :=
@@ -3180,7 +3180,7 @@ fun (R K : Type) [Ring R] [AddCommGroup K] [_root_.Module R K] ↦
 ### File `Library/MilnorSteps/UpComplNull.lean`
 
 <a id="def-plz1-comps"></a>
-**`PLZ1.Comps`** (line 105). The set of the components `Ω_j` of an open set.
+**`PLZ1.Comps`** (line 109). The set of the components `Ω_j` of an open set.
 
 ```lean
 def PLZ1.Comps : Set ℂ → Set (Set ℂ) :=
@@ -3190,7 +3190,7 @@ fun (U : Set ℂ) ↦ {Ω : Set ℂ | ∃ p ∈ U, Ω = connectedComponentIn U p
 ### File `Library/MilnorSteps/WOCont.lean`
 
 <a id="def-plz5-p0"></a>
-**`PLZ5.p0`** (line 52). The wall of the ring round `O ∖ v_j` with the numbers `Γ`.
+**`PLZ5.p0`** (line 55). The wall of the ring round `O ∖ v_j` with the numbers `Γ`.
 
 ```lean
 def PLZ5.p0 : {B W : Type} →
@@ -3202,7 +3202,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} (χ : 
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-plz5-ff"></a>
-**`PLZ5.ff`** (line 91). The angle, stopped at `(m+1)π`.
+**`PLZ5.ff`** (line 94). The angle, stopped at `(m+1)π`.
 
 ```lean
 def PLZ5.ff : ℕ → ℝ → ℝ :=
@@ -3212,7 +3212,7 @@ fun (m : ℕ) (φ : ℝ) ↦ min φ ((↑m + 1) * Real.pi)
 ### File `Library/MilnorSteps/WallVal.lean`
 
 <a id="def-plz5-atc"></a>
-**`PLZ5.AtC`** (line 51). `z` is in `St(A)` and has the coordinates `w` in the list `a` of the vertices.
+**`PLZ5.AtC`** (line 54). `z` is in `St(A)` and has the coordinates `w` in the list `a` of the vertices.
 
 ```lean
 def PLZ5.AtC : {B W : Type} →
@@ -3236,7 +3236,7 @@ Uses: [`FLATCHARTS.QU`](#def-flatcharts-qu), [`FLATCHARTS.Stc`](#def-flatcharts-
 ### File `Library/MilnorTools/AngOfPos.lean`
 
 <a id="def-fr1m-co"></a>
-**`Fr1M.co`** (line 155). The coordinates of a point of `E` in the basis of the simple roots, through `L : V_ℂ → E`.
+**`Fr1M.co`** (line 157). The coordinates of a point of `E` in the basis of the simple roots, through `L : V_ℂ → E`.
 
 ```lean
 def Fr1M.co : {B W : Type} →
@@ -3256,7 +3256,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`N3Mixed.thE`](#def-n3mixed-the), [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`MILROT.kap`](#def-milrot-kap).
 
 <a id="def-fr1m-ke"></a>
-**`Fr1M.KE`** (line 211). The period cone without `0` in `E`.
+**`Fr1M.KE`** (line 213). The period cone without `0` in `E`.
 
 ```lean
 def Fr1M.KE : {B W : Type} →
@@ -3302,7 +3302,7 @@ Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdi
 ### File `Library/MilnorTools/BiUnionMapAtomEmb.lean`
 
 <a id="def-fussred-lft"></a>
-**`FUSSRED.lft`** (line 40). The vertex map that acts by `T r` on the copy `r`.
+**`FUSSRED.lft`** (line 44). The vertex map that acts by `T r` on the copy `r`.
 
 ```lean
 def FUSSRED.lft : {κ V : Type} → (κ → V → V) → FUSSRED.Cop κ V → FUSSRED.Cop κ V :=
@@ -3312,7 +3312,7 @@ fun {κ V : Type} (T : κ → V → V) (a : FUSSRED.Cop κ V) ↦ { cp := a.cp, 
 Uses: [`FUSSRED.Cop`](VERIFY.md#def-fussred-cop).
 
 <a id="def-fussred-isfussfan"></a>
-**`FUSSRED.IsFussFan`** (line 51). `Φ` is an invariant FUSS FAN: a complete simplicial fan in `V ⊗ ℂ` on the rays `ρ₁(v), ρ₂(v)` of two copies of the vertex set of `CPF^(m)(W)` (`FUSSRAY.ray`), such that the faces of `Φ` in each copy are the faces of `CPF^(m)(W)`, and such that the maps `w ∈ W` and `R` (on both copies) map faces to faces.
+**`FUSSRED.IsFussFan`** (line 55). `Φ` is an invariant FUSS FAN: a complete simplicial fan in `V ⊗ ℂ` on the rays `ρ₁(v), ρ₂(v)` of two copies of the vertex set of `CPF^(m)(W)` (`FUSSRAY.ray`), such that the faces of `Φ` in each copy are the faces of `CPF^(m)(W)`, and such that the maps `w ∈ W` and `R` (on both copies) map faces to faces.
 
 ```lean
 def FUSSRED.IsFussFan : {B W : Type} →
@@ -3335,7 +3335,7 @@ Uses: [`FUSSRED.Cop.linearOrder`](VERIFY.md#def-fussred-cop-linearorder), [`FUSS
 ### File `Library/MilnorTools/CharacteristicEqSignedFixedSpaces.lean`
 
 <a id="def-paperii-isinvariant"></a>
-**`PaperII.IsInvariant`** (line 72). Invariance under the action on the real reflection representation.
+**`PaperII.IsInvariant`** (line 80). Invariance under the action on the real reflection representation.
 
 ```lean
 def PaperII.IsInvariant : {B W : Type} →
@@ -3349,7 +3349,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (p : M
 Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation).
 
 <a id="def-paperii-basicinvariants"></a>
-**`PaperII.BasicInvariants`** (line 78). Homogeneous, algebraically independent generators of the invariant ring.
+**`PaperII.BasicInvariants`** (line 86). Homogeneous, algebraically independent generators of the invariant ring.
 
 ```lean
 structure PaperII.BasicInvariants {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) :
@@ -3374,7 +3374,7 @@ constructor:
 Uses: [`PaperII.IsInvariant`](#def-paperii-isinvariant).
 
 <a id="def-paperii-basicinvariants-degree"></a>
-**`PaperII.BasicInvariants.degree`** (line 86). The source file has no comment on this definition; its meaning is the text below.
+**`PaperII.BasicInvariants.degree`** (line 94). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def PaperII.BasicInvariants.degree : {B W : Type} →
@@ -3391,7 +3391,7 @@ Uses: [`PaperII.BasicInvariants`](#def-paperii-basicinvariants).
 ### File `Library/MilnorTools/ConeClosed.lean`
 
 <a id="def-flatcharts-bsg"></a>
-**`FLATCHARTS.bsg`** (line 138). `1` for `true`, `-1` for `false`.
+**`FLATCHARTS.bsg`** (line 142). `1` for `true`, `-1` for `false`.
 
 ```lean
 def FLATCHARTS.bsg : Bool → ℝ :=
@@ -3399,7 +3399,7 @@ fun (s : Bool) ↦ if s = true then 1 else -1
 ```
 
 <a id="def-flatcharts-pm"></a>
-**`FLATCHARTS.PM`** (line 141). The linked pairs of facets as an abstract model: vertices `X`, space `E`.
+**`FLATCHARTS.PM`** (line 145). The linked pairs of facets as an abstract model: vertices `X`, space `E`.
 
 ```lean
 structure FLATCHARTS.PM (X E : Type) [LinearOrder X] [AddCommGroup E] [_root_.Module ℝ E] : Type
@@ -3552,7 +3552,7 @@ constructor:
 Uses: [`FLATCHARTS.bsg`](#def-flatcharts-bsg).
 
 <a id="def-flatcharts-pm-at"></a>
-**`FLATCHARTS.PM.At`** (line 181). The pair `(A, B)` is at `z`: `z` is in its cone.
+**`FLATCHARTS.PM.At`** (line 185). The pair `(A, B)` is at `z`: `z` is in its cone.
 
 ```lean
 def FLATCHARTS.PM.At : {X E : Type} →
@@ -3565,7 +3565,7 @@ fun {X E : Type} [LinearOrder X] [AddCommGroup E] [_root_.Module ℝ E] (P : FLA
 Uses: [`FLATCHARTS.PM`](#def-flatcharts-pm).
 
 <a id="def-flatcharts-iscf"></a>
-**`FLATCHARTS.IsCf`** (line 579). `r` is the coefficient of `d_a` in the expansion of `d_b` in the `d_e`, `e` a lift of the `m`-cluster of the facet `A` in the window `[t_b + δ, t_b + δ + L - 1]`, for the lift `a` in this window.
+**`FLATCHARTS.IsCf`** (line 583). `r` is the coefficient of `d_a` in the expansion of `d_b` in the `d_e`, `e` a lift of the `m`-cluster of the facet `A` in the window `[t_b + δ, t_b + δ + L - 1]`, for the lift `a` in this window.
 
 ```lean
 def FLATCHARTS.IsCf : {B W : Type} →
@@ -3593,7 +3593,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`VIII11M.Wn`](VERIFY.md#def-viii11m-wn), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl), [`VIII11M.cl`](VERIFY.md#def-viii11m-cl), [`VIII11M.Fct`](VERIFY.md#def-viii11m-fct).
 
 <a id="def-flatcharts-cf"></a>
-**`FLATCHARTS.cf`** (line 585). The coefficient of `IsCf`.
+**`FLATCHARTS.cf`** (line 589). The coefficient of `IsCf`.
 
 ```lean
 def FLATCHARTS.cf : {B W : Type} →
@@ -3612,7 +3612,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FLATCHARTS.IsCf`](#def-flatcharts-iscf), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-clo"></a>
-**`FLATCHARTS.clo`** (line 707). A linear order of the classes (any order will do).
+**`FLATCHARTS.clo`** (line 711). A linear order of the classes (any order will do).
 
 ```lean
 @[instance_reducible] def FLATCHARTS.clo : (B : Type) → LinearOrder (Set ((ℤ × B) × (B →₀ ℝ))) :=
@@ -3620,7 +3620,7 @@ fun (B : Type) ↦ IsWellOrder.linearOrder WellOrderingRel
 ```
 
 <a id="def-flatcharts-cdec"></a>
-**`FLATCHARTS.cdec`** (line 711). Equality of classes, from this order.
+**`FLATCHARTS.cdec`** (line 715). Equality of classes, from this order.
 
 ```lean
 @[instance_reducible] def FLATCHARTS.cdec : (B : Type) → DecidableEq (Set ((ℤ × B) × (B →₀ ℝ))) :=
@@ -3630,7 +3630,7 @@ fun (B : Type) (a b : Set ((ℤ × B) × (B →₀ ℝ))) ↦ LinearOrder.toDeci
 Uses: [`FLATCHARTS.clo`](#def-flatcharts-clo).
 
 <a id="def-flatcharts-fs"></a>
-**`FLATCHARTS.Fs`** (line 716). The facets, as finite sets.
+**`FLATCHARTS.Fs`** (line 720). The facets, as finite sets.
 
 ```lean
 def FLATCHARTS.Fs : {B W : Type} →
@@ -3648,7 +3648,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-gv"></a>
-**`FLATCHARTS.gV`** (line 754). **The entry `G^(A,A')_ab`**, `a` a vertex of the facet `A`, `b` a vertex of `A'`: the coefficient of `d_a` in the expansion `d_b = ∑ G_eb d_e`, by the lifts with `0 ≤ t_b - t_a ≤ L - 1`.
+**`FLATCHARTS.gV`** (line 758). **The entry `G^(A,A')_ab`**, `a` a vertex of the facet `A`, `b` a vertex of `A'`: the coefficient of `d_a` in the expansion `d_b = ∑ G_eb d_e`, by the lifts with `0 ≤ t_b - t_a ≤ L - 1`.
 
 ```lean
 def FLATCHARTS.gV : {B W : Type} →
@@ -3666,7 +3666,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FLATCHARTS.cf`](#def-flatcharts-cf), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-hv"></a>
-**`FLATCHARTS.hV`** (line 757). **The entry `H^(A,A')_ba`**, `a` a vertex of the facet `A`, `b` a vertex of `A'`: the coefficient of `d_b` in the expansion `d_a = ∑ H_ea d_e`, by the lifts with `0 ≤ t_b - t_a ≤ L - 1`.
+**`FLATCHARTS.hV`** (line 761). **The entry `H^(A,A')_ba`**, `a` a vertex of the facet `A`, `b` a vertex of `A'`: the coefficient of `d_b` in the expansion `d_a = ∑ H_ea d_e`, by the lifts with `0 ≤ t_b - t_a ≤ L - 1`.
 
 ```lean
 def FLATCHARTS.hV : {B W : Type} →
@@ -3684,7 +3684,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FLATCHARTS.cf`](#def-flatcharts-cf), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-lk"></a>
-**`FLATCHARTS.LK`** (line 760). `(A, A')` is a linked pair of facets.
+**`FLATCHARTS.LK`** (line 764). `(A, A')` is a linked pair of facets.
 
 ```lean
 def FLATCHARTS.LK : {B W : Type} →
@@ -3702,7 +3702,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`VIII11M.Linked`](VERIFY.md#def-viii11m-linked), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-vtop"></a>
-**`FLATCHARTS.vtop`** (line 1295). The usual topology of the real space with the basis `B`.
+**`FLATCHARTS.vtop`** (line 1299). The usual topology of the real space with the basis `B`.
 
 ```lean
 @[instance_reducible] def FLATCHARTS.vtop : (B : Type) → TopologicalSpace (B →₀ ℝ) :=
@@ -3710,7 +3710,7 @@ fun (B : Type) ↦ TopologicalSpace.induced (fun (v : B →₀ ℝ) ↦ ⇑v) in
 ```
 
 <a id="def-flatcharts-iscrd"></a>
-**`FLATCHARTS.IsCrd`** (line 1320). `z = ∑ p_a r_1(a) + ∑ q_b r_2(b)` with `p, q ≥ 0`, `p` zero off `A` and `q` zero off `A'`, for a linked pair `(A, A')` of facets: `p` and `q` are the coordinates of the point `z` of `cone(A, A')`.
+**`FLATCHARTS.IsCrd`** (line 1324). `z = ∑ p_a r_1(a) + ∑ q_b r_2(b)` with `p, q ≥ 0`, `p` zero off `A` and `q` zero off `A'`, for a linked pair `(A, A')` of facets: `p` and `q` are the coordinates of the point `z` of `cone(A, A')`.
 
 ```lean
 def FLATCHARTS.IsCrd : {B W : Type} →
@@ -3734,7 +3734,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.rv`](VERIFY.md#def-viii11m-rv), [`FLATCHARTS.LK`](#def-flatcharts-lk), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-psiv"></a>
-**`FLATCHARTS.psiV`** (line 1326). **`ψ(z)`**, the first coordinate vector of `z`.
+**`FLATCHARTS.psiV`** (line 1330). **`ψ(z)`**, the first coordinate vector of `z`.
 
 ```lean
 def FLATCHARTS.psiV : {B W : Type} →
@@ -3753,7 +3753,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FLATCHARTS.IsCrd`](#def-flatcharts-iscrd).
 
 <a id="def-flatcharts-phiv"></a>
-**`FLATCHARTS.phiV`** (line 1331). **`φ(z)`**, the second coordinate vector of `z`.
+**`FLATCHARTS.phiV`** (line 1335). **`φ(z)`**, the second coordinate vector of `z`.
 
 ```lean
 def FLATCHARTS.phiV : {B W : Type} →
@@ -3772,7 +3772,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FLATCHARTS.IsCrd`](#def-flatcharts-iscrd).
 
 <a id="def-flatcharts-mp"></a>
-**`FLATCHARTS.MP`** (line 1493). The model of the linked pairs of the facets of `CPF^(m)(W)`.
+**`FLATCHARTS.MP`** (line 1497). The model of the linked pairs of the facets of `CPF^(m)(W)`.
 
 ```lean
 def FLATCHARTS.MP : {B W : Type} →
@@ -3824,7 +3824,7 @@ fun {B W : Type} [inst : Fintype B] [inst_1 : DecidableEq B] [inst_2 : Group W] 
 Uses: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`VIII11M.rv`](VERIFY.md#def-viii11m-rv), [`FLATCHARTS.LK`](#def-flatcharts-lk), [`FLATCHARTS.hV`](#def-flatcharts-hv), [`FLATCHARTS.gV`](#def-flatcharts-gv), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`FLATCHARTS.psiV`](#def-flatcharts-psiv), [`FLATCHARTS.PM`](#def-flatcharts-pm), [`FLATCHARTS.phiV`](#def-flatcharts-phiv), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FLATCHARTS.Fs`](#def-flatcharts-fs), [`FLATCHARTS.clo`](#def-flatcharts-clo), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-flatcharts-fanof"></a>
-**`FLATCHARTS.FanOf`** (line 1537). The set of all faces of the cones in `S`.
+**`FLATCHARTS.FanOf`** (line 1541). The set of all faces of the cones in `S`.
 
 ```lean
 def FLATCHARTS.FanOf : {E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → Set (Set E) → Set (Set E) :=
@@ -3834,7 +3834,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (S : Set (Set E)) ↦ {F :
 Uses: [`VIII11M.IsFaceOf`](#def-viii11m-isfaceof).
 
 <a id="def-flatcharts-cg"></a>
-**`FLATCHARTS.CG`** (line 1544). The cone `G^(A,A')(ℝ_≥0^A')` in `ℝ^A`.
+**`FLATCHARTS.CG`** (line 1548). The cone `G^(A,A')(ℝ_≥0^A')` in `ℝ^A`.
 
 ```lean
 def FLATCHARTS.CG : {B W : Type} →
@@ -3854,7 +3854,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FLATCHARTS.gV`](#def-flatcharts-gv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-ch"></a>
-**`FLATCHARTS.CH`** (line 1548). The cone `H^(A,A')(ℝ_≥0^A)` in `ℝ^A'`.
+**`FLATCHARTS.CH`** (line 1552). The cone `H^(A,A')(ℝ_≥0^A)` in `ℝ^A'`.
 
 ```lean
 def FLATCHARTS.CH : {B W : Type} →
@@ -3877,7 +3877,7 @@ Uses: [`FLATCHARTS.hV`](#def-flatcharts-hv), [`F16.Bicolouring`](VERIFY.md#def-f
 ### File `Library/MilnorTools/ConeOfCone.lean`
 
 <a id="def-viii11j-iscsfan"></a>
-**`VIII11J.IsCSFan`** (line 43). `F` is a COMPLETE SIMPLICIAL FAN in the space `E`, as a set of cones (sets of points): it is finite; each cone is simplicial (spanned by linearly independent vectors); each face of a cone of `F` is in `F`; two cones of `F` meet in a common face; the cones cover `E`.
+**`VIII11J.IsCSFan`** (line 47). `F` is a COMPLETE SIMPLICIAL FAN in the space `E`, as a set of cones (sets of points): it is finite; each cone is simplicial (spanned by linearly independent vectors); each face of a cone of `F` is in `F`; two cones of `F` meet in a common face; the cones cover `E`.
 
 ```lean
 def VIII11J.IsCSFan : {E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → Set (Set E) → Prop :=
@@ -3891,7 +3891,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (F : Set (Set E)) ↦
 Uses: [`VIII11M.IsSimp`](#def-viii11m-issimp), [`VIII11M.IsFaceOf`](#def-viii11m-isfaceof).
 
 <a id="def-viii11j-maxc"></a>
-**`VIII11J.maxC`** (line 49). The maximal cones of a set `F` of cones.
+**`VIII11J.maxC`** (line 53). The maximal cones of a set `F` of cones.
 
 ```lean
 def VIII11J.maxC : {E : Type} → Set (Set E) → Set (Set E) :=
@@ -3899,7 +3899,7 @@ fun {E : Type} (F : Set (Set E)) ↦ {T : Set E | Maximal (fun (σ : Set E) ↦ 
 ```
 
 <a id="def-viii11j-om"></a>
-**`VIII11J.om`** (line 92). The source file has no comment on this definition; its meaning is the text below.
+**`VIII11J.om`** (line 96). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def VIII11J.om : {B : Type} → CoxeterMatrix B → B → B →₀ ℝ :=
@@ -3911,7 +3911,7 @@ Uses: [`TWM.fundW`](VERIFY.md#def-twm-fundw).
 ### File `Library/MilnorTools/ConnectedOfCentre.lean`
 
 <a id="def-thmred-latticeroots"></a>
-**`THMRED.latticeRoots`** (line 249). The vectors `v` with `⟪v, v⟫ = 2` of the lattice of the integral combinations of the `a_i`.
+**`THMRED.latticeRoots`** (line 253). The vectors `v` with `⟪v, v⟫ = 2` of the lattice of the integral combinations of the `a_i`.
 
 ```lean
 def THMRED.latticeRoots.{u_1, u_2} : {E : Type u_1} →
@@ -3921,7 +3921,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 ```
 
 <a id="def-thmred-iscol"></a>
-**`THMRED.IsCol`** (line 519). `χ` is a two-colouring of the diagram of the Gram matrix `G`.
+**`THMRED.IsCol`** (line 526). `χ` is a two-colouring of the diagram of the Gram matrix `G`.
 
 ```lean
 def THMRED.IsCol.{u_1} : {ι : Type u_1} → (ι → ι → ℝ) → (ι → Bool) → Prop :=
@@ -3931,7 +3931,7 @@ fun {ι : Type u_1} (G : ι → ι → ℝ) (χ : ι → Bool) ↦ ∀ (i j : ι
 ### File `Library/MilnorTools/DetNeReg.lean`
 
 <a id="def-evretract-reg"></a>
-**`EVRETRACT.Reg`** (line 474). The points on no mirror.
+**`EVRETRACT.Reg`** (line 478). The points on no mirror.
 
 ```lean
 def EVRETRACT.Reg : {n : ℕ} → Subgroup (NCL.EV n ≃ₗᵢ[ℝ] NCL.EV n) → Set (Fin n → ℂ) :=
@@ -3944,7 +3944,7 @@ Uses: [`NCL.cmat`](VERIFY.md#def-ncl-cmat), [`FLATMAP.Refl`](VERIFY.md#def-flatm
 ### File `Library/MilnorTools/DiffConst.lean`
 
 <a id="def-fr1pl-ck"></a>
-**`Fr1Pl.CK`** (line 1110). The complex cone over `K`.
+**`Fr1Pl.CK`** (line 1114). The complex cone over `K`.
 
 ```lean
 def Fr1Pl.CK : {V : Type} → [inst : NormedAddCommGroup V] → [InnerProductSpace ℂ V] → Set V → Set V :=
@@ -3952,7 +3952,7 @@ fun {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (K : Set V) ↦ 
 ```
 
 <a id="def-fr1pl-uc"></a>
-**`Fr1Pl.Uc`** (line 1723). The complement of the complex cone over `K`, without 0.
+**`Fr1Pl.Uc`** (line 1727). The complement of the complex cone over `K`, without 0.
 
 ```lean
 def Fr1Pl.Uc : {V : Type} → [inst : NormedAddCommGroup V] → [InnerProductSpace ℂ V] → Set V → Set V :=
@@ -3962,7 +3962,7 @@ fun {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (K : Set V) ↦ 
 Uses: [`Fr1Pl.CK`](#def-fr1pl-ck).
 
 <a id="def-fr1pl-kp"></a>
-**`Fr1Pl.Kp`** (line 2626). The points of the period cone, without 0, in the fixed space of `H`.
+**`Fr1Pl.Kp`** (line 2630). The points of the period cone, without 0, in the fixed space of `H`.
 
 ```lean
 def Fr1Pl.Kp : {B W : Type} →
@@ -3993,7 +3993,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`N3RATL.EH`](#def-n3ratl-eh), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`SETCMP.KC`](VERIFY.md#def-setcmp-kc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd), [`Fr1M.co`](#def-fr1m-co).
 
 <a id="def-fr1pr-qh"></a>
-**`Fr1Pr.qh`** (line 3098). The group `μ_D` in `N(H)/H`.
+**`Fr1Pr.qh`** (line 3102). The group `μ_D` in `N(H)/H`.
 
 ```lean
 def Fr1Pr.qh : {B W : Type} →
@@ -4015,7 +4015,7 @@ Uses: [`N3REC.Nm`](#def-n3rec-nm), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolou
 ### File `Library/MilnorTools/ExactId.lean`
 
 <a id="def-dnpos-omd"></a>
-**`DNPOS.OmD`** (line 42). The connection form of type `D_n` in the coordinates of `ℂⁿ`: `m ∑_(b > 0) b(ξ)/b(z) · b(W)/2 · b`.
+**`DNPOS.OmD`** (line 46). The connection form of type `D_n` in the coordinates of `ℂⁿ`: `m ∑_(b > 0) b(ξ)/b(z) · b(W)/2 · b`.
 
 ```lean
 def DNPOS.OmD : {n : ℕ} → ℕ → (Fin n → ℂ) → (Fin n → ℂ) → (Fin n → ℂ) → Fin n → ℂ :=
@@ -4027,7 +4027,7 @@ fun {n : ℕ} (m : ℕ) (z ξ W : Fin n → ℂ) (k : Fin n) ↦
 ### File `Library/MilnorTools/ExistsSplitTop.lean`
 
 <a id="def-sigrows-isinv"></a>
-**`SIGROWS.IsInv`** (line 33). `f` is an invariant polynomial of `W` on `V_ℂ`.
+**`SIGROWS.IsInv`** (line 37). `f` is an invariant polynomial of `W` on `V_ℂ`.
 
 ```lean
 def SIGROWS.IsInv : {B W : Type} →
@@ -4041,7 +4041,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] [Group W] {M : CoxeterMatrix B} (cs
 Uses: [`C86.mC`](#def-c86-mc).
 
 <a id="def-sigrows-degreesof"></a>
-**`SIGROWS.DegreesOf`** (line 36). `d_1, …, d_n` are the degrees of `W`: the degrees of homogeneous, algebraically independent generators of the invariants.
+**`SIGROWS.DegreesOf`** (line 40). `d_1, …, d_n` are the degrees of `W`: the degrees of homogeneous, algebraically independent generators of the invariants.
 
 ```lean
 def SIGROWS.DegreesOf : {B W : Type} →
@@ -4060,7 +4060,7 @@ Uses: [`SIGROWS.IsInv`](#def-sigrows-isinv).
 ### File `Library/MilnorTools/FacesOne.lean`
 
 <a id="def-fanone-isfan"></a>
-**`FANONE.IsFan`** (line 34). `Φ` is a complete simplicial fan in `V ⊗ ℂ` on the rays `ρ₁(v)` (first copy, `false`) and `ρ₂(v)` (second copy, `true`) of the vertices `v` of `CPF^(m)(W)` (`FUSSRAY.ray`), and for each copy the rays of a set `s` of vertices span a cone of `Φ` if and only if `s` is a face of `CPF^(m)(W)`.
+**`FANONE.IsFan`** (line 38). `Φ` is a complete simplicial fan in `V ⊗ ℂ` on the rays `ρ₁(v)` (first copy, `false`) and `ρ₂(v)` (second copy, `true`) of the vertices `v` of `CPF^(m)(W)` (`FUSSRAY.ray`), and for each copy the rays of a set `s` of vertices span a cone of `Φ` if and only if `s` is a face of `CPF^(m)(W)`.
 
 ```lean
 def FANONE.IsFan : {B W : Type} →
@@ -4081,7 +4081,7 @@ Uses: [`FUSSRED.Cop.linearOrder`](VERIFY.md#def-fussred-cop-linearorder), [`P1OF
 ### File `Library/MilnorTools/FlatHomeo.lean`
 
 <a id="def-flatcharts-flat4"></a>
-**`FLATCHARTS.FLAT4`** (line 414). **Lemma 2.2**, the flat charts, at each point `z₀` that is not on a mirror.
+**`FLATCHARTS.FLAT4`** (line 418). **Lemma 2.2**, the flat charts, at each point `z₀` that is not on a mirror.
 
 ```lean
 def FLATCHARTS.FLAT4 : {B W : Type} →
@@ -4142,7 +4142,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`FLATCHARTS.QU`](#def-flatcharts-qu), [`FLATCHARTS.LK`](#def-flatcharts-lk), [`FLATCHARTS.Stc`](#def-flatcharts-stc), [`FLATCHARTS.gV`](#def-flatcharts-gv), [`VIII11M.tau`](#def-viii11m-tau), [`FLATCHARTS.psiV`](#def-flatcharts-psiv), [`FLATCHARTS.phiV`](#def-flatcharts-phiv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FLATCHARTS.Std`](#def-flatcharts-std).
 
 <a id="def-flatcharts-unit-flatch4"></a>
-**`FLATCHARTS.UNIT_FLATCH4`** (line 432). `FLAT4` at each point off the mirrors, for each finite irreducible Coxeter system, each two-colouring and each `m ≥ 2`.
+**`FLATCHARTS.UNIT_FLATCH4`** (line 436). `FLAT4` at each point off the mirrors, for each finite irreducible Coxeter system, each two-colouring and each `m ≥ 2`.
 
 ```lean
 def FLATCHARTS.UNIT_FLATCH4 : Prop :=
@@ -4170,7 +4170,7 @@ Uses: [`FLATCHARTS.FLAT4`](#def-flatcharts-flat4), [`F16.IsIrreducible`](VERIFY.
 ### File `Library/MilnorTools/FlatOfCoord.lean`
 
 <a id="def-fanvm-rl"></a>
-**`FANVM.Rl`** (line 178). `p` is the point of the star of `φ A` with the coordinates that `z` has at `A`.
+**`FANVM.Rl`** (line 182). `p` is the point of the star of `φ A` with the coordinates that `z` has at `A`.
 
 ```lean
 def FANVM.Rl : {X E : Type} →
@@ -4192,7 +4192,7 @@ fun {X E : Type} [LinearOrder X] [AddCommGroup E] [_root_.Module ℝ E] {X' E' :
 Uses: [`FLATCHARTS.PM.im`](#def-flatcharts-pm-im), [`FLATCHARTS.PM.At`](#def-flatcharts-pm-at), [`FLATCHARTS.PM`](#def-flatcharts-pm).
 
 <a id="def-fanvm-lnk"></a>
-**`FANVM.lnk`** (line 547). The facet `A'_c` of the fan of `W_c`: the vertices whose image is in `A`.
+**`FANVM.lnk`** (line 551). The facet `A'_c` of the fan of `W_c`: the vertices whose image is in `A`.
 
 ```lean
 def FANVM.lnk : {B W : Type} →
@@ -4236,7 +4236,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMa
 Uses: [`FLATCHARTS.MP`](#def-flatcharts-mp), [`FLATCHARTS.PM.V`](#def-flatcharts-pm-v), [`LINKM.ph`](VERIFY-DEFINITIONS-2.md#def-linkm-ph), [`FLATCHARTS.cdec`](#def-flatcharts-cdec), [`F13.parabolic`](VERIFY-DEFINITIONS-2.md#def-f13-parabolic), [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`FUSSLINK.pchi`](VERIFY-DEFINITIONS-2.md#def-fusslink-pchi), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`FUSSLINK.setFin`](VERIFY-DEFINITIONS-2.md#def-fusslink-setfin), [`FUSSLINK.pcs`](VERIFY-DEFINITIONS-2.md#def-fusslink-pcs), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`TUBE.Vx`](#def-tube-vx), [`FUSSLINK.Comps`](VERIFY-DEFINITIONS-2.md#def-fusslink-comps), [`FLATCHARTS.clo`](#def-flatcharts-clo), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-fanvm-pz"></a>
-**`FANVM.pz`** (line 898). **THE POINT MAP** `p_c : {ψ_u > 0} → V'_c` of Lemma FANV.
+**`FANVM.pz`** (line 902). **THE POINT MAP** `p_c : {ψ_u > 0} → V'_c` of Lemma FANV.
 
 ```lean
 def FANVM.pz : {B W : Type} →
@@ -4292,7 +4292,7 @@ Uses: [`FLATCHARTS.MP`](#def-flatcharts-mp), [`LINKM.ph`](VERIFY-DEFINITIONS-2.m
 ### File `Library/MilnorTools/FlipBEx.lean`
 
 <a id="def-k1-flatcharts-mp"></a>
-**`K1.FLATCHARTS.MP`** (line 593). The model of the linked pairs of the facets of `CPF^(m)(W)`.
+**`K1.FLATCHARTS.MP`** (line 597). The model of the linked pairs of the facets of `CPF^(m)(W)`.
 
 ```lean
 def K1.FLATCHARTS.MP : {B W : Type} →
@@ -4347,7 +4347,7 @@ Uses: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`VIII11M.rv`](VER
 ### File `Library/MilnorTools/FrameSymm.lean`
 
 <a id="def-extendm-fch"></a>
-**`EXTENDM.FCh`** (line 634). `c` is a flat chart at `z₀`: on each star `St(A)` the coordinates of `c` and the `Q^A_a` are linear in each other, with real matrices.
+**`EXTENDM.FCh`** (line 638). `c` is a flat chart at `z₀`: on each star `St(A)` the coordinates of `c` and the `Q^A_a` are linear in each other, with real matrices.
 
 ```lean
 structure EXTENDM.FCh {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W}
@@ -4384,7 +4384,7 @@ constructor:
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`FLATCHARTS.QU`](#def-flatcharts-qu), [`FLATCHARTS.Stc`](#def-flatcharts-stc), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-extendm-aff"></a>
-**`EXTENDM.Aff`** (line 732). A rule for a map `σ` of the fan at the points near `z₂`: in the charts of the stars `σ` is one of finitely many affine maps.
+**`EXTENDM.Aff`** (line 736). A rule for a map `σ` of the fan at the points near `z₂`: in the charts of the stars `σ` is one of finitely many affine maps.
 
 ```lean
 def EXTENDM.Aff : {B W : Type} →
@@ -4408,7 +4408,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FLATCHARTS.vtop`](#def-flatcharts-vtop), [`FLATCHARTS.QU`](#def-flatcharts-qu), [`FLATCHARTS.Stc`](#def-flatcharts-stc), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-extendm-ka"></a>
-**`EXTENDM.ka`** (line 953). `κ = (m h + 2)/2`.
+**`EXTENDM.ka`** (line 957). `κ = (m h + 2)/2`.
 
 ```lean
 def EXTENDM.ka : {B W : Type} →
@@ -4422,7 +4422,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.orde
 ### File `Library/MilnorTools/GoodFormRestrictS.lean`
 
 <a id="def-reds-isstraight"></a>
-**`REDS.IsStraight`** (line 32). The path `c` is a straight segment near its end `x`.
+**`REDS.IsStraight`** (line 36). The path `c` is a straight segment near its end `x`.
 
 ```lean
 def REDS.IsStraight.{u_1} : {E : Type u_1} →
@@ -4432,7 +4432,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (c : ℝ →
 ```
 
 <a id="def-reds-sig1s"></a>
-**`REDS.SIG1S`** (line 35). A proposition; it is the text below.
+**`REDS.SIG1S`** (line 39). A proposition; it is the text below.
 
 ```lean
 def REDS.SIG1S.{u_1, u_2} : {E : Type u_1} →
@@ -4461,7 +4461,7 @@ Uses: [`FOLDU.IsPath`](#def-foldu-ispath), [`FOLDU.cdot`](#def-foldu-cdot), [`RE
 ### File `Library/MilnorTools/HasHeightOfA.lean`
 
 <a id="def-anpos-oma"></a>
-**`ANPOS.OmA`** (line 307). The connection form of type `A` in coordinates.
+**`ANPOS.OmA`** (line 311). The connection form of type `A` in coordinates.
 
 ```lean
 def ANPOS.OmA : {n : ℕ} → ℕ → (Fin n → ℂ) → (Fin n → ℂ) → (Fin n → ℂ) → Fin n → ℂ :=
@@ -4470,7 +4470,7 @@ fun {n : ℕ} (m : ℕ) (z ξ W : Fin n → ℂ) (k : Fin n) ↦
 ```
 
 <a id="def-anpos-isfla"></a>
-**`ANPOS.IsFlA`** (line 1148). A field with `dΦ = σ OmA Φ` on `U`.
+**`ANPOS.IsFlA`** (line 1152). A field with `dΦ = σ OmA Φ` on `U`.
 
 ```lean
 def ANPOS.IsFlA : {n : ℕ} → ℂ → ℕ → (DNPOS.CV n → DNPOS.CV n) → Set (DNPOS.CV n) → Prop :=
@@ -4484,7 +4484,7 @@ fun {n : ℕ} (σ : ℂ) (m : ℕ) (Φ : DNPOS.CV n → DNPOS.CV n) (U : Set (DN
 Uses: [`DNPOS.CV`](#def-dnpos-cv), [`ANPOS.OmA`](#def-anpos-oma).
 
 <a id="def-anpos-rega"></a>
-**`ANPOS.RegA`** (line 1152). The source file has no comment on this definition; its meaning is the text below.
+**`ANPOS.RegA`** (line 1156). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def ANPOS.RegA : (n : ℕ) → Set (DNPOS.CV n) :=
@@ -4494,7 +4494,7 @@ fun (n : ℕ) ↦ {z : DNPOS.CV n | ∀ (j k : Fin n), j ≠ k → z k - z j ≠
 Uses: [`DNPOS.CV`](#def-dnpos-cv).
 
 <a id="def-anpos-sua"></a>
-**`ANPOS.suA`** (line 3552). The coordinate sum.
+**`ANPOS.suA`** (line 3556). The coordinate sum.
 
 ```lean
 def ANPOS.suA : (r : ℕ) → DNPOS.ED (r + 1) →ₗ[ℝ] ℝ :=
@@ -4506,7 +4506,7 @@ fun (r : ℕ) ↦
 Uses: [`DNPOS.ED`](#def-dnpos-ed).
 
 <a id="def-anpos-ua"></a>
-**`ANPOS.UA`** (line 3558). The space of type `A_r`.
+**`ANPOS.UA`** (line 3562). The space of type `A_r`.
 
 ```lean
 @[reducible] def ANPOS.UA : (r : ℕ) → Submodule ℝ (DNPOS.ED (r + 1)) :=
@@ -4516,7 +4516,7 @@ fun (r : ℕ) ↦ (ANPOS.suA r).ker
 Uses: [`ANPOS.suA`](#def-anpos-sua), [`DNPOS.ED`](#def-dnpos-ed).
 
 <a id="def-anpos-ra"></a>
-**`ANPOS.rA`** (line 3567). The vector `e_p - e_q`.
+**`ANPOS.rA`** (line 3571). The vector `e_p - e_q`.
 
 ```lean
 def ANPOS.rA : {r : ℕ} → Fin (r + 1) → Fin (r + 1) → ↥(ANPOS.UA r) :=
@@ -4526,7 +4526,7 @@ fun {r : ℕ} (p q : Fin (r + 1)) ↦ ⟨DNPOS.ev (r + 1) p - DNPOS.ev (r + 1) q
 Uses: [`ANPOS.UA`](#def-anpos-ua), [`DNPOS.ev`](#def-dnpos-ev), [`DNPOS.ED`](#def-dnpos-ed).
 
 <a id="def-anpos-aa"></a>
-**`ANPOS.aA`** (line 3576). The simple roots.
+**`ANPOS.aA`** (line 3580). The simple roots.
 
 ```lean
 def ANPOS.aA : {r : ℕ} → Fin r → ↥(ANPOS.UA r) :=
@@ -4536,7 +4536,7 @@ fun {r : ℕ} (i : Fin r) ↦ ANPOS.rA i.castSucc i.succ
 Uses: [`ANPOS.rA`](#def-anpos-ra), [`ANPOS.UA`](#def-anpos-ua), [`DNPOS.ED`](#def-dnpos-ed).
 
 <a id="def-anpos-pha"></a>
-**`ANPOS.PhA`** (line 3624). The roots.
+**`ANPOS.PhA`** (line 3628). The roots.
 
 ```lean
 def ANPOS.PhA : (r : ℕ) → Set ↥(ANPOS.UA r) :=
@@ -4546,7 +4546,7 @@ fun (r : ℕ) ↦ THMRED.latticeRoots ANPOS.aA
 Uses: [`THMRED.latticeRoots`](#def-thmred-latticeroots), [`ANPOS.UA`](#def-anpos-ua), [`ANPOS.aA`](#def-anpos-aa), [`DNPOS.ED`](#def-dnpos-ed).
 
 <a id="def-anpos-ca"></a>
-**`ANPOS.cA`** (line 3761). The complex coordinates of a pair.
+**`ANPOS.cA`** (line 3765). The complex coordinates of a pair.
 
 ```lean
 def ANPOS.cA : (r : ℕ) → ↥(ANPOS.UA r) × ↥(ANPOS.UA r) →L[ℝ] DNPOS.CV (r + 1) :=
@@ -4561,7 +4561,7 @@ Uses: [`ANPOS.UA`](#def-anpos-ua), [`DNPOS.CV`](#def-dnpos-cv), [`DNPOS.ED`](#de
 ### File `Library/MilnorTools/HeqOfHomotopic.lean`
 
 <a id="def-n3rec-fxm"></a>
-**`N3REC.fxm`** (line 370). A map of spaces with action on the fixed sets of a subgroup.
+**`N3REC.fxm`** (line 696). A map of spaces with action on the fixed sets of a subgroup.
 
 ```lean
 def N3REC.fxm : {G X Y : Type} →
@@ -4581,7 +4581,7 @@ fun {G X Y : Type} [Group G] [TopologicalSpace X] [TopologicalSpace Y] [MulActio
 Uses: [`N3REC.Fx`](VERIFY.md#def-n3rec-fx).
 
 <a id="def-n3rec-he"></a>
-**`N3REC.HE`** (line 677). `f` restricts to a homotopy equivalence `A → B`.
+**`N3REC.HE`** (line 1003). `f` restricts to a homotopy equivalence `A → B`.
 
 ```lean
 def N3REC.HE : {X Y : Type} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → Y) → Set X → Set Y → Prop :=
@@ -4590,7 +4590,7 @@ fun {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (A : Se
 ```
 
 <a id="def-n3rec-nm"></a>
-**`N3REC.Nm`** (line 1384). The normalizer.
+**`N3REC.Nm`** (line 1710). The normalizer.
 
 ```lean
 @[reducible] def N3REC.Nm : {G : Type} → [inst : Group G] → Subgroup G → Subgroup G :=
@@ -4598,7 +4598,7 @@ fun {G : Type} [Group G] (H : Subgroup G) ↦ Subgroup.normalizer ↑H
 ```
 
 <a id="def-n3rec-nq"></a>
-**`N3REC.Nq`** (line 1387). The group `N(H)/H`.
+**`N3REC.Nq`** (line 1713). The group `N(H)/H`.
 
 ```lean
 @[reducible] def N3REC.Nq : {G : Type} → [inst : Group G] → Subgroup G → Type :=
@@ -4608,7 +4608,7 @@ fun {G : Type} [Group G] (H : Subgroup G) ↦ ↥(N3REC.Nm H) ⧸ H.subgroupOf (
 Uses: [`N3REC.Nm`](#def-n3rec-nm).
 
 <a id="def-n3rec-nact"></a>
-**`N3REC.nAct`** (line 1390). The action of the normalizer on the fixed points.
+**`N3REC.nAct`** (line 1716). The action of the normalizer on the fixed points.
 
 ```lean
 @[reducible] def N3REC.nAct : {G : Type} →
@@ -4622,7 +4622,7 @@ fun {G : Type} [Group G] (H : Subgroup G) (α : Type) [MulAction G α] ↦
 Uses: [`N3REC.Nm`](#def-n3rec-nm), [`N3REC.Fx`](VERIFY.md#def-n3rec-fx).
 
 <a id="def-n3rec-qact"></a>
-**`N3REC.qAct`** (line 1398). The action of `N(H)/H` on the fixed points.
+**`N3REC.qAct`** (line 1724). The action of `N(H)/H` on the fixed points.
 
 ```lean
 @[reducible] def N3REC.qAct : {G : Type} →
@@ -4637,7 +4637,7 @@ fun {G : Type} [Group G] (H : Subgroup G) (α : Type) [MulAction G α] ↦
 Uses: [`N3REC.Nm`](#def-n3rec-nm), [`N3REC.nAct`](#def-n3rec-nact), [`N3REC.Fx`](VERIFY.md#def-n3rec-fx), [`N3REC.Nq`](#def-n3rec-nq).
 
 <a id="def-n3rec-instmulactionnqelemfx"></a>
-**`N3REC.instMulActionNqElemFx`** (line 1403). An instance: `MulAction (N3REC.Nq H) ↑(N3REC.Fx H α)`.
+**`N3REC.instMulActionNqElemFx`** (line 1729). An instance: `MulAction (N3REC.Nq H) ↑(N3REC.Fx H α)`.
 
 ```lean
 @[instance_reducible] def N3REC.instMulActionNqElemFx : {G : Type} →
@@ -4649,7 +4649,7 @@ fun {G : Type} [Group G] (H : Subgroup G) (α : Type) [MulAction G α] ↦ N3REC
 Uses: [`N3REC.qAct`](#def-n3rec-qact), [`N3REC.Nm`](#def-n3rec-nm), [`N3REC.Fx`](VERIFY.md#def-n3rec-fx), [`N3REC.Nq`](#def-n3rec-nq).
 
 <a id="def-n3rec-oact"></a>
-**`N3REC.OAct`** (line 3133). `G` acts on the complex `K` and keeps the order of the vertices of each face.
+**`N3REC.OAct`** (line 3462). `G` acts on the complex `K` and keeps the order of the vertices of each face.
 
 ```lean
 class N3REC.OAct (G : Type) {Q : Type} [Group G] [LinearOrder Q] [MulAction G Q] (K : AbstractSimplicialComplex Q) :
@@ -4665,7 +4665,7 @@ constructor:
 ```
 
 <a id="def-n3rec-gmap"></a>
-**`N3REC.gmap`** (line 3140). The source file has no comment on this definition; its meaning is the text below.
+**`N3REC.gmap`** (line 3469). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def N3REC.gmap : {G Q : Type} →
@@ -4682,7 +4682,7 @@ fun {G Q : Type} [Group G] [LinearOrder Q] [MulAction G Q] (K : AbstractSimplici
 Uses: [`PreAbstractSimplicialComplex.SimplicialMap.realizationMap`](VERIFY-DEFINITIONS-2.md#def-preabstractsimplicialcomplex-simplicialmap-realizationmap), [`N3REC.OAct`](#def-n3rec-oact), [`AbstractSimplicialComplex.Realization`](VERIFY-DEFINITIONS-2.md#def-abstractsimplicialcomplex-realization), [`AbstractSimplicialComplex.instTopologicalSpaceRealization`](VERIFY-DEFINITIONS-2.md#def-abstractsimplicialcomplex-insttopologicalspacerealization), [`PreAbstractSimplicialComplex.SimplicialMap`](VERIFY-DEFINITIONS-2.md#def-preabstractsimplicialcomplex-simplicialmap).
 
 <a id="def-n3rec-racto"></a>
-**`N3REC.ractO`** (line 3146). An instance: `MulAction G K.Realization`.
+**`N3REC.ractO`** (line 3475). An instance: `MulAction G K.Realization`.
 
 ```lean
 @[instance_reducible] def N3REC.ractO : {G Q : Type} →
@@ -4697,7 +4697,7 @@ fun {G Q : Type} [Group G] [LinearOrder Q] [MulAction G Q] (K : AbstractSimplici
 Uses: [`AbstractSimplicialComplex.Realization`](VERIFY-DEFINITIONS-2.md#def-abstractsimplicialcomplex-realization), [`AbstractSimplicialComplex.instTopologicalSpaceRealization`](VERIFY-DEFINITIONS-2.md#def-abstractsimplicialcomplex-insttopologicalspacerealization), [`N3REC.OAct`](#def-n3rec-oact), [`N3REC.gmap`](#def-n3rec-gmap).
 
 <a id="def-n3rec-fc"></a>
-**`N3REC.Fc`** (line 3262). The nonempty faces of `K`.
+**`N3REC.Fc`** (line 3591). The nonempty faces of `K`.
 
 ```lean
 structure N3REC.Fc {V : Type} (K : Finset (Finset V)) : Type
@@ -4711,7 +4711,7 @@ constructor:
 ```
 
 <a id="def-n3rec-instfintypefc"></a>
-**`N3REC.instFintypeFc`** (line 3274). An instance: `Fintype (N3REC.Fc K)`.
+**`N3REC.instFintypeFc`** (line 3603). An instance: `Fintype (N3REC.Fc K)`.
 
 ```lean
 @[instance_reducible] def N3REC.instFintypeFc : {V : Type} →
@@ -4722,7 +4722,7 @@ fun {V : Type} [Fintype V] [DecidableEq V] {K : Finset (Finset V)} ↦ Fintype.o
 Uses: [`N3REC.Fc`](#def-n3rec-fc).
 
 <a id="def-n3rec-fc-enc"></a>
-**`N3REC.Fc.enc`** (line 3276). The source file has no comment on this definition; its meaning is the text below.
+**`N3REC.Fc.enc`** (line 3605). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def N3REC.Fc.enc : {V : Type} →
@@ -4733,7 +4733,7 @@ fun {V : Type} [Fintype V] [DecidableEq V] (K : Finset (Finset V)) ↦ Finite.eq
 Uses: [`N3REC.Fc`](#def-n3rec-fc).
 
 <a id="def-n3rec-instlinearorderfc"></a>
-**`N3REC.instLinearOrderFc`** (line 3278). A linear order of the faces that refines the number of vertices.
+**`N3REC.instLinearOrderFc`** (line 3607). A linear order of the faces that refines the number of vertices.
 
 ```lean
 @[instance_reducible] def N3REC.instLinearOrderFc : {V : Type} →
@@ -4745,7 +4745,7 @@ fun {V : Type} [Fintype V] [DecidableEq V] {K : Finset (Finset V)} ↦
 Uses: [`N3REC.Fc`](#def-n3rec-fc), [`N3REC.Fc.enc`](#def-n3rec-fc-enc).
 
 <a id="def-n3rec-instmulactionfcofginv"></a>
-**`N3REC.instMulActionFcOfGInv`** (line 3283). An instance: `MulAction G (N3REC.Fc K)`.
+**`N3REC.instMulActionFcOfGInv`** (line 3612). An instance: `MulAction G (N3REC.Fc K)`.
 
 ```lean
 @[instance_reducible] def N3REC.instMulActionFcOfGInv : {G V : Type} →
@@ -4763,7 +4763,7 @@ fun {G V : Type} [Group G] [DecidableEq V] [MulAction G V] {K : Finset (Finset V
 Uses: [`N3REC.Fc`](#def-n3rec-fc), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv).
 
 <a id="def-n3rec-isch"></a>
-**`N3REC.IsCh`** (line 3295). A chain of faces.
+**`N3REC.IsCh`** (line 3624). A chain of faces.
 
 ```lean
 def N3REC.IsCh : {V : Type} → {K : Finset (Finset V)} → Finset (N3REC.Fc K) → Prop :=
@@ -4773,7 +4773,7 @@ fun {V : Type} {K : Finset (Finset V)} (c : Finset (N3REC.Fc K)) ↦ ∀ a ∈ c
 Uses: [`N3REC.Fc`](#def-n3rec-fc).
 
 <a id="def-n3rec-chc"></a>
-**`N3REC.ChC`** (line 3313). The complex of the chains of nonempty faces.
+**`N3REC.ChC`** (line 3642). The complex of the chains of nonempty faces.
 
 ```lean
 def N3REC.ChC : {V : Type} →
@@ -4786,7 +4786,7 @@ fun {V : Type} [Fintype V] [DecidableEq V] (K : Finset (Finset V)) ↦
 Uses: [`N3REC.Fc`](#def-n3rec-fc), [`N3REC.IsCh`](#def-n3rec-isch).
 
 <a id="def-n3rec-chk"></a>
-**`N3REC.chK`** (line 3327). The source file has no comment on this definition; its meaning is the text below.
+**`N3REC.chK`** (line 3656). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def N3REC.chK : {V : Type} → [Fintype V] → [DecidableEq V] → (K : Finset (Finset V)) → Finset (Finset (N3REC.Fc K)) :=
@@ -4796,7 +4796,7 @@ fun {V : Type} [Fintype V] [DecidableEq V] (K : Finset (Finset V)) ↦ Finset.fi
 Uses: [`N3REC.Fc`](#def-n3rec-fc), [`N3REC.IsCh`](#def-n3rec-isch), [`N3REC.instFintypeFc`](#def-n3rec-instfintypefc).
 
 <a id="def-n3rec-sdf"></a>
-**`N3REC.sdF`** (line 3355). The linear map of the subdivision onto the complex.
+**`N3REC.sdF`** (line 3684). The linear map of the subdivision onto the complex.
 
 ```lean
 def N3REC.sdF : {V : Type} → [Fintype V] → [DecidableEq V] → {K : Finset (Finset V)} → (N3REC.Fc K → ℝ) → V → ℝ :=
@@ -4807,7 +4807,7 @@ fun {V : Type} [Fintype V] [DecidableEq V] {K : Finset (Finset V)} (y : N3REC.Fc
 Uses: [`N3REC.Fc`](#def-n3rec-fc), [`N3REC.instFintypeFc`](#def-n3rec-instfintypefc).
 
 <a id="def-n3rec-sd"></a>
-**`N3REC.sd`** (line 3375). The source file has no comment on this definition; its meaning is the text below.
+**`N3REC.sd`** (line 3704). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def N3REC.sd : {V : Type} →
@@ -4823,7 +4823,7 @@ Uses: [`N3REC.sdF`](#def-n3rec-sdf), [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw
 ### File `Library/MilnorTools/HopfGeTwo.lean`
 
 <a id="def-milrot-rt"></a>
-**`MILROT.rt`** (line 990). **the retraction**: `∑ ψ_a ρ_1(a) + ∑ φ_b ρ_2(b) ↦ ∑ ψ_a ρ_1(a)`.
+**`MILROT.rt`** (line 996). **the retraction**: `∑ ψ_a ρ_1(a) + ∑ φ_b ρ_2(b) ↦ ∑ ψ_a ρ_1(a)`.
 
 ```lean
 def MILROT.rt : {B W : Type} →
@@ -4839,7 +4839,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`FLATCHARTS.cdec`](#def-flatcharts-cdec), [`VIII11M.rv`](VERIFY.md#def-viii11m-rv), [`FLATCHARTS.psiV`](#def-flatcharts-psiv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FLATCHARTS.Fs`](#def-flatcharts-fs).
 
 <a id="def-milrot-kap"></a>
-**`MILROT.kap`** (line 1430). The real linear coordinates `V × V = V_ℂ`.
+**`MILROT.kap`** (line 1436). The real linear coordinates `V × V = V_ℂ`.
 
 ```lean
 def MILROT.kap : {B W : Type} →
@@ -4856,7 +4856,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`CLCHART.instAddCommGroupVC`](VERIFY.md#def-clchart-instaddcommgroupvc), [`CLCHART.toVC`](VERIFY.md#def-clchart-tovc), [`CLFOLDOPP.vc`](VERIFY.md#def-clfoldopp-vc), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instModuleRealVC`](VERIFY.md#def-clchart-instmodulerealvc).
 
 <a id="def-milrot-ps"></a>
-**`MILROT.Ps`** (line 1448). The period map in complex coordinates.
+**`MILROT.Ps`** (line 1454). The period map in complex coordinates.
 
 ```lean
 def MILROT.Ps : {B W : Type} →
@@ -4869,7 +4869,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} (Φ' :
 Uses: [`CLFOLDOPP.vcH`](#def-clfoldopp-vch), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc).
 
 <a id="def-milrot-rc"></a>
-**`MILROT.rc`** (line 3141). The vector of a vertex in complex coordinates.
+**`MILROT.rc`** (line 3147). The vector of a vertex in complex coordinates.
 
 ```lean
 def MILROT.rc : {B W : Type} →
@@ -4888,7 +4888,7 @@ Uses: [`MILROT.kap`](#def-milrot-kap), [`F16.Bicolouring`](VERIFY.md#def-f16-bic
 ### File `Library/MilnorTools/InnerNonnegOfPos.lean`
 
 <a id="def-foldu-posroots"></a>
-**`FOLDU.posRoots`** (line 60). The positive roots for the simple system `a`.
+**`FOLDU.posRoots`** (line 64). The positive roots for the simple system `a`.
 
 ```lean
 def FOLDU.posRoots.{u_1, u_2} : {E : Type u_1} →
@@ -4898,7 +4898,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 ```
 
 <a id="def-foldu-chamber"></a>
-**`FOLDU.chamber`** (line 64). The open chamber of the simple system `a`.
+**`FOLDU.chamber`** (line 68). The open chamber of the simple system `a`.
 
 ```lean
 def FOLDU.chamber.{u_1, u_2} : {E : Type u_1} →
@@ -4908,7 +4908,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 ```
 
 <a id="def-foldu-isorder"></a>
-**`FOLDU.IsOrder`** (line 71). `l` lists each element of `ι` exactly once.
+**`FOLDU.IsOrder`** (line 75). `l` lists each element of `ι` exactly once.
 
 ```lean
 def FOLDU.IsOrder.{u_2} : {ι : Type u_2} → List ι → Prop :=
@@ -4916,7 +4916,7 @@ fun {ι : Type u_2} (l : List ι) ↦ l.Nodup ∧ ∀ (i : ι), i ∈ l
 ```
 
 <a id="def-foldu-coxelt"></a>
-**`FOLDU.coxElt`** (line 74). The product of the simple reflections in the order `l` (a Coxeter element if `l` is an order of all nodes).
+**`FOLDU.coxElt`** (line 78). The product of the simple reflections in the order `l` (a Coxeter element if `l` is an order of all nodes).
 
 ```lean
 def FOLDU.coxElt.{u_1, u_2} : {E : Type u_1} →
@@ -4928,7 +4928,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 Uses: [`FOLDU.refl`](VERIFY.md#def-foldu-refl).
 
 <a id="def-foldu-iscoxeternumber"></a>
-**`FOLDU.IsCoxeterNumber`** (line 78). `h` is the Coxeter number: each Coxeter element (each order of the simple reflections) has order `h`.
+**`FOLDU.IsCoxeterNumber`** (line 82). `h` is the Coxeter number: each Coxeter element (each order of the simple reflections) has order `h`.
 
 ```lean
 def FOLDU.IsCoxeterNumber.{u_1, u_2} : {E : Type u_1} →
@@ -4940,7 +4940,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 Uses: [`FOLDU.IsOrder`](#def-foldu-isorder), [`FOLDU.coxElt`](#def-foldu-coxelt).
 
 <a id="def-foldu-blockvec"></a>
-**`FOLDU.blockVec`** (line 577). `be_l`: the weighted sum of the simple roots of the block `l`.
+**`FOLDU.blockVec`** (line 581). `be_l`: the weighted sum of the simple roots of the block `l`.
 
 ```lean
 def FOLDU.blockVec.{u_1, u_2, u_3} : {E : Type u_1} →
@@ -4953,7 +4953,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 ```
 
 <a id="def-foldu-foldspace"></a>
-**`FOLDU.foldSpace`** (line 580). `U`: the span of the vectors `be_l`.
+**`FOLDU.foldSpace`** (line 584). `U`: the span of the vectors `be_l`.
 
 ```lean
 @[reducible] def FOLDU.foldSpace.{u_1, u_2, u_3} : {E : Type u_1} →
@@ -4968,7 +4968,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 Uses: [`FOLDU.blockVec`](#def-foldu-blockvec).
 
 <a id="def-foldu-foldsimple"></a>
-**`FOLDU.foldSimple`** (line 584). `be_l` as a vector of `U`, scaled to `⟪r, r⟫ = 2`: the simple roots of `W`.
+**`FOLDU.foldSimple`** (line 588). `be_l` as a vector of `U`, scaled to `⟪r, r⟫ = 2`: the simple roots of `W`.
 
 ```lean
 def FOLDU.foldSimple.{u_1, u_2, u_3} : {E : Type u_1} →
@@ -4986,7 +4986,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 Uses: [`FOLDU.blockVec`](#def-foldu-blockvec), [`FOLDU.foldSpace`](#def-foldu-foldspace).
 
 <a id="def-foldu-foldroots"></a>
-**`FOLDU.foldRoots`** (line 588). The root system of `W`: the vectors `r` of `U` with `⟪r, r⟫ = 2` whose reflection is in the group that the reflections in the `be_l` generate.
+**`FOLDU.foldRoots`** (line 592). The root system of `W`: the vectors `r` of `U` with `⟪r, r⟫ = 2` whose reflection is in the group that the reflections in the `be_l` generate.
 
 ```lean
 def FOLDU.foldRoots.{u_1, u_2, u_3} : {E : Type u_1} →
@@ -5005,7 +5005,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 Uses: [`FOLDU.refl`](VERIFY.md#def-foldu-refl), [`FOLDU.foldSpace`](#def-foldu-foldspace), [`FOLDU.foldSimple`](#def-foldu-foldsimple).
 
 <a id="def-foldu-blocklist"></a>
-**`FOLDU.blockList`** (line 831). The nodes of the block `j`, as a list.
+**`FOLDU.blockList`** (line 835). The nodes of the block `j`, as a list.
 
 ```lean
 def FOLDU.blockList.{u_2, u_3} : {ι : Type u_2} →
@@ -5016,7 +5016,7 @@ fun {ι : Type u_2} {κ : Type u_3} [Fintype ι] [DecidableEq κ] (π : ι → �
 ### File `Library/MilnorTools/InnerSmulSmul.lean`
 
 <a id="def-n3ratl-eh"></a>
-**`N3RATL.EH`** (line 2977). The fixed space.
+**`N3RATL.EH`** (line 3234). The fixed space.
 
 ```lean
 def N3RATL.EH : (E : Type) →
@@ -5033,7 +5033,7 @@ fun (E : Type) [inst : NormedAddCommGroup E] [InnerProductSpace ℂ E] {G : Type
 Uses: [`N3REC.Fx`](VERIFY.md#def-n3rec-fx), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua).
 
 <a id="def-n3ratl-ef"></a>
-**`N3RATL.eF`** (line 2988). A fixed point of the space as a point of the fixed set.
+**`N3RATL.eF`** (line 3245). A fixed point of the space as a point of the fixed set.
 
 ```lean
 def N3RATL.eF : {E : Type} →
@@ -5051,7 +5051,7 @@ fun {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {G : Type} [Grou
 Uses: [`N3REC.Fx`](VERIFY.md#def-n3rec-fx), [`N3RATL.EH`](#def-n3ratl-eh), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua).
 
 <a id="def-n3ratl-ehact"></a>
-**`N3RATL.ehAct`** (line 2991). An instance: `MulAction (N3REC.Nq H) ↥(N3RATL.EH E H)`.
+**`N3RATL.ehAct`** (line 3248). An instance: `MulAction (N3REC.Nq H) ↥(N3RATL.EH E H)`.
 
 ```lean
 @[instance_reducible] def N3RATL.ehAct : {E : Type} →
@@ -5070,7 +5070,7 @@ fun {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {G : Type} [Grou
 Uses: [`N3REC.instMulActionNqElemFx`](#def-n3rec-instmulactionnqelemfx), [`N3REC.Nm`](#def-n3rec-nm), [`N3RATL.eF`](#def-n3ratl-ef), [`N3REC.Fx`](VERIFY.md#def-n3rec-fx), [`N3RATL.EH`](#def-n3ratl-eh), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`N3REC.Nq`](#def-n3rec-nq).
 
 <a id="def-n3ratl-ehdist"></a>
-**`N3RATL.ehDist`** (line 2996). An instance: `DistribMulAction (N3REC.Nq H) ↥(N3RATL.EH E H)`.
+**`N3RATL.ehDist`** (line 3253). An instance: `DistribMulAction (N3REC.Nq H) ↥(N3RATL.EH E H)`.
 
 ```lean
 @[instance_reducible] def N3RATL.ehDist : {E : Type} →
@@ -5090,7 +5090,7 @@ Uses: [`N3REC.Nm`](#def-n3rec-nm), [`N3RATL.EH`](#def-n3ratl-eh), [`N3RATL.UA`](
 ### File `Library/MilnorTools/InvOfInj.lean`
 
 <a id="def-nform-isproj"></a>
-**`NFORM.IsProj`** (line 73). `π` is the orthogonal projection of `V_ℂ` onto the span `V_K` of the simple roots of `K`, written in the basis of these roots: `(α_i, π z) = (α_i, z)` for `i ∈ K`.
+**`NFORM.IsProj`** (line 76). `π` is the orthogonal projection of `V_ℂ` onto the span `V_K` of the simple roots of `K`, written in the basis of these roots: `(α_i, π z) = (α_i, z)` for `i ∈ K`.
 
 ```lean
 def NFORM.IsProj : {B : Type} → [Fintype B] → CoxeterMatrix B → (K : Set B) → ((B → ℂ) →L[ℂ] ↑K → ℂ) → Prop :=
@@ -5102,7 +5102,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (K : Set B) (π : (B → ℂ) �
 Uses: [`F13.restrictMatrix`](VERIFY-DEFINITIONS-2.md#def-f13-restrictmatrix), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`FUSSLINK.setFin`](VERIFY-DEFINITIONS-2.md#def-fusslink-setfin), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-nform-inc"></a>
-**`NFORM.inc`** (line 78). The inclusion of `V_K` in `V_ℂ`: extension by zero in the coordinates of the simple roots.
+**`NFORM.inc`** (line 81). The inclusion of `V_K` in `V_ℂ`: extension by zero in the coordinates of the simple roots.
 
 ```lean
 def NFORM.inc : {B : Type} → (K : Set B) → (↑K → ℂ) → B → ℂ :=
@@ -5110,7 +5110,7 @@ fun {B : Type} (K : Set B) (v : ↑K → ℂ) (i : B) ↦ if h : i ∈ K then v 
 ```
 
 <a id="def-nfexp-lf"></a>
-**`NFEXP.lf`** (line 1753). The polynomial of a linear form.
+**`NFEXP.lf`** (line 1749). The polynomial of a linear form.
 
 ```lean
 def NFEXP.lf : {B : Type} → [Fintype B] → [DecidableEq B] → ((B → ℂ) →L[ℂ] ℂ) → MvPolynomial B ℂ :=
@@ -5119,7 +5119,7 @@ fun {B : Type} [Fintype B] [DecidableEq B] (l : (B → ℂ) →L[ℂ] ℂ) ↦
 ```
 
 <a id="def-nform-incl"></a>
-**`NFORM.incL`** (line 2320). The inclusion as a continuous linear map.
+**`NFORM.incL`** (line 2313). The inclusion as a continuous linear map.
 
 ```lean
 def NFORM.incL : {B : Type} → [Fintype B] → [DecidableEq B] → (K : Set B) → (↑K → ℂ) →L[ℂ] B → ℂ :=
@@ -5132,7 +5132,7 @@ Uses: [`NFORM.inc`](#def-nform-inc).
 ### File `Library/MilnorTools/IpSmul.lean`
 
 <a id="def-viii11c-per"></a>
-**`VIII11C.per`** (line 35). `L = mh + 2`.
+**`VIII11C.per`** (line 39). `L = mh + 2`.
 
 ```lean
 def VIII11C.per : {B W : Type} →
@@ -5144,7 +5144,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-viii11c-comp"></a>
-**`VIII11C.Comp`** (line 38). `C` is the set of all lifts of a set of pairwise compatible `m`-labels.
+**`VIII11C.Comp`** (line 42). `C` is the set of all lifts of a set of pairwise compatible `m`-labels.
 
 ```lean
 def VIII11C.Comp : {B W : Type} →
@@ -5164,7 +5164,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FUSSPL.shk`](VERIFY.md#def-fusspl-shk), [`FANPLACE.dd`](#def-fanplace-dd), [`FANPLACE.ip`](#def-fanplace-ip), [`VIII11C.per`](#def-viii11c-per), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FANPLACE.Pl`](#def-fanplace-pl), [`FANPLACE.ll`](#def-fanplace-ll).
 
 <a id="def-viii11c-mcl"></a>
-**`VIII11C.MCl`** (line 43). `C` is the set of all lifts of an `m`-cluster.
+**`VIII11C.MCl`** (line 47). `C` is the set of all lifts of an `m`-cluster.
 
 ```lean
 def VIII11C.MCl : {B W : Type} →
@@ -5180,7 +5180,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`VIII11C.Comp`](#def-viii11c-comp).
 
 <a id="def-viii11c-cpl"></a>
-**`VIII11C.Cpl`** (line 160). The place `b` is a complement of `N`: the set `N` and the `m`-label of `b` form an `m`-cluster.
+**`VIII11C.Cpl`** (line 164). The place `b` is a complement of `N`: the set `N` and the `m`-label of `b` form an `m`-cluster.
 
 ```lean
 def VIII11C.Cpl : {B W : Type} →
@@ -5198,7 +5198,7 @@ Uses: [`FUSSPL.shk`](VERIFY.md#def-fusspl-shk), [`VIII11C.MCl`](#def-viii11c-mcl
 ### File `Library/MilnorTools/IsSolCongr.lean`
 
 <a id="def-solm-solset"></a>
-**`SOLM.SolSet`** (line 47). The solutions of level `m` on `U`.
+**`SOLM.SolSet`** (line 51). The solutions of level `m` on `U`.
 
 ```lean
 def SOLM.SolSet : {B W : Type} →
@@ -5214,7 +5214,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`SOLM.IsSolm`](VERIFY.md#def-solm-issolm), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-solm-sol"></a>
-**`SOLM.Sol`** (line 322). The space of the solutions on `U`.
+**`SOLM.Sol`** (line 326). The space of the solutions on `U`.
 
 ```lean
 def SOLM.Sol : {B W : Type} →
@@ -5234,7 +5234,7 @@ Uses: [`SOLM.SolSet`](#def-solm-solset), [`F16.Bicolouring`](VERIFY.md#def-f16-b
 ### File `Library/MilnorTools/JointCard.lean`
 
 <a id="def-perc-nxt"></a>
-**`PERC.Nxt`** (line 43). `N` is the set of the lifts of `n - 1` labels, `b` and `b'` are places.
+**`PERC.Nxt`** (line 47). `N` is the set of the lifts of `n - 1` labels, `b` and `b'` are places.
 
 ```lean
 structure PERC.Nxt {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
@@ -5277,7 +5277,7 @@ Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`VIII11M.bk`](VERIFY.md#def-viii1
 ### File `Library/MilnorTools/LPLenAll.lean`
 
 <a id="def-n3mixed-the"></a>
-**`N3Mixed.thE`** (line 1340). The source file has no comment on this definition; its meaning is the text below.
+**`N3Mixed.thE`** (line 1344). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def N3Mixed.thE : (B : Type) → TensorProduct ℝ ℂ (B →₀ ℝ) ≃ₗ[ℝ] (B →₀ ℝ) × (B →₀ ℝ) :=
@@ -5290,7 +5290,7 @@ fun (B : Type) ↦
 ### File `Library/MilnorTools/LocOfDeriv.lean`
 
 <a id="def-clhalf-cxh"></a>
-**`CLHALF.cxH`** (line 1342). `(u, v) ↦ u + i v`.
+**`CLHALF.cxH`** (line 1346). `(u, v) ↦ u + i v`.
 
 ```lean
 def CLHALF.cxH : {B : Type} → (B → ℝ) × (B → ℝ) ≃ₜ (B → ℂ) :=
@@ -5306,7 +5306,7 @@ Uses: [`CLHALF.cx`](VERIFY.md#def-clhalf-cx).
 ### File `Library/MilnorTools/NamesUniq.lean`
 
 <a id="def-confn-vs"></a>
-**`CONFN.vs`** (line 40). The set of the vertices of a list `A` of vertices of `K(W,m)`.
+**`CONFN.vs`** (line 44). The set of the vertices of a list `A` of vertices of `K(W,m)`.
 
 ```lean
 def CONFN.vs : {B : Type} → [Fintype B] → (B → Set ((ℤ × B) × (B →₀ ℝ))) → Finset (Set ((ℤ × B) × (B →₀ ℝ))) :=
@@ -5316,7 +5316,7 @@ fun {B : Type} [Fintype B] (A : B → Set ((ℤ × B) × (B →₀ ℝ))) ↦ Fi
 ### File `Library/MilnorTools/NonnegIff.lean`
 
 <a id="def-fanplace-ip"></a>
-**`FANPLACE.ip`** (line 38). The inner product of the printed text, `⟨α, α⟩ = 2` for the roots.
+**`FANPLACE.ip`** (line 42). The inner product of the printed text, `⟨α, α⟩ = 2` for the roots.
 
 ```lean
 def FANPLACE.ip : {B : Type} → CoxeterMatrix B → (B →₀ ℝ) → (B →₀ ℝ) → ℝ :=
@@ -5326,7 +5326,7 @@ fun {B : Type} (M : CoxeterMatrix B) (u v : B →₀ ℝ) ↦ 2 * ((F16.CoxeterM
 Uses: [`F16.CoxeterMatrix.geometricForm`](VERIFY.md#def-f16-coxetermatrix-geometricform).
 
 <a id="def-fanplace-fs"></a>
-**`FANPLACE.Fs`** (line 41). The source file has no comment on this definition; its meaning is the text below.
+**`FANPLACE.Fs`** (line 45). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def FANPLACE.Fs : {B W : Type} →
@@ -5338,7 +5338,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`HXT190.gT`](VERIFY-DEFINITIONS-2.md#def-hxt190-gt), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.prod`](VERIFY.md#def-f16-bicolouring-prod).
 
 <a id="def-fanplace-pl"></a>
-**`FANPLACE.Pl`** (line 46). A place `x = (t, i)`: the node `i` is in the class `I_t`.
+**`FANPLACE.Pl`** (line 50). A place `x = (t, i)`: the node `i` is in the class `I_t`.
 
 ```lean
 def FANPLACE.Pl : {B W : Type} →
@@ -5350,7 +5350,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : 
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-fanplace-dd"></a>
-**`FANPLACE.dd`** (line 49). The root `d_x = F_t α_i`.
+**`FANPLACE.dd`** (line 53). The root `d_x = F_t α_i`.
 
 ```lean
 def FANPLACE.dd : {B W : Type} →
@@ -5364,7 +5364,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FANPLACE.Fs`](#def-fanplace-fs), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-fanplace-ll"></a>
-**`FANPLACE.ll`** (line 52). The vector `l_x = F_t ω_i`.
+**`FANPLACE.ll`** (line 56). The vector `l_x = F_t ω_i`.
 
 ```lean
 def FANPLACE.ll : {B W : Type} →
@@ -5381,7 +5381,7 @@ Uses: [`FANPLACE.Fs`](#def-fanplace-fs), [`F16.CoxeterSystem.geometricRepresenta
 ### File `Library/MilnorTools/NonnegOfRay.lean`
 
 <a id="def-clfoldopp-vch"></a>
-**`CLFOLDOPP.vcH`** (line 196). The coordinates as a homeomorphism.
+**`CLFOLDOPP.vcH`** (line 200). The coordinates as a homeomorphism.
 
 ```lean
 def CLFOLDOPP.vcH : {B W : Type} →
@@ -5394,7 +5394,7 @@ Uses: [`CLHALF.cxH`](#def-clhalf-cxh), [`CLCHART.VC`](VERIFY.md#def-clchart-vc),
 ### File `Library/MilnorTools/NrmNonneg.lean`
 
 <a id="def-loc6z-bil"></a>
-**`LOC6Z.bil`** (line 40). The complex bilinear extension of the reflection form: `bil M x η = (x, η)`.
+**`LOC6Z.bil`** (line 44). The complex bilinear extension of the reflection form: `bil M x η = (x, η)`.
 
 ```lean
 def LOC6Z.bil : {B : Type} → [Fintype B] → CoxeterMatrix B → (B → ℂ) → (B → ℂ) →L[ℂ] ℂ :=
@@ -5406,7 +5406,7 @@ Uses: [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`F16.simpleRoot`](VERIFY.md
 ### File `Library/MilnorTools/OmDSmulLeft.lean`
 
 <a id="def-dnpos-cv"></a>
-**`DNPOS.CV`** (line 26). The source file has no comment on this definition; its meaning is the text below.
+**`DNPOS.CV`** (line 30). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def DNPOS.CV : ℕ → Type :=
@@ -5414,7 +5414,7 @@ fun (n : ℕ) ↦ Fin n → ℂ
 ```
 
 <a id="def-dnpos-isfl"></a>
-**`DNPOS.IsFl`** (line 133). A field with `dΦ = σ OmD Φ` on `U`.
+**`DNPOS.IsFl`** (line 137). A field with `dΦ = σ OmD Φ` on `U`.
 
 ```lean
 def DNPOS.IsFl : {n : ℕ} → ℂ → ℕ → (DNPOS.CV n → DNPOS.CV n) → Set (DNPOS.CV n) → Prop :=
@@ -5428,7 +5428,7 @@ fun {n : ℕ} (σ : ℂ) (m : ℕ) (Φ : DNPOS.CV n → DNPOS.CV n) (U : Set (DN
 Uses: [`DNPOS.OmD`](#def-dnpos-omd), [`DNPOS.CV`](#def-dnpos-cv).
 
 <a id="def-dnpos-regs"></a>
-**`DNPOS.RegS`** (line 137). The source file has no comment on this definition; its meaning is the text below.
+**`DNPOS.RegS`** (line 141). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def DNPOS.RegS : (n : ℕ) → Set (DNPOS.CV n) :=
@@ -5440,7 +5440,7 @@ Uses: [`DNPOS.CV`](#def-dnpos-cv).
 ### File `Library/MilnorTools/OmegaToC.lean`
 
 <a id="def-dnpos-ed"></a>
-**`DNPOS.ED`** (line 30). The source file has no comment on this definition; its meaning is the text below.
+**`DNPOS.ED`** (line 34). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def DNPOS.ED : ℕ → Type :=
@@ -5450,7 +5450,7 @@ fun (n : ℕ) ↦ EuclideanSpace ℝ (Fin n)
 ### File `Library/MilnorTools/OmmNonneg.lean`
 
 <a id="def-boundm-omm"></a>
-**`BOUNDM.Omm`** (line 46). The source file has no comment on this definition; its meaning is the text below.
+**`BOUNDM.Omm`** (line 50). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def BOUNDM.Omm : {B W : Type} →
@@ -5465,7 +5465,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.Om`](#def-linez-om).
 
 <a id="def-boundm-isflatm"></a>
-**`BOUNDM.IsFlatm`** (line 48). `w` is a flat vector on `U`: `w` is holomorphic and `dw = m Om w`, that is `d_ξ w = m ∑_u ((u, ξ)/(u, z)) (u, w) u`, the sum over the positive roots.
+**`BOUNDM.IsFlatm`** (line 52). `w` is a flat vector on `U`: `w` is holomorphic and `dw = m Om w`, that is `d_ξ w = m ∑_u ((u, ξ)/(u, z)) (u, w) u`, the sum over the positive roots.
 
 ```lean
 def BOUNDM.IsFlatm : {B W : Type} →
@@ -5482,7 +5482,7 @@ Uses: [`BOUNDM.Omm`](#def-boundm-omm).
 ### File `Library/MilnorTools/OverUniq.lean`
 
 <a id="def-tube-vx"></a>
-**`TUBE.Vx`** (line 38). A vertex of the level-`m` complex: a class `[x; y]` (the type of `VIII11M.cl`).
+**`TUBE.Vx`** (line 42). A vertex of the level-`m` complex: a class `[x; y]` (the type of `VIII11M.cl`).
 
 ```lean
 @[reducible] def TUBE.Vx : Type → Type :=
@@ -5490,7 +5490,7 @@ fun (B : Type) ↦ Set ((ℤ × B) × (B →₀ ℝ))
 ```
 
 <a id="def-tube-wallc"></a>
-**`TUBE.WallC`** (line 48). **A WALL BETWEEN TWO `m`-CLUSTERS.** `C'` is the NEXT flip of `C` at the label of `b`: `C' = C - b + b'`, `b'` the next complement after `b` (`PERC.Nxt`).
+**`TUBE.WallC`** (line 52). **A WALL BETWEEN TWO `m`-CLUSTERS.** `C'` is the NEXT flip of `C` at the label of `b`: `C' = C - b + b'`, `b'` the next complement after `b` (`PERC.Nxt`).
 
 ```lean
 structure TUBE.WallC {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
@@ -5523,7 +5523,7 @@ constructor:
 Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`FUSSPL.shk`](VERIFY.md#def-fusspl-shk), [`FIVEFLIPS.Rem`](VERIFY-DEFINITIONS-2.md#def-fiveflips-rem), [`VIII11M.Wn`](VERIFY.md#def-viii11m-wn), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.lv`](VERIFY.md#def-fusspl-lv), [`FIVEFLIPS.Add`](VERIFY-DEFINITIONS-2.md#def-fiveflips-add), [`VIII11M.IsCl`](VERIFY.md#def-viii11m-iscl), [`PERC.Nxt`](#def-perc-nxt).
 
 <a id="def-tube-wallf"></a>
-**`TUBE.WallF`** (line 61). **A WALL BETWEEN TWO FACETS.** `A'` is the NEXT facet after `A` at the vertex `v`, `v'` is its new vertex, `c` the coefficients at the other vertices.
+**`TUBE.WallF`** (line 65). **A WALL BETWEEN TWO FACETS.** `A'` is the NEXT facet after `A` at the vertex `v`, `v'` is its new vertex, `c` the coefficients at the other vertices.
 
 ```lean
 def TUBE.WallF : {B W : Type} →
@@ -5550,7 +5550,7 @@ Uses: [`FIVEFLIPS.Rem`](VERIFY-DEFINITIONS-2.md#def-fiveflips-rem), [`VIII11M.Wn
 ### File `Library/MilnorTools/PerRegOfHolFormm.lean`
 
 <a id="def-endn-isframem"></a>
-**`ENDN.IsFramem`** (line 56). `G` is a FRAME OF SOLUTIONS OF LEVEL `m` near `z₀`: each coordinate `G_i` is in `Sol_m(W)` near `z₀` (`SOLM.IsSolm`), the derivative of `G` at `z₀` is invertible, and the elements of `Sol_m(W)` near `z₀` are exactly the linear combinations of the `G_i`.
+**`ENDN.IsFramem`** (line 60). `G` is a FRAME OF SOLUTIONS OF LEVEL `m` near `z₀`: each coordinate `G_i` is in `Sol_m(W)` near `z₀` (`SOLM.IsSolm`), the derivative of `G` at `z₀` is invertible, and the elements of `Sol_m(W)` near `z₀` are exactly the linear combinations of the `G_i`.
 
 ```lean
 def ENDN.IsFramem : {B W : Type} →
@@ -5569,7 +5569,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`SOLM.IsSolm`](VERIFY.md#def-solm-issolm), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-endn-tv"></a>
-**`ENDN.tv`** (line 283). `V × V` and `V_ℂ` are one space.
+**`ENDN.tv`** (line 287). `V × V` and `V_ℂ` are one space.
 
 ```lean
 def ENDN.tv : {B W : Type} →
@@ -5585,7 +5585,7 @@ Uses: [`CLCHART.instAddCommGroupVC`](VERIFY.md#def-clchart-instaddcommgroupvc), 
 ### File `Library/MilnorTools/PfSubIff.lean`
 
 <a id="def-p1of-iscl"></a>
-**`P1OF.IsCl`** (line 69). An `m`-CLUSTER (Section 4.1: "a cluster a face with `n` labels"): a face of the paper's `m`-cluster complex `gammaP` with as many labels as nodes.
+**`P1OF.IsCl`** (line 73). An `m`-CLUSTER (Section 4.1: "a cluster a face with `n` labels"): a face of the paper's `m`-cluster complex `gammaP` with as many labels as nodes.
 
 ```lean
 def P1OF.IsCl : {B W : Type} →
@@ -5602,7 +5602,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`P1OF.gammaP`](VERIFY
 ### File `Library/MilnorTools/PosoddOfPeriods.lean`
 
 <a id="def-dnpos-toc"></a>
-**`DNPOS.toC`** (line 196). The point of `ℂⁿ` of a pair `(x, y)`.
+**`DNPOS.toC`** (line 200). The point of `ℂⁿ` of a pair `(x, y)`.
 
 ```lean
 def DNPOS.toC : (n : ℕ) → EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) → Fin n → ℂ :=
@@ -5613,7 +5613,7 @@ fun (n : ℕ) (z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) (k 
 ### File `Library/MilnorTools/PrevLink.lean`
 
 <a id="def-fiveflips-rownn"></a>
-**`FIVEFLIPS.RowNN`** (line 34). The row of `b` of the matrix `H = (K_(ba))` is `≥ 0`; the entries are those of the lifts `a ∈ C` with `0 ≤ t_b - t_a ≤ L - 1`.
+**`FIVEFLIPS.RowNN`** (line 38). The row of `b` of the matrix `H = (K_(ba))` is `≥ 0`; the entries are those of the lifts `a ∈ C` with `0 ≤ t_b - t_a ≤ L - 1`.
 
 ```lean
 def FIVEFLIPS.RowNN : {B W : Type} →
@@ -5629,7 +5629,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-fiveflips-rownp"></a>
-**`FIVEFLIPS.RowNP`** (line 38). The row of `b` of the matrix `H = (K_(ba))` is `≤ 0`.
+**`FIVEFLIPS.RowNP`** (line 42). The row of `b` of the matrix `H = (K_(ba))` is `≤ 0`.
 
 ```lean
 def FIVEFLIPS.RowNP : {B W : Type} →
@@ -5647,7 +5647,7 @@ Uses: [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`F16.Bicolouring`](VERIFY.md#de
 ### File `Library/MilnorTools/ProjOnLine.lean`
 
 <a id="def-foldu-cvec"></a>
-**`FOLDU.cvec`** (line 43). The vector `c b` of `V_ℂ`, for a complex number `c` and a real vector `b`.
+**`FOLDU.cvec`** (line 47). The vector `c b` of `V_ℂ`, for a complex number `c` and a real vector `b`.
 
 ```lean
 def FOLDU.cvec.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → ℂ → E → E × E :=
@@ -5655,7 +5655,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (c : ℂ) (b
 ```
 
 <a id="def-foldu-cdot"></a>
-**`FOLDU.cdot`** (line 46). The complex bilinear extension of the inner product.
+**`FOLDU.cdot`** (line 50). The complex bilinear extension of the inner product.
 
 ```lean
 def FOLDU.cdot.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E × E → E × E → ℂ :=
@@ -5664,7 +5664,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z w : E × 
 ```
 
 <a id="def-foldu-omega"></a>
-**`FOLDU.omega`** (line 52). The level-`m` connection form at the point `x`, on the tangent vector `u`, applied to `w`: `m ∑_(b > 0) (b(u) / b(x)) (b(w) / 2) b`.
+**`FOLDU.omega`** (line 56). The level-`m` connection form at the point `x`, on the tangent vector `u`, applied to `w`: `m ∑_(b > 0) (b(u) / b(x)) (b(w) / 2) b`.
 
 ```lean
 def FOLDU.omega.{u_1, u_2} : {E : Type u_1} →
@@ -5678,7 +5678,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 Uses: [`FOLDU.cval`](VERIFY.md#def-foldu-cval), [`FOLDU.cvec`](#def-foldu-cvec), [`FOLDU.posRoots`](#def-foldu-posroots).
 
 <a id="def-foldu-iswallflat"></a>
-**`FOLDU.IsWallFlat`** (line 57). `w` is a real flat vector on the chamber `C` of `a` whose flat function `x ↦ ⟪x, w x⟫` is `0` on the wall `j` of `C` (as a limit from `C`): the elements of `S_(H_j)` that are real on `C`.
+**`FOLDU.IsWallFlat`** (line 61). `w` is a real flat vector on the chamber `C` of `a` whose flat function `x ↦ ⟪x, w x⟫` is `0` on the wall `j` of `C` (as a limit from `C`): the elements of `S_(H_j)` that are real on `C`.
 
 ```lean
 def FOLDU.IsWallFlat.{u_1, u_2} : {E : Type u_1} →
@@ -5695,7 +5695,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 Uses: [`FOLDU.chamber`](#def-foldu-chamber), [`FOLDU.omega`](#def-foldu-omega).
 
 <a id="def-foldu-ispath"></a>
-**`FOLDU.IsPath`** (line 64). `c` is a path from the real chamber `C` to `x`, in the regular points for all times `< 1`.
+**`FOLDU.IsPath`** (line 68). `c` is a path from the real chamber `C` to `x`, in the regular points for all times `< 1`.
 
 ```lean
 structure FOLDU.IsPath.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2}
@@ -5719,7 +5719,7 @@ constructor:
 Uses: [`FOLDU.cval`](VERIFY.md#def-foldu-cval), [`FOLDU.chamber`](#def-foldu-chamber).
 
 <a id="def-foldu-isflatalong"></a>
-**`FOLDU.IsFlatAlong`** (line 73). `W` is a flat vector along the path `c`.
+**`FOLDU.IsFlatAlong`** (line 77). `W` is a flat vector along the path `c`.
 
 ```lean
 def FOLDU.IsFlatAlong.{u_1, u_2} : {E : Type u_1} →
@@ -5733,7 +5733,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u
 Uses: [`FOLDU.omega`](#def-foldu-omega).
 
 <a id="def-foldu-incl"></a>
-**`FOLDU.incl`** (line 78). The inclusion `U_ℂ → V_ℂ`.
+**`FOLDU.incl`** (line 82). The inclusion `U_ℂ → V_ℂ`.
 
 ```lean
 def FOLDU.incl.{u_1} : {E : Type u_1} →
@@ -5744,7 +5744,7 @@ fun {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {U : Submodu
 ### File `Library/MilnorTools/RankMapField.lean`
 
 <a id="def-c86-mr"></a>
-**`C86.mR`** (line 221). The matrix of `w` in the basis of the simple roots.
+**`C86.mR`** (line 225). The matrix of `w` in the basis of the simple roots.
 
 ```lean
 def C86.mR : {B W : Type} →
@@ -5756,7 +5756,7 @@ fun {B W : Type} [Group W] [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} (cs
 Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation).
 
 <a id="def-c86-mc"></a>
-**`C86.mC`** (line 234). The source file has no comment on this definition; its meaning is the text below.
+**`C86.mC`** (line 238). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def C86.mC : {B W : Type} →
@@ -5770,7 +5770,7 @@ Uses: [`C86.mR`](#def-c86-mr).
 ### File `Library/MilnorTools/ReDual.lean`
 
 <a id="def-flatcharts-pm-v"></a>
-**`FLATCHARTS.PM.V`** (line 32). All vertices.
+**`FLATCHARTS.PM.V`** (line 36). All vertices.
 
 ```lean
 def FLATCHARTS.PM.V : {X E : Type} →
@@ -5781,7 +5781,7 @@ fun {X E : Type} [LinearOrder X] [AddCommGroup E] [_root_.Module ℝ E] (P : FLA
 Uses: [`FLATCHARTS.PM`](#def-flatcharts-pm).
 
 <a id="def-flatcharts-pm-im"></a>
-**`FLATCHARTS.PM.im`** (line 44). `Im Q^A(z)_a = (G φ)_a`.
+**`FLATCHARTS.PM.im`** (line 48). `Im Q^A(z)_a = (G φ)_a`.
 
 ```lean
 def FLATCHARTS.PM.im : {X E : Type} →
@@ -5795,7 +5795,7 @@ fun {X E : Type} [LinearOrder X] [AddCommGroup E] [_root_.Module ℝ E] (P : FLA
 Uses: [`FLATCHARTS.PM.V`](#def-flatcharts-pm-v), [`FLATCHARTS.PM`](#def-flatcharts-pm).
 
 <a id="def-flatcharts-pm-qa"></a>
-**`FLATCHARTS.PM.QA`** (line 229). The chart at `A` as a function on `E`.
+**`FLATCHARTS.PM.QA`** (line 233). The chart at `A` as a function on `E`.
 
 ```lean
 def FLATCHARTS.PM.QA : {X E : Type} →
@@ -5809,7 +5809,7 @@ fun {X E : Type} [LinearOrder X] [AddCommGroup E] [_root_.Module ℝ E] (P : FLA
 Uses: [`FLATCHARTS.PM.im`](#def-flatcharts-pm-im), [`FLATCHARTS.PM`](#def-flatcharts-pm).
 
 <a id="def-flatcharts-pm-st"></a>
-**`FLATCHARTS.PM.St`** (line 232). The union of the cones of the pairs with first member `A`.
+**`FLATCHARTS.PM.St`** (line 236). The union of the cones of the pairs with first member `A`.
 
 ```lean
 def FLATCHARTS.PM.St : {X E : Type} →
@@ -5822,7 +5822,7 @@ fun {X E : Type} [LinearOrder X] [AddCommGroup E] [_root_.Module ℝ E] (P : FLA
 Uses: [`FLATCHARTS.PM.At`](#def-flatcharts-pm-at), [`FLATCHARTS.PM`](#def-flatcharts-pm).
 
 <a id="def-flatcharts-stc"></a>
-**`FLATCHARTS.Stc`** (line 316). `St(A)`: the union of the cones `cone(A, A')` over the facets `A'` linked with `A`; "`A` is at `z`" is `z ∈ Stc χ st m A`.
+**`FLATCHARTS.Stc`** (line 320). `St(A)`: the union of the cones `cone(A, A')` over the facets `A'` linked with `A`; "`A` is at `z`" is `z ∈ Stc χ st m A`.
 
 ```lean
 def FLATCHARTS.Stc : {B W : Type} →
@@ -5840,7 +5840,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FLATCHARTS.LK`](#def-flatcharts-lk), [`VIII11M.tau`](#def-viii11m-tau), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-std"></a>
-**`FLATCHARTS.Std`** (line 320). `St'(A')`: the union of the cones `cone(A, A')` over the facets `A` linked with `A'`.
+**`FLATCHARTS.Std`** (line 324). `St'(A')`: the union of the cones `cone(A, A')` over the facets `A` linked with `A'`.
 
 ```lean
 def FLATCHARTS.Std : {B W : Type} →
@@ -5858,7 +5858,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FLATCHARTS.LK`](#def-flatcharts-lk), [`VIII11M.tau`](#def-viii11m-tau), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-qu"></a>
-**`FLATCHARTS.QU`** (line 324). `Q^A(z)_a = ψ_a(z) + i ∑_b G_ab φ_b(z)`; the sum is over all vertices `b`, and `φ(z)` has a finite support.
+**`FLATCHARTS.QU`** (line 328). `Q^A(z)_a = ψ_a(z) + i ∑_b G_ab φ_b(z)`; the sum is over all vertices `b`, and `φ(z)` has a finite support.
 
 ```lean
 def FLATCHARTS.QU : {B W : Type} →
@@ -5878,7 +5878,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FLATCHARTS.gV`](#def-flatcharts-gv), [`FLATCHARTS.psiV`](#def-flatcharts-psiv), [`FLATCHARTS.phiV`](#def-flatcharts-phiv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-flatcharts-ql"></a>
-**`FLATCHARTS.QL`** (line 328). `Q_(A')(z)_b = ∑_a H_ba ψ_a(z) + i φ_b(z)`.
+**`FLATCHARTS.QL`** (line 332). `Q_(A')(z)_b = ∑_a H_ba ψ_a(z) + i φ_b(z)`.
 
 ```lean
 def FLATCHARTS.QL : {B W : Type} →
@@ -5900,7 +5900,7 @@ Uses: [`FLATCHARTS.hV`](#def-flatcharts-hv), [`FLATCHARTS.psiV`](#def-flatcharts
 ### File `Library/MilnorTools/ReflCommOfOrth.lean`
 
 <a id="def-dnpos-ev"></a>
-**`DNPOS.ev`** (line 128). The source file has no comment on this definition; its meaning is the text below.
+**`DNPOS.ev`** (line 132). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def DNPOS.ev : (n : ℕ) → Fin n → EuclideanSpace ℝ (Fin n) :=
@@ -5908,7 +5908,7 @@ fun (n : ℕ) (k : Fin n) ↦ EuclideanSpace.single k 1
 ```
 
 <a id="def-dnpos-ix"></a>
-**`DNPOS.ix`** (line 130). The index `n - j`, for `j = 1, 2, 3`.
+**`DNPOS.ix`** (line 134). The index `n - j`, for `j = 1, 2, 3`.
 
 ```lean
 def DNPOS.ix : (n : ℕ) → [hn : Fact (4 ≤ n)] → (j : ℕ) → 1 ≤ j → Fin n :=
@@ -5916,7 +5916,7 @@ fun (n : ℕ) [Fact (4 ≤ n)] (j : ℕ) (hj : 1 ≤ j) ↦ ⟨n - j, DNPOS.ix._
 ```
 
 <a id="def-dnpos-dv"></a>
-**`DNPOS.dv`** (line 133). `e_i - e_(i+1)` for `i < n - 1` and `e_(n-2) + e_(n-1)` for the last index (indices from `0`).
+**`DNPOS.dv`** (line 137). `e_i - e_(i+1)` for `i < n - 1` and `e_(n-2) + e_(n-1)` for the last index (indices from `0`).
 
 ```lean
 def DNPOS.dv : (n : ℕ) → [hn : Fact (4 ≤ n)] → Fin n → EuclideanSpace ℝ (Fin n) :=
@@ -5928,7 +5928,7 @@ fun (n : ℕ) [Fact (4 ≤ n)] (i : Fin n) ↦
 Uses: [`DNPOS.ev`](#def-dnpos-ev), [`DNPOS.ix`](#def-dnpos-ix).
 
 <a id="def-dnpos-phi"></a>
-**`DNPOS.Phi`** (line 210). The root system.
+**`DNPOS.Phi`** (line 214). The root system.
 
 ```lean
 def DNPOS.Phi : (n : ℕ) → [hn : Fact (4 ≤ n)] → Set (EuclideanSpace ℝ (Fin n)) :=
@@ -5940,7 +5940,7 @@ Uses: [`THMRED.latticeRoots`](#def-thmred-latticeroots), [`DNPOS.dv`](#def-dnpos
 ### File `Library/MilnorTools/RemovableFinite.lean`
 
 <a id="def-linez-pi1"></a>
-**`LINEZ.pi1`** (line 45). `π_u`, the orthogonal projection `x ↦ (u, x) u` on the line of the root `u` (roots have length 1).
+**`LINEZ.pi1`** (line 49). `π_u`, the orthogonal projection `x ↦ (u, x) u` on the line of the root `u` (roots have length 1).
 
 ```lean
 def LINEZ.pi1 : {B : Type} → [inst : Fintype B] → CoxeterMatrix B → (B →₀ ℝ) → LINEZ.EndV B :=
@@ -5950,7 +5950,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (u : B →₀ ℝ) ↦ (CLFOLDO
 Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`CLFOLDOPP.cv`](VERIFY.md#def-clfoldopp-cv).
 
 <a id="def-linez-dl"></a>
-**`LINEZ.dl`** (line 48). The form `d log (u, ·) ⊗ P` at `z`: `ξ ↦ ((u, ξ) / (u, z)) P`.
+**`LINEZ.dl`** (line 52). The form `d log (u, ·) ⊗ P` at `z`: `ξ ↦ ((u, ξ) / (u, z)) P`.
 
 ```lean
 def LINEZ.dl : {B : Type} →
@@ -5962,7 +5962,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (u : B →₀ ℝ) (z : B → �
 Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr).
 
 <a id="def-linez-om"></a>
-**`LINEZ.Om`** (line 52). The connection form of the periods, `Om = ∑_u d log (u, ·) ⊗ π_u`, the sum over the positive roots.
+**`LINEZ.Om`** (line 56). The connection form of the periods, `Om = ∑_u d log (u, ·) ⊗ π_u`, the sum over the positive roots.
 
 ```lean
 def LINEZ.Om : {B W : Type} →
@@ -5978,7 +5978,7 @@ Uses: [`LINEZ.dl`](#def-linez-dl), [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`L
 ### File `Library/MilnorTools/RescaleSerSq.lean`
 
 <a id="def-dnpos-sq1"></a>
-**`DNPOS.sq1`** (line 26). `(1 + X)^(1/2)`.
+**`DNPOS.sq1`** (line 30). `(1 + X)^(1/2)`.
 
 ```lean
 def DNPOS.sq1 : PowerSeries ℂ :=
@@ -5986,7 +5986,7 @@ PowerSeries.binomialSeries ℂ (1 / 2)
 ```
 
 <a id="def-dnpos-ser"></a>
-**`DNPOS.ser`** (line 36). `(1 - X^2)^(m/2)`.
+**`DNPOS.ser`** (line 40). `(1 - X^2)^(m/2)`.
 
 ```lean
 def DNPOS.ser : ℕ → PowerSeries ℂ :=
@@ -5996,7 +5996,7 @@ fun (m : ℕ) ↦ (DNPOS.sq1 * (PowerSeries.rescale (-1)) DNPOS.sq1) ^ m
 Uses: [`DNPOS.sq1`](#def-dnpos-sq1).
 
 <a id="def-dnpos-useries"></a>
-**`DNPOS.useries`** (line 65). The series at infinity: `∏ (1 - x_k² q²)^(m/2)`.
+**`DNPOS.useries`** (line 69). The series at infinity: `∏ (1 - x_k² q²)^(m/2)`.
 
 ```lean
 def DNPOS.useries : {n : ℕ} → ℕ → (Fin n → ℂ) → PowerSeries ℂ :=
@@ -6006,7 +6006,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) ↦ ∏ k : Fin n, (PowerSeries.resc
 Uses: [`DNPOS.ser`](#def-dnpos-ser).
 
 <a id="def-dnpos-vseries"></a>
-**`DNPOS.vseries`** (line 68). The series at zero: `∏ x_k^m (1 - q²/x_k²)^(m/2)`.
+**`DNPOS.vseries`** (line 72). The series at zero: `∏ x_k^m (1 - q²/x_k²)^(m/2)`.
 
 ```lean
 def DNPOS.vseries : {n : ℕ} → ℕ → (Fin n → ℂ) → PowerSeries ℂ :=
@@ -6016,7 +6016,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) ↦ ∏ k : Fin n, PowerSeries.C (x 
 Uses: [`DNPOS.ser`](#def-dnpos-ser).
 
 <a id="def-dnpos-uc"></a>
-**`DNPOS.uc`** (line 185). The coefficients of `useries`.
+**`DNPOS.uc`** (line 189). The coefficients of `useries`.
 
 ```lean
 def DNPOS.uc : {n : ℕ} → ℕ → ℕ → (Fin n → ℂ) → ℂ :=
@@ -6026,7 +6026,7 @@ fun {n : ℕ} (m i : ℕ) (x : Fin n → ℂ) ↦ (PowerSeries.coeff i) (DNPOS.u
 Uses: [`DNPOS.useries`](#def-dnpos-useries).
 
 <a id="def-dnpos-vc"></a>
-**`DNPOS.vc`** (line 201). The coefficients of `vseries`, in the range where they are polynomials.
+**`DNPOS.vc`** (line 205). The coefficients of `vseries`, in the range where they are polynomials.
 
 ```lean
 def DNPOS.vc : {n : ℕ} → ℕ → ℕ → (Fin n → ℂ) → ℂ :=
@@ -6039,7 +6039,7 @@ Uses: [`DNPOS.ser`](#def-dnpos-ser).
 ### File `Library/MilnorTools/RhoSimple.lean`
 
 <a id="def-viii11m-vtx"></a>
-**`VIII11M.Vtx`** (line 1114). The set of all vertices `[x; y]`, `x` a place, `y ∈ W l_x`.
+**`VIII11M.Vtx`** (line 1118). The set of all vertices `[x; y]`, `x` a place, `y ∈ W l_x`.
 
 ```lean
 def VIII11M.Vtx : {B W : Type} →
@@ -6057,7 +6057,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.lv`](VERIFY.md#def-fusspl-lv), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl), [`VIII11M.cl`](VERIFY.md#def-viii11m-cl).
 
 <a id="def-viii11m-dn"></a>
-**`VIII11M.dn`** (line 1352). `x[-1]`, at the time `t_x - h`.
+**`VIII11M.dn`** (line 1356). `x[-1]`, at the time `t_x - h`.
 
 ```lean
 def VIII11M.dn : {B W : Type} →
@@ -6072,7 +6072,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-viii11m-br"></a>
-**`VIII11M.br`** (line 1355). `x̄ = (-t, i)`.
+**`VIII11M.br`** (line 1359). `x̄ = (-t, i)`.
 
 ```lean
 def VIII11M.br : {B : Type} → ℤ × B → ℤ × B :=
@@ -6080,7 +6080,7 @@ fun {B : Type} (x : ℤ × B) ↦ (-x.1, x.2)
 ```
 
 <a id="def-viii11m-rm"></a>
-**`VIII11M.Rm`** (line 1358). `R [x; y] = [x[-1]; -y]`, on classes: the image of the class.
+**`VIII11M.Rm`** (line 1362). `R [x; y] = [x[-1]; -y]`, on classes: the image of the class.
 
 ```lean
 def VIII11M.Rm : {B W : Type} →
@@ -6096,7 +6096,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.dn`](#def-viii11m-dn), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-viii11m-s1"></a>
-**`VIII11M.S1`** (line 1361). `S_1 [x; y] = [x̄; y]`.
+**`VIII11M.S1`** (line 1365). `S_1 [x; y] = [x̄; y]`.
 
 ```lean
 def VIII11M.S1 : {B : Type} → Set ((ℤ × B) × (B →₀ ℝ)) → Set ((ℤ × B) × (B →₀ ℝ)) :=
@@ -6106,7 +6106,7 @@ fun {B : Type} (v : Set ((ℤ × B) × (B →₀ ℝ))) ↦ (fun (q : (ℤ × B)
 Uses: [`VIII11M.br`](#def-viii11m-br).
 
 <a id="def-viii11m-s2"></a>
-**`VIII11M.S2`** (line 1364). `S_2 [x; y] = [x̄[1]; -y]`.
+**`VIII11M.S2`** (line 1368). `S_2 [x; y] = [x̄[1]; -y]`.
 
 ```lean
 def VIII11M.S2 : {B W : Type} →
@@ -6122,7 +6122,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`FUSSPL.up`](VERIFY.md#def-fusspl-up), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`VIII11M.br`](#def-viii11m-br).
 
 <a id="def-viii11m-wa"></a>
-**`VIII11M.Wa`** (line 1367). `w [x; y] = [x; w y]`.
+**`VIII11M.Wa`** (line 1371). `w [x; y] = [x; w y]`.
 
 ```lean
 def VIII11M.Wa : {B W : Type} →
@@ -6135,7 +6135,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (w : W
 Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation).
 
 <a id="def-viii11m-tau"></a>
-**`VIII11M.tau`** (line 1374). `τ(A, A')`: the cone spanned by the vectors `ρ_1(v)`, `v ∈ A`, and `ρ_2(v')`, `v' ∈ A'`.
+**`VIII11M.tau`** (line 1378). `τ(A, A')`: the cone spanned by the vectors `ρ_1(v)`, `v ∈ A`, and `ρ_2(v')`, `v' ∈ A'`.
 
 ```lean
 def VIII11M.tau : {B W : Type} →
@@ -6155,7 +6155,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.rv`](VERIFY.md#def-viii11m-rv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-viii11m-cns"></a>
-**`VIII11M.Cns`** (line 1610). The set of the cones `τ(A, A')` of the linked pairs of facets.
+**`VIII11M.Cns`** (line 1614). The set of the cones `τ(A, A')` of the linked pairs of facets.
 
 ```lean
 def VIII11M.Cns : {B W : Type} →
@@ -6172,7 +6172,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`VIII11M.Linked`](VERIFY.md#def-viii11m-linked), [`VIII11M.tau`](#def-viii11m-tau), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-viii11m-km"></a>
-**`VIII11M.Km`** (line 1994). The matrix `(K_ba)`, by the lifts with `0 ≤ t_b - t_a ≤ L - 1`.
+**`VIII11M.Km`** (line 1998). The matrix `(K_ba)`, by the lifts with `0 ≤ t_b - t_a ≤ L - 1`.
 
 ```lean
 def VIII11M.Km : {B W : Type} →
@@ -6189,7 +6189,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.lif`](VERIFY.md#def-viii11m-lif), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-viii11m-cjl"></a>
-**`VIII11M.cjL`** (line 2434). Complex conjugation on `V ⊗ ℂ = V × V`.
+**`VIII11M.cjL`** (line 2438). Complex conjugation on `V ⊗ ℂ = V × V`.
 
 ```lean
 def VIII11M.cjL : (B : Type) → (B →₀ ℝ) × (B →₀ ℝ) →ₗ[ℝ] (B →₀ ℝ) × (B →₀ ℝ) :=
@@ -6197,7 +6197,7 @@ fun (B : Type) ↦ LinearMap.id.prodMap (-LinearMap.id)
 ```
 
 <a id="def-viii11m-ze"></a>
-**`VIII11M.ze`** (line 2437). Multiplication by `ζ = exp(πi/(mh + 2))` on `V ⊗ ℂ`.
+**`VIII11M.ze`** (line 2441). Multiplication by `ζ = exp(πi/(mh + 2))` on `V ⊗ ℂ`.
 
 ```lean
 def VIII11M.ze : {B W : Type} →
@@ -6212,7 +6212,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`ROTCM.rotL`](VERIFY.md#def-rotcm-rotl), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-viii11m-isfaceof"></a>
-**`VIII11M.IsFaceOf`** (line 2440). `F` is a face of the cone `T`: the zero set in `T` of a linear form that is `≥ 0` on `T`.
+**`VIII11M.IsFaceOf`** (line 2444). `F` is a face of the cone `T`: the zero set in `T` of a linear form that is `≥ 0` on `T`.
 
 ```lean
 def VIII11M.IsFaceOf : {E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → Set E → Set E → Prop :=
@@ -6221,7 +6221,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (F T : Set E) ↦
 ```
 
 <a id="def-viii11m-issimp"></a>
-**`VIII11M.IsSimp`** (line 2443). `T` is a simplicial cone of dimension `d`: it is spanned by `d` linearly independent vectors.
+**`VIII11M.IsSimp`** (line 2447). `T` is a simplicial cone of dimension `d`: it is spanned by `d` linearly independent vectors.
 
 ```lean
 def VIII11M.IsSimp : {E : Type} → [inst : AddCommGroup E] → [_root_.Module ℝ E] → Set E → ℕ → Prop :=
@@ -6230,7 +6230,7 @@ fun {E : Type} [AddCommGroup E] [_root_.Module ℝ E] (T : Set E) (d : ℕ) ↦
 ```
 
 <a id="def-viii11m-fanm"></a>
-**`VIII11M.Fanm`** (line 2446). The fan `Fan_m`: all cones `τ(A, A')` of the linked pairs of facets, and all their faces.
+**`VIII11M.Fanm`** (line 2450). The fan `Fan_m`: all cones `τ(A, A')` of the linked pairs of facets, and all their faces.
 
 ```lean
 def VIII11M.Fanm : {B W : Type} →

@@ -2,23 +2,29 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Algebra.CharZero.Infinite
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Sets
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Order.Filter.Finite
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Algebra.CharZero.Infinite
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Sets
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # From the local certificate to a complete simplicial fan

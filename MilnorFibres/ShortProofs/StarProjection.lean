@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LemHBall
-import MilnorFibres.ShortProofs.LoopProjection
-import MilnorFibres.ShortProofs.WindowStars
+module
+
+public import Library.MilnorSteps.LemHBall
+public import MilnorFibres.ShortProofs.LoopProjection
+public import MilnorFibres.ShortProofs.WindowStars
+
+@[expose] public section
 
 /-! # The projection `P_v` from the star of a vertex: Lemma A.14 and Lemma A.15
 
@@ -17,7 +21,6 @@ READER VERDICTS
 * `PLZ5.height_function`: STRONGER than the printed statement A.15: h is one-valued (all continuations along all paths in the region give h, and each regular point is reached), W'-invariant and continuous on N_v. More: each small convex open invariant neighbourhood in place of a ball, each admissible section, each period map of W'. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

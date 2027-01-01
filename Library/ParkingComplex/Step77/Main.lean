@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step77.Bridge
-import Library.ParkingComplex.Step77.FaceGlue
-import Library.ParkingComplex.Step77.Dim
-import Library.ParkingComplex.Step77.BridgeQ3
-import Library.ParkingComplex.Step77.Trace
-import Library.ParkingComplex.Step77.Opp
-import Library.ParkingComplex.Step77.Gd2
-import Library.ParkingComplex.Step77.Comp
+module
+
+public import Library.ParkingComplex.Step77.Bridge
+public import Library.ParkingComplex.Step77.FaceGlue
+public import Library.ParkingComplex.Step77.Dim
+public import Library.ParkingComplex.Step77.BridgeQ3
+public import Library.ParkingComplex.Step77.Trace
+public import Library.ParkingComplex.Step77.Opp
+public import Library.ParkingComplex.Step77.Gd2
+public import Library.ParkingComplex.Step77.Comp
+
+@[expose] public section
 
 /-!
 # Frames of faces and the bound for the dimensions: collected statements

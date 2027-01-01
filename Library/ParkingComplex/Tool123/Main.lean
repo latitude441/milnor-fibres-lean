@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step48.Basic
-import Library.ParkingComplex.Step48.EdgeAux
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step72.Rot
-import Library.ParkingComplex.Step44.Main
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step48.Basic
+public import Library.ParkingComplex.Step48.EdgeAux
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step72.Rot
+public import Library.ParkingComplex.Step44.Main
+
+@[expose] public section
 
 /-!
 # The roots left out by a reduced word of the longest element are pairwise compatible

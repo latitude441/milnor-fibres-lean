@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetFamilyEveryType.Thin
-import Library.FacetEveryType.StepDefs
-import Library.FacetEveryType.HostDef
-import Library.FacetGeneric.Family
-import Library.FacetLists.Reg
+module
+
+public import Library.FacetFamilyEveryType.Thin
+public import Library.FacetEveryType.StepDefs
+public import Library.FacetEveryType.HostDef
+public import Library.FacetGeneric.Family
+public import Library.FacetLists.Reg
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

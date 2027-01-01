@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.BasicPair
-import Library.MilnorTools.NegativeSimpleNotPos
-import Library.MilnorTools.BrOfLe
-import Library.MilnorTools.FaceOfSummands
-import Library.MilnorTools.FrontierNotLocallyInKernel
-import Library.MilnorTools.RealOfPerps
+module
+
+public import Library.MilnorTools.BasicPair
+public import Library.MilnorTools.NegativeSimpleNotPos
+public import Library.MilnorTools.BrOfLe
+public import Library.MilnorTools.FaceOfSummands
+public import Library.MilnorTools.FrontierNotLocallyInKernel
+public import Library.MilnorTools.RealOfPerps
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The star property for the components of the complement of walls

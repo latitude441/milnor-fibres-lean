@@ -8,7 +8,7 @@ module
 public import Library.ThirdParty.AlgebraicTopology.Cellular.CharacteristicMap
 public import Library.ThirdParty.AlgebraicTopology.Singular.Additivity
 public import Library.ThirdParty.AlgebraicTopology.Singular.DiskSphere
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Homeomorph
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
 public import Library.ThirdParty.CategoryTheory.Preadditive.Projective.Basic
 
 /-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/AlgebraicTopology/Cellular/Coproduct.lean). -/

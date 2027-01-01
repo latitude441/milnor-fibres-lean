@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step59.Basic
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-import Library.ParkingComplex.Step16.MainOpt
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.Bridge
-import Library.ParkingComplex.Step47.Main
-import Library.ParkingComplex.Step41.Main
+module
+
+public import Library.ParkingComplex.Step59.Basic
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.Bridge
+public import Library.ParkingComplex.Step47.Main
+public import Library.ParkingComplex.Step41.Main
+
+@[expose] public section
 
 /-!
 # The rules for the vector `x_v`

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.ParabolicShapes
+module
+
+public import Library.MilnorLevels.ParabolicShapes
+
+@[expose] public section
 
 /-!
 # the two unnumbered claims after Theorem 10.1 and after Corollary 10.3: which elements act trivially
@@ -211,5 +215,3 @@ theorem parabolic_trivial [NeZero D] (hQ : MILROT.IsGood cs D Q) (hX : CONN.IsFl
 end Par
 end MilnorFibres.TrivialActions
 end
-#print axioms MilnorFibres.TrivialActions.minus_one_fixes
-#print axioms MilnorFibres.TrivialActions.parabolic_trivial

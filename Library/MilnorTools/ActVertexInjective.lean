@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.EqOfClusterPairings
-import Library.MilnorTools.SingletonComplement
-import Library.MilnorTools.LinearApplyEqSum
-import Library.MilnorTools.ReflectedSecondLabel
+module
+
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.EqOfClusterPairings
+public import Library.MilnorTools.SingletonComplement
+public import Library.MilnorTools.LinearApplyEqSum
+public import Library.MilnorTools.ReflectedSecondLabel
+
+@[expose] public section
 
 namespace P6L43B
 

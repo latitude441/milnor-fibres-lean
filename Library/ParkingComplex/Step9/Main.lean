@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step9.L0
-import Library.ParkingComplex.Step9.Plane
-import Library.ParkingComplex.Step9.Angle
-import Library.ParkingComplex.Step9.Word
-import Library.ParkingComplex.Step9.Iota
-import Library.ParkingComplex.Step9.Defs
-import Library.ParkingComplex.Step9.CarterRoot
-import Library.ParkingComplex.Step9.Carter
-import Library.ParkingComplex.Step9.CarterB
+module
+
+public import Library.ParkingComplex.Step9.L0
+public import Library.ParkingComplex.Step9.Plane
+public import Library.ParkingComplex.Step9.Angle
+public import Library.ParkingComplex.Step9.Word
+public import Library.ParkingComplex.Step9.Iota
+public import Library.ParkingComplex.Step9.Defs
+public import Library.ParkingComplex.Step9.CarterRoot
+public import Library.ParkingComplex.Step9.Carter
+public import Library.ParkingComplex.Step9.CarterB
+
+@[expose] public section
 
 /-!
 # Longest element, Coxeter number and reflection length: collected statements

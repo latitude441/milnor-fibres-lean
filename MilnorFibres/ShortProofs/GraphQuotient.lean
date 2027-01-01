@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FixedPlanes
+module
+
+public import Library.MilnorSteps.FixedPlanes
+
+@[expose] public section
 
 /-!
 # Section 7.2: tools for the plane graph
@@ -13,14 +17,13 @@ HAND PROOF.
 
 FIDELITY. `FinGraph X v e` (with `IsGr`) says in plain terms that `X` is a finite graph with `v` vertices and `e` edges in a space: `v` different points `a i`, `e` paths `b j` on `[-1, 1]`, continuous, injective on the open interval, also for two different paths, that meet no vertex on the open interval, with both ends at vertices, and `X` is the union. These are tools; the paper does not state them.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.PlaneGraph.graph_quot`: STRONGER, Section 7.2 Planes: "X is the quotient of the finite graph X_E by the free action of mu_D" (step; not a numbered statement): A general lemma: any finite group, any free finite one-dimensional complex; the Euler number of the complex is a hypothesis; it gives the graph and its Euler number that this step uses.
 - `MilnorFibres.PlaneGraph.sd_surj`: WEAKER, Section 7.1 The stages: "We subdivide Delta such that all fixed sets are subcomplexes": Only the surjectivity of the subdivision map; `sd_inj` is the injectivity. Missing: that the fixed sets are subcomplexes.
 - `MilnorFibres.PlaneGraph.sd_inj`: WEAKER, Section 7.1 The stages: "We subdivide Delta such that all fixed sets are subcomplexes": Only the injectivity of the subdivision map; `sd_surj` is the surjectivity. Missing: that the fixed sets are subcomplexes.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PlaneGraph
 open Set Topology Function
@@ -232,6 +235,3 @@ theorem graph_quot (hd : ∀ n ≥ 2, IsEmpty (cell (univ : Set Z) n)) (tr : C �
 end Quot
 end MilnorFibres.PlaneGraph
 end
-#print axioms MilnorFibres.PlaneGraph.sd_inj
-#print axioms MilnorFibres.PlaneGraph.sd_surj
-#print axioms MilnorFibres.PlaneGraph.graph_quot

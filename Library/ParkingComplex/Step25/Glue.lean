@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step25.Basic
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.RootSystem.FormB
+module
+
+public import Library.ParkingComplex.Step25.Basic
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.RootSystem.FormB
+
+@[expose] public section
 
 /-!
 # Roots, chambers and stabilizers: the statements that this folder uses

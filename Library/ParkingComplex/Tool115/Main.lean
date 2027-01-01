@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-!
 # The sine clock keeps the sign of a determinant

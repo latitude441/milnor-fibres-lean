@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FermatFibBouquet
-import Library.MilnorTools.ThreadedCycles
+module
+
+public import Library.MilnorTools.FermatFibBouquet
+public import Library.MilnorTools.ThreadedCycles
+
+@[expose] public section
 
 /-!
 # The parking complex and the Milnor fibre at the odd levels `m ≥ 3`, by the types
@@ -21,7 +25,6 @@ noncomputable section
 
 namespace OddJoin
 
-set_option linter.all false
 
 set_option autoImplicit false
 

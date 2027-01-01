@@ -2,15 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ZeroPairingForCompat
-import Mathlib
-import Library.MilnorTools.FacePointsNotOpposite
-import Library.MilnorTools.WeightImageEqIffCosetEq
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.LevNegWhite
+module
+
+import all Library.MilnorTools.ZeroPairingForCompat
+public import Library.MilnorTools.ZeroPairingForCompat
+public import Mathlib
+public import Library.MilnorTools.FacePointsNotOpposite
+public import Library.MilnorTools.WeightImageEqIffCosetEq
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.LevNegWhite
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Two rules of the geometric representation

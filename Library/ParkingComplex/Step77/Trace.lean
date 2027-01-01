@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step77.Bridge
-import Library.ParkingComplex.Step77.FaceGlue
-import Library.ParkingComplex.Step77.Ext
-import Library.ParkingComplex.Step77.Face
-import Library.ParkingComplex.Tool19.Main
-import Library.ParkingComplex.Tool38.Main
-import Library.ParkingComplex.Tool51.Main
-import Library.ParkingComplex.Step69.TV
+module
+
+public import Library.ParkingComplex.Step77.Bridge
+public import Library.ParkingComplex.Step77.FaceGlue
+public import Library.ParkingComplex.Step77.Ext
+public import Library.ParkingComplex.Step77.Face
+public import Library.ParkingComplex.Tool19.Main
+public import Library.ParkingComplex.Tool38.Main
+public import Library.ParkingComplex.Tool51.Main
+public import Library.ParkingComplex.Step69.TV
+
+@[expose] public section
 
 /-!
 # The trace estimates for each component

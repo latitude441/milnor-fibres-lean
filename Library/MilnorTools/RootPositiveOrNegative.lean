@@ -2,21 +2,27 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.CardWXNeZero
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
-import Library.MilnorTools.FacesInOppositeFrame
-import Library.MilnorTools.IntervalRepresentative
-import Library.MilnorTools.FormNonnegOfNonneg
-import Library.MilnorTools.LexAsymmNat
-import Library.MilnorTools.SimpleSelf
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.GammaPEqGammaMSwap
-import Library.MilnorTools.FaceXSubInv
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.SubMemMov
-import Library.MilnorTools.MemStratumCons
-import Library.MilnorTools.UniqueClusterOfCardEq
-import Library.MilnorTools.TriangularOfRegions
+module
+
+public import Library.MilnorTools.CardWXNeZero
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+public import Library.MilnorTools.FacesInOppositeFrame
+public import Library.MilnorTools.IntervalRepresentative
+public import Library.MilnorTools.FormNonnegOfNonneg
+public import Library.MilnorTools.LexAsymmNat
+public import Library.MilnorTools.SimpleSelf
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.GammaPEqGammaMSwap
+public import Library.MilnorTools.FaceXSubInv
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.SubMemMov
+public import Library.MilnorTools.MemStratumCons
+public import Library.MilnorTools.UniqueClusterOfCardEq
+public import Library.MilnorTools.TriangularOfRegions
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The descent polynomial of the stabiliser of a subspace under a change of the subspace

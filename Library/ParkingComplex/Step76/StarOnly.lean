@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step76.RayDef
-import Library.ParkingComplex.Step76.RealPoint
-import Library.ParkingComplex.Step76.Chamber
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.MilnorBase.RootSystem.FormBBridge
-import Mathlib
+module
+
+public import Library.ParkingComplex.Step76.RayDef
+public import Library.ParkingComplex.Step76.RealPoint
+public import Library.ParkingComplex.Step76.Chamber
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Mathlib
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Facets that contain a point of a real chamber

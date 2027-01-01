@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SeedAt
-import Library.MilnorTools.FlatOfCoord
-import Library.MilnorTools.RegIff
+module
+
+public import Library.MilnorTools.SeedAt
+public import Library.MilnorTools.FlatOfCoord
+public import Library.MilnorTools.RegIff
+
+@[expose] public section
 
 /-!
 # The chart at a ray of the fan from the charts of the smaller groups
@@ -66,7 +70,6 @@ FIDELITY. This is a support file. It states no printed result of the paper.
 namespace HOLM
 end HOLM
 
-set_option linter.all false
 
 set_option maxHeartbeats 4000000
 

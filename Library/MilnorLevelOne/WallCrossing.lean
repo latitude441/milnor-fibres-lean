@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevelOne.BeltSections
-import Library.MilnorLevelOne.WallParts
+module
+
+public import Library.MilnorLevelOne.BeltSections
+public import Library.MilnorLevelOne.WallParts
+
+@[expose] public section
 
 /-! Steps of the proof of the period theorem at every level `m ≥ 1`; `MilnorFibres/ShortProofs/PeriodAllLevels.lean` has the theorem and its hand proof.
 The declarations are the forms for `m ≥ 1` of declarations that `Library/MilnorTools/` has for `m ≥ 2`. They have the same names in the namespace `K1`. -/
@@ -12,7 +16,6 @@ set_option linter.ambiguousOpen false
 namespace K1
 
 section -- WQ
-set_option linter.all false
 set_option maxHeartbeats 1000000
 
 namespace WALLN
@@ -31,7 +34,6 @@ end WALLN
 end -- WQ
 
 section -- WE
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -78,7 +80,6 @@ end WALLN
 end -- WE
 
 section -- WT
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -234,7 +235,6 @@ end WALLN
 end -- WT
 
 section -- WV
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -278,7 +278,6 @@ end WALLN
 end -- WV
 
 section -- WM
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -526,7 +525,6 @@ end WALLN
 end -- WM
 
 section -- WR
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -574,7 +572,6 @@ end WALLN
 end -- WR
 
 section -- WS
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -639,7 +636,6 @@ end WALLN
 end -- WS
 
 section -- WZ
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -769,7 +765,6 @@ end WALLN
 end -- WZ
 
 section -- WX
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -989,7 +984,6 @@ end WALLX
 end -- WX
 
 section -- WK
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -1034,7 +1028,6 @@ end WALLN
 end -- WK
 
 section -- WJ
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 

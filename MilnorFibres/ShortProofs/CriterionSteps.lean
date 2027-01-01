@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.StrongRetraction
-import Library.MilnorSteps.RelNear
+module
+
+public import MilnorFibres.ShortProofs.StrongRetraction
+public import Library.MilnorSteps.RelNear
+
+@[expose] public section
 
 /-!
 # Theorem 4.1, first steps

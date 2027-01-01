@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FullSt
-import Library.MilnorSteps.LoopsExist
-import Library.MilnorSteps.DimTwo
-import Library.MilnorTools.BasisOfTri
-import Library.MilnorSteps.TurnCongr
-import Library.MilnorSteps.FlatYUniq
+module
+
+public import Library.MilnorSteps.FullSt
+public import Library.MilnorSteps.LoopsExist
+public import Library.MilnorSteps.DimTwo
+public import Library.MilnorTools.BasisOfTri
+public import Library.MilnorSteps.TurnCongr
+public import Library.MilnorSteps.FlatYUniq
+
+@[expose] public section
 
 /-!
 # The coordinate of the fan at a wall, and the full period map up to positive factors
@@ -21,7 +25,6 @@ FIDELITY. This is a support file. `full_b` is a first part of the proposition on
 statement in two points: the factors `a_l` can depend on `l` here, and the clauses on the loops are absent. The whole proposition is in the folder `MilnorFibres/` (`full_period_map`).
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

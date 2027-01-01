@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Diagrams
+module
+
+public import MilnorFibres.ShortProofs.Diagrams
+
+@[expose] public section
 
 /-!
 # Lemma 7.16
@@ -1277,5 +1281,4 @@ theorem rootset (cs : CoxeterSystem M W) {a : ι → E} (hG : IsGram M a) (h : I
   exact equilateral (integral h hs hI h3) (card_roots cs hG h hs hI hk) (by omega)
 end final
 
-#print axioms rootset
 end MilnorFibres.RootSets

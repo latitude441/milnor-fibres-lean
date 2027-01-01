@@ -7,12 +7,18 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE. Authors: The Tau Ceti contributors.
 Source: github.com/TauCetiProject/TauCeti, commit cebc9b6046b14d2bd8d1c1088707109cdbac3a77.
 -/
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step49.Basic
-import Library.MilnorTools.PureMinusOne
-import Library.MilnorTools.FormNonnegOfNonneg
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.GammaPEqGammaMSwap
+module
+
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step49.Basic
+public import Library.MilnorTools.PureMinusOne
+public import Library.MilnorTools.FormNonnegOfNonneg
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.GammaPEqGammaMSwap
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace P1L44S
 

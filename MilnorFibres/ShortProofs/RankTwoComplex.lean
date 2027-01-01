@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Example 1.3, first part: the complex of `S_3` at level two is a graph with 24 vertices and 72 edges
@@ -321,4 +325,3 @@ theorem complex_graph :
     have h3 : enc v ∈ enc '' A := by rw [show enc '' A = _ from e]; exact h
     exact (enc_inj.mem_set_image).1 h3
 end MilnorFibres.RankTwoComplex
-#print axioms MilnorFibres.RankTwoComplex.complex_graph

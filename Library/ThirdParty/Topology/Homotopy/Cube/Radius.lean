@@ -6,7 +6,7 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Homotopy.HomotopyGroup
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Homeomorph
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
 public import Library.ThirdParty.Topology.Homotopy.Cube.Basic
 
 /-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/Topology/Homotopy/Cube/Radius.lean). -/

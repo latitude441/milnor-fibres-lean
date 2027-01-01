@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.Tilt
+module
+
+public import Library.MilnorSteps.Tilt
+
+@[expose] public section
 
 /-!
 # The text before Lemma A.11: the rotation of the fan is a product of three shears
@@ -29,12 +33,11 @@ depend on `A`), its uniqueness, the group law and the continuity in `(t, z)`; th
 (Lemma A.11) there is exactly one such family; `IsRot` lists that it is a one-parameter group of homeomorphisms, keeps the mirrors, commutes with `W` and the scaling, the rule for the complex conjugation, (rotstar) and `ϱ_(π/2) = ζ`. `W` is any finite irreducible Coxeter group and `m ≥ 2`.
 Not stated: that `ϱ_t` is holomorphic on `𝓜°`, and that each shear keeps the mirrors.
 
-Reader verdict:
+AI reader verdict:
 - `MilnorFibres.ShearProduct.shear_product`: WEAKER, Section A.6, shears and rotations: Both shear groups and their formulas agree. Missing: they keep the mirrors; the rotation group exists and has the listed properties (here a flow with them is a premise).
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 open Topology Filter
 
 /-! ## 1. Algebra: two shear groups with one relation for small parameters -/
@@ -771,4 +774,3 @@ theorem shear_product {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite
     exact key
 end Final
 end MilnorFibres.ShearProduct
-#print axioms MilnorFibres.ShearProduct.shear_product

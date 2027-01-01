@@ -2,11 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.DistinctWordFixedIff
-import Library.ParkingComplex.Step26.MainOpt
-import Library.ParkingComplex.Step73.RootApi
-import Library.ParkingComplex.Step13.Para
+module
+
+import all Library.MilnorTools.DistinctWordFixedIff
+public import Mathlib
+public import Library.MilnorTools.DistinctWordFixedIff
+public import Library.ParkingComplex.Step26.MainOpt
+public import Library.ParkingComplex.Step73.RootApi
+public import Library.ParkingComplex.Step13.Para
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The roots as a finite set with an action, and conjugate Coxeter elements

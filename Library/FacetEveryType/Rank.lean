@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryType.Local
-import Library.FacetEveryType.LatConst
+module
+
+public import Library.FacetEveryType.Local
+public import Library.FacetEveryType.LatConst
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

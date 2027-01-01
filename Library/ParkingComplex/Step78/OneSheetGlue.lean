@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step78.Basic
-import Library.ParkingComplex.Step78.ClusterGlue
-import Library.ParkingComplex.Step78.GramGlue
-import Library.ParkingComplex.Tool42.Main
-import Library.ParkingComplex.Tool43.Main
-import Library.ParkingComplex.Tool60.Main
-import Library.ParkingComplex.Tool62.Main
+module
+
+public import Library.ParkingComplex.Step78.Basic
+public import Library.ParkingComplex.Step78.ClusterGlue
+public import Library.ParkingComplex.Step78.GramGlue
+public import Library.ParkingComplex.Tool42.Main
+public import Library.ParkingComplex.Tool43.Main
+public import Library.ParkingComplex.Tool60.Main
+public import Library.ParkingComplex.Tool62.Main
+
+@[expose] public section
 
 /-!
 # Exactly one sheet for each two clusters

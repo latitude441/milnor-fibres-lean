@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.StarsCover
-import Library.MilnorTools.GramLink
-import Library.MilnorTools.ExistsPreMem
-import Library.MilnorTools.DvdDetOfComb
-import Library.MilnorTools.InvOfInj
-import Library.MilnorTools.RankMapField
+module
+
+public import Library.MilnorTools.StarsCover
+public import Library.MilnorTools.GramLink
+public import Library.MilnorTools.ExistsPreMem
+public import Library.MilnorTools.DvdDetOfComb
+public import Library.MilnorTools.InvOfInj
+public import Library.MilnorTools.RankMapField
+
+@[expose] public section
 
 /-!
 # The even levels: the cells, the homeomorphism and the period cone

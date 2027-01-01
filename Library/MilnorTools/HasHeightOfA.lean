@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.InnerDvLast
+module
+
+public import Library.MilnorTools.InnerDvLast
+
+@[expose] public section
 
 /-!
 # A positive invariant form at the odd levels, for the types `A_r` and `I_2(k)`

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RootSqOfAbs
+module
+
+public import Library.MilnorTools.RootSqOfAbs
+
+@[expose] public section
 
 /-!
 # The coefficients of the square root of `∏ (p² - x_k²)^m`

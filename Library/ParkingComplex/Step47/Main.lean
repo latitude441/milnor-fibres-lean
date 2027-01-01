@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step47.Basic
-import Library.ParkingComplex.Step47.Shared
-import Library.ParkingComplex.Step47.DiagApi
-import Library.ParkingComplex.Step47.CpfDiagApi
-import Library.ParkingComplex.Step47.BlkApi
-import Library.ParkingComplex.Step47.ResApi
-import Library.ParkingComplex.Step47.HalfApi
+module
+
+public import Library.ParkingComplex.Step47.Basic
+public import Library.ParkingComplex.Step47.Shared
+public import Library.ParkingComplex.Step47.DiagApi
+public import Library.ParkingComplex.Step47.CpfDiagApi
+public import Library.ParkingComplex.Step47.BlkApi
+public import Library.ParkingComplex.Step47.ResApi
+public import Library.ParkingComplex.Step47.HalfApi
+
+@[expose] public section
 
 /-!
 # Levels and diagram automorphisms

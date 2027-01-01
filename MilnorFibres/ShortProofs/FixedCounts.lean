@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PeriodicPoints
+module
+
+public import MilnorFibres.ShortProofs.PeriodicPoints
+
+@[expose] public section
 
 /-!
 # The fixed points of `q^r` under the larger group (Theorem 6.11)
@@ -22,7 +26,7 @@ WHAT LEAN STATES (`subgroup_counts`)
 
 DIFFERENCES. The theorem is for the maps `q` with the sign of the construction only; `subgroup_counts_printed` in the module `PeriodicCountsSigns` is for each map of Proposition 6.1, with either sign. If the image of `L` is trivial, then `d = r` is the only divisor with the property.
 
-Reader verdict:
+AI reader verdict:
 - `MilnorFibres.PeriodicPoints.subgroup_counts`: SAME for the maps `q` with the sign of the construction in the paper, and only for them (corrected after a second comparison), Theorem 6.11: The same semidirect product of W x mu_{kappa^r-1} and the cyclic group of order r, where t acts as q and t zeta t^{-1} = zeta^kappa; for each subgroup L the number of the points that all of L fixes is kappa^(e dim E), with e and E as printed.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -175,7 +179,7 @@ variable [NeZero r] [hκ : Fact (2 ≤ κ)]
 variable (cs κ r) in
 /-- the generator `t` of the cyclic group `C_r` acts on `W × μ_N` by `t (w, ζ) t⁻¹ = (w, ζ^κ)` -/
 def act : Multiplicative (ZMod r) →* MulAut (A cs κ r) where
-  toFun t := 
+  toFun t :=
     { toFun := pw t.toAdd.val
       invFun := pw (t⁻¹).toAdd.val
       left_inv := fun g => by
@@ -480,4 +484,3 @@ end Coxeter
 end MilnorFibres.PeriodicPoints
 end
 
-#print axioms MilnorFibres.PeriodicPoints.subgroup_counts

@@ -2,22 +2,26 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ForkAltProdZero
-import Library.MilnorTools.ShellingOrder
-import Library.MilnorTools.FormSimpleEmbPos
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.MapMemFacesPush
-import Library.ParkingComplex.Step74.Main
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step39.Shared
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.ParkingComplex.Step73.Main
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Algebra.Module.Submodule.Union
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Library.MilnorTools.ForkAltProdZero
+public import Library.MilnorTools.ShellingOrder
+public import Library.MilnorTools.FormSimpleEmbPos
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.ParkingComplex.Step74.Main
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step39.Shared
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.ParkingComplex.Step73.Main
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Algebra.Module.Submodule.Union
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
 
 /-!
 # The value of a decoration at an almost positive root

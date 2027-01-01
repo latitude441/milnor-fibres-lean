@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.RankMapField
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.SignFan
-import Library.MilnorTools.FrameDisjoint
+module
+
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.RankMapField
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.SignFan
+public import Library.MilnorTools.FrameDisjoint
+
+@[expose] public section
 
 /-!
 # The signed count of the faces that a rotation times a group element keeps

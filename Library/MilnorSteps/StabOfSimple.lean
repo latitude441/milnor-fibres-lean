@@ -2,22 +2,26 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.EqOfTwo
-import Library.MilnorTools.RankMapField
-import Library.MilnorTools.FactorOfSplitQuotient
-import Library.MilnorTools.ZpwImageZero
-import Library.ParkingComplex.Step60.Main
-import Library.ParkingComplex.Step74.Act
-import Mathlib
-import Library.MilnorTools.ConnectedGraph
-import Library.MilnorTools.PureMinusOne
-import Library.ParkingComplex.Step61.RankApi
-import Library.ParkingComplex.Step13.Glue
-import Library.ParkingComplex.Step26.MainOpt
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Analysis.Matrix.Normed
-import Library.ParkingComplex.Step25.TVGraph
-import Library.ParkingComplex.Step25.Forest
+module
+
+public import Library.MilnorSteps.EqOfTwo
+public import Library.MilnorTools.RankMapField
+public import Library.MilnorTools.FactorOfSplitQuotient
+public import Library.MilnorTools.ZpwImageZero
+public import Library.ParkingComplex.Step60.Main
+public import Library.ParkingComplex.Step74.Act
+public import Mathlib
+public import Library.MilnorTools.ConnectedGraph
+public import Library.MilnorTools.PureMinusOne
+public import Library.ParkingComplex.Step61.RankApi
+public import Library.ParkingComplex.Step13.Glue
+public import Library.ParkingComplex.Step26.MainOpt
+public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import Mathlib.Analysis.Matrix.Normed
+public import Library.ParkingComplex.Step25.TVGraph
+public import Library.ParkingComplex.Step25.Forest
+
+@[expose] public section
 
 /-!
 # Finite invariant sets of vectors for the groups of rank at least six
@@ -31,7 +35,6 @@ FIDELITY. This file is a support file. It states no printed result of the paper.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

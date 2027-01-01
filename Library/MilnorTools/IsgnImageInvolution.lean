@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.MemAtomsRefl
-import Mathlib
-import Library.ParkingComplex.Step1.Basic
-import Library.MilnorTools.ShellOfKey
-import Library.MilnorTools.RangeTopEqBot
-import Library.MilnorTools.RankOfShelling
+module
+
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.MemAtomsRefl
+public import Mathlib
+public import Library.ParkingComplex.Step1.Basic
+public import Library.MilnorTools.ShellOfKey
+public import Library.MilnorTools.RangeTopEqBot
+public import Library.MilnorTools.RankOfShelling
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The trace on a lattice and on its rational space

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LevNegWhite
+module
+
+public import Library.MilnorTools.LevNegWhite
+
+@[expose] public section
 
 /-!
 # Each lift of a label is a position

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import AuditExtra.Solution
+module
+
+public import AuditExtra.Solution
+
+@[expose] public section
 
 /-!
 # The data of the separately written statements exist for every group of the paper
@@ -50,4 +54,3 @@ theorem setting_exists [Finite W] (hc : (Challenge.diagram M).Connected) : Nonem
     rw [mat_mulVec, F16.Glue.geometricRepresentation_simple_apply, sr_coe, ip_eq]; rfl
 
 end AuditExtra.AllGroups
-#print axioms AuditExtra.AllGroups.setting_exists

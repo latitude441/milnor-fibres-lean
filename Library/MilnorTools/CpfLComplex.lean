@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LColFalse
-import Mathlib
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
+module
+
+public import Library.MilnorTools.LColFalse
+public import Mathlib
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+
+@[expose] public section
 
 /-!
 # The complex of level m: rotation, group action and shellability

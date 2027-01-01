@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step18.JoinApi
-import Library.ParkingComplex.Step18.StabApi
-import Library.ParkingComplex.Step18.PieceFix
-import Library.ParkingComplex.Step18.PieceA
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.RkPiece
+module
+
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step18.JoinApi
+public import Library.ParkingComplex.Step18.StabApi
+public import Library.ParkingComplex.Step18.PieceFix
+public import Library.ParkingComplex.Step18.PieceA
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.RkPiece
+
+@[expose] public section
 
 /-!
 # Orbit complexes over a parabolic subgroup: collected statements

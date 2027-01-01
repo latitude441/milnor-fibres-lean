@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.TorusMapMemPiSphere
-import Library.MilnorTools.ShWinInj
-import Library.MilnorTools.PlanOddOfOne
-import Library.MilnorTools.InvOfInj
+module
+
+public import Mathlib
+public import Library.MilnorTools.TorusMapMemPiSphere
+public import Library.MilnorTools.ShWinInj
+public import Library.MilnorTools.PlanOddOfOne
+public import Library.MilnorTools.InvOfInj
+
+@[expose] public section
 
 /-!
 # The local form of the flat system at a point of a flat
@@ -25,7 +29,6 @@ FIDELITY. This is a support file. It states no printed result of the paper.
 
 section Part_HOLX
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -179,7 +182,6 @@ end Part_HOLX
 
 section Part_GFIX
 
-set_option linter.all false
 
 open Topology Filter
 
@@ -357,7 +359,6 @@ end Part_GFIX
 
 section Part_LF1
 
-set_option linter.all false
 
 open Topology Filter
 
@@ -531,7 +532,6 @@ end Part_LF1
 
 section Part_LF2
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -834,7 +834,6 @@ end Part_LF2
 
 section Part_LF3
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -1146,7 +1145,6 @@ end Part_LF3
 
 section Part_LF4
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -1314,7 +1312,6 @@ end Part_LF4
 
 section Part_LF5
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -1443,7 +1440,6 @@ end Part_LF5
 
 section Part_LF6
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -1650,7 +1646,6 @@ end Part_LF6
 
 section Part_LF7
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -1878,7 +1873,6 @@ end Part_LF7
 
 section Part_LF8
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -2064,7 +2058,6 @@ end Part_LF8
 
 section Part_LF9
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -2236,7 +2229,6 @@ end Part_LF9
 
 section Part_LF10
 
-set_option linter.all false
 
 open Topology Filter Set
 
@@ -2558,7 +2550,6 @@ end Part_LF10
 
 section Part_CX
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

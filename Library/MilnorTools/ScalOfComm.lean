@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PrSumRe
-import Library.MilnorTools.MutTNonlin
-import Library.ParkingComplex.Step73.Main
-import Library.ParkingComplex.Step73.Bridge
+module
+
+public import Library.MilnorTools.PrSumRe
+public import Library.MilnorTools.MutTNonlin
+public import Library.ParkingComplex.Step73.Main
+public import Library.ParkingComplex.Step73.Bridge
+
+@[expose] public section
 
 /-!
 # The half turns of the edge basis and a real form of the solutions

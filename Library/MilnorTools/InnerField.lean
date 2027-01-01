@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.NeBotRay
+module
+
+public import Library.MilnorTools.NeBotRay
+
+@[expose] public section
 
 /-!
 # The period fields of the gaps and their limits at the walls

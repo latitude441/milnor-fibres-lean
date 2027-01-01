@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Universal.Imp
-import Library.DimThree.Main
-import Library.Classes.Nl
+module
+
+public import Library.Universal.Imp
+public import Library.DimThree.Main
+public import Library.Classes.Nl
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

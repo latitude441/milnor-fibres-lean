@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevelOne.SeamExtension
-import Library.MilnorLevelOne.VertexHub
+module
+
+public import Library.MilnorLevelOne.SeamExtension
+public import Library.MilnorLevelOne.VertexHub
+
+@[expose] public section
 
 /-! Steps of the proof of the period theorem at every level `m ≥ 1`; `MilnorFibres/ShortProofs/PeriodAllLevels.lean` has the theorem and its hand proof.
 The declarations are the forms for `m ≥ 1` of declarations that `Library/MilnorTools/` has for `m ≥ 2`. They have the same names in the namespace `K1`. -/
@@ -12,7 +16,6 @@ set_option linter.ambiguousOpen false
 namespace K1
 
 section -- WA
-set_option linter.all false
 set_option maxHeartbeats 1000000
 
 namespace WALLN
@@ -32,7 +35,6 @@ end WALLN
 end -- WA
 
 section -- WD
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 

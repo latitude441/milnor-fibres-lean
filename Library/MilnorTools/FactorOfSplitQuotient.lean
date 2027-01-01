@@ -2,10 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.TriangularOfRegions
-import Library.MilnorTools.RestrictedFlatSetEq
-import Library.MilnorTools.RootPositiveOrNegative
+module
+
+import all Library.MilnorTools.CompEqOfCommon
+import all Library.MilnorTools.EqOfAbsOrdOfEqLength
+public import Mathlib
+public import Library.MilnorTools.TriangularOfRegions
+public import Library.MilnorTools.RestrictedFlatSetEq
+public import Library.MilnorTools.RootPositiveOrNegative
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Characteristic polynomials of restricted Coxeter arrangements: factors, regions and integral forms

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.ImEqOfReal
-import Library.MilnorTools.HasHeightOfHt
+module
+
+public import Library.MilnorSteps.ImEqOfReal
+public import Library.MilnorTools.HasHeightOfHt
+
+@[expose] public section
 
 /-!
 # Height functions and real integrals between zeros

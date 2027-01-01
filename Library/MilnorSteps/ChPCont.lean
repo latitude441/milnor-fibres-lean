@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SameOn
+module
+
+public import Library.MilnorSteps.SameOn
+
+@[expose] public section
 
 /-!
 # The scale factors of two neighbour nodes are equal
@@ -15,7 +19,6 @@ and that starts at a positive real number, stays in the right half plane. Use it
 FIDELITY. This is a support file; it states no printed result by itself. It is the step "scaled suitably" for the functions `q_j` in the appendix of the paper on parking complexes and Milnor fibres.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

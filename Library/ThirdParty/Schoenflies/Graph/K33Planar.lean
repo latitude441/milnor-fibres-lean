@@ -8,9 +8,14 @@ The upstream copyright and author notices are retained below.
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Authors: Álvaro Begué
 -/
-import Library.ThirdParty.Schoenflies.Graph.K33
-import Library.ThirdParty.Schoenflies.Graph.Redrawing
-import Library.ThirdParty.Schoenflies.AlternatingCrosscuts
+module
+
+public import Library.ThirdParty.Schoenflies.Graph.K33
+public import Library.ThirdParty.Schoenflies.Graph.Redrawing
+public import Library.ThirdParty.Schoenflies.AlternatingCrosscuts
+
+@[expose] public section
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/SchoenfliesTheorem/Graph/K33Planar.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

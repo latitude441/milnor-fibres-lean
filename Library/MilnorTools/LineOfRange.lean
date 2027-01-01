@@ -2,54 +2,58 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ForkAltProdZero
-import Library.ParkingComplex.Step74.Main
-import Library.ParkingComplex.Step74.Act
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step1.Glue
-import Library.ParkingComplex.Step10.Stellar
-import Library.ParkingComplex.Step11.Main
-import Library.ParkingComplex.Step11.Iso
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step78.Main
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Data.Set.Card
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Logic.Relation
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Library.ParkingComplex.Step2.Basic
-import Library.ParkingComplex.Step6.Basic
-import Library.ParkingComplex.Step10.Basic
-import Library.ParkingComplex.Step11.Basic
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step5.CC
-import Library.ParkingComplex.Step10.PureConn
-import Library.ParkingComplex.Step10.Main
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.ParkingComplex.Step52.Shared
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.PureMinusOne
-import Library.MilnorTools.ConnectedGraph
+module
+
+public import Library.MilnorTools.ForkAltProdZero
+public import Library.ParkingComplex.Step74.Main
+public import Library.ParkingComplex.Step74.Act
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step1.Glue
+public import Library.ParkingComplex.Step10.Stellar
+public import Library.ParkingComplex.Step11.Main
+public import Library.ParkingComplex.Step11.Iso
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step78.Main
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Data.Set.Card
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Logic.Relation
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Library.ParkingComplex.Step2.Basic
+public import Library.ParkingComplex.Step6.Basic
+public import Library.ParkingComplex.Step10.Basic
+public import Library.ParkingComplex.Step11.Basic
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step5.CC
+public import Library.ParkingComplex.Step10.PureConn
+public import Library.ParkingComplex.Step10.Main
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.ParkingComplex.Step52.Shared
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.PureMinusOne
+public import Library.MilnorTools.ConnectedGraph
+
+@[expose] public section
 
 namespace DimC
 

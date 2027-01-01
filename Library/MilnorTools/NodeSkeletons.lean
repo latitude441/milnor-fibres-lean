@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.MemOfAll
-import Library.MilnorTools.FacetSkeleton
+module
+
+public import Library.MilnorTools.MemOfAll
+public import Library.MilnorTools.FacetSkeleton
+
+@[expose] public section
 
 /-!
 # Local coordinates and the local formula from the separate statements

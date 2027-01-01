@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RealGerm
+module
+
+public import Library.MilnorSteps.RealGerm
+
+@[expose] public section
 
 /-!
 # The function `q_j` and the flat coordinate at a vertex of the chamber facet
@@ -13,10 +17,7 @@ on `C^j` are equal. The property is open and closed along the tube (`fl1_prop`),
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
 
-set_option linter.all false
 
 open Topology Filter
 

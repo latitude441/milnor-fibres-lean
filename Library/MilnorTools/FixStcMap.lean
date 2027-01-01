@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.CoordExists
-import Library.MilnorTools.ExistsCoprimeAdd
-import Library.MilnorTools.FreeOfReduction
-import Mathlib
-import Library.MilnorTools.MemFilterAny
-import Library.MilnorTools.IntervalRepresentative
-import Library.MilnorTools.CardWXNeZero
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.SubMemMov
-import Library.MilnorTools.ReflMemGroup
-import Library.MilnorBase.Noncrossing.InvariantTheory
+module
+
+public import Library.MilnorTools.CoordExists
+public import Library.MilnorTools.ExistsCoprimeAdd
+public import Library.MilnorTools.FreeOfReduction
+public import Mathlib
+public import Library.MilnorTools.MemFilterAny
+public import Library.MilnorTools.IntervalRepresentative
+public import Library.MilnorTools.CardWXNeZero
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.SubMemMov
+public import Library.MilnorTools.ReflMemGroup
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+
+@[expose] public section
 
 /-!
 # Simple roots and the Coxeter data of a finite reflection group of orthogonal matrices

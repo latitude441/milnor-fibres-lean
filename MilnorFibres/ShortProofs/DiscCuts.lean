@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ThirdParty.Schoenflies.JordanSchoenflies
-import Library.ThirdParty.Schoenflies.JordanClosed
+module
+
+public import Library.ThirdParty.Schoenflies.JordanSchoenflies
+public import Library.ThirdParty.Schoenflies.JordanClosed
+
+@[expose] public section
 
 /-!
 # Section 7.2: discs in the plane that are cut by an arc
@@ -15,7 +19,6 @@ HAND PROOF. The theorem of Jordan and Schoenflies (`Library.ThirdParty.Schoenfli
 FIDELITY STATEMENT. Lemmas for `MilnorFibres.PlaneGraph.schoenflies_faces`. No cited hypothesis: the theorem of Schoenflies is proved in `Library.ThirdParty.Schoenflies`.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.DiscCuts
 open Set Metric Topology
@@ -340,4 +343,3 @@ theorem chord {γ : ℝ → ℂ} {α β : ℝ} (hγ : ContinuousOn γ (Icc 0 1))
   exact ⟨Φ₁, Φ₂, P1, P2, (G.injective.image_injective T1).symm, T2⟩
 end MilnorFibres.DiscCuts
 end
-#print axioms MilnorFibres.DiscCuts.chord

@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step48.Basic
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step72.Rot
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step48.Basic
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step72.Rot
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+
+@[expose] public section
 
 /-!
 # Window coordinates: the positive weights

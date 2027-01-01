@@ -2,25 +2,31 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Batteries.Tactic.OpenPrivate
-import Library.MilnorTools.MemFix
-import Library.MilnorTools.RelVanishIffInclusion
-import Library.MilnorTools.FaceOfCone
-import Library.MilnorTools.OldOfEarlier
-import Library.MilnorTools.QZeroSimple
-import Library.MilnorTools.ExistsAvoidingCover
-import Library.MilnorTools.ProjMemConeIff
-import Library.MilnorTools.BasicPair
-import Library.MilnorTools.NegativeSimpleNotPos
-import Library.MilnorTools.BrOfLe
-import Library.MilnorTools.TranslateIntoRelInt
-import Library.MilnorTools.NumberByKey
-import Library.MilnorTools.RealIffPartner
-import Library.MilnorTools.SegmentRelIntFace
-import Library.MilnorTools.SupportAddIff
-import Library.MilnorTools.ChamberOfPreimage
-import Library.MilnorTools.ChartConeEq
-import Library.MilnorTools.FaceOfSummands
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import Library.MilnorTools.MemFix
+public import Library.MilnorTools.RelVanishIffInclusion
+public import Library.MilnorTools.FaceOfCone
+public import Library.MilnorTools.OldOfEarlier
+public import Library.MilnorTools.QZeroSimple
+public import Library.MilnorTools.ExistsAvoidingCover
+public import Library.MilnorTools.ProjMemConeIff
+public import Library.MilnorTools.BasicPair
+public import Library.MilnorTools.NegativeSimpleNotPos
+public import Library.MilnorTools.BrOfLe
+public import Library.MilnorTools.TranslateIntoRelInt
+public import Library.MilnorTools.NumberByKey
+public import Library.MilnorTools.RealIffPartner
+public import Library.MilnorTools.SegmentRelIntFace
+public import Library.MilnorTools.SupportAddIff
+public import Library.MilnorTools.ChamberOfPreimage
+public import Library.MilnorTools.ChartConeEq
+public import Library.MilnorTools.FaceOfSummands
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Shellability of the orbit-face complexes from two hypotheses
@@ -1019,7 +1025,7 @@ attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder
 attribute [local instance] F18.CoxFactor.instFintype F18.CoxFactor.instDecEq F18.CoxFactor.instGroup
   F18.CoxFactor.instFinite
 
-open private HXRF.U04Aux.jColour HXRF.U04Aux.restrictedAction HXRF.U04Aux.component_data HXRF.U04Aux.identity_fiber_nfree HXRF.U04Aux.joint_chart HXRF.U04Aux.chartMap HXRF.U04Aux.chart_new_iff HXRF.U04Aux.raw_pair_new HXRF.U04Aux.moveAtom_inv HXRF.U04Aux.moveFace_inv HXRF.U04Aux.moveAtom_verts HXRF.U04Aux.preimageFace HXRF.U04Aux.familyPack HXRF.U04Aux.mem_familyPack HXRF.U04Aux.familyPack_mem_iff HXRF.U04Aux.link_complex HXRF.U04Aux.linkCoord HXRF.U04Aux.parabolic_vector from Library.MilnorTools.PureMinusOne
+open HXRF.U04Aux (jColour restrictedAction component_data identity_fiber_nfree joint_chart chartMap chart_new_iff raw_pair_new moveAtom_inv moveFace_inv moveAtom_verts preimageFace familyPack mem_familyPack familyPack_mem_iff link_complex linkCoord parabolic_vector)
 
 /-- Reading a finite family of faces after mapping its tagged vertices. -/
 private theorem mem_packed_image {r : ℕ} {B : Fin r → Type} [∀ j, LinearOrder (B j)]
@@ -2290,7 +2296,7 @@ theorem ds_sub (b0 : V) : C.ds b0 ⊆ walls C.n := by
 noncomputable def full (s : Fin C.n → ℝ) : Fin C.k → ℝ := Function.extend C.idx s (fun _ => 0)
 
 theorem full_at (s : Fin C.n → ℝ) (j : Fin C.n) : C.full s (C.idx j) = s j :=
-  C.idx_inj.extend_apply .. 
+  C.idx_inj.extend_apply ..
 
 theorem full_off (s : Fin C.n → ℝ) {i : Fin C.k} (hi : i ∉ Set.range C.idx) : C.full s i = 0 :=
   Function.extend_apply' _ _ _ hi

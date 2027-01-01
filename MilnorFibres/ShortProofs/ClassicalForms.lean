@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Example 5.3: good forms of the classical types
@@ -524,4 +528,3 @@ theorem classical_forms :
     rintro _ ⟨ξ, h, rfl⟩ x
     exact dih_inv h (by omega) x
 end MilnorFibres.ClassicalForms
-#print axioms MilnorFibres.ClassicalForms.classical_forms

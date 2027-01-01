@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PlanCloses
+module
+
+public import Library.MilnorTools.PlanCloses
+
+@[expose] public section
 
 /-!
 # Two half turns through one wall end in one cell

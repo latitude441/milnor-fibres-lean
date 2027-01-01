@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SignFan
-import Library.MilnorTools.ForkAltProdZero
+module
+
+public import Library.MilnorTools.SignFan
+public import Library.MilnorTools.ForkAltProdZero
+
+@[expose] public section
 
 /-!
 # The multiplication by `ζ = e^(iπ/(h+2))` acts on the doubled cluster complex

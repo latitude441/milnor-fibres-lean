@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SerOdd
+module
+
+public import Library.MilnorSteps.SerOdd
+
+@[expose] public section
 
 /-!
 # A perfect square `φ = S²`: consequences for the coefficients

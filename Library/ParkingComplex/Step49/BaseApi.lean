@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step49.Basic
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step16.MainOpt
-import Library.ParkingComplex.Step20.Main
-import Library.ParkingComplex.Step32.Main
+module
+
+public import Library.ParkingComplex.Step49.Basic
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.ParkingComplex.Step20.Main
+public import Library.ParkingComplex.Step32.Main
+
+@[expose] public section
 
 /-!
 # The two half rotations, and the change of the index set

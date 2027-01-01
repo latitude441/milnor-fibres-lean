@@ -2,9 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HopfGeTwo
-import MilnorFibres.ShortProofs.ConeSeparation
-import MilnorFibres.ShortProofs.NearPosAllLevels
+module
+
+import all Library.MilnorTools.ConeClosed
+import all Library.MilnorTools.HopfGeTwo
+import all MilnorFibres.ShortProofs.ConeSeparation
+public import Library.MilnorTools.HopfGeTwo
+public import MilnorFibres.ShortProofs.ConeSeparation
+public import MilnorFibres.ShortProofs.NearPosAllLevels
+
+@[expose] public section
 
 /-!
 # The relations (4.1) and (4.2), and the same relation for `C_1`, for every level `m ≥ 1`
@@ -23,7 +30,7 @@ What the file does not say: that a map `Φ'` exists (the period theorem). The tw
 The import of `NearPosAllLevels` is for the names only: the command `port_level` uses the `LV1.*` theorems that the imported files have, so no name is made twice.
 -/
 set_option autoImplicit false
-set_option linter.all false
+-- No time limit in this file: `port_level` rewrites long proof terms, and the kernel checks each result.
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 port_level MILROT.arc MILROT.circ CONESEP.separation CONESEP.fp_rot
@@ -61,7 +68,3 @@ theorem first_part_all (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ
   LV1.CONESEP.fp_rot hM χ hm hst hx h0 h1
 end MilnorFibres.RotationAllLevels
 end
-#print axioms MilnorFibres.RotationAllLevels.arc_all
-#print axioms MilnorFibres.RotationAllLevels.circ_all
-#print axioms MilnorFibres.RotationAllLevels.separation_all
-#print axioms MilnorFibres.RotationAllLevels.first_part_all

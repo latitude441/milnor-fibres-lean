@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.IsCoord
-import Library.MilnorTools.RegSmulIff
-import Mathlib
+module
+
+public import Library.MilnorTools.IsCoord
+public import Library.MilnorTools.RegSmulIff
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # A criterion for simple connectedness, and a space of stability conditions

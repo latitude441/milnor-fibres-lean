@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LiftEqOfPreconnected
-import Library.MilnorTools.ExpSmulSmul
+module
+
+public import Library.MilnorTools.LiftEqOfPreconnected
+public import Library.MilnorTools.ExpSmulSmul
+
+@[expose] public section
 
 /-!
 # The disc lemma for flat maps

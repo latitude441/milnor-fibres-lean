@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.MovingPaths
+module
+
+public import MilnorFibres.ShortProofs.MovingPaths
+
+@[expose] public section
 
 /-!
 # Lemma 8.3: flat functions as integrals
@@ -30,15 +34,14 @@ FIDELITY STATEMENT
 READER VERDICTS
 
 * `integrals_A` (Lemma 8.3)
-  Reader verdict: SAME as the printed Lemma 8.3: part (1), stated on C^N with derivative 0 along (1,...,1); moving the path by a translation gives the statement on sum x_k = 0; constant 1 + mN/2 as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Lemma 8.3: part (1), stated on C^N with derivative 0 along (1,...,1); moving the path by a translation gives the statement on sum x_k = 0; constant 1 + mN/2 as printed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `integrals_D` (Lemma 8.3)
-  Reader verdict: SAME as the printed Lemma 8.3: part (2) for paths between two of the points +-x_k that avoid 0; constant 1 + m(n-1) as printed; x_i, x_j not 0 follows from the printed "in C minus 0". The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Lemma 8.3: part (2) for paths between two of the points +-x_k that avoid 0; constant 1 + m(n-1) as printed; x_i, x_j not 0 follows from the printed "in C minus 0". The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `integrals_loop` (Lemma 8.3)
-  Reader verdict: SAME as the printed Lemma 8.3: part (2) for loops that avoid 0 and all +-x_k and on which the root returns to its value; the base point may move with x. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Lemma 8.3: part (2) for loops that avoid 0 and all +-x_k and on which the root returns to its value; the base point may move with x. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FlatIntegrals
 open Complex Set MeasureTheory Filter Topology Metric

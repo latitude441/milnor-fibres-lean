@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.InnerDvLast
-import Library.MilnorTools.GoodFormRestrictS
+module
+
+public import Library.MilnorTools.InnerDvLast
+public import Library.MilnorTools.GoodFormRestrictS
+
+@[expose] public section
 
 /-!
 # Type `B_n` by folding the diagram of type `D_(n+1)`

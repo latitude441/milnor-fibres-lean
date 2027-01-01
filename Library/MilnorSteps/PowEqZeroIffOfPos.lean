@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Paths with a branch of `√φ`, and the set `Π_{n,m}`
@@ -22,7 +26,7 @@ Theorems of this file that the paper states: Definition 8.4.
 FIDELITY STATEMENT
 
 * `PLZ1.PiSet` (Definition 8.4). A path is continuous and piecewise continuously differentiable with a bounded derivative, and it carries a continuous branch of the square root of `φ_x`. The definition is for each `n` and each `m`.
-  Reader verdict: SAME, Definition 8.4: The same function, the pole rule, and the paths between zeros; paths are continuous and piecewise C^1 with bounded derivative. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME, Definition 8.4: The same function, the pole rule, and the paths between zeros; paths are continuous and piecewise C^1 with bounded derivative. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 namespace PLZ1

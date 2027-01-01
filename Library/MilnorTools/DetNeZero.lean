@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SignFan
-import Library.ParkingComplex.Step79.Kit
-import Library.ParkingComplex.Step76.OneSheet
-import Library.ParkingComplex.Step80.Opt77
+module
+
+public import Library.MilnorTools.SignFan
+public import Library.ParkingComplex.Step79.Kit
+public import Library.ParkingComplex.Step76.OneSheet
+public import Library.ParkingComplex.Step80.Opt77
+
+@[expose] public section
 
 /-!
 # The window matrix of two clusters is invertible

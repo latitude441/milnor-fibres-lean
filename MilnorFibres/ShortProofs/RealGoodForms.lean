@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Existence
-import MilnorFibres.ShortProofs.RealHypersurface
+module
+
+public import MilnorFibres.ShortProofs.Existence
+public import MilnorFibres.ShortProofs.RealHypersurface
+
+@[expose] public section
 
 /-!
 # Section 11, item 9: the good forms with real coefficients are the complement of a real hypersurface
@@ -14,12 +18,11 @@ HAND PROOF. Let `S` be the real vector space of the `W`-invariant forms of degre
 
 FIDELITY. For each finite irreducible `W` and each `m ≥ 1`. `S` is the space of the real polynomials that are homogeneous of degree `D` and whose complexification is `W`-invariant; it is given with a basis `b` over `Fin N`, and `b.repr P` are the coordinates of `P`. "Real hypersurface" is read as the zero set of one real polynomial `R` that is not `0`. That the zero set has the real dimension `N - 1` is not said in the paper and not stated here. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `good_forms_hypersurface`: SAME, Section 11, item (9): Good if and only if R is not 0, with one nonzero real polynomial R on the space of the real invariant forms of degree D; "real hypersurface" is read as the zero set of R.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RealGoodForms
 open F1 F16 CLFOLDOPP
@@ -70,4 +73,3 @@ theorem good_forms_hypersurface (cs : CoxeterSystem M W) (hM : F16.IsIrreducible
   exact ⟨_, b, R, h1, fun P => by rw [good_iff cs P.2, ← h2, hl]⟩
 end MilnorFibres.RealGoodForms
 end
-#print axioms MilnorFibres.RealGoodForms.good_forms_hypersurface

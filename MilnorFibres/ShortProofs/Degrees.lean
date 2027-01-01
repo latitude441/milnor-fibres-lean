@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.DegreesEight
+module
+
+public import MilnorFibres.ShortProofs.DegreesEight
+
+@[expose] public section
 
 /-!
 # Proposition 7.13
@@ -470,5 +474,4 @@ theorem degrees {ι W : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] [Group
       exact h0 (by linear_combination (-1 / 2 : ℂ) * h6)
     exact ⟨h4, fun h6 => Or.inl (h5 h6)⟩
 
-#print axioms degrees
 end MilnorFibres.Degrees

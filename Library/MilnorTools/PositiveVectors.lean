@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FaceXSubInv
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+module
+
+public import Library.MilnorTools.FaceXSubInv
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Coordinates in the plane of two nodes joined by a bond of order 3

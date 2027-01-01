@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.OddLevelAll
-import Library.MilnorTools.SpringerEigen
-import Library.MilnorSteps.FixedPlanes
+module
+
+public import Library.MilnorSteps.OddLevelAll
+public import Library.MilnorTools.SpringerEigen
+public import Library.MilnorSteps.FixedPlanes
+
+@[expose] public section
 
 /-!
 # Lemma 7.7: the condition of Lemma 7.6
@@ -28,11 +32,10 @@ The lemma of the text says that the condition of Lemma 7.6 holds; this condition
 READER VERDICTS
 
 * `plane_orbits` (Lemma 7.7)
-  Reader verdict: SAME as the printed Lemma 7.7: the printed condition of 7.6 is itself an "or": a zero that is not special, or at most one orbit of special lines that meet the period cone; m >= 3, each closed H with s = 2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Lemma 7.7: the printed condition of 7.6 is itself an "or": a zero that is not special, or at most one orbit of special lines that meet the period cone; m >= 3, each closed H with s = 2. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PlaneOrbits
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.KeptFacets
-import Library.FaceShapes.Face
+module
+
+public import Library.MilnorLevels.KeptFacets
+public import Library.FaceShapes.Face
+
+@[expose] public section
 
 /-!
 # Two remarks on marked faces: the text after Theorem 10.2 and the text after Proposition 10.5
@@ -22,7 +26,7 @@ FIDELITY 1. `Sb q`, `Nod`, `Fcs` are the data of Theorem 10.2 (`CONN.nodes`, `CO
 FIDELITY 2. `v` is a polytope of dimension `r + 1`, so the marked face `e` of the type of the `r`-polytope `q` is a facet. `N` is any group (in the text `N_G(H)/K`) that acts on the fixed set `F` of `H` in `M(q)`, `s : N ≃* Aut(v)` and `θ` is a homeomorphism of the shape space `M(v)` with `F` that is equivariant. `kept` says that each automorphism keeps the vertex set of `e`.
 "Whose restriction map is the inclusion": `res c` is the point `θ c` of `M(q)`. The conclusion is a homomorphism `β : N → Aut(q)` with `β(n) x = n x` for each `x` in `F`; it is also injective. `lift_quotient` is the printed case `N = N_G(H)/K`, with the action on `F` induced from `N_G(H)`: there is a homomorphism `β` with `β(class of n) x = n x` for each `n` in `N_G(H)` and `x` in `F`.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.MarkedFaceText.lift_quotient`: SAME, the text after Proposition 10.5: A polytope with shape space Fix(H), group N(H)/K and a kept facet gives a homomorphism N(H)/K -> G that acts on Fix(H) in the same way; the data are hypotheses in the text too.
 - `MilnorFibres.MarkedFaceText.second_face`: STRONGER, the text after Theorem 10.2: For every pair (K,a) and every g, not one face; same restriction map as a listed face and disjoint from all listed faces; the polytopes of Theorem 10.2 are the hypothesis, as in the text.
 - `MilnorFibres.MarkedFaceText.lift_action`: STRONGER, the text after Proposition 10.5 (the general statement): Any group N' and any set of classes; also gives the formula on the vertices.
@@ -31,7 +35,6 @@ Reader verdicts:
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 open PT4.G (Cls Cls0 cl cl0 FaceAs)
 open PU6 (IsPolytope)
@@ -122,8 +125,3 @@ theorem lift_quotient {V : Type} [Finite I] [Finite V] (H : Subgroup (combAut q)
   exact (h3 (t (QuotientGroup.mk n)) c).symm.trans (congrArg Subtype.val (hθ n c))
 end MilnorFibres.MarkedFaceText
 end
-#print axioms MilnorFibres.MarkedFaceText.res_comp
-#print axioms MilnorFibres.MarkedFaceText.second_face
-#print axioms MilnorFibres.MarkedFaceText.second_face_one
-#print axioms MilnorFibres.MarkedFaceText.lift_action
-#print axioms MilnorFibres.MarkedFaceText.lift_quotient

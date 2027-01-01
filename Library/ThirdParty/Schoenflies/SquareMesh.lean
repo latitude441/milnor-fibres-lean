@@ -8,10 +8,15 @@ The upstream copyright and author notices are retained below.
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Authors: Álvaro Begué
 -/
-import Library.ThirdParty.Schoenflies.OverlayGraph
-import Library.ThirdParty.Schoenflies.ModelCurve
-import Library.ThirdParty.Schoenflies.Graph.OuterFace
-import Library.ThirdParty.Schoenflies.Graph.Redrawing
+module
+
+public import Library.ThirdParty.Schoenflies.OverlayGraph
+public import Library.ThirdParty.Schoenflies.ModelCurve
+public import Library.ThirdParty.Schoenflies.Graph.OuterFace
+public import Library.ThirdParty.Schoenflies.Graph.Redrawing
+
+@[expose] public section
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/SchoenfliesTheorem/SquareMesh.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

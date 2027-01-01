@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.FibreDiagram
+module
+
+public import Library.MilnorLevels.FibreDiagram
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -19,7 +23,7 @@ FIDELITY STATEMENT
 * `CONN.parabolic` (Corollary 10.3). `cs` is the Coxeter system of the finite irreducible group `W`, `B` the set of its simple reflections, `B → ℂ` is `V_ℂ` in the basis of the simple roots, `n = card B`, `h = χ.order` for the two-colouring `χ`. `MILROT.GG cs D` is `W × μ_D` with `(w,ζ)z = ζ·wz`. `MILROT.IsGood cs D Q`: `Q` is homogeneous of degree `D`, `W`-invariant, and `0` is its only critical point. `hQ.Lev` is `{Q = 1}` with its topology and action.
 `IsPolytope v`: `v` is the list of the vertices of a `d`-polytope. `Cls v` is `M(P)` and `Cls0 v` is `M_0(P)`, with the quotient topologies; `combAut v` is `Aut(P)`, which acts on `Cls v` by the change of names. `P` is any polytope of dimension `d_1 ≥ 4` (with the hypothesis of Theorem 10.1 on the dimension) with an isomorphism `s₁ : W × μ_D → Aut(P)` and an equivariant homeomorphism `Θ : M(P) → {Q = 1}`, `D = mh + 2`, `m ≥ 2`; Theorem 10.1 gives such polytopes. `Fl cs` is the set of the intersections `X ≠ 0, V` of mirrors, `WX` the pointwise stabilizer, `ParP` the polytope `P_X` with `Aut(P_X) = N_W(W_X) × μ_D` and the equivariant homeomorphism `Φ_X : M(P_X) → {Q|X_ℂ = 1}`.
 The three clauses are the homotopy equivalence with the fixed set in the complex, for both signs of the rotation, and the two kinds of marked faces, whose restriction maps are the inclusions in the coordinates `Θ` and `Φ_X`. No published theorem is a hypothesis; the homotopy equivalence uses Theorem 1.1.
-  Reader verdict: WEAKER than the printed statement 10.3: parts (1) to (3) without the dimension d + codim X of P_X, which `CONN.Small.parabolic_small` has. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: WEAKER than the printed statement 10.3: parts (1) to (3) without the dimension d + codim X of P_X, which `CONN.Small.parabolic_small` has. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 noncomputable section

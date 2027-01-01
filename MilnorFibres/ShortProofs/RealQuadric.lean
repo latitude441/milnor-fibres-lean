@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OmmNonneg
-import Library.MilnorTools.HopfGeTwo
-import Library.MilnorTools.LiftOfFlat
+module
+
+public import Library.MilnorTools.OmmNonneg
+public import Library.MilnorTools.HopfGeTwo
+public import Library.MilnorTools.LiftOfFlat
+
+@[expose] public section
 
 /-!
 # Section 1.1: the least degree of a real group is `2`, and the unit sphere of `V` is a retract of `{⟨x, x⟩ = 1}`
@@ -17,13 +21,12 @@ Let `x = r + i j` with `r`, `j` in `V`, `a = ⟨r, r⟩`, `b = ⟨j, j⟩`. The 
 FIDELITY. `V_ℂ = B → ℂ` in the coordinates of the simple roots, and the roots have length `1` in Lean, so `⟨x, x⟩ = 2 bil M x x`; `Quad` is `{x : 2 bil M x x = 1}`. `V` is the set of the vectors with real coordinates (`cjv x = x`), and `RealSphere` is the set of these in `Quad`.
 `least_degree`: (1) an invariant homogeneous polynomial of degree `1` is `0`; (2) there is an invariant homogeneous polynomial of degree `2` that is not `0`, and its values are `2 bil M x x`. Constants (degree `0`) are not counted, as is usual. `sphere_retract`: a continuous map `H` on `[0, 1] × Quad` to `Quad` with `H 1 = id`, `H 0` onto the real unit sphere, `H t x = x` for each `t` and each `x` of the sphere. So the retraction is strong; in the orientation of the time that is common, it is `t ↦ H (1 - t)`. It commutes with `W × μ_2`, where `μ_2 = {1, -1}` acts by scalars (`μ_d` for the degree `d = 2`), and with conjugation. The text says "retract onto a simplicial complex" for the general theorem; the sphere of `V` is the realization of the Coxeter complex, and this known fact is not in the statement. The theorem of Orlik is not used. `W` is finite; it need not be irreducible. `B` is not empty in (2).
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.RealQuadric.least_degree`: SAME, Section 1.1, the least degree of a real group: No invariant form of degree 1 except 0, and 2(z,z), the printed <z,z>, is an invariant form of degree 2.
 - `MilnorFibres.RealQuadric.sphere_retract`: WEAKER, Section 1.1, the unit sphere is a retract of the quadric: Missing: the sphere is a simplicial complex with the action ('such a retract' refers to a retraction onto a simplicial complex); the equivariant strong deformation retraction of {<x,x>=1} onto the unit sphere is complete.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RealQuadric
 open Topology Filter Set
@@ -260,5 +263,3 @@ theorem least_degree : (∀ P : MvPolynomial B ℂ, P.IsHomogeneous 1 → (∀ (
       rw [h1, h2, bil_split, F16.Glue.geometricForm_geometricRepresentation, F16.Glue.geometricForm_geometricRepresentation, F16.Glue.geometricForm_geometricRepresentation, ← bil_split, ← split]
 end MilnorFibres.RealQuadric
 end
-#print axioms MilnorFibres.RealQuadric.sphere_retract
-#print axioms MilnorFibres.RealQuadric.least_degree

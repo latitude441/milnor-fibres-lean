@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.IterateRetraction
-import MilnorFibres.ShortProofs.StrongRetraction
-import MilnorFibres.ShortProofs.OddUniform
-import Library.MilnorTools.RootSign
+module
+
+public import MilnorFibres.ShortProofs.IterateRetraction
+public import MilnorFibres.ShortProofs.StrongRetraction
+public import MilnorFibres.ShortProofs.OddUniform
+public import Library.MilnorTools.RootSign
+
+@[expose] public section
 
 /-!
 # The text after Theorem 6.13: the inverse image of the unit sphere under an iterate of `q` and the complex
@@ -16,12 +20,11 @@ HAND PROOF. Let `T : V_ℂ → ℂ^n` be the coordinates of an orthonormal basis
 
 FIDELITY. `q` is any polynomial map of level `m = 2k`, `k ≥ 1`, with the properties `EVEN.IsQ` (those of Proposition 6.1). `l h = κ^r - 1`, `m' = 2l`. `Z` is a `W × μ_{D'}`-stable subset of `V_ℂ` with its subspace topology. The equivalence holds for both signs `s` of the rotation on the complex (`IsRot χ (2l) s a`). The good form and the retraction (parts (1), (2) of Theorem 6.13) are given again here in the coordinates of the simple roots. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `iterates_joint`: SAME, the text after Theorem 6.13, first sentence: Z_r is W x mu_D'-homotopy equivalent to the complex of level m' = 2(kappa^r-1)/h, for both signs. The map q and the rotation action are given data, as in the paper.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.IteratesJoint
 open F1 F16 CLFOLDOPP
@@ -174,4 +177,3 @@ theorem iterates_joint (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {k : ℕ
     exact GEquiv.trans h1 (sdr_equiv (fun z hz => hz.2) hsg hs)
 end MilnorFibres.IteratesJoint
 end
-#print axioms MilnorFibres.IteratesJoint.iterates_joint

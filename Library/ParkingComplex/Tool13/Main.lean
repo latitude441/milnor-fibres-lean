@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step10.Main
-import Mathlib
+module
+
+public import Library.ParkingComplex.Step10.Main
+public import Mathlib
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # A stellar subdivision at an edge keeps a complete simplicial fan

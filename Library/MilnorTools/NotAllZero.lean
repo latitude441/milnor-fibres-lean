@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.StokTransfer
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.ExpDivPow
-import Library.MilnorTools.CpnNotin
-import Library.MilnorTools.OvSimpleIff
-import Mathlib.GroupTheory.CosetCover
+module
+
+public import Library.MilnorTools.StokTransfer
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.ExpDivPow
+public import Library.MilnorTools.CpnNotin
+public import Library.MilnorTools.OvSimpleIff
+public import Mathlib.GroupTheory.CosetCover
+
+@[expose] public section
 
 /-!
 # Regular summands in the top homology of fixed sets, and no quaternion factor
@@ -26,7 +30,6 @@ FIDELITY. This is a support file. It states no printed result of the paper.  `od
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 section
 
@@ -528,7 +531,6 @@ section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -956,7 +958,6 @@ section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -1115,7 +1116,6 @@ section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -1305,7 +1305,6 @@ section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -1534,7 +1533,6 @@ section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -1738,7 +1736,6 @@ section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -2056,7 +2053,6 @@ section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -2251,7 +2247,6 @@ section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

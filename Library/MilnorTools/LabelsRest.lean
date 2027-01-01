@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LabelsOfLoc
-import Library.MilnorTools.ShWinInj
-import Library.MilnorTools.NearRoot
-import Library.MilnorTools.CellSmul
-import Library.MilnorTools.HypDense
-import Library.MilnorTools.ExpDivPow
+module
+
+public import Library.MilnorTools.LabelsOfLoc
+public import Library.MilnorTools.ShWinInj
+public import Library.MilnorTools.NearRoot
+public import Library.MilnorTools.CellSmul
+public import Library.MilnorTools.HypDense
+public import Library.MilnorTools.ExpDivPow
+
+@[expose] public section
 
 /-!
 # Even levels: the labels, and the end of the argument from three hypotheses

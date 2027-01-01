@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step26.Main
-import Library.ParkingComplex.Step26.Opt
+module
+
+public import Library.ParkingComplex.Step26.Main
+public import Library.ParkingComplex.Step26.Opt
+
+@[expose] public section
 
 /-!
 # The number of the roots is `n h`

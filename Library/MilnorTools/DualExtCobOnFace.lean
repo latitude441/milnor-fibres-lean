@@ -2,11 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.ExactnessStatement
-import Library.MilnorTools.ShellOfKey
-import Library.MilnorTools.BTopEqBot
+module
+
+public import Mathlib
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.ExactnessStatement
+public import Library.MilnorTools.ShellOfKey
+public import Library.MilnorTools.BTopEqBot
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The parts of the comparison of top cochains with the cycles of the facets

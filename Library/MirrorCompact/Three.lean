@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MirrorNoncompact.Main
-import Library.Restrict.Main
-import Library.DimThree.Few
-import Library.DimThree.Count
-import Library.Mirror.FinFold
+module
+
+public import Library.MirrorNoncompact.Main
+public import Library.Restrict.Main
+public import Library.DimThree.Few
+public import Library.DimThree.Count
+public import Library.Mirror.FinFold
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

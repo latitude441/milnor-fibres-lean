@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.EvenMapRemarks
-import Library.MilnorBase.Koszul.DeformationForParking
+module
+
+public import MilnorFibres.ShortProofs.EvenMapRemarks
+public import Library.MilnorBase.Koszul.DeformationForParking
+
+@[expose] public section
 
 /-!
 # Remark 6.9: the eigenvalues along the cycles of the induced map, relative to the quoted theorems of Le
@@ -27,7 +31,7 @@ FIDELITY. A holomorphic endomorphism of `P^N` of the degree `d` is given by `N +
 A periodic point `[x]` with `F^a[x] = [x]` has a representative `p` with `f^a(p) = p` (`lift_periodic`, proved). For this `p` the differential of `F^a` at `[p]` is the map `Dcyc` of `V/ℂp` that `d(f^a)_p` induces, without a factor. So "eigenvalue along the cycle" is an eigenvalue of `Dcyc`. The quoted theorems are for all periods `a ≥ 1` (`LeAll`), or for the smallest period (Le 2022). An eigenvalue for a multiple `a = s a_0` of the smallest period `a_0` is a power `λ^s` of an eigenvalue `λ` for `a_0`, so `λ = 0` or `|λ| > 1` gives the same for `λ^s`.
 `q` is any polynomial map with the properties `EVEN.IsQ` of Proposition 6.1 and components of the degree `κ = (m/2)h + 1`; `m ≥ 2` is even. `CLHREAL.PR cs` are the positive roots, `pr M u` is the form `⟨u, ·⟩`. `cycles` has the three cases of the printed text as three clauses, each with its own hypothesis, and in each clause also the conclusion for statement (1) of Theorem 6.8. That statement has a proof without a cited theorem in the module PeriodicPoints. `induced_pcf`, `postcrit_eq` and `lift_periodic` have no cited hypothesis.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.QuotedCycles.cycles`: SAME as its part of Remark 6.9, the eigenvalues along the cycles: the three printed cases (off all mirrors; n = 3; all n), each relative to its cited theorem of Le, give 0 or |mu| > 1 and that 1 is no eigenvalue. Off the mirrors |mu| > 1. The printed formula dq^r_p(p) = kappa^r p is not in it; it is in `MilnorFibres.EvenMapRemarks.iterate_euler`.
 - `MilnorFibres.QuotedCycles.induced_pcf`: SAME as its part of Remark 6.9, "So it is a post-critically finite map": the post-critical set is a proper closed algebraic cone. No cited theorem is used. The paper prints no definition of the term.
 - `MilnorFibres.QuotedCycles.postcrit_eq`: DIFFERENT from the printed text, a supporting result: the paper says only that the singular points are on the mirrors and that q maps each mirror to itself. The theorem says that the post-critical set is equal to the union of the mirrors, which is more than the paper infers, but it states neither printed fact; both are in `MilnorFibres.EvenMapRemarks.projective_map`.
@@ -35,7 +39,6 @@ Reader verdicts:
 The reader is a separate AI reader. It read the Lean statements and their definitions without the printed text and without the proofs, and its reading was then compared with the printed text. The reader did not compare the three cited hypotheses with the papers of Le. The quotations above were compared with the cited arXiv versions.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 open MvPolynomial (eval X C rename)
 namespace MilnorFibres.QuotedCycles

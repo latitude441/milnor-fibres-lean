@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ZtZtNe
+module
+
+public import Library.MilnorTools.ZtZtNe
+
+@[expose] public section
 
 /-!
 # The complex and the fan in rank one

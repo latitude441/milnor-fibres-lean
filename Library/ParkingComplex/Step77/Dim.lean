@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step77.FaceGlue
-import Library.ParkingComplex.Tool2.Main
-import Library.ParkingComplex.Tool5.Main
-import Library.ParkingComplex.Tool34.Main
-import Library.ParkingComplex.Step71.Main
+module
+
+public import Library.ParkingComplex.Step77.FaceGlue
+public import Library.ParkingComplex.Tool2.Main
+public import Library.ParkingComplex.Tool5.Main
+public import Library.ParkingComplex.Tool34.Main
+public import Library.ParkingComplex.Step71.Main
+
+@[expose] public section
 
 /-!
 # An upper bound for the sum of two dimensions

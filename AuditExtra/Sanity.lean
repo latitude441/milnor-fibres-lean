@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import AuditExtra.Challenge
-import Library.MilnorTools.HopfGeTwo
-import Library.MilnorTools.IsolNotRel
-import Library.MilnorTools.LocClosed
-import Library.MilnorSteps.RealLevelSets
+module
+
+public import AuditExtra.Challenge
+public import Library.MilnorTools.HopfGeTwo
+public import Library.MilnorTools.IsolNotRel
+public import Library.MilnorTools.LocClosed
+public import Library.MilnorSteps.RealLevelSets
+
+@[expose] public section
 
 /-!
 # Boundary examples for the definitions under Theorems 1.1 and 1.2
@@ -16,7 +20,6 @@ definitions of the library that the statements of the release use. Each example 
 the definition must reject.
 -/
 
-set_option linter.all false
 
 noncomputable section
 

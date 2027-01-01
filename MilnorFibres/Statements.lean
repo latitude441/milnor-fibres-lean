@@ -2,205 +2,209 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.TurnCongr
-import MilnorFibres.ShortProofs.WallFunctions
-import Library.MilnorSteps.FacetBasis
-import Library.MilnorTools.PeriodOdd
-import MilnorFibres.ShortProofs.Criterion
-import MilnorFibres.ShortProofs.EvenMap
-import MilnorFibres.ShortProofs.Degrees
-import MilnorFibres.ShortProofs.RootSets
-import MilnorFibres.ShortProofs.HalfPlanes
-import MilnorFibres.ShortProofs.Folding
-import MilnorFibres.ShortProofs.WindowStars
-import MilnorFibres.ShortProofs.FlatCoordinates
-import MilnorFibres.ShortProofs.BaseComplements
-import MilnorFibres.ShortProofs.BaseLoops
-import MilnorFibres.ShortProofs.PeriodMap
-import MilnorFibres.ShortProofs.LoopProjection
-import Library.MilnorSteps.LemHBall
-import Library.MilnorSteps.LemHPz
-import Library.MilnorSteps.CKApply
-import Library.MilnorSteps.DimTwo
-import Library.MilnorSteps.EvenRetraction
-import Library.MilnorSteps.EvenPeriodRetraction
-import MilnorFibres.ShortProofs.EvenLevels
-import Library.MilnorSteps.ParkingSystem
-import Library.MilnorSteps.ConjugationActions
-import Library.MilnorSteps.RealLevelSets
-import MilnorFibres.ShortProofs.ConjugationExamples
-import Library.MilnorSteps.MainLevels
-import Library.MilnorSteps.OddLevels
-import Library.MilnorSteps.StageLemma
-import Library.MilnorSteps.FixedPlanes
-import MilnorFibres.ShortProofs.PlaneOrbits
-import Library.MilnorSteps.TwoFreeSummands
-import Library.MilnorSteps.CancelLemma
-import MilnorFibres.ShortProofs.HighStages
-import MilnorFibres.ShortProofs.SingularPoints
-import MilnorFibres.ShortProofs.InvariantForms
-import MilnorFibres.ShortProofs.Diagrams
-import Library.MilnorSteps.OddPositiveSigma
-import Library.MilnorSteps.OddRetraction
-import MilnorFibres.ShortProofs.FlatIntegrals
-import Library.MilnorSteps.PowEqZeroIffOfPos
-import Library.MilnorSteps.MemPiSetOfPiA
-import Library.MilnorSteps.PeriodBounds
-import Library.MilnorSteps.ResSingle
-import Library.MilnorSteps.UpComplNull
-import Library.MilnorSteps.SquareLemma
-import Library.MilnorSteps.PositiveCore
-import MilnorFibres.ShortProofs.FoldingExamples
-import MilnorFibres.ShortProofs.MainTheorem
-import MilnorFibres.ShortProofs.EvenLevelsTheorem
-import MilnorFibres.ShortProofs.RankTwoComplex
-import MilnorFibres.ShortProofs.RankTwoForm
-import MilnorFibres.ShortProofs.EulerFibre
-import MilnorFibres.ShortProofs.RankTwoQuotient
-import MilnorFibres.ShortProofs.RankTwoGraph
-import MilnorFibres.ShortProofs.RankTwoDiscs
-import MilnorFibres.ShortProofs.RankTwoEven
-import MilnorFibres.ShortProofs.GenusOfSurface
-import MilnorFibres.ShortProofs.Fan
-import Library.MilnorTools.ColOmOther
-import MilnorFibres.ShortProofs.RankOne
-import MilnorFibres.ShortProofs.Sectors
-import MilnorFibres.ShortProofs.GoodForms
-import MilnorFibres.ShortProofs.Gradients
-import MilnorFibres.ShortProofs.FiniteType
-import MilnorFibres.ShortProofs.PeriodExistence
-import MilnorFibres.ShortProofs.RealLocus
-import MilnorFibres.ShortProofs.PeriodCone
-import MilnorFibres.ShortProofs.Existence
-import MilnorFibres.ShortProofs.ClassicalForms
-import MilnorFibres.ShortProofs.IntegralPhase
-import MilnorFibres.ShortProofs.QuotientByW
-import MilnorFibres.ShortProofs.QuotientFibre
-import MilnorFibres.ShortProofs.ClusterCount
-import MilnorFibres.ShortProofs.SpheresAndClusters
-import Library.MilnorLevels.ReflectionFibres
-import Library.MilnorLevels.LevelOneFree
-import MilnorFibres.ShortProofs.LevelOneRankTwo
-import MilnorFibres.ShortProofs.LevelOneSteps
-import MilnorFibres.ShortProofs.LevelOneFan
-import MilnorFibres.ShortProofs.PuncturedSurface
-import Library.MilnorLevels.ShapeFibres
-import Library.MilnorLevels.KeptFacets
-import MilnorFibres.ShortProofs.TrivialActions
-import Library.MilnorLevels.FixedSetDiagram
-import Library.MilnorLevels.FibreDiagram
-import Library.MilnorLevels.ParabolicShapes
-import MilnorFibres.ShortProofs.ShapesOfSThree
-import MilnorFibres.ShortProofs.SphereQuotient
-import Library.MilnorSteps.FanSigns
-import Library.MilnorSteps.LinkedFan
-import Library.MilnorSteps.FanFacts
-import MilnorFibres.ShortProofs.PeriodAppendix
-import MilnorFibres.ShortProofs.StarProjection
-import MilnorFibres.ShortProofs.FlatMap
-import MilnorFibres.ShortProofs.RankTwoFlat
-import MilnorFibres.ShortProofs.TypeATwo
-import MilnorFibres.ShortProofs.ProductOfReflections
-import MilnorFibres.ShortProofs.SThreeFixed
-import MilnorFibres.ShortProofs.SThreeAnnulus
-import MilnorFibres.ShortProofs.InverseBranches
-import MilnorFibres.ShortProofs.PeriodicPoints
-import MilnorFibres.ShortProofs.FixedCounts
-import MilnorFibres.ShortProofs.PeriodicPointsSigns
-import MilnorFibres.ShortProofs.PeriodicCountsSigns
-import MilnorFibres.ShortProofs.SmallDimensions
-import MilnorFibres.ShortProofs.EffectiveQuotient
-import MilnorFibres.ShortProofs.OddUniform
-import MilnorFibres.ShortProofs.PeriodStages
-import MilnorFibres.ShortProofs.ShapeQuotientSphere
-import MilnorFibres.ShortProofs.LevelOnePlaces
-import MilnorFibres.ShortProofs.FibreByInvariants
-import MilnorFibres.ShortProofs.FacetDescriptions
-import MilnorFibres.ShortProofs.ClosedSurface
-import MilnorFibres.ShortProofs.ShearProduct
-import MilnorFibres.ShortProofs.FixedSetMaps
-import MilnorFibres.ShortProofs.RealQuadric
-import MilnorFibres.ShortProofs.Integrable
-import MilnorFibres.ShortProofs.RankOneMap
-import MilnorFibres.ShortProofs.FixedLine
-import MilnorFibres.ShortProofs.PiSymmetry
-import MilnorFibres.ShortProofs.MarkedFaceText
-import MilnorFibres.ShortProofs.GraphQuotient
-import MilnorFibres.ShortProofs.PlaneGraph
-import MilnorFibres.ShortProofs.PlaneFaces
-import MilnorFibres.ShortProofs.Translations
-import MilnorFibres.ShortProofs.SphereComplex
-import MilnorFibres.ShortProofs.FlatVectors
-import MilnorFibres.ShortProofs.FixedSetLine
-import MilnorFibres.ShortProofs.ConeSeparation
-import MilnorFibres.ShortProofs.IterateRetraction
-import MilnorFibres.ShortProofs.ProjectiveComplement
-import MilnorFibres.ShortProofs.EvenDiscFaces
-import MilnorFibres.ShortProofs.FixedShapes
-import MilnorFibres.ShortProofs.IterateComplex
-import MilnorFibres.ShortProofs.RotationQuotient
-import MilnorFibres.ShortProofs.TwoTerm
-import MilnorFibres.ShortProofs.UniqueLift
-import MilnorFibres.ShortProofs.ChainsInFamily
-import MilnorFibres.ShortProofs.EvenMapRemarks
-import MilnorFibres.ShortProofs.TypeAMap
-import MilnorFibres.ShortProofs.KeptExample
-import MilnorFibres.ShortProofs.ShearMirrors
-import MilnorFibres.ShortProofs.FlatScaling
-import MilnorFibres.ShortProofs.StageEmbedding
-import MilnorFibres.ShortProofs.LineFibre
-import MilnorFibres.ShortProofs.FlatSymmetries
-import MilnorFibres.ShortProofs.ChartContinuation
-import MilnorFibres.ShortProofs.CoxeterSphere
-import MilnorFibres.ShortProofs.CriterionPrinted
-import MilnorFibres.ShortProofs.SmallFacts
-import MilnorFibres.ShortProofs.RankOneFlat
-import MilnorFibres.ShortProofs.EvenConj
-import MilnorFibres.ShortProofs.ReversibleFamilies
-import MilnorFibres.ShortProofs.IteratesJoint
-import MilnorFibres.ShortProofs.ClosedSubgroups
-import MilnorFibres.ShortProofs.OddFormula
-import MilnorFibres.ShortProofs.AreaSteps
-import MilnorFibres.ShortProofs.PositiveFormTest
-import MilnorFibres.ShortProofs.FreeSummands
-import MilnorFibres.ShortProofs.CellCount
-import MilnorFibres.ShortProofs.QuadricCotangent
-import MilnorFibres.ShortProofs.RealHypersurface
-import MilnorFibres.ShortProofs.RealGoodForms
-import MilnorFibres.ShortProofs.NoSymmetricForm
-import MilnorFibres.ShortProofs.LocalSystem
-import MilnorFibres.ShortProofs.CrassMap
-import MilnorFibres.ShortProofs.PreimageOfSphere
-import MilnorFibres.ShortProofs.PlaneGraphQuotient
-import MilnorFibres.ShortProofs.CoefficientForms
-import MilnorFibres.ShortProofs.HeightGraph
-import MilnorFibres.ShortProofs.CountsForSThree
-import MilnorFibres.ShortProofs.GradientMap
-import MilnorFibres.ShortProofs.PlaceLink
-import MilnorFibres.ShortProofs.ParkingRemark
-import MilnorFibres.ShortProofs.OnePolytope
-import MilnorFibres.ShortProofs.BranchSeries
-import MilnorFibres.ShortProofs.QuotedCycles
-import MilnorFibres.ShortProofs.EmbeddedRetract
-import MilnorFibres.ShortProofs.RotationArcs
-import MilnorFibres.ShortProofs.SignRule
-import MilnorFibres.ShortProofs.PeriodAllLevels
-import MilnorFibres.ShortProofs.LevelOneTypes
-import MilnorFibres.ShortProofs.LevelOneIdentity
-import MilnorFibres.ShortProofs.AppendixAllLevels
-import MilnorFibres.ShortProofs.RealFlatFunctions
-import MilnorFibres.ShortProofs.RetractAllLevels
-import MilnorFibres.ShortProofs.EvenEveryForm
-import MilnorFibres.ShortProofs.FanFactsAllLevels
-import MilnorFibres.ShortProofs.LinkedFanAllLevels
-import MilnorFibres.ShortProofs.NearPosAllLevels
-import MilnorFibres.ShortProofs.RotationAllLevels
-import MilnorFibres.ShortProofs.OddFormulaAllLevels
-import MilnorFibres.ShortProofs.TwoTermAllLevels
-import MilnorFibres.ShortProofs.LinkedLifts
-import MilnorFibres.ShortProofs.SymmetriesAllLevels
-import AuditExtra.Solution
-import AuditExtra.SolutionFaces
+module
+
+public import Library.MilnorSteps.TurnCongr
+public import MilnorFibres.ShortProofs.WallFunctions
+public import Library.MilnorSteps.FacetBasis
+public import Library.MilnorTools.PeriodOdd
+public import MilnorFibres.ShortProofs.Criterion
+public import MilnorFibres.ShortProofs.EvenMap
+public import MilnorFibres.ShortProofs.Degrees
+public import MilnorFibres.ShortProofs.RootSets
+public import MilnorFibres.ShortProofs.HalfPlanes
+public import MilnorFibres.ShortProofs.Folding
+public import MilnorFibres.ShortProofs.WindowStars
+public import MilnorFibres.ShortProofs.FlatCoordinates
+public import MilnorFibres.ShortProofs.BaseComplements
+public import MilnorFibres.ShortProofs.BaseLoops
+public import MilnorFibres.ShortProofs.PeriodMap
+public import MilnorFibres.ShortProofs.LoopProjection
+public import Library.MilnorSteps.LemHBall
+public import Library.MilnorSteps.LemHPz
+public import Library.MilnorSteps.CKApply
+public import Library.MilnorSteps.DimTwo
+public import Library.MilnorSteps.EvenRetraction
+public import Library.MilnorSteps.EvenPeriodRetraction
+public import MilnorFibres.ShortProofs.EvenLevels
+public import Library.MilnorSteps.ParkingSystem
+public import Library.MilnorSteps.ConjugationActions
+public import Library.MilnorSteps.RealLevelSets
+public import MilnorFibres.ShortProofs.ConjugationExamples
+public import Library.MilnorSteps.MainLevels
+public import Library.MilnorSteps.OddLevels
+public import Library.MilnorSteps.StageLemma
+public import Library.MilnorSteps.FixedPlanes
+public import MilnorFibres.ShortProofs.PlaneOrbits
+public import Library.MilnorSteps.TwoFreeSummands
+public import Library.MilnorSteps.CancelLemma
+public import MilnorFibres.ShortProofs.HighStages
+public import MilnorFibres.ShortProofs.SingularPoints
+public import MilnorFibres.ShortProofs.InvariantForms
+public import MilnorFibres.ShortProofs.Diagrams
+public import Library.MilnorSteps.OddPositiveSigma
+public import Library.MilnorSteps.OddRetraction
+public import MilnorFibres.ShortProofs.FlatIntegrals
+public import Library.MilnorSteps.PowEqZeroIffOfPos
+public import Library.MilnorSteps.MemPiSetOfPiA
+public import Library.MilnorSteps.PeriodBounds
+public import Library.MilnorSteps.ResSingle
+public import Library.MilnorSteps.UpComplNull
+public import Library.MilnorSteps.SquareLemma
+public import Library.MilnorSteps.PositiveCore
+public import MilnorFibres.ShortProofs.FoldingExamples
+public import MilnorFibres.ShortProofs.MainTheorem
+public import MilnorFibres.ShortProofs.EvenLevelsTheorem
+public import MilnorFibres.ShortProofs.RankTwoComplex
+public import MilnorFibres.ShortProofs.RankTwoForm
+public import MilnorFibres.ShortProofs.EulerFibre
+public import MilnorFibres.ShortProofs.RankTwoQuotient
+public import MilnorFibres.ShortProofs.RankTwoGraph
+public import MilnorFibres.ShortProofs.RankTwoDiscs
+public import MilnorFibres.ShortProofs.RankTwoEven
+public import MilnorFibres.ShortProofs.GenusOfSurface
+public import MilnorFibres.ShortProofs.Fan
+public import Library.MilnorTools.ColOmOther
+public import MilnorFibres.ShortProofs.RankOne
+public import MilnorFibres.ShortProofs.Sectors
+public import MilnorFibres.ShortProofs.GoodForms
+public import MilnorFibres.ShortProofs.Gradients
+public import MilnorFibres.ShortProofs.FiniteType
+public import MilnorFibres.ShortProofs.PeriodExistence
+public import MilnorFibres.ShortProofs.RealLocus
+public import MilnorFibres.ShortProofs.PeriodCone
+public import MilnorFibres.ShortProofs.Existence
+public import MilnorFibres.ShortProofs.ClassicalForms
+public import MilnorFibres.ShortProofs.IntegralPhase
+public import MilnorFibres.ShortProofs.QuotientByW
+public import MilnorFibres.ShortProofs.QuotientFibre
+public import MilnorFibres.ShortProofs.ClusterCount
+public import MilnorFibres.ShortProofs.SpheresAndClusters
+public import Library.MilnorLevels.ReflectionFibres
+public import Library.MilnorLevels.LevelOneFree
+public import MilnorFibres.ShortProofs.LevelOneRankTwo
+public import MilnorFibres.ShortProofs.LevelOneSteps
+public import MilnorFibres.ShortProofs.LevelOneFan
+public import MilnorFibres.ShortProofs.PuncturedSurface
+public import Library.MilnorLevels.ShapeFibres
+public import Library.MilnorLevels.KeptFacets
+public import MilnorFibres.ShortProofs.TrivialActions
+public import Library.MilnorLevels.FixedSetDiagram
+public import Library.MilnorLevels.FibreDiagram
+public import Library.MilnorLevels.ParabolicShapes
+public import MilnorFibres.ShortProofs.ShapesOfSThree
+public import MilnorFibres.ShortProofs.SphereQuotient
+public import Library.MilnorSteps.FanSigns
+public import Library.MilnorSteps.LinkedFan
+public import Library.MilnorSteps.FanFacts
+public import MilnorFibres.ShortProofs.PeriodAppendix
+public import MilnorFibres.ShortProofs.StarProjection
+public import MilnorFibres.ShortProofs.FlatMap
+public import MilnorFibres.ShortProofs.RankTwoFlat
+public import MilnorFibres.ShortProofs.TypeATwo
+public import MilnorFibres.ShortProofs.ProductOfReflections
+public import MilnorFibres.ShortProofs.SThreeFixed
+public import MilnorFibres.ShortProofs.SThreeAnnulus
+public import MilnorFibres.ShortProofs.InverseBranches
+public import MilnorFibres.ShortProofs.PeriodicPoints
+public import MilnorFibres.ShortProofs.FixedCounts
+public import MilnorFibres.ShortProofs.PeriodicPointsSigns
+public import MilnorFibres.ShortProofs.PeriodicCountsSigns
+public import MilnorFibres.ShortProofs.SmallDimensions
+public import MilnorFibres.ShortProofs.EffectiveQuotient
+public import MilnorFibres.ShortProofs.OddUniform
+public import MilnorFibres.ShortProofs.PeriodStages
+public import MilnorFibres.ShortProofs.ShapeQuotientSphere
+public import MilnorFibres.ShortProofs.LevelOnePlaces
+public import MilnorFibres.ShortProofs.FibreByInvariants
+public import MilnorFibres.ShortProofs.FacetDescriptions
+public import MilnorFibres.ShortProofs.ClosedSurface
+public import MilnorFibres.ShortProofs.ShearProduct
+public import MilnorFibres.ShortProofs.FixedSetMaps
+public import MilnorFibres.ShortProofs.RealQuadric
+public import MilnorFibres.ShortProofs.Integrable
+public import MilnorFibres.ShortProofs.RankOneMap
+public import MilnorFibres.ShortProofs.FixedLine
+public import MilnorFibres.ShortProofs.PiSymmetry
+public import MilnorFibres.ShortProofs.MarkedFaceText
+public import MilnorFibres.ShortProofs.GraphQuotient
+public import MilnorFibres.ShortProofs.PlaneGraph
+public import MilnorFibres.ShortProofs.PlaneFaces
+public import MilnorFibres.ShortProofs.Translations
+public import MilnorFibres.ShortProofs.SphereComplex
+public import MilnorFibres.ShortProofs.FlatVectors
+public import MilnorFibres.ShortProofs.FixedSetLine
+public import MilnorFibres.ShortProofs.ConeSeparation
+public import MilnorFibres.ShortProofs.IterateRetraction
+public import MilnorFibres.ShortProofs.ProjectiveComplement
+public import MilnorFibres.ShortProofs.EvenDiscFaces
+public import MilnorFibres.ShortProofs.FixedShapes
+public import MilnorFibres.ShortProofs.IterateComplex
+public import MilnorFibres.ShortProofs.RotationQuotient
+public import MilnorFibres.ShortProofs.TwoTerm
+public import MilnorFibres.ShortProofs.UniqueLift
+public import MilnorFibres.ShortProofs.ChainsInFamily
+public import MilnorFibres.ShortProofs.EvenMapRemarks
+public import MilnorFibres.ShortProofs.TypeAMap
+public import MilnorFibres.ShortProofs.KeptExample
+public import MilnorFibres.ShortProofs.ShearMirrors
+public import MilnorFibres.ShortProofs.FlatScaling
+public import MilnorFibres.ShortProofs.StageEmbedding
+public import MilnorFibres.ShortProofs.LineFibre
+public import MilnorFibres.ShortProofs.FlatSymmetries
+public import MilnorFibres.ShortProofs.ChartContinuation
+public import MilnorFibres.ShortProofs.CoxeterSphere
+public import MilnorFibres.ShortProofs.CriterionPrinted
+public import MilnorFibres.ShortProofs.SmallFacts
+public import MilnorFibres.ShortProofs.RankOneFlat
+public import MilnorFibres.ShortProofs.EvenConj
+public import MilnorFibres.ShortProofs.ReversibleFamilies
+public import MilnorFibres.ShortProofs.IteratesJoint
+public import MilnorFibres.ShortProofs.ClosedSubgroups
+public import MilnorFibres.ShortProofs.OddFormula
+public import MilnorFibres.ShortProofs.AreaSteps
+public import MilnorFibres.ShortProofs.PositiveFormTest
+public import MilnorFibres.ShortProofs.FreeSummands
+public import MilnorFibres.ShortProofs.CellCount
+public import MilnorFibres.ShortProofs.QuadricCotangent
+public import MilnorFibres.ShortProofs.RealHypersurface
+public import MilnorFibres.ShortProofs.RealGoodForms
+public import MilnorFibres.ShortProofs.NoSymmetricForm
+public import MilnorFibres.ShortProofs.LocalSystem
+public import MilnorFibres.ShortProofs.CrassMap
+public import MilnorFibres.ShortProofs.PreimageOfSphere
+public import MilnorFibres.ShortProofs.PlaneGraphQuotient
+public import MilnorFibres.ShortProofs.CoefficientForms
+public import MilnorFibres.ShortProofs.HeightGraph
+public import MilnorFibres.ShortProofs.CountsForSThree
+public import MilnorFibres.ShortProofs.GradientMap
+public import MilnorFibres.ShortProofs.PlaceLink
+public import MilnorFibres.ShortProofs.ParkingRemark
+public import MilnorFibres.ShortProofs.OnePolytope
+public import MilnorFibres.ShortProofs.BranchSeries
+public import MilnorFibres.ShortProofs.QuotedCycles
+public import MilnorFibres.ShortProofs.EmbeddedRetract
+public import MilnorFibres.ShortProofs.RotationArcs
+public import MilnorFibres.ShortProofs.SignRule
+public import MilnorFibres.ShortProofs.PeriodAllLevels
+public import MilnorFibres.ShortProofs.LevelOneTypes
+public import MilnorFibres.ShortProofs.LevelOneIdentity
+public import MilnorFibres.ShortProofs.AppendixAllLevels
+public import MilnorFibres.ShortProofs.RealFlatFunctions
+public import MilnorFibres.ShortProofs.RetractAllLevels
+public import MilnorFibres.ShortProofs.EvenEveryForm
+public import MilnorFibres.ShortProofs.FanFactsAllLevels
+public import MilnorFibres.ShortProofs.LinkedFanAllLevels
+public import MilnorFibres.ShortProofs.NearPosAllLevels
+public import MilnorFibres.ShortProofs.RotationAllLevels
+public import MilnorFibres.ShortProofs.OddFormulaAllLevels
+public import MilnorFibres.ShortProofs.TwoTermAllLevels
+public import MilnorFibres.ShortProofs.LinkedLifts
+public import MilnorFibres.ShortProofs.SymmetriesAllLevels
+public import AuditExtra.Solution
+public import AuditExtra.SolutionFaces
+
+@[expose] public section
 
 /-!
 # The listed statements of the paper

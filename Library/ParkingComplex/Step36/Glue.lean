@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step36.Basic
-import Library.ParkingComplex.Step25.Glue
-import Library.ParkingComplex.Step27.Glue
-import Library.ParkingComplex.Step13.Glue
-import Library.ParkingComplex.Step19.Glue
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+module
+
+public import Library.ParkingComplex.Step36.Basic
+public import Library.ParkingComplex.Step25.Glue
+public import Library.ParkingComplex.Step27.Glue
+public import Library.ParkingComplex.Step13.Glue
+public import Library.ParkingComplex.Step19.Glue
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+
+@[expose] public section
 
 /-!
 # Edges of the Coxeter graph

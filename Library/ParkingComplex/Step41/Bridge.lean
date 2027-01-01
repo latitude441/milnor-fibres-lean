@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step41.Basic
-import Library.ParkingComplex.Step20.Basic
-import Library.ParkingComplex.Step20.Glue
-import Library.ParkingComplex.Step20.TauApi
-import Library.ParkingComplex.Step20.VecApi
-import Library.ParkingComplex.Step20.Main
-import Library.ParkingComplex.Step20.L0Api
-import Library.ParkingComplex.Step20.PathApi
-import Library.ParkingComplex.Step20.OrbApi
+module
+
+public import Library.ParkingComplex.Step41.Basic
+public import Library.ParkingComplex.Step20.Basic
+public import Library.ParkingComplex.Step20.Glue
+public import Library.ParkingComplex.Step20.TauApi
+public import Library.ParkingComplex.Step20.VecApi
+public import Library.ParkingComplex.Step20.Main
+public import Library.ParkingComplex.Step20.L0Api
+public import Library.ParkingComplex.Step20.PathApi
+public import Library.ParkingComplex.Step20.OrbApi
+
+@[expose] public section
 
 /-!
 # Class products, fundamental weights and `x_a`: the statements that this folder uses

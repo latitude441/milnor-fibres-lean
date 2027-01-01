@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FullLoops
-import Library.MilnorSteps.TurnSmul
-import Library.MilnorSteps.HalfO
-import Library.MilnorSteps.RegRg
-import Library.MilnorSteps.FctCongr
-import Library.MilnorSteps.TurnHtpy
-import MilnorFibres.ShortProofs.PeriodMap
+module
+
+public import Library.MilnorSteps.FullLoops
+public import Library.MilnorSteps.TurnSmul
+public import Library.MilnorSteps.HalfO
+public import Library.MilnorSteps.RegRg
+public import Library.MilnorSteps.FctCongr
+public import Library.MilnorSteps.TurnHtpy
+public import MilnorFibres.ShortProofs.PeriodMap
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Proposition A.13
@@ -69,7 +75,6 @@ such that the image under `Ψ` of the path "back along the joining path, `γ`, `
 Differences: the print scales `Ψ`, here the common factor is in the `p_l` ("scaled suitably"); the print identifies loops up to homotopy with no word on `δ`, here the statement is for all small `δ`; the compared path is one explicit path for each `δ`. `W` is any finite irreducible Coxeter group, `m ≥ 2`, any two-colouring. No published theorem is cited.
 -/
 namespace MilnorFibres.BaseLoops
-set_option linter.all false
 set_option maxHeartbeats 2400000
 open Topology Filter
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -1285,10 +1290,4 @@ theorem full_c_new {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W]
 
 end Final
 
-#print axioms hf_dj_new
-#print axioms qc_path_new
-#print axioms loopO_new
-#print axioms loop_mono_new
-#print axioms full_loops_new
-#print axioms full_c_new
 end MilnorFibres.BaseLoops

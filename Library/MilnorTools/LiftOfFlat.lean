@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FrameSmul
-import Library.MilnorTools.FrameIndep
-import Library.MilnorTools.CommZero
+module
+
+public import Library.MilnorTools.FrameSmul
+public import Library.MilnorTools.FrameIndep
+public import Library.MilnorTools.CommZero
+
+@[expose] public section
 
 /-!
 # A half turn at a wall moves the coordinate of each neighbour node

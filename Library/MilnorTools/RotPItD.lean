@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RankMapField
-import Library.MilnorTools.RowTToNMul
-import Library.ParkingComplex.Step59.BaseApi
-import Mathlib
-import Library.MilnorTools.RotToPMul
-import Library.MilnorTools.CJCoordOther
+module
+
+public import Library.MilnorTools.RankMapField
+public import Library.MilnorTools.RowTToNMul
+public import Library.ParkingComplex.Step59.BaseApi
+public import Mathlib
+public import Library.MilnorTools.RotToPMul
+public import Library.MilnorTools.CJCoordOther
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

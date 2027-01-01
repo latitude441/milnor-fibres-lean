@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SolEmpty
-import Library.MilnorTools.InAApply
-import Library.MilnorTools.OmmNonneg
-import Library.MilnorTools.BoxCompact
+module
+
+public import Library.MilnorSteps.SolEmpty
+public import Library.MilnorTools.InAApply
+public import Library.MilnorTools.OmmNonneg
+public import Library.MilnorTools.BoxCompact
+
+@[expose] public section
 
 /-!
 # Section 3.1: the flat functions in rank one
@@ -16,12 +20,11 @@ HAND PROOF. For `n = 1` there is one positive root `α`, `⟨α, α⟩ = 1`, and
 
 FIDELITY. `B` has one element `l`; the roots have length 1. `IsFlatm cs m w U` is the system (3.1) for vectors, `IsSolm` the one for functions. `m` is any natural number. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `rank_one_flat`: SAME, Section 3.1, rank one: w = x^m and f = <x,w>/kappa = x^(m+1)/(m+1), with df = <w,dx>; each solution is locally a multiple of x^(m+1).
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RankOneFlat
 open Topology Filter Set
@@ -108,4 +111,3 @@ theorem rank_one_flat [Subsingleton B] (l : B) (χ : Bicolouring cs) (m : ℕ) :
   · exact PLZ5.sol_one χ l hf hz
 end MilnorFibres.RankOneFlat
 end
-#print axioms MilnorFibres.RankOneFlat.rank_one_flat

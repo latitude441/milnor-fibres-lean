@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step62.Basic
-import Library.ParkingComplex.Step71.Main
-import Library.ParkingComplex.Step72.Basic
-import Mathlib.Algebra.Group.Int.Even
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step62.Basic
+public import Library.ParkingComplex.Step71.Main
+public import Library.ParkingComplex.Step72.Basic
+public import Mathlib.Algebra.Group.Int.Even
+
+@[expose] public section
 
 /-!
 # The upper bound for the sum of two dimensions, from bounds on face frames

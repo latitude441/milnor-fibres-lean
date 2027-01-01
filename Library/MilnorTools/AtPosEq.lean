@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LabNonneg
-import Library.MilnorTools.FlatHomeo
+module
+
+public import Library.MilnorTools.LabNonneg
+public import Library.MilnorTools.FlatHomeo
+
+@[expose] public section
 
 /-!
 # A flat map on the open tube of a facet is given by one chart

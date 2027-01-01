@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HopfGeTwo
+module
+
+public import Library.MilnorTools.HopfGeTwo
+
+@[expose] public section
 
 /-!
 # Scalar separation on the cone of the doubled fan
@@ -26,7 +30,7 @@ WHAT LEAN STATES
 
 DIFFERENCES. The cone `C1` contains `0`, so `x` is assumed to be not `0`. `st` is the permutation of the simple roots that the longest element gives, as in the other files on the fan.
 
-Reader verdicts:
+AI reader verdicts:
 - `CONESEP.fp_rot`: WEAKER, Section 4.1, the text after (4.2): Missing: the two-term formula for e^{i beta} z itself, and that both coefficients are at least 0. Given in full: for z in C_1 and 0 <= beta <= pi/D the first part of e^{i beta} z is sin(pi/D-beta)/sin(pi/D) z.
 - `CONESEP.separation`: SAME, Section 4.1, the text after (4.2), the relation for the cone C_1 without 0: x and ux in C_1, x not 0, |u|=1 give u^D=1, for all m >= 2 and both colourings; the index map i -> i* is given by its defining property.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.

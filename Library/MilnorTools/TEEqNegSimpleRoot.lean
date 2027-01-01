@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step1.Basic
-import Library.MilnorBase.RootSystem.FormB
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step18.OptApi
-import Library.ParkingComplex.Step43.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Mathlib.Tactic
-import Library.MilnorTools.TradeReflEqFpp
+module
+
+public import Library.ParkingComplex.Step1.Basic
+public import Library.MilnorBase.RootSystem.FormB
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step18.OptApi
+public import Library.ParkingComplex.Step43.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Mathlib.Tactic
+public import Library.MilnorTools.TradeReflEqFpp
+
+@[expose] public section
 
 /-!
 # Transport of the roots and of the colour products along a bijection of the nodes

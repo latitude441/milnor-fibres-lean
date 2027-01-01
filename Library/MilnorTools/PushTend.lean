@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.AtPosEq
+module
+
+public import Library.MilnorTools.AtPosEq
+
+@[expose] public section
 
 /-!
 # Sections of a flat map over a box

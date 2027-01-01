@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.GoalGeTwo
-import Library.MilnorTools.RegBall
-import Library.MilnorTools.SmulSimple
+module
+
+public import Library.MilnorTools.GoalGeTwo
+public import Library.MilnorTools.RegBall
+public import Library.MilnorTools.SmulSimple
+
+@[expose] public section
 
 /-!
 # The period theorem at every level `m ≥ 2`, from the start value alone

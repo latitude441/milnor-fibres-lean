@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.KKFrontier
-import Library.MilnorTools.PlanCloses
+module
+
+public import Library.MilnorTools.KKFrontier
+public import Library.MilnorTools.PlanCloses
+
+@[expose] public section
 
 /-!
 # The cells of an equivariant flat map at an even level
@@ -20,7 +24,6 @@ near a regular point the components of `Q` are combinations of those of the poly
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 namespace CEL
 

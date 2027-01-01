@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PlaneGraph
-import MilnorFibres.ShortProofs.DiscForms
+module
+
+public import MilnorFibres.ShortProofs.PlaneGraph
+public import MilnorFibres.ShortProofs.DiscForms
+
+@[expose] public section
 
 /-!
 # Section 7.2: `𝒳` is the quotient of the finite graph `X_E` by the free action of `μ_D`
@@ -16,12 +20,11 @@ NO CITED THEOREM.
 
 FIDELITY. `H` is a subgroup of `G = W × μ_D` with a fixed space of dimension `s = 2` (`hd`), and `m ≥ 2`, as in the section. `L` identifies `V_ℂ` with a unitary space `E`; `hst`, `hH` are the data of the period map (they exist: `MilnorFibres.PeriodExistence.onezero_exists` uses the same data), `A` is the action on the vertices. `Xc A` is `|Δ|`, `Fx H (Xc A)` is `X_E`, `EH E H` the fixed space (`E` in the text), `Kp … H` is `Kper ∩ E`, and `Lines` is `𝒳`. `D = mh + 2` is `dg χ m`, and `qh H k` is the action of `k ∈ μ_D` on `X_E`. `lines_quotient`: `X_E` is a finite graph with `v + (D - 1)² = e + 1`; `μ_D` acts freely on it; there is an equivariant continuous map `F` that meets each ray of `Kper ∩ E` once; the map `p : X_E → 𝒳`, `x ↦` the line of `F(x)`, is a quotient map of topological spaces, and its fibres are exactly the orbits of `μ_D`. The clause that the scalars in `Γ` are the elements of `μ_D` is in the module FixedLine (`scalars`).
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.PlaneGraphQuotient.lines_quotient`: WEAKER than the text of Section 7.2 before Lemma 7.3. Missing: that the graph is connected; that the set of the lines is a finite graph with the Euler number 2 - D; that the scalars of Gamma are the elements of mu_D; the D faces, which are open discs with closed walks as boundaries. The theorem assumes the homeomorphism of the period theorem. The missing parts are in `MilnorFibres.PlaneGraph.plane_graph`, `MilnorFibres.FixedLine.scalars`, `MilnorFibres.PlaneGraph.face_card`, `MilnorFibres.PlaneGraph.face_disc` (with a cited hypothesis) and `MilnorFibres.EvenDiscFaces.face_disc_even`.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 
 namespace MilnorFibres.PlaneGraphQuotient

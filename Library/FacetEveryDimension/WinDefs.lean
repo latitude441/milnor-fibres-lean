@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.BaseDefs
-import Library.FacetEveryDimension.LatConst
-import Library.FacetEveryDimension.Star
-import Library.FacetAllDim.Steep
-import Library.FacetAllDim.Lay
+module
+
+public import Library.FacetEveryDimension.BaseDefs
+public import Library.FacetEveryDimension.LatConst
+public import Library.FacetEveryDimension.Star
+public import Library.FacetAllDim.Steep
+public import Library.FacetAllDim.Lay
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

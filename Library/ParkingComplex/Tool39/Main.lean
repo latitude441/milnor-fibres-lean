@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step73.Main
-import Library.ParkingComplex.Step73.MainOpt
-import Mathlib
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step73.Main
+public import Library.ParkingComplex.Step73.MainOpt
+public import Mathlib
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Trace bounds for a colour product on a component of a parabolic root system

@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step48.Basic
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step44.Bridge
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step72.Rot
-import Library.ParkingComplex.Step72.Lev
-import Library.ParkingComplex.Step73.Main
-import Library.ParkingComplex.Step73.RootApi
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step48.Basic
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step44.Bridge
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step72.Rot
+public import Library.ParkingComplex.Step72.Lev
+public import Library.ParkingComplex.Step73.Main
+public import Library.ParkingComplex.Step73.RootApi
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+
+@[expose] public section
 
 /-!
 # A link between three roots of a cluster at a leaf of the Coxeter graph

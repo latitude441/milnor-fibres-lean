@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step53.Shared
-import Library.MilnorBase.RootSystem.Fixer
-import Library.ParkingComplex.Step18.Main
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step16.MainOpt
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step49.Main
+module
+
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step53.Shared
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.ParkingComplex.Step18.Main
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step49.Main
+
+@[expose] public section
 
 /-!
 # The dimension of a fixed space, and the rotation as a piecewise linear map

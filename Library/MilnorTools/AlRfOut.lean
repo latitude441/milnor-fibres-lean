@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FrameIndep
-import Library.MilnorTools.OrthConvex
-import Library.MilnorTools.LiftEqOfPreconnected
-import Library.MilnorTools.TubeOfFlat
+module
+
+public import Library.MilnorTools.FrameIndep
+public import Library.MilnorTools.OrthConvex
+public import Library.MilnorTools.LiftEqOfPreconnected
+public import Library.MilnorTools.TubeOfFlat
+
+@[expose] public section
 
 /-!
 # The edge basis near an open face of the chamber, and the ends of a family of flat lifts

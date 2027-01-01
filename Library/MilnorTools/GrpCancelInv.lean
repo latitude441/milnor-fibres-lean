@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ShellingOnFlats
-import Library.ParkingComplex.Step62.Main
+module
+
+public import Library.MilnorTools.ShellingOnFlats
+public import Library.ParkingComplex.Step62.Main
+
+@[expose] public section
 
 /-!
 # The orbit complex of an element of `W` is the part of the complex over its fixed space

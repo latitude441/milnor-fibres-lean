@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.MovedDiffeo
+module
+
+public import Library.MilnorTools.MovedDiffeo
+
+@[expose] public section
 
 /-!
 # Stability conditions modulo twists and the orbit space: the central charge as a frame of flat coordinates

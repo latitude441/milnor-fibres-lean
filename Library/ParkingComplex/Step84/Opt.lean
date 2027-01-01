@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step84.Glue
-import Library.ParkingComplex.Step81.Main
-import Library.ParkingComplex.Step81.MainOpt
+module
+
+public import Library.ParkingComplex.Step84.Glue
+public import Library.ParkingComplex.Step81.Main
+public import Library.ParkingComplex.Step81.MainOpt
+
+@[expose] public section
 
 /-!
 # The products of labels in the middle range

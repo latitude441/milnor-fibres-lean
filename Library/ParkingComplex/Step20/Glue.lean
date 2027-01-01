@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step20.Basic
-import Library.ParkingComplex.Step16.MainOpt
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.ParkingComplex.Step9.Bic
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+module
+
+public import Library.ParkingComplex.Step20.Basic
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.ParkingComplex.Step9.Bic
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+
+@[expose] public section
 
 /-!
 # Roots, the Coxeter element and diagram automorphisms: the statements that this folder uses

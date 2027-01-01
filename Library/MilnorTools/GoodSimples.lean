@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ChartHSymmAt
-import Library.MilnorTools.PosAgreeOf
-import Library.MilnorTools.NearOfBall
-import Library.MilnorTools.Nodes
-import Library.MilnorTools.AddIso
-import Library.MilnorTools.TwistStatement
+module
+
+public import Library.MilnorTools.ChartHSymmAt
+public import Library.MilnorTools.PosAgreeOf
+public import Library.MilnorTools.NearOfBall
+public import Library.MilnorTools.Nodes
+public import Library.MilnorTools.AddIso
+public import Library.MilnorTools.TwistStatement
+
+@[expose] public section
 
 /-!
 # The stability space modulo the braid group for every finite simply laced group

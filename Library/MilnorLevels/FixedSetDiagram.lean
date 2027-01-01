@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.DiagramNodes
+module
+
+public import Library.MilnorLevels.DiagramNodes
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -20,7 +24,7 @@ FIDELITY STATEMENT
 * `CONN.nodes` (Theorem 10.2). `q` is the polytope `P`, `r = d_0` its dimension; here `r ≥ 3` is enough. `Sb q` is the set of the subgroups `K ≠ 1` of `Aut(P)` that fix a class. `Nod N K` is a polytope `P_K` of dimension `r + |K| - 1` with more than `N` vertices, the isomorphism `s : N(K) → Aut(P_K)`, and the closed embedding `res` with the image `M(P)^K` and `res(s(g)c) = g res(c)`: this is part (1).
 `Fcs` has the parts (2) to (4): the marked faces `e0 g` of the type of `P` with the restriction maps `c ↦ g⁻¹ res(c)`; the marked faces `e H a` of the type of `P_H` with `res_H ∘ ρ = a⁻¹ res_K`; all these vertex lists are pairwise disjoint, and `s(n)` carries the face of `g` to that of `ng`.
 `CONN.nodes` has as hypothesis that `Aut(P)` is a group of isometries without reflections in each dimension above `r`. `CONN.subgroup_diagram` (`KeptFacets.lean`) has the printed hypothesis that `Aut(P)` is isomorphic to a subgroup of `O(d_0)`. No published theorem is a hypothesis.
-  Reader verdict: WEAKER than the printed statement 10.2: as `CONN.subgroup_diagram`, with another hypothesis on the group: the dimension d_0 + l(H) is missing. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: WEAKER than the printed statement 10.2: as `CONN.subgroup_diagram`, with another hypothesis on the group: the dimension d_0 + l(H) is missing. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 noncomputable section

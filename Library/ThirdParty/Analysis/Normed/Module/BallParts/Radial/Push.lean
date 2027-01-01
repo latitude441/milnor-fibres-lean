@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ray
 public import Mathlib.Topology.UnitInterval
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Retraction
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Retraction
 
 /-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/Analysis/Normed/Module/Ball/Radial/Push.lean). -/
 

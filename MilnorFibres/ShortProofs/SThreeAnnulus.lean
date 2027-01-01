@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.ParabolicShapes
-import MilnorFibres.ShortProofs.TypeATwo
+module
+
+public import Library.MilnorLevels.ParabolicShapes
+public import MilnorFibres.ShortProofs.TypeATwo
+
+@[expose] public section
 
 /-!
 # Example 10.4: the space without names is an open annulus (auxiliary module)
@@ -27,7 +31,6 @@ None, because no numbered statement of the paper is in this file.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.TypeATwo
 open F1 F16 CLFOLDOPP
@@ -336,6 +339,3 @@ theorem plane_annulus : Nonempty (Pl ≃ₜ Ann) := by
     exact ((Complex.continuous_ofReal.comp h1).mul continuous_subtype_val).sub continuous_const
 end MilnorFibres.TypeATwo
 end
-#print axioms MilnorFibres.TypeATwo.good_Q0
-#print axioms MilnorFibres.TypeATwo.orb_plane
-#print axioms MilnorFibres.TypeATwo.plane_annulus

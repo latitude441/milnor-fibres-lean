@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OverUniq
-import Library.MilnorTools.InvarianceConv
-import Library.MilnorTools.HolFormm
+module
+
+public import Library.MilnorTools.OverUniq
+public import Library.MilnorTools.InvarianceConv
+public import Library.MilnorTools.HolFormm
+
+@[expose] public section
 
 /-!
 # Full tubes over all clusters from the belts and the stars, rank at least three

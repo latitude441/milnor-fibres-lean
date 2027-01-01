@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RootSets
-import Library.MilnorBase.Noncrossing.InvariantTheory
+module
+
+public import MilnorFibres.ShortProofs.RootSets
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+
+@[expose] public section
 
 /-!
 # The fixed space, invariants on it, and power sums

@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TriZeroRight
-import Library.MilnorTools.IsIsoOfNe
-import Library.MilnorTools.PosAgreeOf
-import Library.MilnorTools.IsCoord
+module
+
+public import Library.MilnorTools.TriZeroRight
+public import Library.MilnorTools.IsIsoOfNe
+public import Library.MilnorTools.PosAgreeOf
+public import Library.MilnorTools.IsCoord
+
+@[expose] public section
 
 /-!
 # The bijection from the orbits of stability conditions to the glued space

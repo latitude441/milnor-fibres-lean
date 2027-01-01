@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LateNonpos
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.ShiftNeg
-import Library.MilnorTools.FanPerron
+module
+
+public import Library.MilnorTools.LateNonpos
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.ShiftNeg
+public import Library.MilnorTools.FanPerron
+
+@[expose] public section
 
 /-!
 # Linked pairs of facets over `m`-clusters: cut spaces, cones, weights and the exchange

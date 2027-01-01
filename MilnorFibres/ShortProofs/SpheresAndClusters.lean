@@ -2,11 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.LocallyNilpotent
-import Library.MilnorLevels.SimpleMatrix
-import MilnorFibres.ShortProofs.ClusterCount
-import MilnorFibres.ShortProofs.QuotientByW
-import MilnorFibres.ShortProofs.QuotientFibre
+module
+
+import all Library.MilnorLevels.MobiusExists
+public import Library.MilnorLevels.LocallyNilpotent
+public import Library.MilnorLevels.SimpleMatrix
+public import MilnorFibres.ShortProofs.ClusterCount
+public import MilnorFibres.ShortProofs.QuotientByW
+public import MilnorFibres.ShortProofs.QuotientFibre
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Remark 9.1: the number of the spheres is the number of the (m-1)-clusters
@@ -42,7 +49,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.SpheresAndClusters
 open F1 F16
@@ -360,5 +366,3 @@ theorem matrix_group (f : PaperII.BasicInvariants cs) :
   exact ⟨q, hq, ⟨(quot_same hQ).some.trans E⟩⟩
 end MilnorFibres.SpheresAndClusters
 end
-#print axioms MilnorFibres.SpheresAndClusters.spheres_are_clusters
-#print axioms MilnorFibres.SpheresAndClusters.matrix_group

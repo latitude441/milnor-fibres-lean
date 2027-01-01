@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LptLinearIndependentOfFace
+module
+
+public import Library.MilnorTools.LptLinearIndependentOfFace
+
+@[expose] public section
 
 /-!
 # Pairings with a cluster across a wall, and the inner products of the labels

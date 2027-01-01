@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step8.BR
-import Library.MilnorTools.RotToPMul
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.ConnectedGraph
-import Library.MilnorTools.FaithfulTrace
+module
+
+public import Mathlib
+public import Library.ParkingComplex.Step8.BR
+public import Library.MilnorTools.RotToPMul
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.ConnectedGraph
+public import Library.MilnorTools.FaithfulTrace
+
+@[expose] public section
 
 /-!
 # A two-dimensional complex on a fixed space of dimension 3 for `E₈`
@@ -22,7 +26,6 @@ HAND PROOF. (1) Order complexes. For a finite simplicial complex `K` let `Q K` b
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 set_option linter.deprecated false
 

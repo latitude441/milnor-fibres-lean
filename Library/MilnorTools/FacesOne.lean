@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SpanNegIm
-import Library.MilnorTools.ImageCones
-import Library.MilnorTools.LPLenAll
-import Library.MilnorTools.TensorKerNatural
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.MemFacFalse
+module
+
+public import Library.MilnorTools.SpanNegIm
+public import Library.MilnorTools.ImageCones
+public import Library.MilnorTools.LPLenAll
+public import Library.MilnorTools.TensorKerNatural
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.MemFacFalse
+
+@[expose] public section
 
 /-!
 # The doubled cluster fan is the fan at level 1

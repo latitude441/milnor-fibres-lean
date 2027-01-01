@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FormNonnegOfNonneg
-import Library.MilnorTools.FormSimpleEmbPos
-import Library.MilnorTools.MapMemFacesPush
-import Library.ParkingComplex.Step2.Basic
-import Library.MilnorTools.PaperListExists
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
-import Library.MilnorTools.PfSubIff
-import Library.MilnorTools.RootImage
+module
+
+public import Library.MilnorTools.FormNonnegOfNonneg
+public import Library.MilnorTools.FormSimpleEmbPos
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.ParkingComplex.Step2.Basic
+public import Library.MilnorTools.PaperListExists
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+public import Library.MilnorTools.PfSubIff
+public import Library.MilnorTools.RootImage
+
+@[expose] public section
 
 /-!
 # A list of the facets of the positive part of the parking complex

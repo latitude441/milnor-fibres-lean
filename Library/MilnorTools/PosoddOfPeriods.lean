@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ReflCommOfOrth
-import Library.MilnorTools.GoodFormRestrictS
-import Library.MilnorTools.RightForm
+module
+
+public import Library.MilnorTools.ReflCommOfOrth
+public import Library.MilnorTools.GoodFormRestrictS
+public import Library.MilnorTools.RightForm
+
+@[expose] public section
 
 /-!
 # Type `D_n`: the invariant form with positive real part from a cone of points with real periods

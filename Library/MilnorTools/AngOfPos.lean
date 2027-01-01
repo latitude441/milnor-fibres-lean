@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HopfGeTwo
-import Library.MilnorTools.SpecialPt
+module
+
+public import Library.MilnorTools.HopfGeTwo
+public import Library.MilnorTools.SpecialPt
+
+@[expose] public section
 
 /-!
 # From an angle function on the period cone to the equivalence with the Milnor fibre
@@ -23,7 +27,6 @@ FIDELITY. This is a support file. It states no printed result of the paper. `PLA
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -120,7 +123,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -307,7 +309,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

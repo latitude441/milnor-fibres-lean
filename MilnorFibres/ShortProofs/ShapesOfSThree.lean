@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.LineNeg
-import MilnorFibres.ShortProofs.SThreeAnnulus
-import MilnorFibres.ShortProofs.SThreeFixed
+module
+
+public import Library.MilnorLevels.LineNeg
+public import MilnorFibres.ShortProofs.SThreeAnnulus
+public import MilnorFibres.ShortProofs.SThreeFixed
+
+@[expose] public section
 
 /-!
 # Example 10.4 (shapes for the symmetric group S_3)
@@ -36,7 +40,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.TypeATwo
 open F1 F16 CLFOLDOPP
@@ -268,4 +271,3 @@ theorem example_shapes (cs : CoxeterSystem M W) (χ : Bicolouring cs) (hB : ∀ 
   exact ⟨V, fV, v, s, h1, h2, h4, h5, h6⟩
 end MilnorFibres.TypeATwo
 end
-#print axioms MilnorFibres.TypeATwo.example_shapes

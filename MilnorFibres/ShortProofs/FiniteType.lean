@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FermatFibBouquet
+module
+
+public import Library.MilnorTools.FermatFibBouquet
+
+@[expose] public section
 
 /-!
 # Lemma 2.10, second sentence: the Milnor fibre of a good form is a finite `G`-CW complex up to `G`-homotopy
@@ -21,7 +25,6 @@ READER VERDICTS
 * `level_cw`: STRONGER than the printed statement 2.10: Second statement: G-homotopy type of a finite G-CW complex; also for reducible W and any D that is not 0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 open Topology Module Set
@@ -872,4 +875,3 @@ theorem level_cw {D : ℕ} (hD : D ≠ 0) {P : MvPolynomial B ℂ} (hP : MILROT.
 end Level
 end MilnorFibres.FiniteType
 end
-#print axioms MilnorFibres.FiniteType.level_cw

@@ -8,12 +8,22 @@ The upstream copyright and author notices are retained below.
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Authors: Álvaro Begué
 -/
-import Library.ThirdParty.Schoenflies.CombinatorialInvariance
-import Library.ThirdParty.Schoenflies.GeneralCrosscut
-import Library.ThirdParty.Schoenflies.ModelCurve
-import Library.ThirdParty.Schoenflies.AccessibleJoin
-import Library.ThirdParty.Schoenflies.Jordan
-import Library.ThirdParty.Schoenflies.Line
+module
+
+import all Mathlib.Combinatorics.Graph.Basic
+import all Mathlib.Combinatorics.Graph.Delete
+import all Mathlib.Combinatorics.Graph.Subgraph
+public import Library.ThirdParty.Schoenflies.CombinatorialInvariance
+public import Library.ThirdParty.Schoenflies.GeneralCrosscut
+public import Library.ThirdParty.Schoenflies.ModelCurve
+public import Library.ThirdParty.Schoenflies.AccessibleJoin
+public import Library.ThirdParty.Schoenflies.Jordan
+public import Library.ThirdParty.Schoenflies.Line
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/SchoenfliesTheorem/InitialPair.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

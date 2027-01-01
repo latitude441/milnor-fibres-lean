@@ -36,7 +36,7 @@ public import Library.ThirdParty.Algebra.Category.ModuleCat.Colimits
 public import Library.ThirdParty.AlgebraicTopology.Singular.Reduced
 public import Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Skeleton
 public import Library.ThirdParty.AlgebraicTopology.Singular.Sphere
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Homeomorph
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Library.ThirdParty.Topology.CWComplex.Classical.Sphere.Basic

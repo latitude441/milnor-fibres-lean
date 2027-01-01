@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PathIntegrals
-import Library.MilnorSteps.PLIntegralsA
-import Library.MilnorSteps.PLIntegralsLoop
+module
+
+public import MilnorFibres.ShortProofs.PathIntegrals
+public import Library.MilnorSteps.PLIntegralsA
+public import Library.MilnorSteps.PLIntegralsLoop
+
+@[expose] public section
 
 /-!
 # Moving paths
@@ -20,11 +24,10 @@ path has the branch `(s/s₀)^(m/2) a h(p)/h(d)`, which has the given value `a` 
 FIDELITY STATEMENT
 
 A support file of Lemma 8.3. Its theorems are steps of the proof; the paper does not state them alone.
-Reader verdict: none, because no numbered statement of the paper is here.
+AI reader verdict: none, because no numbered statement of the paper is here.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.MovingPaths
 open Complex Set MeasureTheory Filter Topology Metric

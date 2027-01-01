@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.SphereQuotient
-import MilnorFibres.ShortProofs.ShapesOfSThree
-import Library.MilnorLevels.KeptFacets
+module
+
+public import MilnorFibres.ShortProofs.SphereQuotient
+public import MilnorFibres.ShortProofs.ShapesOfSThree
+public import Library.MilnorLevels.KeptFacets
+
+@[expose] public section
 
 /-!
 # Example 10.4: the space `M_0(P)` is the quotient by `S_3` of the sphere without the 8 zeros
@@ -19,12 +23,11 @@ FIDELITY. `W` is any group with a Coxeter system with two nodes `a`, `b` and `M 
 `Zer` the set of the 8 zeros in `ℂ ∪ {∞}`, `SQ hB hab cs Zerᶜ` the quotient by `W` of the sphere without `Zer`, `Ann` the open annulus. One theorem now has the polytope, its 48 automorphisms and the homeomorphism of `M_0(P)` itself with this quotient, given by the coordinate `t`. That the zeros are two orbits and that the quotient of the sphere is a sphere
 is `MilnorFibres.SphereQuotient.annulus_over_sphere`, for the same objects.
 
-Reader verdict:
+AI reader verdict:
 - `MilnorFibres.ShapeQuotientSphere.shape_quotient`: WEAKER, the printed statement 10.4: Gives the 4-polytope, 48 automorphisms, M(P) = the fibre, M_0(P) = open annulus with coordinate t. Missing: genus 21 and 8 punctures, the whole second paragraph (the six subgroups, 8 fixed points, the 5-polytope with 16 automorphisms and 8 classes).
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.ShapeQuotientSphere
 open F1 F16 CLFOLDOPP MilnorFibres.TypeATwo MilnorFibres.SphereQuotient
@@ -68,4 +71,3 @@ theorem shape_quotient (hB : ∀ i, i = a ∨ i = b) (hab : a ≠ b) (cs : Coxet
   rw [Nat.card_prod, card_W hB hab cs h3, HasEnoughRootsOfUnity.natCard_rootsOfUnity ℂ 8]
 end MilnorFibres.ShapeQuotientSphere
 end
-#print axioms MilnorFibres.ShapeQuotientSphere.shape_quotient

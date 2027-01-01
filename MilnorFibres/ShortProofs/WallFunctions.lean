@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.WallNumbers
-import MilnorFibres.ShortProofs.WallLocalForm
-import Library.MilnorSteps.TurnCongr
+module
+
+public import MilnorFibres.ShortProofs.WallNumbers
+public import MilnorFibres.ShortProofs.WallLocalForm
+public import Library.MilnorSteps.TurnCongr
+
+@[expose] public section
 
 /-!
 # Lemma 3.2: the wall functions and their half turns
@@ -25,7 +29,6 @@ From the library file with this statement only the two definitions `Tq` and `Gam
 REMARK ON THE PRINT. In step (4) the rank-two number is computed at the level `m` itself. The print does the same.
 -/
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace MilnorFibres.WallFunctions
@@ -140,4 +143,3 @@ end MilnorFibres.WallFunctions
 
 /-- the statement is word for word that of the first proof in `Library/` -/
 theorem same_wall_functions : type_of% @Z3Wall.lem_wall := @MilnorFibres.WallFunctions.wall_functions
-#print axioms MilnorFibres.WallFunctions.wall_functions

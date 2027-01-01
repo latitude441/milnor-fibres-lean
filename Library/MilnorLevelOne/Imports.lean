@@ -2,859 +2,863 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.ComplexReflection.GaloisTwists
-import Library.MilnorBase.ComplexReflection.Groups
-import Library.MilnorBase.ComplexReflection.GroupsForParking
-import Library.MilnorBase.ComplexReflection.ParkingOrbit
-import Library.MilnorBase.ComplexReflection.WellGenerated
-import Library.MilnorBase.CoxeterGroups.AlternatingWords
-import Library.MilnorBase.CoxeterGroups.ExchangeCondition
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Library.MilnorBase.CoxeterGroups.ParabolicCosets
-import Library.MilnorBase.CoxeterGroups.ParabolicMembership
-import Library.MilnorBase.Koszul.Deformation
-import Library.MilnorBase.Koszul.DeformationForParking
-import Library.MilnorBase.Koszul.Duality
-import Library.MilnorBase.Koszul.DualityForParking
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorBase.Noncrossing.ReflectionLength
-import Library.MilnorBase.Noncrossing.RotationNumbers
-import Library.MilnorBase.RootSystem.Basic
-import Library.MilnorBase.RootSystem.Bridge
-import Library.MilnorBase.RootSystem.Chambers
-import Library.MilnorBase.RootSystem.DihedralParabolic
-import Library.MilnorBase.RootSystem.DihedralWords
-import Library.MilnorBase.RootSystem.Faithful
-import Library.MilnorBase.RootSystem.Fixer
-import Library.MilnorBase.RootSystem.FormA
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.MilnorBase.RootSystem.FormB
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.MilnorBase.RootSystem.Interfaces
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.RootSystem.PositiveDefinite
-import Library.MilnorBase.RootSystem.TitsLemma
-import Library.MilnorBase.Strong.Bijection
-import Library.MilnorBase.Strong.Definitions
-import Library.MilnorBase.Strong.EigenSystems
-import Library.MilnorBase.Strong.EverySystem
-import Library.MilnorBase.Strong.Generic
-import Library.MilnorBase.Strong.Intermediate
-import Library.MilnorBase.Strong.Range
-import Library.MilnorBase.Strong.RangeConclusion
-import Library.MilnorBase.ThirdParty.PathHomotopy
-import Library.MilnorBase.ThirdParty.UnitInterval
-import Library.MilnorLevels.ActOne
-import Library.MilnorLevels.AlgebraicPoint
-import Library.MilnorLevels.BasicModel
-import Library.MilnorLevels.BasicSetAll
-import Library.MilnorLevels.CartanDieudonne
-import Library.MilnorLevels.CharacteristicSign
-import Library.MilnorLevels.CircleCoordinates
-import Library.MilnorLevels.ClusterNumber
-import Library.MilnorLevels.ComplexMembers
-import Library.MilnorLevels.DegreeSymmetry
-import Library.MilnorLevels.DiagramNodes
-import Library.MilnorLevels.FaceUp
-import Library.MilnorLevels.FacetRank
-import Library.MilnorLevels.FanLevelOne
-import Library.MilnorLevels.FanUniqueness
-import Library.MilnorLevels.FanZeta
-import Library.MilnorLevels.FibreDiagram
-import Library.MilnorLevels.FixedSetDiagram
-import Library.MilnorLevels.FixedSpaceCount
-import Library.MilnorLevels.FormZero
-import Library.MilnorLevels.FormsFinite
-import Library.MilnorLevels.ImageFaces
-import Library.MilnorLevels.InvariantFibres
-import Library.MilnorLevels.KeptFacetSteps
-import Library.MilnorLevels.KeptFacets
-import Library.MilnorLevels.LabelCounts
-import Library.MilnorLevels.LevelHomeo
-import Library.MilnorLevels.LevelOneFree
-import Library.MilnorLevels.LevelOneReduction
-import Library.MilnorLevels.LineNeg
-import Library.MilnorLevels.LocallyNilpotent
-import Library.MilnorLevels.MobiusExists
-import Library.MilnorLevels.ParabolicShapes
-import Library.MilnorLevels.RankOneComplex
-import Library.MilnorLevels.RankTwoPlanes
-import Library.MilnorLevels.RationalGoodForm
-import Library.MilnorLevels.ReflectionFibres
-import Library.MilnorLevels.RegularRestrict
-import Library.MilnorLevels.RidgeTwoSided
-import Library.MilnorLevels.ShapeFibres
-import Library.MilnorLevels.ShapeTools
-import Library.MilnorLevels.SignedFixedSpaces
-import Library.MilnorLevels.SimpleMatrix
-import Library.MilnorLevels.SmulContinuous
-import Library.MilnorLevels.StratumTranslate
-import Library.MilnorLevels.SubtypeSums
-import Library.MilnorLevels.VertexMoves
-import Library.MilnorLevels.WeightDual
-import Library.MilnorLevels.WeightForm
-import Library.MilnorLevels.WeightGlue
-import Library.MilnorLevels.WeightPairing
-import Library.MilnorLevels.WeightPositive
-import Library.MilnorLevels.WeightedFibres
-import Library.MilnorLevels.WordFaces
-import Library.MilnorSteps.AreaMain
-import Library.MilnorSteps.BallNice
-import Library.MilnorSteps.BallReg
-import Library.MilnorSteps.BetaNorm
-import Library.MilnorSteps.CKApply
-import Library.MilnorSteps.CancelLemma
-import Library.MilnorSteps.ChPCont
-import Library.MilnorSteps.ChainPath
-import Library.MilnorSteps.CircCont
-import Library.MilnorSteps.CompMul
-import Library.MilnorSteps.ConeSdr
-import Library.MilnorSteps.ConjugationActions
-import Library.MilnorSteps.CoordWall
-import Library.MilnorSteps.CplxRayEqv
-import Library.MilnorSteps.DecayTop
-import Library.MilnorSteps.DegreeDefinitions
-import Library.MilnorSteps.DegreesDvd
-import Library.MilnorSteps.DimTwo
-import Library.MilnorSteps.DvdOfMem
-import Library.MilnorSteps.EdgeFacts
-import Library.MilnorSteps.EqOfNe
-import Library.MilnorSteps.EqOfTwo
-import Library.MilnorSteps.EvenLevelRays
-import Library.MilnorSteps.EvenPeriodRetraction
-import Library.MilnorSteps.EvenRetraction
-import Library.MilnorSteps.ExReal
-import Library.MilnorSteps.ExistsNear
-import Library.MilnorSteps.ExplicitSdr
-import Library.MilnorSteps.FacetBasis
-import Library.MilnorSteps.FanFacts
-import Library.MilnorSteps.FanSigns
-import Library.MilnorSteps.FctCongr
-import Library.MilnorSteps.FibEx
-import Library.MilnorSteps.FixedPlanes
-import Library.MilnorSteps.FlatSpan
-import Library.MilnorSteps.FlatYUniq
-import Library.MilnorSteps.FoldStep
-import Library.MilnorSteps.FullLoops
-import Library.MilnorSteps.FullSt
-import Library.MilnorSteps.HalfO
-import Library.MilnorSteps.ImEqOfReal
-import Library.MilnorSteps.InnConst
-import Library.MilnorSteps.IntegralFderivZero
-import Library.MilnorSteps.IsAutOf
-import Library.MilnorSteps.IsRootOf
-import Library.MilnorSteps.JdApply
-import Library.MilnorSteps.LemHBall
-import Library.MilnorSteps.LemHPz
-import Library.MilnorSteps.LemSigclosed
-import Library.MilnorSteps.LevHomeo
-import Library.MilnorSteps.LinkedFan
-import Library.MilnorSteps.LmApply
-import Library.MilnorSteps.LocalClasses
-import Library.MilnorSteps.LocalFan
-import Library.MilnorSteps.LoopsExist
-import Library.MilnorSteps.LoopsHtpy
-import Library.MilnorSteps.MainLevels
-import Library.MilnorSteps.MemPiSetOfPiA
-import Library.MilnorSteps.MinorEx
-import Library.MilnorSteps.MonoLim
-import Library.MilnorSteps.MonoSpan
-import Library.MilnorSteps.MulImLe
-import Library.MilnorSteps.NoSyz
-import Library.MilnorSteps.NormalCoordinate
-import Library.MilnorSteps.NxtShift
-import Library.MilnorSteps.OddLevelAll
-import Library.MilnorSteps.OddLevelOfTarget
-import Library.MilnorSteps.OddLevels
-import Library.MilnorSteps.OddPositive
-import Library.MilnorSteps.OddPositiveSigma
-import Library.MilnorSteps.OddRetraction
-import Library.MilnorSteps.OddZero
-import Library.MilnorSteps.OneZeNe
-import Library.MilnorSteps.OrdWord
-import Library.MilnorSteps.OrderStep
-import Library.MilnorSteps.OrthEm
-import Library.MilnorSteps.OrthZero
-import Library.MilnorSteps.PLIntegralsA
-import Library.MilnorSteps.PLIntegralsLoop
-import Library.MilnorSteps.PairLi
-import Library.MilnorSteps.ParkingSystem
-import Library.MilnorSteps.ParkingSystemTools
-import Library.MilnorSteps.PeriodBounds
-import Library.MilnorSteps.PerpLine
-import Library.MilnorSteps.PjChS
-import Library.MilnorSteps.PlFct
-import Library.MilnorSteps.PointOfBaseE
-import Library.MilnorSteps.PositiveCore
-import Library.MilnorSteps.PowEqZeroIffOfPos
-import Library.MilnorSteps.PrHasDerivAt
-import Library.MilnorSteps.ProdInvOm
-import Library.MilnorSteps.PropHighstage
-import Library.MilnorSteps.QuoHty
-import Library.MilnorSteps.QuotientSections
-import Library.MilnorSteps.RaySub
-import Library.MilnorSteps.RealGerm
-import Library.MilnorSteps.RealLevelSets
-import Library.MilnorSteps.RealOfHasHeight
-import Library.MilnorSteps.RegAOpen
-import Library.MilnorSteps.RegRg
-import Library.MilnorSteps.RelNear
-import Library.MilnorSteps.ResSingle
-import Library.MilnorSteps.RhoMulIntegrable
-import Library.MilnorSteps.RpCont
-import Library.MilnorSteps.RpUniq
-import Library.MilnorSteps.SameOn
-import Library.MilnorSteps.ScaleConst
-import Library.MilnorSteps.SclCoeff
-import Library.MilnorSteps.SerOdd
-import Library.MilnorSteps.SigSub
-import Library.MilnorSteps.Signs
-import Library.MilnorSteps.SimpleRR
-import Library.MilnorSteps.SingleFlip
-import Library.MilnorSteps.SolEmpty
-import Library.MilnorSteps.SphInt
-import Library.MilnorSteps.SplitSum
-import Library.MilnorSteps.SqMulRe
-import Library.MilnorSteps.SqrtDer
-import Library.MilnorSteps.SquareLemma
-import Library.MilnorSteps.StDerivBdd
-import Library.MilnorSteps.StabOfSimple
-import Library.MilnorSteps.StageLemma
-import Library.MilnorSteps.SumPEval
-import Library.MilnorSteps.TendInfty
-import Library.MilnorSteps.TendstoInvCob
-import Library.MilnorSteps.Tilt
-import Library.MilnorSteps.ToDApply
-import Library.MilnorSteps.TotReal
-import Library.MilnorSteps.TruncEval
-import Library.MilnorSteps.TurnCongr
-import Library.MilnorSteps.TurnHtpy
-import Library.MilnorSteps.TurnSmul
-import Library.MilnorSteps.TwoFive
-import Library.MilnorSteps.TwoFreeSummands
-import Library.MilnorSteps.TwoGen
-import Library.MilnorSteps.TwoSubSq
-import Library.MilnorSteps.UpComplNull
-import Library.MilnorSteps.WOCont
-import Library.MilnorSteps.WallRoot
-import Library.MilnorSteps.WallVal
-import Library.MilnorSteps.WedgeFix
-import Library.MilnorSteps.YyCont
-import Library.MilnorTools.AbsSinAddPi
-import Library.MilnorTools.ActVertexInjective
-import Library.MilnorTools.AcyclicOfFinrank
-import Library.MilnorTools.AddComm
-import Library.MilnorTools.AddIso
-import Library.MilnorTools.AlPowSj
-import Library.MilnorTools.AlRfOut
-import Library.MilnorTools.AllOfHol
-import Library.MilnorTools.AlternatingWordTwoMulSucc
-import Library.MilnorTools.AngOfPos
-import Library.MilnorTools.AppendSimpleRootNonneg
-import Library.MilnorTools.AtOfLnk
-import Library.MilnorTools.AtPosEq
-import Library.MilnorTools.BTopEqBot
-import Library.MilnorTools.BasicDegreeOfDat
-import Library.MilnorTools.BasicPair
-import Library.MilnorTools.BasicTwoH
-import Library.MilnorTools.BasisApply
-import Library.MilnorTools.BasisFromLinkCycles
-import Library.MilnorTools.BasisOfTri
-import Library.MilnorTools.BasisUnique
-import Library.MilnorTools.BeltFull
-import Library.MilnorTools.BetOntoOf
-import Library.MilnorTools.BiUnionMapAtomEmb
-import Library.MilnorTools.BjZeroSrc
-import Library.MilnorTools.BoxCompact
-import Library.MilnorTools.BrOfLe
-import Library.MilnorTools.CAContI
-import Library.MilnorTools.CJCoordOther
-import Library.MilnorTools.CRootInj
-import Library.MilnorTools.CapIncSize
-import Library.MilnorTools.CardLeOfShelling
-import Library.MilnorTools.CardNNeZero
-import Library.MilnorTools.CardWXNeZero
-import Library.MilnorTools.CellSmul
-import Library.MilnorTools.CellsLin
-import Library.MilnorTools.ChainPart
-import Library.MilnorTools.ChainUp
-import Library.MilnorTools.ChamberOfPreimage
-import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
-import Library.MilnorTools.ChartConeEq
-import Library.MilnorTools.ChartHSymmAt
-import Library.MilnorTools.ChhZeroRight
-import Library.MilnorTools.ChiDSimple
-import Library.MilnorTools.ChooseEta
-import Library.MilnorTools.CjRegComm
-import Library.MilnorTools.ClSubLabels
-import Library.MilnorTools.ClosedHomSum
-import Library.MilnorTools.ClosedWord
-import Library.MilnorTools.ClsOfEq
-import Library.MilnorTools.ClusterSpanOfWallZero
-import Library.MilnorTools.CmOfVertexLinks
-import Library.MilnorTools.CoeffEux
-import Library.MilnorTools.CoeffFinProdLinear
-import Library.MilnorTools.CoeffXPderiv
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.CommZero
-import Library.MilnorTools.CommuteOfOrth
-import Library.MilnorTools.CompEqOfCommon
-import Library.MilnorTools.CompatPTl
-import Library.MilnorTools.CompatProps
-import Library.MilnorTools.ConeClosed
-import Library.MilnorTools.ConeDense
-import Library.MilnorTools.ConeOfCone
-import Library.MilnorTools.ConjPow
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.ConjugateOfSignChange
-import Library.MilnorTools.ConnectedGraph
-import Library.MilnorTools.ConnectedOfCentre
-import Library.MilnorTools.ContTruncRoot
-import Library.MilnorTools.CoordCont
-import Library.MilnorTools.CoordExists
-import Library.MilnorTools.CoordOfPer
-import Library.MilnorTools.CoordSelf
-import Library.MilnorTools.CoordZeroOfSplit
-import Library.MilnorTools.CopiesBridge
-import Library.MilnorTools.CosNonnegOfNeOne
-import Library.MilnorTools.CoxLftNegOne
-import Library.MilnorTools.CpfLComplex
-import Library.MilnorTools.CpnNotin
-import Library.MilnorTools.CritChain
-import Library.MilnorTools.CvSmul
-import Library.MilnorTools.DGNArrowMul
-import Library.MilnorTools.DactFaithful
-import Library.MilnorTools.DehnSommerville
-import Library.MilnorTools.DenseRr
-import Library.MilnorTools.DerSumApply
-import Library.MilnorTools.DerivZeroOfIm
-import Library.MilnorTools.DetFlip
-import Library.MilnorTools.DetNeReg
-import Library.MilnorTools.DetNeZero
-import Library.MilnorTools.DetOneSubSmul
-import Library.MilnorTools.DiameterData
-import Library.MilnorTools.DiffConst
-import Library.MilnorTools.DistinctWordFixedIff
-import Library.MilnorTools.DlSmulSelf
-import Library.MilnorTools.DmLNe
-import Library.MilnorTools.DomProd
-import Library.MilnorTools.DoubleMulMem
-import Library.MilnorTools.DqShiftLin
-import Library.MilnorTools.DqShiftLinear
-import Library.MilnorTools.DualExtCobOnFace
-import Library.MilnorTools.DunInvMul
-import Library.MilnorTools.DunklAll
-import Library.MilnorTools.DvdDetOfComb
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.EarDiagonalAvoids
-import Library.MilnorTools.EmNn
-import Library.MilnorTools.EndHeight
-import Library.MilnorTools.EndpointOrder
-import Library.MilnorTools.EntirePoly
-import Library.MilnorTools.EqOfAbsOrdOfEqLength
-import Library.MilnorTools.EqOfClusterPairings
-import Library.MilnorTools.EqOfPairings
-import Library.MilnorTools.EqZeroOfNegEq
-import Library.MilnorTools.EquiSimple
-import Library.MilnorTools.EulMonomial
-import Library.MilnorTools.EvalExpNe
-import Library.MilnorTools.EvalSmul
-import Library.MilnorTools.EvalZeroOfHom
-import Library.MilnorTools.EvenEnds
-import Library.MilnorTools.EventuallyExpNeg
-import Library.MilnorTools.ExactId
-import Library.MilnorTools.ExactnessStatement
-import Library.MilnorTools.ExistsAvoidingCover
-import Library.MilnorTools.ExistsCoprimeAdd
-import Library.MilnorTools.ExistsLog
-import Library.MilnorTools.ExistsPolyChoose
-import Library.MilnorTools.ExistsPreMem
-import Library.MilnorTools.ExistsSplitTop
-import Library.MilnorTools.ExitPart
-import Library.MilnorTools.ExpDivPow
-import Library.MilnorTools.ExpNonneg
-import Library.MilnorTools.ExpSmulSmul
-import Library.MilnorTools.ExtendPartnerOfFolds
-import Library.MilnorTools.FRSgLim
-import Library.MilnorTools.FaceOfCone
-import Library.MilnorTools.FaceOfSummands
-import Library.MilnorTools.FacePointsNotOpposite
-import Library.MilnorTools.FaceXSubInv
-import Library.MilnorTools.FacesInOppositeFrame
-import Library.MilnorTools.FacesOne
-import Library.MilnorTools.FacetSkeleton
-import Library.MilnorTools.FactorOfSplitQuotient
-import Library.MilnorTools.FaithfulTrace
-import Library.MilnorTools.FamAt
-import Library.MilnorTools.FanOfUnique
-import Library.MilnorTools.FanPerron
-import Library.MilnorTools.FchChn
-import Library.MilnorTools.FctFaBridge
-import Library.MilnorTools.FctS
-import Library.MilnorTools.FderivImComp
-import Library.MilnorTools.FermatFibBouquet
-import Library.MilnorTools.FiniteOfFan
-import Library.MilnorTools.FinrankAddLeOfInfEqBot
-import Library.MilnorTools.FinrankRangeEqZeroOf
-import Library.MilnorTools.FinrankRangeSubEqFinrankMovSp
-import Library.MilnorTools.FixEven
-import Library.MilnorTools.FixIff
-import Library.MilnorTools.FixIffOnFace
-import Library.MilnorTools.FixStcMap
-import Library.MilnorTools.FixedCountPowTwo
-import Library.MilnorTools.FixedIff
-import Library.MilnorTools.FlatHomeo
-import Library.MilnorTools.FlatIffMemMeets
-import Library.MilnorTools.FlatOfCoord
-import Library.MilnorTools.FlipBEx
-import Library.MilnorTools.FlipInj
-import Library.MilnorTools.FoldingB
-import Library.MilnorTools.ForkAltProdZero
-import Library.MilnorTools.FormComplex
-import Library.MilnorTools.FormNonnegOfNonneg
-import Library.MilnorTools.FormSimpleEmbPos
-import Library.MilnorTools.FpCountZero
-import Library.MilnorTools.FrHalfDet
-import Library.MilnorTools.FrameAt
-import Library.MilnorTools.FrameDisjoint
-import Library.MilnorTools.FrameIndep
-import Library.MilnorTools.FrameNhds
-import Library.MilnorTools.FrameOfIndep
-import Library.MilnorTools.FrameSmul
-import Library.MilnorTools.FrameSymm
-import Library.MilnorTools.FrameUniq
-import Library.MilnorTools.FreeOfReduction
-import Library.MilnorTools.FrontierNotLocallyInKernel
-import Library.MilnorTools.FwSucc
-import Library.MilnorTools.FwalkRun
-import Library.MilnorTools.GCSimple
-import Library.MilnorTools.GDfFaithful
-import Library.MilnorTools.GGinv
-import Library.MilnorTools.GammaPEqGammaMSwap
-import Library.MilnorTools.GcdEqOneOfDvdTwo
-import Library.MilnorTools.GeometricRepresentationInvApplyApply
-import Library.MilnorTools.GermOfGood
-import Library.MilnorTools.GoalGeTwo
-import Library.MilnorTools.GoalGeTwoStart
-import Library.MilnorTools.GoalOddOfVertexP
-import Library.MilnorTools.GoalOddPair
-import Library.MilnorTools.GoodFMono
-import Library.MilnorTools.GoodForm
-import Library.MilnorTools.GoodFormRestrictS
-import Library.MilnorTools.GoodOfBig
-import Library.MilnorTools.GoodSimples
-import Library.MilnorTools.GramLink
-import Library.MilnorTools.GrpCancelInv
-import Library.MilnorTools.HLeL
-import Library.MilnorTools.HSubOfGt
-import Library.MilnorTools.HVOfC
-import Library.MilnorTools.HalfReal
-import Library.MilnorTools.HasDerivAtEvalExpNeg
-import Library.MilnorTools.HasHeightOfA
-import Library.MilnorTools.HasHeightOfHt
-import Library.MilnorTools.HasTypeOfPath
-import Library.MilnorTools.HeightSegment
-import Library.MilnorTools.HeqOfHomotopic
-import Library.MilnorTools.HolFormm
-import Library.MilnorTools.HopfGeTwo
-import Library.MilnorTools.HrtNonneg
-import Library.MilnorTools.HypDense
-import Library.MilnorTools.HzOfNe
-import Library.MilnorTools.ISqPow
-import Library.MilnorTools.ImageCones
-import Library.MilnorTools.ImageEraseOfInjOn
-import Library.MilnorTools.ImgFlip
-import Library.MilnorTools.ImrOneAdd
-import Library.MilnorTools.InAApply
-import Library.MilnorTools.IncidenceInOrder
-import Library.MilnorTools.InnerDvLast
-import Library.MilnorTools.InnerField
-import Library.MilnorTools.InnerNonnegOfPos
-import Library.MilnorTools.InnerSmulSmul
-import Library.MilnorTools.IntervalRepresentative
-import Library.MilnorTools.InvOfBase
-import Library.MilnorTools.InvOfInj
-import Library.MilnorTools.InvarianceConv
-import Library.MilnorTools.IpSmul
-import Library.MilnorTools.IsCoord
-import Library.MilnorTools.IsExtCl
-import Library.MilnorTools.IsIsoOfNe
-import Library.MilnorTools.IsMapToCycle
-import Library.MilnorTools.IsMobiusC
-import Library.MilnorTools.IsOpenRegS
-import Library.MilnorTools.IsQInv
-import Library.MilnorTools.IsSolCongr
-import Library.MilnorTools.IsgInsert
-import Library.MilnorTools.IsgnImageInvolution
-import Library.MilnorTools.IsoOfBij
-import Library.MilnorTools.IsolNotRel
-import Library.MilnorTools.JoinAt
-import Library.MilnorTools.JointCard
-import Library.MilnorTools.KKFrontier
-import Library.MilnorTools.KSConvex
-import Library.MilnorTools.KapDArrow
-import Library.MilnorTools.KappaOneNobranch
-import Library.MilnorTools.KeepsMul
-import Library.MilnorTools.LColFalse
-import Library.MilnorTools.LPLenAll
-import Library.MilnorTools.LabNonneg
-import Library.MilnorTools.LabelEqOfDiff
-import Library.MilnorTools.LabelExists
-import Library.MilnorTools.LabelValues
-import Library.MilnorTools.LabelsOfLoc
-import Library.MilnorTools.LabelsRest
-import Library.MilnorTools.LamPolarNonneg
-import Library.MilnorTools.LamZero
-import Library.MilnorTools.LateNonpos
-import Library.MilnorTools.LayerCounts
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.LcESBridge
-import Library.MilnorTools.LdChartSymm
-import Library.MilnorTools.LeOfExt
-import Library.MilnorTools.LeftOfRight
-import Library.MilnorTools.LenStep
-import Library.MilnorTools.LevNegWhite
-import Library.MilnorTools.LexAsymmNat
-import Library.MilnorTools.LiftCases
-import Library.MilnorTools.LiftEqOfPreconnected
-import Library.MilnorTools.LiftMem
-import Library.MilnorTools.LiftOfFlat
-import Library.MilnorTools.LiftTrueReal
-import Library.MilnorTools.LineOfRange
-import Library.MilnorTools.LinearApplyEqSum
-import Library.MilnorTools.LinearOrder
-import Library.MilnorTools.LinkedMv
-import Library.MilnorTools.ListOfFace
-import Library.MilnorTools.LmAddImNe
-import Library.MilnorTools.LnGConvex
-import Library.MilnorTools.LnkOfLkd
-import Library.MilnorTools.LocClosed
-import Library.MilnorTools.LocOfDeriv
-import Library.MilnorTools.LocalFamily
-import Library.MilnorTools.LocalSkeleton
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.LstFrom
-import Library.MilnorTools.MSignOfReindex
-import Library.MilnorTools.MapMemFacesPush
-import Library.MilnorTools.MapTID
-import Library.MilnorTools.MarkedChamberCoordinates
-import Library.MilnorTools.MassNarrow
-import Library.MilnorTools.MemAtomsRefl
-import Library.MilnorTools.MemClTube
-import Library.MilnorTools.MemCpfPosIffWhole
-import Library.MilnorTools.MemFacFalse
-import Library.MilnorTools.MemFilterAny
-import Library.MilnorTools.MemFix
-import Library.MilnorTools.MemGammaM
-import Library.MilnorTools.MemKIff
-import Library.MilnorTools.MemOfAll
-import Library.MilnorTools.MemStratumCons
-import Library.MilnorTools.MetricSkeleton
-import Library.MilnorTools.MirrorNear
-import Library.MilnorTools.MonicDegreeOfUniqueTop
-import Library.MilnorTools.MovedDiffeo
-import Library.MilnorTools.MovesOfPot
-import Library.MilnorTools.MulAp
-import Library.MilnorTools.MulColMatTransposeApply
-import Library.MilnorTools.MultipleOfRidgeOrthogonal
-import Library.MilnorTools.MutMMutM
-import Library.MilnorTools.MutTNonlin
-import Library.MilnorTools.NamesUniq
-import Library.MilnorTools.NatDegreeAddCLe
-import Library.MilnorTools.NeBotRay
-import Library.MilnorTools.NearInv
-import Library.MilnorTools.NearOfBall
-import Library.MilnorTools.NearRoot
-import Library.MilnorTools.NegOnePowMulEvalNeg
-import Library.MilnorTools.NegSimpleApply
-import Library.MilnorTools.NegSimpleCoord
-import Library.MilnorTools.NegativeSimpleNotPos
-import Library.MilnorTools.NoCircleDyn
-import Library.MilnorTools.NoLoop
-import Library.MilnorTools.NoMirrorTube
-import Library.MilnorTools.NodeSkeletons
-import Library.MilnorTools.Nodes
-import Library.MilnorTools.NoncommProdEqProdToList
-import Library.MilnorTools.NonnegIff
-import Library.MilnorTools.NonnegOfRay
-import Library.MilnorTools.NonnegOfReducedAppend
-import Library.MilnorTools.NormSqSumExp
-import Library.MilnorTools.NormalFormGoal
-import Library.MilnorTools.NotAllZero
-import Library.MilnorTools.NotBranchOfPath
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
-import Library.MilnorTools.NotTCol
-import Library.MilnorTools.NrmNonneg
-import Library.MilnorTools.NumberByKey
-import Library.MilnorTools.NumberEqAbs
-import Library.MilnorTools.OddLevelsESixSeven
-import Library.MilnorTools.OddeichallStar
-import Library.MilnorTools.OddeqLow
-import Library.MilnorTools.OfExtensionAndWalls
-import Library.MilnorTools.OffInt
-import Library.MilnorTools.OffOfHalf
-import Library.MilnorTools.OldOfEarlier
-import Library.MilnorTools.OmDSmulLeft
-import Library.MilnorTools.OmRLin
-import Library.MilnorTools.OmegaToC
-import Library.MilnorTools.OmegaUnique
-import Library.MilnorTools.OmmNonneg
-import Library.MilnorTools.OneMemOfInjective
-import Library.MilnorTools.OneMirror
-import Library.MilnorTools.OneOfOpen
-import Library.MilnorTools.OneSubSurjective
-import Library.MilnorTools.OpenSumCongr
-import Library.MilnorTools.OrderOfFree
-import Library.MilnorTools.OrientBelongs
-import Library.MilnorTools.OrthConvex
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.OvNegSimple
-import Library.MilnorTools.OvSimpleIff
-import Library.MilnorTools.OverUniq
-import Library.MilnorTools.PCEqInterHOfIsComp
-import Library.MilnorTools.PLeIP
-import Library.MilnorTools.PPAnBridge
-import Library.MilnorTools.PairFFDvd
-import Library.MilnorTools.PaperListExists
-import Library.MilnorTools.ParSucc
-import Library.MilnorTools.ParSuccNe
-import Library.MilnorTools.ParabolicInverseEntryPolynomial
-import Library.MilnorTools.ParamDeriv
-import Library.MilnorTools.PathConnOfHom
-import Library.MilnorTools.PathConnOfNull
-import Library.MilnorTools.PcMClosed
-import Library.MilnorTools.PcSwOne
-import Library.MilnorTools.PerConst
-import Library.MilnorTools.PerOfHol
-import Library.MilnorTools.PerRegOfHolFormm
-import Library.MilnorTools.PeriodOdd
-import Library.MilnorTools.PermOfHeart
-import Library.MilnorTools.PermOfSub
-import Library.MilnorTools.PfFrame
-import Library.MilnorTools.PfSubIff
-import Library.MilnorTools.PfSum
-import Library.MilnorTools.PhOneRange
-import Library.MilnorTools.PhiAn
-import Library.MilnorTools.PhiConj
-import Library.MilnorTools.PhiDp
-import Library.MilnorTools.PlAddPi
-import Library.MilnorTools.Place
-import Library.MilnorTools.PlaceVa
-import Library.MilnorTools.PlanCloses
-import Library.MilnorTools.PlanOddOfOne
-import Library.MilnorTools.PlanOddRest
-import Library.MilnorTools.PlanQmap
-import Library.MilnorTools.PolyCompat
-import Library.MilnorTools.PolyEqOfDeriv
-import Library.MilnorTools.PosAddTwo
-import Library.MilnorTools.PosAgreeDyn
-import Library.MilnorTools.PosAgreeOf
-import Library.MilnorTools.PositiveDimIffMoved
-import Library.MilnorTools.PositiveVectors
-import Library.MilnorTools.PosoddOfBase
-import Library.MilnorTools.PosoddOfPeriods
-import Library.MilnorTools.PowLeSelf
-import Library.MilnorTools.PrSumRe
-import Library.MilnorTools.PrevLink
-import Library.MilnorTools.ProdFlatMapEq
-import Library.MilnorTools.ProdOtherColourFundW
-import Library.MilnorTools.ProjMemConeIff
-import Library.MilnorTools.ProjOnLine
-import Library.MilnorTools.PropositionOfAir
-import Library.MilnorTools.ProvedCorollaries
-import Library.MilnorTools.ProvedLemmaCounts
-import Library.MilnorTools.ProvedLemmaPairs
-import Library.MilnorTools.PsiW
-import Library.MilnorTools.PuncturedPreconnected
-import Library.MilnorTools.PureMinusOne
-import Library.MilnorTools.PushTend
-import Library.MilnorTools.QZeroSimple
-import Library.MilnorTools.QfFlip
-import Library.MilnorTools.RangeTopEqBot
-import Library.MilnorTools.RankFromShelling
-import Library.MilnorTools.RankMapField
-import Library.MilnorTools.RankOfShelling
-import Library.MilnorTools.RankOneEx
-import Library.MilnorTools.RayC
-import Library.MilnorTools.RayConvex
-import Library.MilnorTools.ReDual
-import Library.MilnorTools.ReachZero
-import Library.MilnorTools.RealConj
-import Library.MilnorTools.RealIffPartner
-import Library.MilnorTools.RealOfPerps
-import Library.MilnorTools.RealPeriodsOfPoint
-import Library.MilnorTools.ReflApp
-import Library.MilnorTools.ReflApply
-import Library.MilnorTools.ReflCommOfOrth
-import Library.MilnorTools.ReflEl
-import Library.MilnorTools.ReflMemGroup
-import Library.MilnorTools.ReflMulSelf
-import Library.MilnorTools.ReflectedSecondLabel
-import Library.MilnorTools.RegBall
-import Library.MilnorTools.RegIff
-import Library.MilnorTools.RegOfTube
-import Library.MilnorTools.RegOff
-import Library.MilnorTools.RegSmulIff
-import Library.MilnorTools.RegionSigns
-import Library.MilnorTools.RegkOf
-import Library.MilnorTools.RelNonneg
-import Library.MilnorTools.RelOfAct
-import Library.MilnorTools.RelVanishIffInclusion
-import Library.MilnorTools.RemovableFinite
-import Library.MilnorTools.RepSimpleRo
-import Library.MilnorTools.RescaleSerSq
-import Library.MilnorTools.RestrictMem
-import Library.MilnorTools.RestrictedFlatSetEq
-import Library.MilnorTools.RfReflOfNotMem
-import Library.MilnorTools.RhoSimple
-import Library.MilnorTools.RightForm
-import Library.MilnorTools.RootCoordinateDetSq
-import Library.MilnorTools.RootDescend
-import Library.MilnorTools.RootExpansion
-import Library.MilnorTools.RootFixedOfCommute
-import Library.MilnorTools.RootImage
-import Library.MilnorTools.RootNotBoth
-import Library.MilnorTools.RootPositiveOrNegative
-import Library.MilnorTools.RootSign
-import Library.MilnorTools.RootSqOfAbs
-import Library.MilnorTools.RootUnique
-import Library.MilnorTools.RootUniqueOfDerivRoots
-import Library.MilnorTools.RotPEqRotMSwap
-import Library.MilnorTools.RotPItD
-import Library.MilnorTools.RotToPMul
-import Library.MilnorTools.RowTToNMul
-import Library.MilnorTools.RowsAll
-import Library.MilnorTools.SVEqSpan
-import Library.MilnorTools.SameFaceCoefficients
-import Library.MilnorTools.SameFct
-import Library.MilnorTools.ScClosed
-import Library.MilnorTools.ScOfSection
-import Library.MilnorTools.ScalOfComm
-import Library.MilnorTools.ScalarOfComm
-import Library.MilnorTools.ScaleSec
-import Library.MilnorTools.ScaledPositionIdentities
-import Library.MilnorTools.SecConvex
-import Library.MilnorTools.SecOConvex
-import Library.MilnorTools.SectionEEx
-import Library.MilnorTools.SeedAt
-import Library.MilnorTools.SegSwapE
-import Library.MilnorTools.SegmentRelIntFace
-import Library.MilnorTools.SgnOfSq
-import Library.MilnorTools.ShDnM
-import Library.MilnorTools.ShOfNf
-import Library.MilnorTools.ShWinInj
-import Library.MilnorTools.SharpRealOfOne
-import Library.MilnorTools.SheetMemFacets
-import Library.MilnorTools.ShellOfKey
-import Library.MilnorTools.ShellingOnFlats
-import Library.MilnorTools.ShellingOrder
-import Library.MilnorTools.ShiftNeg
-import Library.MilnorTools.SignConst
-import Library.MilnorTools.SignFan
-import Library.MilnorTools.SimpleApply
-import Library.MilnorTools.SimpleSelf
-import Library.MilnorTools.SimplexSignEq
-import Library.MilnorTools.SinSmall
-import Library.MilnorTools.SingCMul
-import Library.MilnorTools.SingleMemCn
-import Library.MilnorTools.SingletonComplement
-import Library.MilnorTools.SixNoRotation
-import Library.MilnorTools.SkelChn
-import Library.MilnorTools.SlackOne
-import Library.MilnorTools.SlopeBound
-import Library.MilnorTools.SlopeStar
-import Library.MilnorTools.SmallEx
-import Library.MilnorTools.SmulAddVc
-import Library.MilnorTools.SmulMemCl
-import Library.MilnorTools.SmulRealNorm
-import Library.MilnorTools.SmulSimple
-import Library.MilnorTools.SpanNegIm
-import Library.MilnorTools.SpanTop
-import Library.MilnorTools.SparseWindow
-import Library.MilnorTools.SpecialPt
-import Library.MilnorTools.SphereNotContr
-import Library.MilnorTools.SpringerEigen
-import Library.MilnorTools.SqrtCont
-import Library.MilnorTools.SrNeNeg
-import Library.MilnorTools.StAApply
-import Library.MilnorTools.StELe
-import Library.MilnorTools.StSumZeroOfLt
-import Library.MilnorTools.StabSC
-import Library.MilnorTools.StarPos
-import Library.MilnorTools.StarsCover
-import Library.MilnorTools.StcEq
-import Library.MilnorTools.StokTransfer
-import Library.MilnorTools.SubEiMem
-import Library.MilnorTools.SubMemMov
-import Library.MilnorTools.SubShiftLinear
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.SumLinearCharNat
-import Library.MilnorTools.SumNonposZero
-import Library.MilnorTools.SupportAddIff
-import Library.MilnorTools.SwMulSelf
-import Library.MilnorTools.TEEqNegSimpleRoot
-import Library.MilnorTools.TLStar
-import Library.MilnorTools.TabOfGood
-import Library.MilnorTools.TakeSuccReverseProd
-import Library.MilnorTools.TargetOfFlat
-import Library.MilnorTools.TargetOfFlatgen
-import Library.MilnorTools.TauEx
-import Library.MilnorTools.TauImageLabels
-import Library.MilnorTools.TbSupp
-import Library.MilnorTools.TendsIff
-import Library.MilnorTools.TensorKerNatural
-import Library.MilnorTools.TframeNear
-import Library.MilnorTools.ThetaSurjective
-import Library.MilnorTools.ThreadedCycles
-import Library.MilnorTools.ThreeComplex
-import Library.MilnorTools.TkConvex
-import Library.MilnorTools.ToRightInsInl
-import Library.MilnorTools.TorusMapMemPiSphere
-import Library.MilnorTools.Tplus
-import Library.MilnorTools.TradeReflEqFpp
-import Library.MilnorTools.TransCond
-import Library.MilnorTools.TransUnique
-import Library.MilnorTools.TranslateIntoRelInt
-import Library.MilnorTools.TriZeroRight
-import Library.MilnorTools.TriangularOfRegions
-import Library.MilnorTools.TubeOfFlat
-import Library.MilnorTools.TubeOfHol
-import Library.MilnorTools.TurnUniq
-import Library.MilnorTools.TwistAt
-import Library.MilnorTools.TwistOf
-import Library.MilnorTools.TwistStatement
-import Library.MilnorTools.TwistedSwapRescaled
-import Library.MilnorTools.TwoApply
-import Library.MilnorTools.TwoMulSumDegree
-import Library.MilnorTools.TwoOfCos
-import Library.MilnorTools.TypeDThree
-import Library.MilnorTools.UHPrim
-import Library.MilnorTools.UJPmNe
-import Library.MilnorTools.UniqOfConvex
-import Library.MilnorTools.UniqueClusterOfCardEq
-import Library.MilnorTools.UpdDerivP
-import Library.MilnorTools.VMSimples
-import Library.MilnorTools.ValLeftSub
-import Library.MilnorTools.ValZeroInv
-import Library.MilnorTools.VecAgree
-import Library.MilnorTools.VertData
-import Library.MilnorTools.VertexConeSums
-import Library.MilnorTools.VrayVa
-import Library.MilnorTools.WaRmFix
-import Library.MilnorTools.WallNear
-import Library.MilnorTools.WallTrack
-import Library.MilnorTools.WedgeFromShelling
-import Library.MilnorTools.WeightImageEqIffCosetEq
-import Library.MilnorTools.WindowMatrixEqShear
-import Library.MilnorTools.XbSumSingleMul
-import Library.MilnorTools.YUEqFixSub
-import Library.MilnorTools.ZcLApply
-import Library.MilnorTools.ZeroIff
-import Library.MilnorTools.ZeroPairingForCompat
-import Library.MilnorTools.ZpwImageZero
-import Library.MilnorTools.ZtZtNe
-import MilnorFibres.ShortProofs.GoodForms
-import MilnorFibres.ShortProofs.PeriodCone
-import MilnorFibres.ShortProofs.PeriodExistence
+module
+
+public import Library.MilnorBase.ComplexReflection.GaloisTwists
+public import Library.MilnorBase.ComplexReflection.Groups
+public import Library.MilnorBase.ComplexReflection.GroupsForParking
+public import Library.MilnorBase.ComplexReflection.ParkingOrbit
+public import Library.MilnorBase.ComplexReflection.WellGenerated
+public import Library.MilnorBase.CoxeterGroups.AlternatingWords
+public import Library.MilnorBase.CoxeterGroups.ExchangeCondition
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Library.MilnorBase.CoxeterGroups.ParabolicCosets
+public import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+public import Library.MilnorBase.Koszul.Deformation
+public import Library.MilnorBase.Koszul.DeformationForParking
+public import Library.MilnorBase.Koszul.Duality
+public import Library.MilnorBase.Koszul.DualityForParking
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorBase.Noncrossing.ReflectionLength
+public import Library.MilnorBase.Noncrossing.RotationNumbers
+public import Library.MilnorBase.RootSystem.Basic
+public import Library.MilnorBase.RootSystem.Bridge
+public import Library.MilnorBase.RootSystem.Chambers
+public import Library.MilnorBase.RootSystem.DihedralParabolic
+public import Library.MilnorBase.RootSystem.DihedralWords
+public import Library.MilnorBase.RootSystem.Faithful
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.MilnorBase.RootSystem.FormA
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.MilnorBase.RootSystem.Interfaces
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.RootSystem.PositiveDefinite
+public import Library.MilnorBase.RootSystem.TitsLemma
+public import Library.MilnorBase.Strong.Bijection
+public import Library.MilnorBase.Strong.Definitions
+public import Library.MilnorBase.Strong.EigenSystems
+public import Library.MilnorBase.Strong.EverySystem
+public import Library.MilnorBase.Strong.Generic
+public import Library.MilnorBase.Strong.Intermediate
+public import Library.MilnorBase.Strong.Range
+public import Library.MilnorBase.Strong.RangeConclusion
+public import Library.MilnorBase.ThirdParty.PathHomotopy
+public import Library.MilnorBase.ThirdParty.UnitInterval
+public import Library.MilnorLevels.ActOne
+public import Library.MilnorLevels.AlgebraicPoint
+public import Library.MilnorLevels.BasicModel
+public import Library.MilnorLevels.BasicSetAll
+public import Library.MilnorLevels.CartanDieudonne
+public import Library.MilnorLevels.CharacteristicSign
+public import Library.MilnorLevels.CircleCoordinates
+public import Library.MilnorLevels.ClusterNumber
+public import Library.MilnorLevels.ComplexMembers
+public import Library.MilnorLevels.DegreeSymmetry
+public import Library.MilnorLevels.DiagramNodes
+public import Library.MilnorLevels.FaceUp
+public import Library.MilnorLevels.FacetRank
+public import Library.MilnorLevels.FanLevelOne
+public import Library.MilnorLevels.FanUniqueness
+public import Library.MilnorLevels.FanZeta
+public import Library.MilnorLevels.FibreDiagram
+public import Library.MilnorLevels.FixedSetDiagram
+public import Library.MilnorLevels.FixedSpaceCount
+public import Library.MilnorLevels.FormZero
+public import Library.MilnorLevels.FormsFinite
+public import Library.MilnorLevels.ImageFaces
+public import Library.MilnorLevels.InvariantFibres
+public import Library.MilnorLevels.KeptFacetSteps
+public import Library.MilnorLevels.KeptFacets
+public import Library.MilnorLevels.LabelCounts
+public import Library.MilnorLevels.LevelHomeo
+public import Library.MilnorLevels.LevelOneFree
+public import Library.MilnorLevels.LevelOneReduction
+public import Library.MilnorLevels.LineNeg
+public import Library.MilnorLevels.LocallyNilpotent
+public import Library.MilnorLevels.MobiusExists
+public import Library.MilnorLevels.ParabolicShapes
+public import Library.MilnorLevels.RankOneComplex
+public import Library.MilnorLevels.RankTwoPlanes
+public import Library.MilnorLevels.RationalGoodForm
+public import Library.MilnorLevels.ReflectionFibres
+public import Library.MilnorLevels.RegularRestrict
+public import Library.MilnorLevels.RidgeTwoSided
+public import Library.MilnorLevels.ShapeFibres
+public import Library.MilnorLevels.ShapeTools
+public import Library.MilnorLevels.SignedFixedSpaces
+public import Library.MilnorLevels.SimpleMatrix
+public import Library.MilnorLevels.SmulContinuous
+public import Library.MilnorLevels.StratumTranslate
+public import Library.MilnorLevels.SubtypeSums
+public import Library.MilnorLevels.VertexMoves
+public import Library.MilnorLevels.WeightDual
+public import Library.MilnorLevels.WeightForm
+public import Library.MilnorLevels.WeightGlue
+public import Library.MilnorLevels.WeightPairing
+public import Library.MilnorLevels.WeightPositive
+public import Library.MilnorLevels.WeightedFibres
+public import Library.MilnorLevels.WordFaces
+public import Library.MilnorSteps.AreaMain
+public import Library.MilnorSteps.BallNice
+public import Library.MilnorSteps.BallReg
+public import Library.MilnorSteps.BetaNorm
+public import Library.MilnorSteps.CKApply
+public import Library.MilnorSteps.CancelLemma
+public import Library.MilnorSteps.ChPCont
+public import Library.MilnorSteps.ChainPath
+public import Library.MilnorSteps.CircCont
+public import Library.MilnorSteps.CompMul
+public import Library.MilnorSteps.ConeSdr
+public import Library.MilnorSteps.ConjugationActions
+public import Library.MilnorSteps.CoordWall
+public import Library.MilnorSteps.CplxRayEqv
+public import Library.MilnorSteps.DecayTop
+public import Library.MilnorSteps.DegreeDefinitions
+public import Library.MilnorSteps.DegreesDvd
+public import Library.MilnorSteps.DimTwo
+public import Library.MilnorSteps.DvdOfMem
+public import Library.MilnorSteps.EdgeFacts
+public import Library.MilnorSteps.EqOfNe
+public import Library.MilnorSteps.EqOfTwo
+public import Library.MilnorSteps.EvenLevelRays
+public import Library.MilnorSteps.EvenPeriodRetraction
+public import Library.MilnorSteps.EvenRetraction
+public import Library.MilnorSteps.ExReal
+public import Library.MilnorSteps.ExistsNear
+public import Library.MilnorSteps.ExplicitSdr
+public import Library.MilnorSteps.FacetBasis
+public import Library.MilnorSteps.FanFacts
+public import Library.MilnorSteps.FanSigns
+public import Library.MilnorSteps.FctCongr
+public import Library.MilnorSteps.FibEx
+public import Library.MilnorSteps.FixedPlanes
+public import Library.MilnorSteps.FlatSpan
+public import Library.MilnorSteps.FlatYUniq
+public import Library.MilnorSteps.FoldStep
+public import Library.MilnorSteps.FullLoops
+public import Library.MilnorSteps.FullSt
+public import Library.MilnorSteps.HalfO
+public import Library.MilnorSteps.ImEqOfReal
+public import Library.MilnorSteps.InnConst
+public import Library.MilnorSteps.IntegralFderivZero
+public import Library.MilnorSteps.IsAutOf
+public import Library.MilnorSteps.IsRootOf
+public import Library.MilnorSteps.JdApply
+public import Library.MilnorSteps.LemHBall
+public import Library.MilnorSteps.LemHPz
+public import Library.MilnorSteps.LemSigclosed
+public import Library.MilnorSteps.LevHomeo
+public import Library.MilnorSteps.LinkedFan
+public import Library.MilnorSteps.LmApply
+public import Library.MilnorSteps.LocalClasses
+public import Library.MilnorSteps.LocalFan
+public import Library.MilnorSteps.LoopsExist
+public import Library.MilnorSteps.LoopsHtpy
+public import Library.MilnorSteps.MainLevels
+public import Library.MilnorSteps.MemPiSetOfPiA
+public import Library.MilnorSteps.MinorEx
+public import Library.MilnorSteps.MonoLim
+public import Library.MilnorSteps.MonoSpan
+public import Library.MilnorSteps.MulImLe
+public import Library.MilnorSteps.NoSyz
+public import Library.MilnorSteps.NormalCoordinate
+public import Library.MilnorSteps.NxtShift
+public import Library.MilnorSteps.OddLevelAll
+public import Library.MilnorSteps.OddLevelOfTarget
+public import Library.MilnorSteps.OddLevels
+public import Library.MilnorSteps.OddPositive
+public import Library.MilnorSteps.OddPositiveSigma
+public import Library.MilnorSteps.OddRetraction
+public import Library.MilnorSteps.OddZero
+public import Library.MilnorSteps.OneZeNe
+public import Library.MilnorSteps.OrdWord
+public import Library.MilnorSteps.OrderStep
+public import Library.MilnorSteps.OrthEm
+public import Library.MilnorSteps.OrthZero
+public import Library.MilnorSteps.PLIntegralsA
+public import Library.MilnorSteps.PLIntegralsLoop
+public import Library.MilnorSteps.PairLi
+public import Library.MilnorSteps.ParkingSystem
+public import Library.MilnorSteps.ParkingSystemTools
+public import Library.MilnorSteps.PeriodBounds
+public import Library.MilnorSteps.PerpLine
+public import Library.MilnorSteps.PjChS
+public import Library.MilnorSteps.PlFct
+public import Library.MilnorSteps.PointOfBaseE
+public import Library.MilnorSteps.PositiveCore
+public import Library.MilnorSteps.PowEqZeroIffOfPos
+public import Library.MilnorSteps.PrHasDerivAt
+public import Library.MilnorSteps.ProdInvOm
+public import Library.MilnorSteps.PropHighstage
+public import Library.MilnorSteps.QuoHty
+public import Library.MilnorSteps.QuotientSections
+public import Library.MilnorSteps.RaySub
+public import Library.MilnorSteps.RealGerm
+public import Library.MilnorSteps.RealLevelSets
+public import Library.MilnorSteps.RealOfHasHeight
+public import Library.MilnorSteps.RegAOpen
+public import Library.MilnorSteps.RegRg
+public import Library.MilnorSteps.RelNear
+public import Library.MilnorSteps.ResSingle
+public import Library.MilnorSteps.RhoMulIntegrable
+public import Library.MilnorSteps.RpCont
+public import Library.MilnorSteps.RpUniq
+public import Library.MilnorSteps.SameOn
+public import Library.MilnorSteps.ScaleConst
+public import Library.MilnorSteps.SclCoeff
+public import Library.MilnorSteps.SerOdd
+public import Library.MilnorSteps.SigSub
+public import Library.MilnorSteps.Signs
+public import Library.MilnorSteps.SimpleRR
+public import Library.MilnorSteps.SingleFlip
+public import Library.MilnorSteps.SolEmpty
+public import Library.MilnorSteps.SphInt
+public import Library.MilnorSteps.SplitSum
+public import Library.MilnorSteps.SqMulRe
+public import Library.MilnorSteps.SqrtDer
+public import Library.MilnorSteps.SquareLemma
+public import Library.MilnorSteps.StDerivBdd
+public import Library.MilnorSteps.StabOfSimple
+public import Library.MilnorSteps.StageLemma
+public import Library.MilnorSteps.SumPEval
+public import Library.MilnorSteps.TendInfty
+public import Library.MilnorSteps.TendstoInvCob
+public import Library.MilnorSteps.Tilt
+public import Library.MilnorSteps.ToDApply
+public import Library.MilnorSteps.TotReal
+public import Library.MilnorSteps.TruncEval
+public import Library.MilnorSteps.TurnCongr
+public import Library.MilnorSteps.TurnHtpy
+public import Library.MilnorSteps.TurnSmul
+public import Library.MilnorSteps.TwoFive
+public import Library.MilnorSteps.TwoFreeSummands
+public import Library.MilnorSteps.TwoGen
+public import Library.MilnorSteps.TwoSubSq
+public import Library.MilnorSteps.UpComplNull
+public import Library.MilnorSteps.WOCont
+public import Library.MilnorSteps.WallRoot
+public import Library.MilnorSteps.WallVal
+public import Library.MilnorSteps.WedgeFix
+public import Library.MilnorSteps.YyCont
+public import Library.MilnorTools.AbsSinAddPi
+public import Library.MilnorTools.ActVertexInjective
+public import Library.MilnorTools.AcyclicOfFinrank
+public import Library.MilnorTools.AddComm
+public import Library.MilnorTools.AddIso
+public import Library.MilnorTools.AlPowSj
+public import Library.MilnorTools.AlRfOut
+public import Library.MilnorTools.AllOfHol
+public import Library.MilnorTools.AlternatingWordTwoMulSucc
+public import Library.MilnorTools.AngOfPos
+public import Library.MilnorTools.AppendSimpleRootNonneg
+public import Library.MilnorTools.AtOfLnk
+public import Library.MilnorTools.AtPosEq
+public import Library.MilnorTools.BTopEqBot
+public import Library.MilnorTools.BasicDegreeOfDat
+public import Library.MilnorTools.BasicPair
+public import Library.MilnorTools.BasicTwoH
+public import Library.MilnorTools.BasisApply
+public import Library.MilnorTools.BasisFromLinkCycles
+public import Library.MilnorTools.BasisOfTri
+public import Library.MilnorTools.BasisUnique
+public import Library.MilnorTools.BeltFull
+public import Library.MilnorTools.BetOntoOf
+public import Library.MilnorTools.BiUnionMapAtomEmb
+public import Library.MilnorTools.BjZeroSrc
+public import Library.MilnorTools.BoxCompact
+public import Library.MilnorTools.BrOfLe
+public import Library.MilnorTools.CAContI
+public import Library.MilnorTools.CJCoordOther
+public import Library.MilnorTools.CRootInj
+public import Library.MilnorTools.CapIncSize
+public import Library.MilnorTools.CardLeOfShelling
+public import Library.MilnorTools.CardNNeZero
+public import Library.MilnorTools.CardWXNeZero
+public import Library.MilnorTools.CellSmul
+public import Library.MilnorTools.CellsLin
+public import Library.MilnorTools.ChainPart
+public import Library.MilnorTools.ChainUp
+public import Library.MilnorTools.ChamberOfPreimage
+public import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+public import Library.MilnorTools.ChartConeEq
+public import Library.MilnorTools.ChartHSymmAt
+public import Library.MilnorTools.ChhZeroRight
+public import Library.MilnorTools.ChiDSimple
+public import Library.MilnorTools.ChooseEta
+public import Library.MilnorTools.CjRegComm
+public import Library.MilnorTools.ClSubLabels
+public import Library.MilnorTools.ClosedHomSum
+public import Library.MilnorTools.ClosedWord
+public import Library.MilnorTools.ClsOfEq
+public import Library.MilnorTools.ClusterSpanOfWallZero
+public import Library.MilnorTools.CmOfVertexLinks
+public import Library.MilnorTools.CoeffEux
+public import Library.MilnorTools.CoeffFinProdLinear
+public import Library.MilnorTools.CoeffXPderiv
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.CommZero
+public import Library.MilnorTools.CommuteOfOrth
+public import Library.MilnorTools.CompEqOfCommon
+public import Library.MilnorTools.CompatPTl
+public import Library.MilnorTools.CompatProps
+public import Library.MilnorTools.ConeClosed
+public import Library.MilnorTools.ConeDense
+public import Library.MilnorTools.ConeOfCone
+public import Library.MilnorTools.ConjPow
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.ConjugateOfSignChange
+public import Library.MilnorTools.ConnectedGraph
+public import Library.MilnorTools.ConnectedOfCentre
+public import Library.MilnorTools.ContTruncRoot
+public import Library.MilnorTools.CoordCont
+public import Library.MilnorTools.CoordExists
+public import Library.MilnorTools.CoordOfPer
+public import Library.MilnorTools.CoordSelf
+public import Library.MilnorTools.CoordZeroOfSplit
+public import Library.MilnorTools.CopiesBridge
+public import Library.MilnorTools.CosNonnegOfNeOne
+public import Library.MilnorTools.CoxLftNegOne
+public import Library.MilnorTools.CpfLComplex
+public import Library.MilnorTools.CpnNotin
+public import Library.MilnorTools.CritChain
+public import Library.MilnorTools.CvSmul
+public import Library.MilnorTools.DGNArrowMul
+public import Library.MilnorTools.DactFaithful
+public import Library.MilnorTools.DehnSommerville
+public import Library.MilnorTools.DenseRr
+public import Library.MilnorTools.DerSumApply
+public import Library.MilnorTools.DerivZeroOfIm
+public import Library.MilnorTools.DetFlip
+public import Library.MilnorTools.DetNeReg
+public import Library.MilnorTools.DetNeZero
+public import Library.MilnorTools.DetOneSubSmul
+public import Library.MilnorTools.DiameterData
+public import Library.MilnorTools.DiffConst
+public import Library.MilnorTools.DistinctWordFixedIff
+public import Library.MilnorTools.DlSmulSelf
+public import Library.MilnorTools.DmLNe
+public import Library.MilnorTools.DomProd
+public import Library.MilnorTools.DoubleMulMem
+public import Library.MilnorTools.DqShiftLin
+public import Library.MilnorTools.DqShiftLinear
+public import Library.MilnorTools.DualExtCobOnFace
+public import Library.MilnorTools.DunInvMul
+public import Library.MilnorTools.DunklAll
+public import Library.MilnorTools.DvdDetOfComb
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.EarDiagonalAvoids
+public import Library.MilnorTools.EmNn
+public import Library.MilnorTools.EndHeight
+public import Library.MilnorTools.EndpointOrder
+public import Library.MilnorTools.EntirePoly
+public import Library.MilnorTools.EqOfAbsOrdOfEqLength
+public import Library.MilnorTools.EqOfClusterPairings
+public import Library.MilnorTools.EqOfPairings
+public import Library.MilnorTools.EqZeroOfNegEq
+public import Library.MilnorTools.EquiSimple
+public import Library.MilnorTools.EulMonomial
+public import Library.MilnorTools.EvalExpNe
+public import Library.MilnorTools.EvalSmul
+public import Library.MilnorTools.EvalZeroOfHom
+public import Library.MilnorTools.EvenEnds
+public import Library.MilnorTools.EventuallyExpNeg
+public import Library.MilnorTools.ExactId
+public import Library.MilnorTools.ExactnessStatement
+public import Library.MilnorTools.ExistsAvoidingCover
+public import Library.MilnorTools.ExistsCoprimeAdd
+public import Library.MilnorTools.ExistsLog
+public import Library.MilnorTools.ExistsPolyChoose
+public import Library.MilnorTools.ExistsPreMem
+public import Library.MilnorTools.ExistsSplitTop
+public import Library.MilnorTools.ExitPart
+public import Library.MilnorTools.ExpDivPow
+public import Library.MilnorTools.ExpNonneg
+public import Library.MilnorTools.ExpSmulSmul
+public import Library.MilnorTools.ExtendPartnerOfFolds
+public import Library.MilnorTools.FRSgLim
+public import Library.MilnorTools.FaceOfCone
+public import Library.MilnorTools.FaceOfSummands
+public import Library.MilnorTools.FacePointsNotOpposite
+public import Library.MilnorTools.FaceXSubInv
+public import Library.MilnorTools.FacesInOppositeFrame
+public import Library.MilnorTools.FacesOne
+public import Library.MilnorTools.FacetSkeleton
+public import Library.MilnorTools.FactorOfSplitQuotient
+public import Library.MilnorTools.FaithfulTrace
+public import Library.MilnorTools.FamAt
+public import Library.MilnorTools.FanOfUnique
+public import Library.MilnorTools.FanPerron
+public import Library.MilnorTools.FchChn
+public import Library.MilnorTools.FctFaBridge
+public import Library.MilnorTools.FctS
+public import Library.MilnorTools.FderivImComp
+public import Library.MilnorTools.FermatFibBouquet
+public import Library.MilnorTools.FiniteOfFan
+public import Library.MilnorTools.FinrankAddLeOfInfEqBot
+public import Library.MilnorTools.FinrankRangeEqZeroOf
+public import Library.MilnorTools.FinrankRangeSubEqFinrankMovSp
+public import Library.MilnorTools.FixEven
+public import Library.MilnorTools.FixIff
+public import Library.MilnorTools.FixIffOnFace
+public import Library.MilnorTools.FixStcMap
+public import Library.MilnorTools.FixedCountPowTwo
+public import Library.MilnorTools.FixedIff
+public import Library.MilnorTools.FlatHomeo
+public import Library.MilnorTools.FlatIffMemMeets
+public import Library.MilnorTools.FlatOfCoord
+public import Library.MilnorTools.FlipBEx
+public import Library.MilnorTools.FlipInj
+public import Library.MilnorTools.FoldingB
+public import Library.MilnorTools.ForkAltProdZero
+public import Library.MilnorTools.FormComplex
+public import Library.MilnorTools.FormNonnegOfNonneg
+public import Library.MilnorTools.FormSimpleEmbPos
+public import Library.MilnorTools.FpCountZero
+public import Library.MilnorTools.FrHalfDet
+public import Library.MilnorTools.FrameAt
+public import Library.MilnorTools.FrameDisjoint
+public import Library.MilnorTools.FrameIndep
+public import Library.MilnorTools.FrameNhds
+public import Library.MilnorTools.FrameOfIndep
+public import Library.MilnorTools.FrameSmul
+public import Library.MilnorTools.FrameSymm
+public import Library.MilnorTools.FrameUniq
+public import Library.MilnorTools.FreeOfReduction
+public import Library.MilnorTools.FrontierNotLocallyInKernel
+public import Library.MilnorTools.FwSucc
+public import Library.MilnorTools.FwalkRun
+public import Library.MilnorTools.GCSimple
+public import Library.MilnorTools.GDfFaithful
+public import Library.MilnorTools.GGinv
+public import Library.MilnorTools.GammaPEqGammaMSwap
+public import Library.MilnorTools.GcdEqOneOfDvdTwo
+public import Library.MilnorTools.GeometricRepresentationInvApplyApply
+public import Library.MilnorTools.GermOfGood
+public import Library.MilnorTools.GoalGeTwo
+public import Library.MilnorTools.GoalGeTwoStart
+public import Library.MilnorTools.GoalOddOfVertexP
+public import Library.MilnorTools.GoalOddPair
+public import Library.MilnorTools.GoodFMono
+public import Library.MilnorTools.GoodForm
+public import Library.MilnorTools.GoodFormRestrictS
+public import Library.MilnorTools.GoodOfBig
+public import Library.MilnorTools.GoodSimples
+public import Library.MilnorTools.GramLink
+public import Library.MilnorTools.GrpCancelInv
+public import Library.MilnorTools.HLeL
+public import Library.MilnorTools.HSubOfGt
+public import Library.MilnorTools.HVOfC
+public import Library.MilnorTools.HalfReal
+public import Library.MilnorTools.HasDerivAtEvalExpNeg
+public import Library.MilnorTools.HasHeightOfA
+public import Library.MilnorTools.HasHeightOfHt
+public import Library.MilnorTools.HasTypeOfPath
+public import Library.MilnorTools.HeightSegment
+public import Library.MilnorTools.HeqOfHomotopic
+public import Library.MilnorTools.HolFormm
+public import Library.MilnorTools.HopfGeTwo
+public import Library.MilnorTools.HrtNonneg
+public import Library.MilnorTools.HypDense
+public import Library.MilnorTools.HzOfNe
+public import Library.MilnorTools.ISqPow
+public import Library.MilnorTools.ImageCones
+public import Library.MilnorTools.ImageEraseOfInjOn
+public import Library.MilnorTools.ImgFlip
+public import Library.MilnorTools.ImrOneAdd
+public import Library.MilnorTools.InAApply
+public import Library.MilnorTools.IncidenceInOrder
+public import Library.MilnorTools.InnerDvLast
+public import Library.MilnorTools.InnerField
+public import Library.MilnorTools.InnerNonnegOfPos
+public import Library.MilnorTools.InnerSmulSmul
+public import Library.MilnorTools.IntervalRepresentative
+public import Library.MilnorTools.InvOfBase
+public import Library.MilnorTools.InvOfInj
+public import Library.MilnorTools.InvarianceConv
+public import Library.MilnorTools.IpSmul
+public import Library.MilnorTools.IsCoord
+public import Library.MilnorTools.IsExtCl
+public import Library.MilnorTools.IsIsoOfNe
+public import Library.MilnorTools.IsMapToCycle
+public import Library.MilnorTools.IsMobiusC
+public import Library.MilnorTools.IsOpenRegS
+public import Library.MilnorTools.IsQInv
+public import Library.MilnorTools.IsSolCongr
+public import Library.MilnorTools.IsgInsert
+public import Library.MilnorTools.IsgnImageInvolution
+public import Library.MilnorTools.IsoOfBij
+public import Library.MilnorTools.IsolNotRel
+public import Library.MilnorTools.JoinAt
+public import Library.MilnorTools.JointCard
+public import Library.MilnorTools.KKFrontier
+public import Library.MilnorTools.KSConvex
+public import Library.MilnorTools.KapDArrow
+public import Library.MilnorTools.KappaOneNobranch
+public import Library.MilnorTools.KeepsMul
+public import Library.MilnorTools.LColFalse
+public import Library.MilnorTools.LPLenAll
+public import Library.MilnorTools.LabNonneg
+public import Library.MilnorTools.LabelEqOfDiff
+public import Library.MilnorTools.LabelExists
+public import Library.MilnorTools.LabelValues
+public import Library.MilnorTools.LabelsOfLoc
+public import Library.MilnorTools.LabelsRest
+public import Library.MilnorTools.LamPolarNonneg
+public import Library.MilnorTools.LamZero
+public import Library.MilnorTools.LateNonpos
+public import Library.MilnorTools.LayerCounts
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.LcESBridge
+public import Library.MilnorTools.LdChartSymm
+public import Library.MilnorTools.LeOfExt
+public import Library.MilnorTools.LeftOfRight
+public import Library.MilnorTools.LenStep
+public import Library.MilnorTools.LevNegWhite
+public import Library.MilnorTools.LexAsymmNat
+public import Library.MilnorTools.LiftCases
+public import Library.MilnorTools.LiftEqOfPreconnected
+public import Library.MilnorTools.LiftMem
+public import Library.MilnorTools.LiftOfFlat
+public import Library.MilnorTools.LiftTrueReal
+public import Library.MilnorTools.LineOfRange
+public import Library.MilnorTools.LinearApplyEqSum
+public import Library.MilnorTools.LinearOrder
+public import Library.MilnorTools.LinkedMv
+public import Library.MilnorTools.ListOfFace
+public import Library.MilnorTools.LmAddImNe
+public import Library.MilnorTools.LnGConvex
+public import Library.MilnorTools.LnkOfLkd
+public import Library.MilnorTools.LocClosed
+public import Library.MilnorTools.LocOfDeriv
+public import Library.MilnorTools.LocalFamily
+public import Library.MilnorTools.LocalSkeleton
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.LstFrom
+public import Library.MilnorTools.MSignOfReindex
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.MilnorTools.MapTID
+public import Library.MilnorTools.MarkedChamberCoordinates
+public import Library.MilnorTools.MassNarrow
+public import Library.MilnorTools.MemAtomsRefl
+public import Library.MilnorTools.MemClTube
+public import Library.MilnorTools.MemCpfPosIffWhole
+public import Library.MilnorTools.MemFacFalse
+public import Library.MilnorTools.MemFilterAny
+public import Library.MilnorTools.MemFix
+public import Library.MilnorTools.MemGammaM
+public import Library.MilnorTools.MemKIff
+public import Library.MilnorTools.MemOfAll
+public import Library.MilnorTools.MemStratumCons
+public import Library.MilnorTools.MetricSkeleton
+public import Library.MilnorTools.MirrorNear
+public import Library.MilnorTools.MonicDegreeOfUniqueTop
+public import Library.MilnorTools.MovedDiffeo
+public import Library.MilnorTools.MovesOfPot
+public import Library.MilnorTools.MulAp
+public import Library.MilnorTools.MulColMatTransposeApply
+public import Library.MilnorTools.MultipleOfRidgeOrthogonal
+public import Library.MilnorTools.MutMMutM
+public import Library.MilnorTools.MutTNonlin
+public import Library.MilnorTools.NamesUniq
+public import Library.MilnorTools.NatDegreeAddCLe
+public import Library.MilnorTools.NeBotRay
+public import Library.MilnorTools.NearInv
+public import Library.MilnorTools.NearOfBall
+public import Library.MilnorTools.NearRoot
+public import Library.MilnorTools.NegOnePowMulEvalNeg
+public import Library.MilnorTools.NegSimpleApply
+public import Library.MilnorTools.NegSimpleCoord
+public import Library.MilnorTools.NegativeSimpleNotPos
+public import Library.MilnorTools.NoCircleDyn
+public import Library.MilnorTools.NoLoop
+public import Library.MilnorTools.NoMirrorTube
+public import Library.MilnorTools.NodeSkeletons
+public import Library.MilnorTools.Nodes
+public import Library.MilnorTools.NoncommProdEqProdToList
+public import Library.MilnorTools.NonnegIff
+public import Library.MilnorTools.NonnegOfRay
+public import Library.MilnorTools.NonnegOfReducedAppend
+public import Library.MilnorTools.NormSqSumExp
+public import Library.MilnorTools.NormalFormGoal
+public import Library.MilnorTools.NotAllZero
+public import Library.MilnorTools.NotBranchOfPath
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+public import Library.MilnorTools.NotTCol
+public import Library.MilnorTools.NrmNonneg
+public import Library.MilnorTools.NumberByKey
+public import Library.MilnorTools.NumberEqAbs
+public import Library.MilnorTools.OddLevelsESixSeven
+public import Library.MilnorTools.OddeichallStar
+public import Library.MilnorTools.OddeqLow
+public import Library.MilnorTools.OfExtensionAndWalls
+public import Library.MilnorTools.OffInt
+public import Library.MilnorTools.OffOfHalf
+public import Library.MilnorTools.OldOfEarlier
+public import Library.MilnorTools.OmDSmulLeft
+public import Library.MilnorTools.OmRLin
+public import Library.MilnorTools.OmegaToC
+public import Library.MilnorTools.OmegaUnique
+public import Library.MilnorTools.OmmNonneg
+public import Library.MilnorTools.OneMemOfInjective
+public import Library.MilnorTools.OneMirror
+public import Library.MilnorTools.OneOfOpen
+public import Library.MilnorTools.OneSubSurjective
+public import Library.MilnorTools.OpenSumCongr
+public import Library.MilnorTools.OrderOfFree
+public import Library.MilnorTools.OrientBelongs
+public import Library.MilnorTools.OrthConvex
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.OvNegSimple
+public import Library.MilnorTools.OvSimpleIff
+public import Library.MilnorTools.OverUniq
+public import Library.MilnorTools.PCEqInterHOfIsComp
+public import Library.MilnorTools.PLeIP
+public import Library.MilnorTools.PPAnBridge
+public import Library.MilnorTools.PairFFDvd
+public import Library.MilnorTools.PaperListExists
+public import Library.MilnorTools.ParSucc
+public import Library.MilnorTools.ParSuccNe
+public import Library.MilnorTools.ParabolicInverseEntryPolynomial
+public import Library.MilnorTools.ParamDeriv
+public import Library.MilnorTools.PathConnOfHom
+public import Library.MilnorTools.PathConnOfNull
+public import Library.MilnorTools.PcMClosed
+public import Library.MilnorTools.PcSwOne
+public import Library.MilnorTools.PerConst
+public import Library.MilnorTools.PerOfHol
+public import Library.MilnorTools.PerRegOfHolFormm
+public import Library.MilnorTools.PeriodOdd
+public import Library.MilnorTools.PermOfHeart
+public import Library.MilnorTools.PermOfSub
+public import Library.MilnorTools.PfFrame
+public import Library.MilnorTools.PfSubIff
+public import Library.MilnorTools.PfSum
+public import Library.MilnorTools.PhOneRange
+public import Library.MilnorTools.PhiAn
+public import Library.MilnorTools.PhiConj
+public import Library.MilnorTools.PhiDp
+public import Library.MilnorTools.PlAddPi
+public import Library.MilnorTools.Place
+public import Library.MilnorTools.PlaceVa
+public import Library.MilnorTools.PlanCloses
+public import Library.MilnorTools.PlanOddOfOne
+public import Library.MilnorTools.PlanOddRest
+public import Library.MilnorTools.PlanQmap
+public import Library.MilnorTools.PolyCompat
+public import Library.MilnorTools.PolyEqOfDeriv
+public import Library.MilnorTools.PosAddTwo
+public import Library.MilnorTools.PosAgreeDyn
+public import Library.MilnorTools.PosAgreeOf
+public import Library.MilnorTools.PositiveDimIffMoved
+public import Library.MilnorTools.PositiveVectors
+public import Library.MilnorTools.PosoddOfBase
+public import Library.MilnorTools.PosoddOfPeriods
+public import Library.MilnorTools.PowLeSelf
+public import Library.MilnorTools.PrSumRe
+public import Library.MilnorTools.PrevLink
+public import Library.MilnorTools.ProdFlatMapEq
+public import Library.MilnorTools.ProdOtherColourFundW
+public import Library.MilnorTools.ProjMemConeIff
+public import Library.MilnorTools.ProjOnLine
+public import Library.MilnorTools.PropositionOfAir
+public import Library.MilnorTools.ProvedCorollaries
+public import Library.MilnorTools.ProvedLemmaCounts
+public import Library.MilnorTools.ProvedLemmaPairs
+public import Library.MilnorTools.PsiW
+public import Library.MilnorTools.PuncturedPreconnected
+public import Library.MilnorTools.PureMinusOne
+public import Library.MilnorTools.PushTend
+public import Library.MilnorTools.QZeroSimple
+public import Library.MilnorTools.QfFlip
+public import Library.MilnorTools.RangeTopEqBot
+public import Library.MilnorTools.RankFromShelling
+public import Library.MilnorTools.RankMapField
+public import Library.MilnorTools.RankOfShelling
+public import Library.MilnorTools.RankOneEx
+public import Library.MilnorTools.RayC
+public import Library.MilnorTools.RayConvex
+public import Library.MilnorTools.ReDual
+public import Library.MilnorTools.ReachZero
+public import Library.MilnorTools.RealConj
+public import Library.MilnorTools.RealIffPartner
+public import Library.MilnorTools.RealOfPerps
+public import Library.MilnorTools.RealPeriodsOfPoint
+public import Library.MilnorTools.ReflApp
+public import Library.MilnorTools.ReflApply
+public import Library.MilnorTools.ReflCommOfOrth
+public import Library.MilnorTools.ReflEl
+public import Library.MilnorTools.ReflMemGroup
+public import Library.MilnorTools.ReflMulSelf
+public import Library.MilnorTools.ReflectedSecondLabel
+public import Library.MilnorTools.RegBall
+public import Library.MilnorTools.RegIff
+public import Library.MilnorTools.RegOfTube
+public import Library.MilnorTools.RegOff
+public import Library.MilnorTools.RegSmulIff
+public import Library.MilnorTools.RegionSigns
+public import Library.MilnorTools.RegkOf
+public import Library.MilnorTools.RelNonneg
+public import Library.MilnorTools.RelOfAct
+public import Library.MilnorTools.RelVanishIffInclusion
+public import Library.MilnorTools.RemovableFinite
+public import Library.MilnorTools.RepSimpleRo
+public import Library.MilnorTools.RescaleSerSq
+public import Library.MilnorTools.RestrictMem
+public import Library.MilnorTools.RestrictedFlatSetEq
+public import Library.MilnorTools.RfReflOfNotMem
+public import Library.MilnorTools.RhoSimple
+public import Library.MilnorTools.RightForm
+public import Library.MilnorTools.RootCoordinateDetSq
+public import Library.MilnorTools.RootDescend
+public import Library.MilnorTools.RootExpansion
+public import Library.MilnorTools.RootFixedOfCommute
+public import Library.MilnorTools.RootImage
+public import Library.MilnorTools.RootNotBoth
+public import Library.MilnorTools.RootPositiveOrNegative
+public import Library.MilnorTools.RootSign
+public import Library.MilnorTools.RootSqOfAbs
+public import Library.MilnorTools.RootUnique
+public import Library.MilnorTools.RootUniqueOfDerivRoots
+public import Library.MilnorTools.RotPEqRotMSwap
+public import Library.MilnorTools.RotPItD
+public import Library.MilnorTools.RotToPMul
+public import Library.MilnorTools.RowTToNMul
+public import Library.MilnorTools.RowsAll
+public import Library.MilnorTools.SVEqSpan
+public import Library.MilnorTools.SameFaceCoefficients
+public import Library.MilnorTools.SameFct
+public import Library.MilnorTools.ScClosed
+public import Library.MilnorTools.ScOfSection
+public import Library.MilnorTools.ScalOfComm
+public import Library.MilnorTools.ScalarOfComm
+public import Library.MilnorTools.ScaleSec
+public import Library.MilnorTools.ScaledPositionIdentities
+public import Library.MilnorTools.SecConvex
+public import Library.MilnorTools.SecOConvex
+public import Library.MilnorTools.SectionEEx
+public import Library.MilnorTools.SeedAt
+public import Library.MilnorTools.SegSwapE
+public import Library.MilnorTools.SegmentRelIntFace
+public import Library.MilnorTools.SgnOfSq
+public import Library.MilnorTools.ShDnM
+public import Library.MilnorTools.ShOfNf
+public import Library.MilnorTools.ShWinInj
+public import Library.MilnorTools.SharpRealOfOne
+public import Library.MilnorTools.SheetMemFacets
+public import Library.MilnorTools.ShellOfKey
+public import Library.MilnorTools.ShellingOnFlats
+public import Library.MilnorTools.ShellingOrder
+public import Library.MilnorTools.ShiftNeg
+public import Library.MilnorTools.SignConst
+public import Library.MilnorTools.SignFan
+public import Library.MilnorTools.SimpleApply
+public import Library.MilnorTools.SimpleSelf
+public import Library.MilnorTools.SimplexSignEq
+public import Library.MilnorTools.SinSmall
+public import Library.MilnorTools.SingCMul
+public import Library.MilnorTools.SingleMemCn
+public import Library.MilnorTools.SingletonComplement
+public import Library.MilnorTools.SixNoRotation
+public import Library.MilnorTools.SkelChn
+public import Library.MilnorTools.SlackOne
+public import Library.MilnorTools.SlopeBound
+public import Library.MilnorTools.SlopeStar
+public import Library.MilnorTools.SmallEx
+public import Library.MilnorTools.SmulAddVc
+public import Library.MilnorTools.SmulMemCl
+public import Library.MilnorTools.SmulRealNorm
+public import Library.MilnorTools.SmulSimple
+public import Library.MilnorTools.SpanNegIm
+public import Library.MilnorTools.SpanTop
+public import Library.MilnorTools.SparseWindow
+public import Library.MilnorTools.SpecialPt
+public import Library.MilnorTools.SphereNotContr
+public import Library.MilnorTools.SpringerEigen
+public import Library.MilnorTools.SqrtCont
+public import Library.MilnorTools.SrNeNeg
+public import Library.MilnorTools.StAApply
+public import Library.MilnorTools.StELe
+public import Library.MilnorTools.StSumZeroOfLt
+public import Library.MilnorTools.StabSC
+public import Library.MilnorTools.StarPos
+public import Library.MilnorTools.StarsCover
+public import Library.MilnorTools.StcEq
+public import Library.MilnorTools.StokTransfer
+public import Library.MilnorTools.SubEiMem
+public import Library.MilnorTools.SubMemMov
+public import Library.MilnorTools.SubShiftLinear
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.SumLinearCharNat
+public import Library.MilnorTools.SumNonposZero
+public import Library.MilnorTools.SupportAddIff
+public import Library.MilnorTools.SwMulSelf
+public import Library.MilnorTools.TEEqNegSimpleRoot
+public import Library.MilnorTools.TLStar
+public import Library.MilnorTools.TabOfGood
+public import Library.MilnorTools.TakeSuccReverseProd
+public import Library.MilnorTools.TargetOfFlat
+public import Library.MilnorTools.TargetOfFlatgen
+public import Library.MilnorTools.TauEx
+public import Library.MilnorTools.TauImageLabels
+public import Library.MilnorTools.TbSupp
+public import Library.MilnorTools.TendsIff
+public import Library.MilnorTools.TensorKerNatural
+public import Library.MilnorTools.TframeNear
+public import Library.MilnorTools.ThetaSurjective
+public import Library.MilnorTools.ThreadedCycles
+public import Library.MilnorTools.ThreeComplex
+public import Library.MilnorTools.TkConvex
+public import Library.MilnorTools.ToRightInsInl
+public import Library.MilnorTools.TorusMapMemPiSphere
+public import Library.MilnorTools.Tplus
+public import Library.MilnorTools.TradeReflEqFpp
+public import Library.MilnorTools.TransCond
+public import Library.MilnorTools.TransUnique
+public import Library.MilnorTools.TranslateIntoRelInt
+public import Library.MilnorTools.TriZeroRight
+public import Library.MilnorTools.TriangularOfRegions
+public import Library.MilnorTools.TubeOfFlat
+public import Library.MilnorTools.TubeOfHol
+public import Library.MilnorTools.TurnUniq
+public import Library.MilnorTools.TwistAt
+public import Library.MilnorTools.TwistOf
+public import Library.MilnorTools.TwistStatement
+public import Library.MilnorTools.TwistedSwapRescaled
+public import Library.MilnorTools.TwoApply
+public import Library.MilnorTools.TwoMulSumDegree
+public import Library.MilnorTools.TwoOfCos
+public import Library.MilnorTools.TypeDThree
+public import Library.MilnorTools.UHPrim
+public import Library.MilnorTools.UJPmNe
+public import Library.MilnorTools.UniqOfConvex
+public import Library.MilnorTools.UniqueClusterOfCardEq
+public import Library.MilnorTools.UpdDerivP
+public import Library.MilnorTools.VMSimples
+public import Library.MilnorTools.ValLeftSub
+public import Library.MilnorTools.ValZeroInv
+public import Library.MilnorTools.VecAgree
+public import Library.MilnorTools.VertData
+public import Library.MilnorTools.VertexConeSums
+public import Library.MilnorTools.VrayVa
+public import Library.MilnorTools.WaRmFix
+public import Library.MilnorTools.WallNear
+public import Library.MilnorTools.WallTrack
+public import Library.MilnorTools.WedgeFromShelling
+public import Library.MilnorTools.WeightImageEqIffCosetEq
+public import Library.MilnorTools.WindowMatrixEqShear
+public import Library.MilnorTools.XbSumSingleMul
+public import Library.MilnorTools.YUEqFixSub
+public import Library.MilnorTools.ZcLApply
+public import Library.MilnorTools.ZeroIff
+public import Library.MilnorTools.ZeroPairingForCompat
+public import Library.MilnorTools.ZpwImageZero
+public import Library.MilnorTools.ZtZtNe
+public import MilnorFibres.ShortProofs.GoodForms
+public import MilnorFibres.ShortProofs.PeriodCone
+public import MilnorFibres.ShortProofs.PeriodExistence
+
+@[expose] public section
 
 /-! This file only imports. It collects the files of `Library/` that the other files of this folder use. -/

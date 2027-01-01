@@ -2,42 +2,47 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SpanTop
-import Mathlib
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
-import Library.MilnorTools.FacesInOppositeFrame
-import Library.MilnorTools.IntervalRepresentative
-import Library.MilnorTools.MapMemFacesPush
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.CardWXNeZero
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.RestrictedFlatSetEq
-import Library.MilnorTools.RootPositiveOrNegative
-import Library.MilnorTools.TriangularOfRegions
-import Library.ParkingComplex.Step2.Basic
-import Library.MilnorTools.PaperListExists
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step49.Basic
-import Library.MilnorTools.PureMinusOne
-import Library.MilnorTools.FormNonnegOfNonneg
-import Library.MilnorTools.GammaPEqGammaMSwap
-import Library.MilnorTools.ProvedLemmaPairs
-import Library.MilnorTools.RotPEqRotMSwap
-import Library.MilnorTools.ProvedCorollaries
-import Library.MilnorTools.RootCoordinateDetSq
-import Library.MilnorTools.RankFromShelling
-import Library.MilnorTools.BTopEqBot
-import Library.MilnorTools.IsgnImageInvolution
-import Library.MilnorTools.RootFixedOfCommute
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Library.MilnorTools.ClusterSpanOfWallZero
-import Library.MilnorTools.LayerCounts
-import Library.MilnorTools.LevNegWhite
-import Library.ParkingComplex.Step62.Exch
+module
+
+import all Library.ThirdParty.Extra.AlgebraicTopology.Sphere.BouquetCohomology
+public import Library.MilnorTools.SpanTop
+public import Mathlib
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+public import Library.MilnorTools.FacesInOppositeFrame
+public import Library.MilnorTools.IntervalRepresentative
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.CardWXNeZero
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.RestrictedFlatSetEq
+public import Library.MilnorTools.RootPositiveOrNegative
+public import Library.MilnorTools.TriangularOfRegions
+public import Library.ParkingComplex.Step2.Basic
+public import Library.MilnorTools.PaperListExists
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step49.Basic
+public import Library.MilnorTools.PureMinusOne
+public import Library.MilnorTools.FormNonnegOfNonneg
+public import Library.MilnorTools.GammaPEqGammaMSwap
+public import Library.MilnorTools.ProvedLemmaPairs
+public import Library.MilnorTools.RotPEqRotMSwap
+public import Library.MilnorTools.ProvedCorollaries
+public import Library.MilnorTools.RootCoordinateDetSq
+public import Library.MilnorTools.RankFromShelling
+public import Library.MilnorTools.BTopEqBot
+public import Library.MilnorTools.IsgnImageInvolution
+public import Library.MilnorTools.RootFixedOfCommute
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Library.MilnorTools.ClusterSpanOfWallZero
+public import Library.MilnorTools.LayerCounts
+public import Library.MilnorTools.LevNegWhite
+public import Library.ParkingComplex.Step62.Exch
+
+@[expose] public section
 
 /-!
 # Two models of a wedge of spheres are homeomorphic
@@ -51,7 +56,7 @@ Hausdorff space is a homeomorphism.
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-section 
+section
 
 noncomputable section
 
@@ -73,9 +78,8 @@ end
 
 end
 
-section 
+section
 
-set_option linter.all false
 
 set_option linter.deprecated false
 

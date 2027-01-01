@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TwoOfCos
+module
+
+public import Library.MilnorTools.TwoOfCos
+
+@[expose] public section
 
 /-!
 # The Coxeter number of a component is at most that of the whole diagram
@@ -19,9 +23,8 @@ FIDELITY. Support file. It states no printed result of the paper.
 namespace HOLM
 end HOLM
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -68,11 +71,10 @@ def UNIT_KAP : Prop := ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : Coxeter
 
 end RSTART
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -132,4 +134,4 @@ theorem unitProof_KAP : RSTART.UNIT_KAP := by
 
 end KAPU
 
-end 
+end

@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step28.Basic
-import Library.ParkingComplex.Step19.Main
-import Library.ParkingComplex.Step19.Glue
-import Library.ParkingComplex.Step19.Defs
-import Mathlib.Algebra.Module.Submodule.Union
+module
+
+public import Library.ParkingComplex.Step28.Basic
+public import Library.ParkingComplex.Step19.Main
+public import Library.ParkingComplex.Step19.Glue
+public import Library.ParkingComplex.Step19.Defs
+public import Mathlib.Algebra.Module.Submodule.Union
+
+@[expose] public section
 
 /-!
 # Two short statements for the change of the colours

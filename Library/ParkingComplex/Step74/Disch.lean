@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step74.Basic
-import Library.ParkingComplex.Tool6.Main
-import Library.ParkingComplex.Tool8.Main
-import Library.ParkingComplex.Tool11.Main
-import Library.ParkingComplex.Tool12.Main
-import Library.ParkingComplex.Tool13.Main
-import Library.ParkingComplex.Tool14.Main
-import Library.ParkingComplex.Tool15.Main
-import Library.ParkingComplex.Tool22.Main
+module
+
+public import Library.ParkingComplex.Step74.Basic
+public import Library.ParkingComplex.Tool6.Main
+public import Library.ParkingComplex.Tool8.Main
+public import Library.ParkingComplex.Tool11.Main
+public import Library.ParkingComplex.Tool12.Main
+public import Library.ParkingComplex.Tool13.Main
+public import Library.ParkingComplex.Tool14.Main
+public import Library.ParkingComplex.Tool15.Main
+public import Library.ParkingComplex.Tool22.Main
+
+@[expose] public section
 
 /-!
 # Two theorems on complete fans, from earlier files

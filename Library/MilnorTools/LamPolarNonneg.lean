@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TriZeroRight
-import Library.MilnorTools.RegSmulIff
+module
+
+public import Library.MilnorTools.TriZeroRight
+public import Library.MilnorTools.RegSmulIff
+
+@[expose] public section
 
 /-!
 # A stability condition from a simple-minded collection and its central charges

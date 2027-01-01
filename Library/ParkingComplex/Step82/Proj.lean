@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step82.Basic
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step60.Main
-import Library.ParkingComplex.Step72.Main
-import Library.ParkingComplex.Tool41.Main
-import Library.ParkingComplex.Tool42.Main
-import Library.ParkingComplex.Tool43.Main
-import Library.ParkingComplex.Tool62.Main
-import Library.ParkingComplex.Tool63.Main
-import Library.ParkingComplex.Tool64.Main
-import Library.ParkingComplex.Tool77.Main
-import Library.ParkingComplex.Tool90.Main
+module
+
+public import Library.ParkingComplex.Step82.Basic
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step60.Main
+public import Library.ParkingComplex.Step72.Main
+public import Library.ParkingComplex.Tool41.Main
+public import Library.ParkingComplex.Tool42.Main
+public import Library.ParkingComplex.Tool43.Main
+public import Library.ParkingComplex.Tool62.Main
+public import Library.ParkingComplex.Tool63.Main
+public import Library.ParkingComplex.Tool64.Main
+public import Library.ParkingComplex.Tool77.Main
+public import Library.ParkingComplex.Tool90.Main
+
+@[expose] public section
 
 /-!
 # Facts on levels, clusters and labels

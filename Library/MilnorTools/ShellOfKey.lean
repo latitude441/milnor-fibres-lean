@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.BrOfLe
-import Library.MilnorTools.TauImageLabels
-import Library.MilnorTools.MapMemFacesPush
+module
+
+public import Library.MilnorTools.BrOfLe
+public import Library.MilnorTools.TauImageLabels
+public import Library.MilnorTools.MapMemFacesPush
+
+@[expose] public section
 
 /-!
 # The parking complex at level one and its positive part are shellable

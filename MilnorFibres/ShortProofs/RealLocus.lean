@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LemSigclosed
+module
+
+public import Library.MilnorSteps.LemSigclosed
+
+@[expose] public section
 
 /-!
 # Lemma 3.4: the set of the points with real flat functions is closed
@@ -33,7 +37,6 @@ READER VERDICTS
 * `sig_closed_stable`: STRONGER than the printed statement 3.4: Closed, W-stable, stable under positive scaling, for m >= 1 (print: m >= 2); the real form is also shown to exist and to be unique. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 namespace MilnorFibres.RealLocus
@@ -201,4 +204,3 @@ theorem sig_closed_stable (hM : IsIrreducible M) (Ï‡ : Bicolouring cs) (hm : 1 â
 
 end MilnorFibres.RealLocus
 end
-#print axioms MilnorFibres.RealLocus.sig_closed_stable

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.MainTheorem
+module
+
+public import MilnorFibres.ShortProofs.MainTheorem
+
+@[expose] public section
 
 /-!
 # The equivalences of the fixed sets after Theorem 1.1
@@ -15,13 +19,12 @@ are inverse to each other up to homotopy. For `K ≤ H` the maps `f^K` and `f^H`
 FIDELITY. `fixed_sets` is the general statement: `Fx H A` is the set of the points of `A` fixed by all elements of `H`, `fxm f hf H` is the restriction of `f` to `Fx H A → Fx H B`, and `incl` is the inclusion of the fixed set of the larger group in that of the smaller group. `main_fixed` is the printed sentence: for each finite irreducible `W`, each two-colouring, `m ≥ 2`,
 each good form `Q` and both signs of the rotation there is one continuous map `f` from the geometric realization of the complex to `{Q = 1}` that commutes with `W × μ_D`, such that for every subgroup `H` of `W × μ_D` its restriction to the fixed sets is (the map of) a homotopy equivalence, and the squares commute. Empty fixed sets are allowed. There is no hypothesis beyond those of Theorem 1.1 and no cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.FixedSetMaps.fixed_sets`: STRONGER, Section 1.1, after Theorem 1.1 (the general statement): Any group and any two G-homotopy equivalent spaces.
 - `MilnorFibres.FixedSetMaps.main_fixed`: SAME, Section 1.1, after Theorem 1.1: One equivariant map |Delta| -> {Q=1}, for R and for its inverse, restricts to a homotopy equivalence on the fixed sets of each subgroup, compatible with the inclusions.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FixedSetMaps
 open F1 F16 MILROT N3REC
@@ -54,5 +57,3 @@ theorem main_fixed {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B
   exact fixed_sets ((MilnorFibres.MainTheorem.main cs hM χ m hm).2.2 Q hQ s a h)
 end MilnorFibres.FixedSetMaps
 end
-#print axioms MilnorFibres.FixedSetMaps.fixed_sets
-#print axioms MilnorFibres.FixedSetMaps.main_fixed

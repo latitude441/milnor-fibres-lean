@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.CellSmul
-import Library.MilnorTools.ImgFlip
-import Library.MilnorTools.CoordCont
-import Library.MilnorTools.PlanCloses
-import Library.MilnorTools.CvSmul
-import Library.MilnorTools.ExistsLog
+module
+
+public import Library.MilnorTools.CellSmul
+public import Library.MilnorTools.ImgFlip
+public import Library.MilnorTools.CoordCont
+public import Library.MilnorTools.PlanCloses
+public import Library.MilnorTools.CvSmul
+public import Library.MilnorTools.ExistsLog
+
+@[expose] public section
 
 /-!
 # Plane maps, cells and the belt step at the even levels

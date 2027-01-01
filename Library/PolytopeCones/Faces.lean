@@ -2,62 +2,66 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Ring.Units
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.Convex.Extreme
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Analysis.Convex.KreinMilman
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Basic.Real.Basic
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finsupp.Order
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Logic.Function.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.RingTheory.Localization.Ideal
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Ring.Units
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Convex.Extreme
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finsupp.Order
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -89,24 +93,23 @@ projective_between. Compose u with the inverse of v, and f with the inverse of g
 
 === STATEMENTS
 * subset : Let C be a set of points, v a map from the points to a real vector space V, and F a cut: F = {x in C : f(v(x)) = 0} for a linear form f on V with f(v(x)) >= 0 for all x in C. Then F is a subset of C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * interpolate : Let V be a real vector space of finite dimension, C a set of points and v a map from the points to V. Suppose that there is a finite subset K of C such that each linear form that is >= 0 on v(K) is >= 0 on v(C). Let F and G be cuts of (C, v) with F < G (strict inclusion) and dim span v(F) + 1 < dim span v(G). Then there is a cut H with F < H < G.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * total_le : Let V and W be real vector spaces of finite dimension, C and D sets of points with maps v to V and w to W. Suppose that (C, v) has a finite test set as in 'interpolate', that a linear form r on V has r(v(x)) = 1 for all x in C, and that there is an isomorphism of the ordered set of the cuts of (C, v) onto the ordered set of the cuts of (D, w). Then dim span v(C) <= dim span w(D).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tested_hull : Let X be a real normed space, K a finite subset and C the convex hull of K. Then for the lift x -> (1, x) into R x X the pair (C, lift) has a finite test set: there is a finite subset K' of C such that each linear form on R x X that is >= 0 at the lifts of the points of K' is >= 0 at the lifts of all points of C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ray_bijection : Let Q be a convex set in a real normed space, V a real vector space, K a subset of V and P its convex hull. Let r be a linear form on V with r(y) = 1 for all y in P. Let m be an injective linear map from HomSpace(Q) (the span of the vectors (1, x), x in Q) to V. Suppose that for each x in Q there are y in P and a > 0 with m(1, x) = a y, and that for each y in K there are x in Q and a > 0 with m(1, x) = a y. Then there is a bijection f from Q to P such that for each x in Q there is a > 0 with m(1, x) = a f(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * projective_between : Let Q and R be sets in real normed spaces and P a set in a real vector space. Let u and v be linear isomorphisms from HomSpace(Q) and from HomSpace(R) onto the span of P, and let f from Q to P and g from R to P be bijections, such that for each x in Q there is a > 0 with u(1, x) = a f(x), and for each y in R there is b > 0 with v(1, y) = b g(y). Then Q and R are projectively equivalent: there are a linear isomorphism m from HomSpace(Q) onto HomSpace(R) and a bijection f' from Q to R such that for each x in Q there is a > 0 with m(1, x) = a (1, f'(x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 set_option autoImplicit false
 
 set_option relaxedAutoImplicit false
 
-set_option pp.unicode.fun true
 
 section
 

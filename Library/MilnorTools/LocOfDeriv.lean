@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OpenSumCongr
-import Library.MilnorTools.TransUnique
-import Library.MilnorTools.ImageCones
-import Library.MilnorTools.DetNeZero
-import Library.MilnorTools.SparseWindow
+module
+
+public import Library.MilnorTools.OpenSumCongr
+public import Library.MilnorTools.TransUnique
+public import Library.MilnorTools.ImageCones
+public import Library.MilnorTools.DetNeZero
+public import Library.MilnorTools.SparseWindow
+
+@[expose] public section
 
 /-!
 # The half shift of the cluster stability space and its flow

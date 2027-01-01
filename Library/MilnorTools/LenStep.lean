@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RootNotBoth
+module
+
+public import Library.MilnorTools.RootNotBoth
+
+@[expose] public section
 
 /-!
 # The gallery of a cluster
@@ -19,7 +23,6 @@ if `t_a < t_e ≤ t_a'` and `β_e` if not.
 FIDELITY. A support file. It states no numbered result of the paper; the numbers in the comments of the definitions only name parts of the argument. `W` is any finite irreducible Coxeter group with any two-colouring, and there is no other hypothesis.
 -/
 
-set_option linter.all false
 
 namespace DSHGAL
 

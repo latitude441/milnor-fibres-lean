@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.NotBranchOfPath
-import Library.MilnorTools.CosNonnegOfNeOne
-import Library.MilnorTools.KappaOneNobranch
-import Library.MilnorTools.TradeReflEqFpp
+module
+
+public import Mathlib
+public import Library.MilnorTools.NotBranchOfPath
+public import Library.MilnorTools.CosNonnegOfNeOne
+public import Library.MilnorTools.KappaOneNobranch
+public import Library.MilnorTools.TradeReflEqFpp
+
+@[expose] public section
 
 /-!
 # The classification of the finite irreducible Coxeter systems

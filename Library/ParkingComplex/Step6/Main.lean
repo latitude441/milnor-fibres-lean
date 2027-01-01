@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step6.Defs
-import Library.ParkingComplex.Step6.RelChain
-import Library.ParkingComplex.Step1.Chain
-import Library.ParkingComplex.Step4.RelChain
-import Mathlib.LinearAlgebra.Isomorphisms
-import Library.ParkingComplex.Step6.LesMaps
-import Library.ParkingComplex.Step6.LesExact
-import Library.ParkingComplex.Step6.LesCor
+module
+
+public import Library.ParkingComplex.Step6.Defs
+public import Library.ParkingComplex.Step6.RelChain
+public import Library.ParkingComplex.Step1.Chain
+public import Library.ParkingComplex.Step4.RelChain
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Library.ParkingComplex.Step6.LesMaps
+public import Library.ParkingComplex.Step6.LesExact
+public import Library.ParkingComplex.Step6.LesCor
+
+@[expose] public section
 
 /-!
 # The long exact homology sequence of a pair of complexes

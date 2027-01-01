@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FrameSmul
-import Library.MilnorTools.FrameUniq
-import Library.MilnorTools.TframeNear
+module
+
+public import Library.MilnorTools.FrameSmul
+public import Library.MilnorTools.FrameUniq
+public import Library.MilnorTools.TframeNear
+
+@[expose] public section
 
 /-!
 # The ray lemma: real points to which flat maps on tubes extend
@@ -680,6 +684,7 @@ theorem path_germ (hF : FlatSys Fl) {γ : ℝ → B → ℂ} (hγ : Continuous �
     filter_upwards [h2, h4] with t' h5 h6
     exact iff_of_false h3 fun h7 => h6 (h5.symm.trans h7)
 
+set_option maxHeartbeats 1600000 in
 /-- **THE NUMBERS.** For a point `r ∈ P`, `ν ≠ 0`, and a direction `y ∈ Ω` with `Λ(y) = 0` there are `k` and `ρ > 0` such that the discs have their points with `Im z ≥ 1/4` in `P + i Ω`, and all the other points of the circles `|z| = 1` and of the last disc `s = 1` over the open ball around `r + ν` -/
 theorem numbers {P Ω : Set (B → ℝ)} (hP : IsOpen P) (hΩ : IsOpen Ω) (hc : Cone Ω) {r ν y : B → ℝ} (hr : r ∈ P) (hν : ν ≠ 0) (hy : y ∈ Ω) (h0 : lin ν y = 0) :
     ∃ k ρ : ℝ, 0 < ρ ∧ (∀ (s : ℝ) (z : ℂ), s ∈ Icc (0 : ℝ) 1 → ‖z‖ ≤ 1 → 1 / 4 ≤ z.im → Jd r ν y k ρ (s, z) ∈ Tb P Ω) ∧

@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step41.Main
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step52.Shared
-import Library.ParkingComplex.Step72.Main
-import Mathlib
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step41.Main
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step52.Shared
+public import Library.ParkingComplex.Step72.Main
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The conjugated element of a face frame agrees with an involution on the frame space

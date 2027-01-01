@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step79.MainOpt
-import Library.ParkingComplex.Step84.Main
-import Library.ParkingComplex.Step84.Opt
+module
+
+public import Library.ParkingComplex.Step79.MainOpt
+public import Library.ParkingComplex.Step84.Main
+public import Library.ParkingComplex.Step84.Opt
+
+@[expose] public section
 
 /-!
 # The sign law, the unfolded doubled complex and the complete fan are equivalent

@@ -2,16 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.EvalZeroOfHom
-import Library.MilnorTools.LPLenAll
-import Library.MilnorTools.RotToPMul
-import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
-import Mathlib
-import Library.MilnorTools.DunInvMul
-import Library.MilnorTools.RowTToNMul
-import Library.MilnorTools.MemGammaM
-import Library.MilnorTools.NegSimpleApply
-import Library.MilnorTools.GammaPEqGammaMSwap
+module
+
+public import Library.MilnorTools.EvalZeroOfHom
+public import Library.MilnorTools.LPLenAll
+public import Library.MilnorTools.RotToPMul
+public import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+public import Mathlib
+public import Library.MilnorTools.DunInvMul
+public import Library.MilnorTools.RowTToNMul
+public import Library.MilnorTools.MemGammaM
+public import Library.MilnorTools.NegSimpleApply
+public import Library.MilnorTools.GammaPEqGammaMSwap
+
+@[expose] public section
 
 /-!
 # Eigenspaces and degrees, and functions on flags of flats
@@ -47,7 +51,6 @@ FIDELITY. This is a support file; no theorem of it is in the list `MilnorFibres/
 reflection groups); they are proved here and are not hypotheses.
 -/
 
-set_option linter.all false
 
 section
 
@@ -288,7 +291,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -312,7 +314,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -438,7 +439,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -644,7 +644,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -696,7 +695,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -718,7 +716,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -740,7 +737,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -801,7 +797,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -852,7 +847,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -918,7 +912,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -938,7 +931,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -958,7 +950,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -978,7 +969,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -998,7 +988,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 
@@ -1018,7 +1007,6 @@ end
 
 section
 
-set_option linter.all false
 
 namespace FUSSFACES
 

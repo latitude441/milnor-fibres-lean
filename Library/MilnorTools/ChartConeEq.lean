@@ -2,12 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.BasicPair
-import Library.MilnorTools.NegativeSimpleNotPos
-import Library.MilnorTools.BrOfLe
-import Library.MilnorTools.RealIffPartner
-import Library.MilnorTools.SegmentRelIntFace
-import Library.MilnorTools.ChamberOfPreimage
+module
+
+public import Library.MilnorTools.BasicPair
+public import Library.MilnorTools.NegativeSimpleNotPos
+public import Library.MilnorTools.BrOfLe
+public import Library.MilnorTools.RealIffPartner
+public import Library.MilnorTools.SegmentRelIntFace
+public import Library.MilnorTools.ChamberOfPreimage
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # From the chart cone to the star property and the dimension count

@@ -2,28 +2,32 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.ToRightInsInl
-import Library.MilnorTools.PureMinusOne
-import Library.MilnorTools.CJCoordOther
-import Library.ParkingComplex.Step26.Main
-import Library.ParkingComplex.Step60.Gamma
-import Library.ParkingComplex.Step13.Para
-import Library.ParkingComplex.Step73.Supp
-import Library.ParkingComplex.Step49.C1Api
-import Library.ParkingComplex.Step16.CpfApi
-import Mathlib
-import Library.ParkingComplex.Step48.Main
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step49.Main
-import Library.MilnorTools.ProdOtherColourFundW
-import Library.MilnorTools.SparseWindow
-import Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Compression
-import Library.ThirdParty.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
-import Library.ThirdParty.AlgebraicTopology.Singular.Contractible
-import Library.ThirdParty.Extra.AlgebraicTopology.Sphere.BouquetCohomology
+module
+
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.ToRightInsInl
+public import Library.MilnorTools.PureMinusOne
+public import Library.MilnorTools.CJCoordOther
+public import Library.ParkingComplex.Step26.Main
+public import Library.ParkingComplex.Step60.Gamma
+public import Library.ParkingComplex.Step13.Para
+public import Library.ParkingComplex.Step73.Supp
+public import Library.ParkingComplex.Step49.C1Api
+public import Library.ParkingComplex.Step16.CpfApi
+public import Mathlib
+public import Library.ParkingComplex.Step48.Main
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step49.Main
+public import Library.MilnorTools.ProdOtherColourFundW
+public import Library.MilnorTools.SparseWindow
+public import Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Compression
+public import Library.ThirdParty.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
+public import Library.ThirdParty.AlgebraicTopology.Singular.Contractible
+public import Library.ThirdParty.Extra.AlgebraicTopology.Sphere.BouquetCohomology
+
+@[expose] public section
 
 /-!
 # Complexes of dimension at most one are wedges of spheres

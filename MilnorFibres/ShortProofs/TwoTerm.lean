@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.ConeSeparation
+module
+
+public import MilnorFibres.ShortProofs.ConeSeparation
+
+@[expose] public section
 
 /-!
 # Section 4.1: a rotation arc of the cone of the fan in two terms
@@ -12,13 +16,12 @@ PRINTED TEXT (Section 4.1, after (4.2)). "The relation (4.2) also holds for the 
 HAND PROOF. Put `α = π/D`, `ζ = e^{iα}`, `0 < α ≤ π/2`. The identity `sin α e^{iβ} = sin(α - β) + sin β e^{iα}` holds because both sides have the real part `sin α cos β` and the imaginary part `sin α sin β`. So `a = sin(α - β)/sin α` and `b = sin β/sin α`, and for `0 ≤ β ≤ α` both are at least `0`, and `b > 0` for `β > 0`. The first part of `az + bζz`, `z` in the cone of `A`, is `az`, because `ζρ_1(v) = ρ_2(v)`. A point of `C_1` is equal to its first part. If `e^{iβ}z` were in `C_1`, then `bζz = 0`, so `z = 0`.
 
 FIDELITY STATEMENT. `V_ℂ = B → ℂ` in the basis of the simple roots; `C1 cs χ st m` is the cone `C_1` with its point `0`; `al χ m = π/D`, `D = mh + 2`; `fp χ st m x` is the first part of `x` in the fan. `W` finite and irreducible, `m ≥ 2`; `st` is the map `i ↦ i*`, given by its defining property. For `x` in `C_1` and `0 ≤ β ≤ π/D`: the printed formula with the two coefficients, their signs, the first part `ax`, the second part `bζx` (the difference), which is not `0` if `β > 0` and `x ≠ 0`, and then `e^{iβ}x` is not in `C_1`. The last clause: `C_1` is stable under `μ_D`. The relation (4.2) for `C_1` is `CONESEP.separation`. No cited theorem.
-Reader verdicts:
+AI reader verdicts:
 - `CONESEP.two_term`: SAME, Section 4.1, the two-term formula on C_1: The formula, a >= 0 and b > 0, the second part is not 0, e^(i beta) z is not in C_1, and C_1 is stable under mu_D; all m >= 2.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace CONESEP
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -68,5 +71,3 @@ theorem two_term (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (hm2
     unfold al; push_cast; ring
 end CONESEP
 end
-#print axioms CONESEP.rot_split
-#print axioms CONESEP.two_term

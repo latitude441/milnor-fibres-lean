@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ChainUp
-import Library.MilnorTools.StAApply
+module
+
+public import Library.MilnorTools.ChainUp
+public import Library.MilnorTools.StAApply
+
+@[expose] public section
 
 /-!
 # The walk of a cluster: the reflections of one period and the vectors `y`

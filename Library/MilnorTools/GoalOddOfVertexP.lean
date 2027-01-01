@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RankOneEx
-import Library.MilnorTools.LeOfExt
-import Library.MilnorTools.LinkedMv
+module
+
+public import Library.MilnorTools.RankOneEx
+public import Library.MilnorTools.LeOfExt
+public import Library.MilnorTools.LinkedMv
+
+@[expose] public section
 
 /-!
 # The odd levels, from the vertex charts alone

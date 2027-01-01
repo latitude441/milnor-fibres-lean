@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step81.Basic
-import Library.ParkingComplex.Tool5.Main
-import Library.ParkingComplex.Tool98.Main
-import Library.ParkingComplex.Tool99.Main
+module
+
+public import Library.ParkingComplex.Step81.Basic
+public import Library.ParkingComplex.Tool5.Main
+public import Library.ParkingComplex.Tool98.Main
+public import Library.ParkingComplex.Tool99.Main
+
+@[expose] public section
 
 /-!
 # Canonical simple roots and the simple roots in a component

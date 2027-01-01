@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Fan
-import MilnorFibres.ShortProofs.GoodForms
-import Library.MilnorTools.PlAddPi
+module
+
+public import MilnorFibres.ShortProofs.Fan
+public import MilnorFibres.ShortProofs.GoodForms
+public import Library.MilnorTools.PlAddPi
+
+@[expose] public section
 
 /-!
 # Example 1.3, second part: the good forms and the homotopy types
@@ -32,7 +36,6 @@ READER VERDICTS
 * `form_and_types`: WEAKER than the printed statement 1.3: Missing: that the Milnor fibre is a surface of genus 21 with 8 punctures. Given are the smooth curve of degree 8, the 8 zeros and the arithmetic 21 = 7*6/2. The rest of its part is there: D = 8, product of 8 non-proportional linear forms, both spaces a wedge of 49 circles. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RankTwoForm
 open MvPolynomial (eval pderiv X C)
@@ -355,4 +358,3 @@ theorem form_and_types :
   · exact GoodForms.wedge (s := 2) (D := 8) (by norm_num) (by norm_num) P h1 h2
 end MilnorFibres.RankTwoForm
 end
-#print axioms MilnorFibres.RankTwoForm.form_and_types

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The arcs of a real plane curve
@@ -19,11 +23,10 @@ disjoint union of open intervals of the line is homeomorphic to the sum.
 FIDELITY STATEMENT
 
 A support file of Remark 6.7. Its theorems are steps of the proof; the paper does not state them alone.
-Reader verdict: none, because no numbered statement of the paper is here.
+AI reader verdict: none, because no numbered statement of the paper is here.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 set_option linter.deprecated false
 noncomputable section
 namespace MilnorFibres.PlaneArcs

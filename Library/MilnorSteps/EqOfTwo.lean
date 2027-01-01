@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Root systems with one length: coordinates, or a radial fourth moment
@@ -18,7 +22,6 @@ FIDELITY. This is a support file; it states no printed result. The classificatio
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.Main
-import Mathlib.LinearAlgebra.Basis.SMul
+module
+
+public import Library.MilnorBase.RootSystem.Main
+public import Mathlib.LinearAlgebra.Basis.SMul
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Subwords and dominant vectors

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RegSmulIff
-import Library.MilnorTools.SVEqSpan
+module
+
+public import Library.MilnorTools.RegSmulIff
+public import Library.MilnorTools.SVEqSpan
+
+@[expose] public section
 
 /-!
 # The chart maps of the cluster fan and the mutation rule

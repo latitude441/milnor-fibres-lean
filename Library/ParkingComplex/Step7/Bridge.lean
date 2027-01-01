@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step7.Basic
-import Library.ParkingComplex.Step2.Basic
-import Library.MilnorBase.CoxeterGroups.ParabolicCosets
+module
+
+public import Library.ParkingComplex.Step7.Basic
+public import Library.ParkingComplex.Step2.Basic
+public import Library.MilnorBase.CoxeterGroups.ParabolicCosets
+
+@[expose] public section
 
 /-!
 # Minimal representatives, the longest element and alternating words

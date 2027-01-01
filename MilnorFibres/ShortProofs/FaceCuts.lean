@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FaceSteps
+module
+
+public import MilnorFibres.ShortProofs.FaceSteps
+
+@[expose] public section
 
 /-!
 # Section 7.2: the slit and the cut of a face
@@ -12,7 +16,6 @@ HAND PROOF. Steps 2 and 3 of the hand proof in `FaceSteps`: `slit` for an edge w
 FIDELITY STATEMENT. Lemmas for `MilnorFibres.PlaneGraph.schoenflies_faces`. No cited hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FaceSteps
 open Set Metric Topology Filter DiscCuts
@@ -458,5 +461,3 @@ theorem cut [T2Space T] {e : ℝ → T} (h : Dsc X (W ∪ {e 0}) F f) (hX : Disj
     exact Set.disjoint_left.1 hd hz (h.i (b2 hw) (b1 hz) hh ▸ hw)
 end MilnorFibres.FaceSteps
 end
-#print axioms MilnorFibres.FaceSteps.slit
-#print axioms MilnorFibres.FaceSteps.cut

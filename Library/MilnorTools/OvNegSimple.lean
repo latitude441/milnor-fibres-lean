@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.WindowMatrixEqShear
-import Library.MilnorTools.AbsSinAddPi
-import Library.MilnorTools.EqOfPairings
-import Library.MilnorTools.SegSwapE
+module
+
+public import Library.MilnorTools.WindowMatrixEqShear
+public import Library.MilnorTools.AbsSinAddPi
+public import Library.MilnorTools.EqOfPairings
+public import Library.MilnorTools.SegSwapE
+
+@[expose] public section
 
 /-!
 # The group of type `B_(m+1)` is finite

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FacetBasis
-import Library.MilnorSteps.FlatSpan
+module
+
+public import Library.MilnorSteps.FacetBasis
+public import Library.MilnorSteps.FlatSpan
+
+@[expose] public section
 
 /-!
 # Proposition 6.1, step (f): the period cone at an even level
@@ -17,7 +21,6 @@ FIDELITY STATEMENT. A support file of Proposition 6.1. `Φ'` is the inverse of `
 Theorem 3.5 enters by the hypothesis `IsPR`, which its Lean proof supplies; no published theorem is a hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.EvenPeriodCone
 open Topology Filter Set
@@ -262,4 +265,3 @@ theorem cone_new (he : Even m) {Φ' : VC cs ≃ₜ VC cs} (hP : IsPR cs χ st m 
     exact Finset.sum_eq_zero fun i _ => by rw [Complex.im_ofReal_mul]; exact mul_eq_zero_of_right _ (h i)
 end Cone
 end MilnorFibres.EvenPeriodCone
-#print axioms MilnorFibres.EvenPeriodCone.cone_new

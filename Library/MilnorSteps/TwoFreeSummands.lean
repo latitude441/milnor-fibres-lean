@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.FpCountZero
+module
+
+public import Mathlib
+public import Library.MilnorTools.FpCountZero
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -23,7 +27,7 @@ The first pivot of the Lean proof is a unit modulo 2. The print takes a unit of 
 FIDELITY STATEMENT
 
 * `PLZ4.straighten` (Lemma 7.8). `Γ` is any finite group, `Λ = ℤΓ`, and modules are left modules.
-  Reader verdict: SAME as the printed statement 7.8: Any module N, three free summands, the last basis vector. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME as the printed statement 7.8: Any module N, three free summands, the last basis vector. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 set_option autoImplicit false

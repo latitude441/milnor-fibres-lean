@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevelOne.MirrorsOddLevels
+module
+
+public import Library.MilnorLevelOne.MirrorsOddLevels
+
+@[expose] public section
 
 /-! Steps of the proof of the period theorem at every level `m ≥ 1`; `MilnorFibres/ShortProofs/PeriodAllLevels.lean` has the theorem and its hand proof.
 The declarations are the forms for `m ≥ 1` of declarations that `Library/MilnorTools/` has for `m ≥ 2`. They have the same names in the namespace `K1`. -/
@@ -155,7 +159,7 @@ theorem box (hR : IsRealFormm cs χ m R) (hG : IsFlatm cs χ st m R G) (u₀ : O
         rw [this]; exact mul_comm _ _
       have hNN : ∀ v, N⁻¹.mulVec (N.mulVec v) = v := fun v => by rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hNd, Matrix.one_mulVec]
       have hNN' : ∀ v, N.mulVec (N⁻¹.mulVec v) = v := fun v => by rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hNd, Matrix.one_mulVec]
-      have key : ∀ (z' : (B →₀ ℝ) × (B →₀ ℝ)) (e' : Reg cs), (∀ i, Qz cs χ st m A A' z' (x i) = g (vc cs e'.1) i) → g (vc cs e'.1) = (N.map ((↑) : ℝ → ℂ)).mulVec (q (vc cs e'.1)) → 
+      have key : ∀ (z' : (B →₀ ℝ) × (B →₀ ℝ)) (e' : Reg cs), (∀ i, Qz cs χ st m A A' z' (x i) = g (vc cs e'.1) i) → g (vc cs e'.1) = (N.map ((↑) : ℝ → ℂ)).mulVec (q (vc cs e'.1)) →
           (∑ a ∈ A, (∑ b ∈ A', (MP hM χ hm2 hst).g A a b * (MP hM χ hm2 hst).re A' z' b) • f a, ∑ a ∈ A, (MP hM χ hm2 hst).im A z' a • f a) = K e' := fun z' e' h5 h6 => by
         have h7 : cx (fun i => ∑ b ∈ A', (MP hM χ hm2 hst).g A (x i) b * (MP hM χ hm2 hst).re A' z' b) (fun i => (MP hM χ hm2 hst).im A z' (x i)) = cx (N.mulVec (K e').1) (N.mulVec (K e').2) := by
           have h8 : cx (K e').1 (K e').2 = q (vc cs e'.1) := hKe e'

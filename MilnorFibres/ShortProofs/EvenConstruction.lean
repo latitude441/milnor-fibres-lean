@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.TurnCongr
+module
+
+public import Library.MilnorSteps.TurnCongr
+
+@[expose] public section
 
 /-!
 # Proposition 6.1, steps (a) and (b): the equivariant polynomial flat map of an even level
@@ -19,7 +23,6 @@ FIDELITY STATEMENT. A support file of Proposition 6.1. `EVEN.IsQ` collects the c
 Lemma 3.2 enters as the theorem `lem_wall`. The single-valued polynomial continuation is a theorem of the library (`PD.ex`). No published theorem is a hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.EvenConstruction
 open Topology Filter Set
@@ -339,5 +342,3 @@ theorem dvd_wall (hM : IsIrreducible M) (hm : 1 ≤ m) (he : Even m) {q : B → 
   rw [hev, map_mul, map_pow, NFEXP.eval_lf, hσ]
   exact h1
 end MilnorFibres.EvenConstruction
-#print axioms MilnorFibres.EvenConstruction.q_construct
-#print axioms MilnorFibres.EvenConstruction.dvd_wall

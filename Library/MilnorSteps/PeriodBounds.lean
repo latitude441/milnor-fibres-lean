@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RealOfHasHeight
-import Library.MilnorSteps.PointOfBaseE
-import Library.MilnorTools.InnerDvLast
+module
+
+public import Library.MilnorSteps.RealOfHasHeight
+public import Library.MilnorSteps.PointOfBaseE
+public import Library.MilnorTools.InnerDvLast
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -32,7 +36,7 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLZ1.per` (Lemma 8.6). In `PLZ1S.per_sig` the constants `τ` and `c` are chosen before the point of `Σ(W)`. `m = 1` is allowed. `PLZ1.per` is the same for a larger set, with limits along a path in place of limits on a sector.
-  Reader verdict: DIFFERENT from the printed statement 8.6: the same conclusions for another set, the limits along one path from the chamber; its relation to the printed Sigma is not stated, and in part (2) c is chosen after m. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: DIFFERENT from the printed statement 8.6: the same conclusions for another set, the limits along one path from the chamber; its relation to the printed Sigma is not stated, and in part (2) c is chosen after m. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 namespace PLZ1

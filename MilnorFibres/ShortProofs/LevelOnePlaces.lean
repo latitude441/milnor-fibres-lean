@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.LevelOneSteps
-import Library.MilnorSteps.FanSigns
+module
+
+public import MilnorFibres.ShortProofs.LevelOneSteps
+public import Library.MilnorSteps.FanSigns
+
+@[expose] public section
 
 /-!
 # Remark 9.3: the vectors `l_x` and the compatible places for n = 2
@@ -18,12 +22,11 @@ so `γ = s_k s_j` maps `e_t` to `e_(t+2)`. A place of the time `t` has the node 
 FIDELITY. `W` is any irreducible Coxeter group with two nodes, `h = χ.order ≥ 3`, `m = 1`. `IsPl χ x` says that `x = (t, i)` is a place, `lv χ x = l_x`, `Cp χ st 1 x y` says that the labels of `x` and `y` are compatible, `st` is `i ↦ i*`. `L` is the function `z_1` on `V`; it is a bijection, so `e t` is THE vector with `z_1(e_t) = e^(πit/h)`.
 In these coordinates the positive multiples of the print are `1`: `ω_k = e_0`, `ω_j = e_1` and `l_x = e_t`. The coordinate of the print may differ by a positive factor; then the multiple is this factor or its inverse.
 
-Reader verdict:
+AI reader verdict:
 - `MilnorFibres.LevelOnePlaces.places`: WEAKER, Remark 9.3, n = 2: Only the vectors e_t and the compatible places. Missing: the criterion for m = 1, the positive real part of f, and Theorem 1.1 for m = 1, n <= 2.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.LevelOnePlaces
 open F1 F16 F74 FUSS P1OF R3EVEN ROTCM FUSSRAY FUSSRED FUSSPL VIII11M FUSSI2
@@ -134,4 +137,3 @@ theorem places (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring
       · exact ⟨-1, by linarith⟩
 end MilnorFibres.LevelOnePlaces
 end
-#print axioms MilnorFibres.LevelOnePlaces.places

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.InAApply
-import Library.MilnorTools.PcMClosed
+module
+
+public import Library.MilnorTools.InAApply
+public import Library.MilnorTools.PcMClosed
+
+@[expose] public section
 
 /-!
 # One constant on the regular part of a ball
@@ -20,7 +24,6 @@ HAND PROOF.
 FIDELITY. This is a support file. It states no printed result.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 4000000
 

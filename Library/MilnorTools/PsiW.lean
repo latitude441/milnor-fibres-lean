@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OffOfHalf
-import Library.MilnorTools.CopiesBridge
-import Library.MilnorTools.FlipBEx
-import Library.MilnorTools.StcEq
-import Library.MilnorTools.FixIff
-import Library.MilnorTools.OffInt
+module
+
+public import Library.MilnorTools.OffOfHalf
+public import Library.MilnorTools.CopiesBridge
+public import Library.MilnorTools.FlipBEx
+public import Library.MilnorTools.StcEq
+public import Library.MilnorTools.FixIff
+public import Library.MilnorTools.OffInt
+
+@[expose] public section
 
 /-!
 # The action of `W` on the fan of the linked pairs of facets

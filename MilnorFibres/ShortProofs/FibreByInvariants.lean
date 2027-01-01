@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.SpheresAndClusters
-import MilnorFibres.ShortProofs.SphereQuotient
+module
+
+public import MilnorFibres.ShortProofs.SpheresAndClusters
+public import MilnorFibres.ShortProofs.SphereQuotient
+
+@[expose] public section
 
 /-!
 # Remark 9.1: the quotient of the Milnor fibre by W is given by the basic invariants
@@ -16,12 +20,11 @@ So the homeomorphism turns the multiplication by `ζ` into `y ↦ (ζ^(d_1) y_1,
 FIDELITY. `W` is a finite Coxeter group with its simple generators, `V_ℂ = B → ℂ` in the coordinates of the simple roots, `f` any system of basic invariants with the generators `p_i` (`f.generators i`, read as complex polynomials) and the degrees `d_i`. `hQ.Lev` is `{Q = 1}`, `QW cs D hQ.Lev` its quotient by `W` with the quotient topology and the action of
 `μ_D`. The theorem names the homeomorphism (the class of `z` goes to `(p_1(z), …, p_n(z))`), and it states the equivariance for `μ_D`. The earlier `matrix_group` states that a homeomorphism exists. `Q̄` is unique, because the `p_i` are algebraically independent; the theorem holds for each `Q̄` with `Q = Q̄(p_1, …, p_n)`, and one exists.
 
-Reader verdict:
+AI reader verdict:
 - `MilnorFibres.FibreByInvariants.fibre_quotient`: WEAKER, the printed statement 9.1: Gives {P=1}/W = {Pbar=1} with the mu_D action. Missing: the equivalence with the generalized cluster complex, |Delta|/W as the complex of the m-clusters, the number of spheres.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FibreByInvariants
 open F1 F16
@@ -109,4 +112,3 @@ theorem fibre_quotient (f : PaperII.BasicInvariants cs) {D : ℕ} {Q : MvPolynom
       rw [hE, hE, hmu]
 end MilnorFibres.FibreByInvariants
 end
-#print axioms MilnorFibres.FibreByInvariants.fibre_quotient

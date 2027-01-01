@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step7.Defs
-import Library.ParkingComplex.Step7.Bridge
-import Library.MilnorBase.CoxeterGroups.ParabolicMembership
-import Library.ParkingComplex.Step2.CoxGeom
+module
+
+public import Library.ParkingComplex.Step7.Defs
+public import Library.ParkingComplex.Step7.Bridge
+public import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+public import Library.ParkingComplex.Step2.CoxGeom
+
+@[expose] public section
 
 /-!
 # The longest element of a finite parabolic subgroup

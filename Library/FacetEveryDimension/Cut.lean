@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.CutDefs
-import Library.FacetEveryDimension.Pol
-import Library.FacetEveryDimension.Triang
+module
+
+public import Library.FacetEveryDimension.CutDefs
+public import Library.FacetEveryDimension.Pol
+public import Library.FacetEveryDimension.Triang
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step48.Basic
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step26.Glue
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step48.RootApi
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step60.Main
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Algebra.Ring.Commute
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step48.Basic
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step26.Glue
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step48.RootApi
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step60.Main
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Algebra.Ring.Commute
+
+@[expose] public section
 
 /-!
 # The sign of a dual root during one turn of the window

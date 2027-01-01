@@ -2,9 +2,123 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DGNArrowMul
-import Library.MilnorTools.SubShiftLinear
-import Library.MilnorTools.HrtNonneg
+module
+
+import all Library.ThirdParty.Algebra.Algebra.CyclicQuotient
+import all Library.ThirdParty.Algebra.Category.GradedModuleCat.Abelian
+import all Library.ThirdParty.Algebra.Category.GradedModuleCat.Basic
+import all Library.ThirdParty.Algebra.Cluster.ExchangeMatrix.Basic
+import all Library.ThirdParty.Algebra.Cluster.ExchangeMatrix.Mutation.Basic
+import all Library.ThirdParty.Algebra.DirectSum.Internal
+import all Library.ThirdParty.Algebra.Homology.Curved.Algebra.Defs
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Abelian
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Biproduct
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.ClosedCategory
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cokernel
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Composition
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Basic
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Exact
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Triangle
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Triangulated
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.DGCategory
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Defs
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Exact
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Frobenius
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Graded
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.HomComplex
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Homotopy
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Kernel
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Shift
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Stable
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Suspension
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Triangulated
+import all Library.ThirdParty.Algebra.Homology.DG.Algebra.Defs
+import all Library.ThirdParty.Algebra.Homology.DG.Module.Right.Composition
+import all Library.ThirdParty.Algebra.Homology.DG.Module.Right.Defs
+import all Library.ThirdParty.Algebra.Homology.DG.Module.Right.Hom.Basic
+import all Library.ThirdParty.Algebra.Homology.DG.Module.Right.Hom.Complex
+import all Library.ThirdParty.Algebra.Homology.Ginzburg.Basic
+import all Library.ThirdParty.Algebra.Homology.Ginzburg.ThreeDimensional
+import all Library.ThirdParty.Algebra.Homology.Monoidal.Summand
+import all Library.ThirdParty.Algebra.Homology.Monoidal.Tensor.Differential
+import all Library.ThirdParty.Algebra.Homology.SquareZero
+import all Library.ThirdParty.Algebra.Module.GradedModule.DirectSum
+import all Library.ThirdParty.Algebra.Module.GradedModule.Internal
+import all Library.ThirdParty.Algebra.Module.GradedModule.Opposite
+import all Library.ThirdParty.Algebra.Module.GradedModule.Prod
+import all Library.ThirdParty.Algebra.Module.GradedModule.Quotient
+import all Library.ThirdParty.Algebra.Module.GradedModule.Shift
+import all Library.ThirdParty.Algebra.Module.Submodule.Ker
+import all Library.ThirdParty.Algebra.Ring.NegOnePow
+import all Library.ThirdParty.CategoryTheory.DG.Basic
+import all Library.ThirdParty.CategoryTheory.DG.ClosedCategory
+import all Library.ThirdParty.CategoryTheory.DG.Functor
+import all Library.ThirdParty.CategoryTheory.DG.HomComplexData
+import all Library.ThirdParty.CategoryTheory.DG.HomotopyCategory
+import all Library.ThirdParty.CategoryTheory.DG.Preadditive
+import all Library.ThirdParty.CategoryTheory.Exact.Abelian
+import all Library.ThirdParty.CategoryTheory.Exact.BaseChange
+import all Library.ThirdParty.CategoryTheory.Exact.Bicartesian
+import all Library.ThirdParty.CategoryTheory.Exact.Biproduct
+import all Library.ThirdParty.CategoryTheory.Exact.Conflation
+import all Library.ThirdParty.CategoryTheory.Exact.ExactStructure
+import all Library.ThirdParty.CategoryTheory.Exact.Frobenius
+import all Library.ThirdParty.CategoryTheory.Exact.Functor
+import all Library.ThirdParty.CategoryTheory.Exact.Injective
+import all Library.ThirdParty.CategoryTheory.Exact.KernelCokernelPair
+import all Library.ThirdParty.CategoryTheory.Exact.Opposite
+import all Library.ThirdParty.CategoryTheory.Exact.Projective
+import all Library.ThirdParty.CategoryTheory.Exact.Split
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Autoequivalence
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Basic
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Cone
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Connecting
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Loop
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Presentation
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Pretriangulated
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.ProjectivePresentation
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Rotation
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Shift
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Suspension
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.TriangleMorphism
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Triangulated
+import all Library.ThirdParty.CategoryTheory.Exact.Stable.Triangulation
+import all Library.ThirdParty.CategoryTheory.Limits.Shapes.Biproduct
+import all Library.ThirdParty.CategoryTheory.Localization.Triangulated
+import all Library.ThirdParty.CategoryTheory.ObjectProperty
+import all Library.ThirdParty.CategoryTheory.ObjectPropertyParts.FactorsThrough
+import all Library.ThirdParty.CategoryTheory.Preadditive.MorphismIdeal.Additive
+import all Library.ThirdParty.CategoryTheory.Preadditive.MorphismIdeal.Basic
+import all Library.ThirdParty.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import all Library.ThirdParty.CategoryTheory.Preadditive.MorphismIdeal.FactorThrough
+import all Library.ThirdParty.CategoryTheory.Preadditive.MorphismIdeal.Functor
+import all Library.ThirdParty.CategoryTheory.Shift.Autoequivalence
+import all Library.ThirdParty.CategoryTheory.Shift.Intertwining
+import all Library.ThirdParty.CategoryTheory.Shift.Sequence
+import all Library.ThirdParty.CategoryTheory.Triangulated.Signs
+import all Library.ThirdParty.Combinatorics.Quiver.PathWeight
+import all Library.ThirdParty.Combinatorics.Quiver.Prefunctor
+import all Library.ThirdParty.Combinatorics.Quiver.Symmetric
+import all Library.ThirdParty.Combinatorics.Quiver.TotalPath
+import all Library.ThirdParty.Extra.Algebra.ClusterScattering.TropicalSeed
+import all Library.ThirdParty.LinearAlgebra.Graded.ExtendByZero
+import all Library.ThirdParty.LinearAlgebra.Graded.LinearMap
+import all Library.ThirdParty.LinearAlgebra.Matrix.OneSubVecMulVec
+import all Library.ThirdParty.LinearAlgebra.Quotient.Prod
+import all Library.ThirdParty.RepresentationTheory.Quiver.FirstArrow
+import all Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.Basic
+import all Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.Cyclic.Derivative
+import all Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.Derivation
+import all Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.Grading
+import all Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.Map
+import all Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.TrivialCoeff
+import all Library.ThirdParty.RepresentationTheory.Quiver.Preprojective.Basic
+import all Library.ThirdParty.RepresentationTheory.Quiver.Symmetrify
+public import Library.MilnorTools.DGNArrowMul
+public import Library.MilnorTools.SubShiftLinear
+public import Library.MilnorTools.HrtNonneg
+
+@[expose] public section
 
 /-!
 # Simple objects of the category D_N, their Hom spaces, duality and the Euler form

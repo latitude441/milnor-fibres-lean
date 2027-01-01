@@ -2,23 +2,27 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step62.Basic
-import Library.ParkingComplex.Step62.Shared
-import Library.ParkingComplex.Step62.Iso
-import Library.ParkingComplex.Step62.Exch
-import Library.ParkingComplex.Step62.Piece
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.JoinApi
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step43.Main
-import Library.ParkingComplex.Step43.Shared
-import Library.ParkingComplex.Step43.Transport
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step39.Shared
-import Library.MilnorBase.RootSystem.FormBBridge
+module
+
+public import Library.ParkingComplex.Step62.Basic
+public import Library.ParkingComplex.Step62.Shared
+public import Library.ParkingComplex.Step62.Iso
+public import Library.ParkingComplex.Step62.Exch
+public import Library.ParkingComplex.Step62.Piece
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.JoinApi
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step43.Main
+public import Library.ParkingComplex.Step43.Shared
+public import Library.ParkingComplex.Step43.Transport
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step39.Shared
+public import Library.MilnorBase.RootSystem.FormBBridge
+
+@[expose] public section
 
 /-!
 # The orbit complexes of the two colourings: collected statement

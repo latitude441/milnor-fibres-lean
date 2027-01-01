@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step73.Main
-import Library.ParkingComplex.Step73.Nest
-import Library.ParkingComplex.Step73.Tripod
+module
+
+public import Library.ParkingComplex.Step73.Main
+public import Library.ParkingComplex.Step73.Nest
+public import Library.ParkingComplex.Step73.Tripod
+
+@[expose] public section
 
 /-!
 # Nested stabilisers and branch nodes: collected statements

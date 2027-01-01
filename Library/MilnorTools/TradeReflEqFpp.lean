@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step1.Basic
-import Library.MilnorBase.RootSystem.FormB
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step56.Base
-import Library.ParkingComplex.Step16.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step56.Rot
-import Library.ParkingComplex.Step20.Main
+module
+
+public import Library.ParkingComplex.Step1.Basic
+public import Library.MilnorBase.RootSystem.FormB
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step56.Base
+public import Library.ParkingComplex.Step16.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step56.Rot
+public import Library.ParkingComplex.Step20.Main
+
+@[expose] public section
 
 namespace UCore
 

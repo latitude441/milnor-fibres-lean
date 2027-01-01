@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.InvOfInj
-import Library.MilnorTools.CvSmul
-import Library.MilnorTools.ShWinInj
-import Library.MilnorTools.NormalFormGoal
+module
+
+public import Library.MilnorTools.InvOfInj
+public import Library.MilnorTools.CvSmul
+public import Library.MilnorTools.ShWinInj
+public import Library.MilnorTools.NormalFormGoal
+
+@[expose] public section
 
 /-!
 # The normal form of the flat map at a vertex of the chamber
@@ -20,7 +24,6 @@ vanishes at `z` exactly when it vanishes at the chart; the chart commutes with t
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

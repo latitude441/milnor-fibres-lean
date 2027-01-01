@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step4.Defs
-import Library.ParkingComplex.Step1.Main
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import Library.ParkingComplex.Step4.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-!
 # Duality in the top degree for maps of free groups

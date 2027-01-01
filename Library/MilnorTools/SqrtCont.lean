@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PerConst
-import Library.MilnorTools.SlopeStar
+module
+
+public import Library.MilnorTools.PerConst
+public import Library.MilnorTools.SlopeStar
+
+@[expose] public section
 
 /-!
 # Periods as integrals on the real axis, and the bound of the period around 0 (type D)

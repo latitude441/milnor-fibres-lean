@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LocClosed
-import Library.MilnorTools.ConeDense
-import Library.MilnorTools.CommZero
-import Library.MilnorTools.LiftTrueReal
-import Library.MilnorTools.LiftOfFlat
-import Library.MilnorTools.FrameSymm
+module
+
+public import Library.MilnorTools.LocClosed
+public import Library.MilnorTools.ConeDense
+public import Library.MilnorTools.CommZero
+public import Library.MilnorTools.LiftTrueReal
+public import Library.MilnorTools.LiftOfFlat
+public import Library.MilnorTools.FrameSymm
+
+@[expose] public section
 
 /-!
 # Sectors, real flat functions, and the locus `Σ`
@@ -23,7 +27,6 @@ FIDELITY. `Sig` is the set of Definition 3.3, `IsSector` is its sector and `IsRl
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

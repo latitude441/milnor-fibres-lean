@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.DiscForms
-import MilnorFibres.ShortProofs.PlaneFaces
-import MilnorFibres.ShortProofs.PeriodExistence
-import Library.MilnorTools.RootSign
+module
+
+public import MilnorFibres.ShortProofs.DiscForms
+public import MilnorFibres.ShortProofs.PlaneFaces
+public import MilnorFibres.ShortProofs.PeriodExistence
+public import Library.MilnorTools.RootSign
+
+@[expose] public section
 
 /-!
 # Section 7.2: for even `m` the faces are open discs, without the theorem of Schoenflies
@@ -15,14 +19,13 @@ PRINTED TEXT (Section 7.2): "By the theorem of Schoenflies an embedded finite gr
 HAND PROOF, for even `m`. Put `κ = (m/2)h + 1`, so `D = 2κ`. Let `q : V_ℂ → V_ℂ` be the map of Proposition 6.1: its coordinates are forms of degree `κ` with real coefficients, `q⁻¹(0) = 0`, and `K_per = {x ≠ 0 : q(x) ∈ V}`. Let `E` be the plane. (1) There are two real linear forms `α`, `β` on `V` such that `α(q(x))` and `β(q(x))` have no common zero `x ≠ 0` in `E`: choose `α` with `α ∘ q ≠ 0` on `E`; `α ∘ q` has at least one and at most `κ` zero lines in `E`; as `ℝ` is infinite, there is `β` that is not `0` at the values of `q` on them. (2) Put `P = (α - iβ) ∘ q`, `Q = (α + iβ) ∘ q` and `u = P/Q` on the sphere `ℙ(E)`. It is a continuous open map to the sphere, and each fibre has at most `κ` points. On `𝒳` a representative has a real value of `q`, so `|u| = 1` on `𝒳`. Let `A = {|u| < 1}`, `A' = {|u| > 1}`, `R = {|u| = 1}`. Each point of `R` is a limit of points of `A` and of points of `A'`, because `u` is open. (3) A component of `A` is mapped onto the open disc: the image is open, and it is closed in the open disc, because the sphere is compact. So a face that meets `A` contains a point over each `v` with `|v| < 1`. At most `κ` faces meet `A`, and in the same way at most `κ` faces meet `A'`. Each face meets `A` or `A'`, and there are `D = 2κ` faces (`face_card`). So exactly `κ` faces meet `A`, exactly `κ` faces meet `A'`, and no face meets both. Hence no face contains a point of `R`, that is `R = 𝒳`, and by the bound `κ` for the fibres `u` is injective on each face. (4) Let `F` be a face in `A` (for `A'` use `1/u`). Then `u : F → {|v| < 1}` is a homeomorphism. Its inverse extends to the closed disc: at a point `v` of the circle the cluster points of the inverse are in the finite fibre over `v`, and the small half discs at `v` are connected, so there is only one cluster point. The extension `g` is continuous, `u ∘ g = id`, and `g` maps the closed disc onto the closure of `F`, and the circle into `R = 𝒳`. (5) As `u ∘ g = id`, `g` is injective on the circle. The circle contains finitely many points that `g` maps to vertices. There is at least one: else the circle is mapped into one open edge, which is an interval, and this is not possible for an injective map. Turn the disc so that the point `1` is mapped to a vertex. Between two such points that are neighbours the image is in one open edge, the parameter of the edge is a continuous injective function, so it is monotone, and its limits at the two ends are the two ends of the edge. So the circle is a closed walk.
 
 FIDELITY STATEMENT. The conclusion is word for word that of `MilnorFibres.PlaneGraph.face_disc`: `𝒳 = Lines (Kp …)` in `ℙ(E_H)` with `dim E_H = 2` is a finite graph with `v` vertices and `e` edges, `v - e + D = 2`, and each component `F` of the complement has the property `DiscFace` (a map `f` of the closed unit disc onto the closure of `F`, a homeomorphism of the open disc onto `F`, and the circle is cut into finitely many arcs, each of which runs once through one edge). Here `m` is even, and the proof does not use the theorem of Schoenflies. `Φ'` is the inverse of the period map of the paper (`IsPR`; it exists by `MilnorFibres.PeriodExistence.period_map`). `face_disc_even_exists` has no hypothesis on `Φ'`: such a map exists. For each `m ≥ 2` the same sentence is `face_disc`, whose proof uses the theorem of Schoenflies (`Library/ThirdParty/Schoenflies`). No cited theorem here.
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.EvenDiscFaces.face_disc_even`: WEAKER, Section 7.2, the faces: Missing: odd m; the complement has D components; the graph is connected; the graph is the quotient of X_E by mu_D. The period map is a hypothesis.
 - `MilnorFibres.EvenDiscFaces.face_disc_even_exists`: WEAKER, Section 7.2, the faces: As `face_disc_even`, but the period map is proved to exist, one for all planes.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.EvenDiscFaces
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -105,5 +108,3 @@ theorem face_disc_even_exists (hI : F16.IsIrreducible M) (χ : Bicolouring cs) (
   exact ⟨R, Φ', hP, fun E _ _ _ _ _ L hL H hd => face_disc_even hI hm he hL hd hst hP⟩
 end MilnorFibres.EvenDiscFaces
 end
-#print axioms MilnorFibres.EvenDiscFaces.face_disc_even
-#print axioms MilnorFibres.EvenDiscFaces.face_disc_even_exists

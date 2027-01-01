@@ -2,10 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FixedIff
-import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
-import Library.MilnorTools.ListOfFace
-import Library.MilnorTools.ForkAltProdZero
+module
+
+import all Library.ThirdParty.Algebra.Cluster.ExchangeMatrix.Basic
+import all Library.ThirdParty.Algebra.Cluster.ExchangeMatrix.Mutation.Basic
+import all Library.ThirdParty.Extra.Algebra.ClusterScattering.TropicalSeed
+import all Library.ThirdParty.LinearAlgebra.Matrix.OneSubVecMulVec
+import all Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+public import Library.MilnorTools.FixedIff
+public import Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+public import Library.MilnorTools.ListOfFace
+public import Library.MilnorTools.ForkAltProdZero
+
+@[expose] public section
 
 /-!
 # The conjugacy theorem of Springer for the maximal eigenspaces

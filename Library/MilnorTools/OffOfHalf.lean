@@ -2,16 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.NearOfBall
-import Library.MilnorTools.SumNonposZero
-import Library.MilnorTools.LamPolarNonneg
-import Library.MilnorTools.OmegaUnique
-import Library.MilnorTools.InvOfBase
-import Library.MilnorTools.GoodOfBig
-import Library.MilnorTools.WaRmFix
-import Library.MilnorTools.FlatHomeo
-import Library.MilnorTools.NamesUniq
-import Library.MilnorTools.LstFrom
+module
+
+public import Library.MilnorTools.NearOfBall
+public import Library.MilnorTools.SumNonposZero
+public import Library.MilnorTools.LamPolarNonneg
+public import Library.MilnorTools.OmegaUnique
+public import Library.MilnorTools.InvOfBase
+public import Library.MilnorTools.GoodOfBig
+public import Library.MilnorTools.WaRmFix
+public import Library.MilnorTools.FlatHomeo
+public import Library.MilnorTools.NamesUniq
+public import Library.MilnorTools.LstFrom
+
+@[expose] public section
 
 /-!
 # Stability conditions modulo twists and the regular orbit space, for `m ≥ 2`

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetAllDim.Thm
-import Library.FacetAllDim.LayDef
+module
+
+public import Library.FacetAllDim.Thm
+public import Library.FacetAllDim.LayDef
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

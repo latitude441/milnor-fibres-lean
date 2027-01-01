@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step39.Shared
-import Library.ParkingComplex.Step39.Vtx
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.Main
+module
+
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step39.Shared
+public import Library.ParkingComplex.Step39.Vtx
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.Main
+
+@[expose] public section
 
 /-!
 # The three kinds of atoms

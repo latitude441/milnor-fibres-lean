@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step79.Main
-import Library.ParkingComplex.Step80.Opt77
-import Library.MilnorTools.EarDiagonalAvoids
-import Library.MilnorTools.WindowMatrixEqShear
+module
+
+public import Mathlib
+public import Library.ParkingComplex.Step79.Main
+public import Library.ParkingComplex.Step80.Opt77
+public import Library.MilnorTools.EarDiagonalAvoids
+public import Library.MilnorTools.WindowMatrixEqShear
+
+@[expose] public section
 
 /-!
 # The folding of `A_(2m+1)` onto `B_(m+1)`, and the order of the Coxeter element of `B_(m+1)`

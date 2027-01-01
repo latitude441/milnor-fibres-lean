@@ -2,16 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step18.MainOpt
-import Library.ParkingComplex.Step20.Main
-import Library.ParkingComplex.Step9.Main
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step47.Main
-import Library.ParkingComplex.Step47.MainOpt
+module
+
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step18.MainOpt
+public import Library.ParkingComplex.Step20.Main
+public import Library.ParkingComplex.Step9.Main
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step47.Main
+public import Library.ParkingComplex.Step47.MainOpt
+
+@[expose] public section
 
 /-!
 # Automorphisms of the parking complex

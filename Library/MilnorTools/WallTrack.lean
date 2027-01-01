@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.QfFlip
-import Library.MilnorTools.SmulSimple
-import Library.MilnorTools.NearInv
-import Library.MilnorTools.EmNn
-import Library.MilnorTools.TwoOfCos
-import Library.MilnorTools.TLStar
+module
+
+public import Library.MilnorTools.QfFlip
+public import Library.MilnorTools.SmulSimple
+public import Library.MilnorTools.NearInv
+public import Library.MilnorTools.EmNn
+public import Library.MilnorTools.TwoOfCos
+public import Library.MilnorTools.TLStar
+
+@[expose] public section
 
 /-!
 # Continuation of a flat coordinate across a mirror of the link
@@ -47,9 +51,8 @@ FIDELITY. This is a support file. It states no printed result of the paper.
 namespace HOLM
 end HOLM
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -133,11 +136,10 @@ end Abs
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -349,11 +351,10 @@ end Root
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -528,11 +529,10 @@ end Tr
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -630,11 +630,10 @@ end One
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -901,11 +900,10 @@ end Mir
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1116,11 +1114,10 @@ end Reg
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1245,11 +1242,10 @@ end Dil
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1420,11 +1416,10 @@ end Ends
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1636,11 +1631,10 @@ theorem unitProof_XIO : UNIT_XIO := by
 
 end WALLX
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1747,11 +1741,10 @@ end OmL
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -2055,4 +2048,4 @@ theorem wall_of (hEND : UNIT_END) (hKAP : UNIT_KAP) (hCNT : UNIT_CNT) (hCHN : UN
 
 end WALLN
 
-end 
+end

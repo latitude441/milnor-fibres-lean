@@ -2,33 +2,37 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step10.Stellar
-import Library.ParkingComplex.Step10.Glueing
-import Library.ParkingComplex.Step10.Links
-import Library.ParkingComplex.Step10.SubHS
-import Library.ParkingComplex.Step10.Defs
-import Library.ParkingComplex.Step10.Basic
-import Library.ParkingComplex.Step2.Basic
-import Library.ParkingComplex.Step4.Basic
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Library.ParkingComplex.Step6.Basic
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step1.Glue
-import Library.ParkingComplex.Step4.Main
-import Library.ParkingComplex.Step10.PureConn
-import Library.ParkingComplex.Step5.CC
-import Library.ParkingComplex.Step5.Cone
-import Library.ParkingComplex.Step5.Defs
-import Mathlib.Tactic.Abel
-import Library.ParkingComplex.Step5.Cor
-import Library.ParkingComplex.Step2.Main
-import Library.ParkingComplex.Step6.Main
-import Library.ParkingComplex.Step2.Defs
+module
+
+public import Library.ParkingComplex.Step10.Stellar
+public import Library.ParkingComplex.Step10.Glueing
+public import Library.ParkingComplex.Step10.Links
+public import Library.ParkingComplex.Step10.SubHS
+public import Library.ParkingComplex.Step10.Defs
+public import Library.ParkingComplex.Step10.Basic
+public import Library.ParkingComplex.Step2.Basic
+public import Library.ParkingComplex.Step4.Basic
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Library.ParkingComplex.Step6.Basic
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step1.Glue
+public import Library.ParkingComplex.Step4.Main
+public import Library.ParkingComplex.Step10.PureConn
+public import Library.ParkingComplex.Step5.CC
+public import Library.ParkingComplex.Step5.Cone
+public import Library.ParkingComplex.Step5.Defs
+public import Mathlib.Tactic.Abel
+public import Library.ParkingComplex.Step5.Cor
+public import Library.ParkingComplex.Step2.Main
+public import Library.ParkingComplex.Step6.Main
+public import Library.ParkingComplex.Step2.Defs
+
+@[expose] public section
 
 /-!
 # Faces of a stellar subdivision; Cohen-Macaulay complexes are pure

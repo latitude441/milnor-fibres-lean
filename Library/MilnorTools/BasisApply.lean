@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.EntirePoly
+module
+
+public import Library.MilnorTools.EntirePoly
+
+@[expose] public section
 
 /-!
 # The polynomial map of an even level is proper, and it has a section over the tube `Re w_j > 0`

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LeftOfRight
+module
+
+public import Library.MilnorTools.LeftOfRight
+
+@[expose] public section
 
 /-!
 # The primitive of an exponential expression near an end, and heights with a primitive

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.GraphQuotient
-import MilnorFibres.ShortProofs.PeriodCone
-import Mathlib.Topology.Algebra.Projectivization
+module
+
+public import MilnorFibres.ShortProofs.GraphQuotient
+public import MilnorFibres.ShortProofs.PeriodCone
+public import Mathlib.Topology.Algebra.Projectivization
+
+@[expose] public section
 
 /-!
 # Section 7.2: the plane graph of a general plane
@@ -15,13 +19,12 @@ HAND PROOF. Let `Z` be the barycentric subdivision of `|Δ|^H`: the cells of the
 
 FIDELITY. `E` is a general plane: `EH E H`, the fixed space of any subgroup `H` of `W × μ_D`, with `ds H = 2` its complex dimension; there is no other condition on `H`. `Kp` is `K_per ∩ E`, for each period map (`IsHolForm`), in any unitary model `L` of `V_ℂ` (as in the library theorem on the number of faces, `Z3Planes.lem_onezero`). `Lines` is the set of the points of the complex projective line `ℙ(E)`, with its quotient topology, that are the line of a point of the period cone. `plane_graph` states: `Lines` is path connected, and it is a finite graph (`FinGraph`: vertices, arcs, their incidences and the union, all explicit) with `v + D = e + 2`, which is `v - e = 2 - D`, `D = mh + 2`. The Euler number of a finite graph does not depend on the graph structure; the theorem gives one structure. The faces are in the module PlaneFaces. The scalars of `Γ` are in the module FixedLine (`scalars`).
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.PlaneGraph.plane_graph`: SAME, Section 7.2 Planes: "X is a connected finite graph embedded in P(E), chi(X)=2-D": Path connected, an embedded finite graph, v + D = e + 2, for each H with dim E_H = 2 and m >= 2; it holds for every homeomorphism with the listed properties, and `fixed_rays` shows that one exists.
 - `MilnorFibres.PlaneGraph.cpf_ray`: WEAKER, Section 7.1 The stages: "We embed |Delta| in K by sum t_v v -> Psi(sum t_v rho_1(v)). It meets each ray of K in one point": Missing: the printed formula of the map (only a continuous G-map that meets each ray once is asserted, on the barycentric subdivision); the vertex action is a hypothesis.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 
 namespace MilnorFibres.PlaneGraph
@@ -258,5 +261,3 @@ theorem plane_graph (hI : F16.IsIrreducible M) (hm : 2 ≤ m) (hL : IsVC (χ := 
 end Main
 end MilnorFibres.PlaneGraph
 end
-#print axioms MilnorFibres.PlaneGraph.cpf_ray
-#print axioms MilnorFibres.PlaneGraph.plane_graph

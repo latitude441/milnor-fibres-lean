@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step48.Ncc
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step48.Ao2
+module
+
+public import Library.ParkingComplex.Step48.Ncc
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step48.Ao2
+
+@[expose] public section
 
 /-!
 # Two reflections below the bipartite Coxeter element

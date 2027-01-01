@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step4.Purity
-import Library.ParkingComplex.Step4.TopUct
-import Library.ParkingComplex.Step4.Defs
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step2.CsContract
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Library.ParkingComplex.Step4.RelChain
-import Library.ParkingComplex.Step4.RelPreds
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step2.Main
+module
+
+public import Library.ParkingComplex.Step4.Purity
+public import Library.ParkingComplex.Step4.TopUct
+public import Library.ParkingComplex.Step4.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step2.CsContract
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Library.ParkingComplex.Step4.RelChain
+public import Library.ParkingComplex.Step4.RelPreds
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step2.Main
+
+@[expose] public section
 
 /-!
 # Two complementary induced subcomplexes of a homology sphere

@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step18.Basic
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step16.RkModel
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.MilnorBase.RootSystem.FormB
+module
+
+public import Library.ParkingComplex.Step18.Basic
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step16.RkModel
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.MilnorBase.RootSystem.FormB
+
+@[expose] public section
 
 /-!
 # The trivial diagram map

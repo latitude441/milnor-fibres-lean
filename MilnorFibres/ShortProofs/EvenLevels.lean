@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.EvenRetraction
-import Library.MilnorSteps.IsAutOf
-import Library.MilnorSteps.CplxRayEqv
-import Library.MilnorSteps.TurnCongr
+module
+
+public import Library.MilnorSteps.EvenRetraction
+public import Library.MilnorSteps.IsAutOf
+public import Library.MilnorSteps.CplxRayEqv
+public import Library.MilnorSteps.TurnCongr
+
+@[expose] public section
 
 /-!
 # Remark 6.3, the end of Remark 6.4, and Example 6.5
@@ -42,19 +46,18 @@ FIDELITY STATEMENT
 READER VERDICTS
 
 * `retraction_fixed` (Remark 6.3)
-  Reader verdict: SAME as the printed Remark 6.3: first sentence, for each subgroup H of G, with q and h given as in 6.1 and 6.2(3); the second sentence is about the method. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Remark 6.3: first sentence, for each subgroup H of G, with q and h given as in 6.1 and 6.2(3); the second sentence is about the method. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `two_sets` (Remark 6.4)
-  Reader verdict: SAME as the printed Remark 6.4, last sentences: the two sets differ (by the point 0), they are stable under the roots of unity of order kh and D = 2(kh+1), and kh is not D; the rest of the remark is not in this theorem. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Remark 6.4, last sentences: the two sets differ (by the point 0), they are stable under the roots of unity of order kh and D = 2(kh+1), and kh is not D; the rest of the remark is not in this theorem. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `rank_one_level_two` (Example 6.5)
-  Reader verdict: SAME as the printed Example 6.5: h = 2, D = 6, q = c x^3, P = c^2 x^6 with c real and not 0, the period cone x^3 real, six rays, one for each vertex; q, the period map and the description of the cone are the objects of 6.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Example 6.5: h = 2, D = 6, q = c x^3, P = c^2 x^6 with c real and not 0, the period cone x^3 real, six rays, one for each vertex; q, the period map and the description of the cone are the objects of 6.1. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `rank_one_level_one` (Example 6.5)
-  Reader verdict: SAME as the printed Example 6.5: c x^2 gives c^2 x^4 and the four rays with x^2 real; x^2 is W-invariant, and c x^2 is not equivariant. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Example 6.5: c x^2 gives c^2 x^4 and the four rays with x^2 real; x^2 is W-invariant, and c x^2 is not equivariant. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `monodromy_odd` (Example 6.5)
-  Reader verdict: SAME as the printed Example 6.5: for n >= 2 and odd m a flat function on the tube has no single-valued extension to the regular points; the tube is convex, so this is nontrivial monodromy. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Example 6.5: for n >= 2 and odd m a flat function on the tube has no single-valued extension to the regular points; the tube is convex, so this is nontrivial monodromy. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 set_option linter.deprecated false
 noncomputable section
 namespace MilnorFibres.EvenLevels

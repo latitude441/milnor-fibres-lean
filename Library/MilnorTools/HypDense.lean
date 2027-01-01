@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.NonnegOfRay
-import Library.MilnorTools.PlanCloses
-import Library.MilnorTools.FlatHomeo
-import Library.MilnorTools.PfSum
-import Library.MilnorTools.OverUniq
-import Library.MilnorTools.ScalOfComm
-import Library.MilnorTools.RemovableFinite
+module
+
+public import Library.MilnorTools.NonnegOfRay
+public import Library.MilnorTools.PlanCloses
+public import Library.MilnorTools.FlatHomeo
+public import Library.MilnorTools.PfSum
+public import Library.MilnorTools.OverUniq
+public import Library.MilnorTools.ScalOfComm
+public import Library.MilnorTools.RemovableFinite
+
+@[expose] public section
 
 /-!
 # The period map at an even level, glued from the sections of the flat map

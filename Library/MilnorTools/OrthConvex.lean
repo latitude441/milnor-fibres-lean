@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PrSumRe
-import Library.MilnorTools.TubeOfFlat
+module
+
+public import Library.MilnorTools.PrSumRe
+public import Library.MilnorTools.TubeOfFlat
+
+@[expose] public section
 
 /-!
 # The edge basis on the closed chamber, and tools for its inverse

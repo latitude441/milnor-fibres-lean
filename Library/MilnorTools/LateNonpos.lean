@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.NonnegIff
-import Library.MilnorTools.ExpNonneg
+module
+
+public import Library.MilnorTools.NonnegIff
+public import Library.MilnorTools.ExpNonneg
+
+@[expose] public section
 
 /-!
 # Canonical decompositions in a window of the doubled fan

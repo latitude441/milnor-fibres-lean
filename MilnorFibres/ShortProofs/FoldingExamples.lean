@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Folding
-import Library.MilnorTools.GoodFMono
+module
+
+public import MilnorFibres.ShortProofs.Folding
+public import Library.MilnorTools.GoodFMono
+
+@[expose] public section
 
 /-!
 # Remark 8.13: `F_4` in `E_6` and `H_4` in `E_8`
@@ -31,11 +35,10 @@ equal, the image of `Sig` of the small group is in `Sig` of the large group at e
 READER VERDICTS
 
 * `fold_exceptional` (Remark 8.13)
-  Reader verdict: SAME as the printed Remark 8.13: all conclusions of 8.12 for F_4 in E_6 and H_4 in E_8, for m >= 1 (printed m >= 2); the other two sentences of the remark make no claim. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Remark 8.13: all conclusions of 8.12 for F_4 in E_6 and H_4 in E_8, for m >= 1 (printed m >= 2); the other two sentences of the remark make no claim. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 set_option linter.deprecated false
 noncomputable section
 namespace MilnorFibres.FoldingExamples

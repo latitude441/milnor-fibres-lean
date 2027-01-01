@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PeriodOdd
-import Library.MilnorTools.OmmNonneg
-import Library.MilnorTools.FrameSymm
-import Library.MilnorTools.InvarianceConv
-import Library.MilnorTools.GoodFormRestrictS
+module
+
+public import Library.MilnorTools.PeriodOdd
+public import Library.MilnorTools.OmmNonneg
+public import Library.MilnorTools.FrameSymm
+public import Library.MilnorTools.InvarianceConv
+public import Library.MilnorTools.GoodFormRestrictS
+
+@[expose] public section
 
 /-!
 # The cone over the first copy lies in the set of real limits
@@ -26,7 +30,6 @@ HAND PROOF. The main theorem is `setcmp`, for m odd, m ≥ 2, and W irreducible.
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

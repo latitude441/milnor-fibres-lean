@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.MainLevels
+module
+
+public import Library.MilnorSteps.MainLevels
+
+@[expose] public section
 
 /-!
 # The quotient by the rotation
@@ -22,13 +26,12 @@ For an irreducible finite Coxeter system with a bicolouring, `m >= 2`, a good fo
 
 DIFFERENCES. The homeomorphism of `{Q = 1}/mu_D` with the complement is step 2 of the hand proof and not a part of this statement. `mu_D` acts on the complex through the group that `R` generates.
 
-Reader verdict:
+AI reader verdict:
 - `PROJQ.projective_complement`: WEAKER, Remark 9.1, the quotient by the rotation: Missing: {Q=1}/mu_D is homeomorphic to the complement by x -> Cx; exactly D numbers t with Q(tz)=1, one mu_D-orbit; the example of S_3. Given in full: the W-homotopy equivalence of |CPF^(m)|/<R> with the complement, m >= 2, each good Q.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace PROJQ
 open F1 F16

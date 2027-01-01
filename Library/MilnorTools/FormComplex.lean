@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ProvedCorollaries
-import Library.MilnorTools.MapMemFacesPush
+module
+
+public import Library.MilnorTools.ProvedCorollaries
+public import Library.MilnorTools.MapMemFacesPush
+
+@[expose] public section
 
 /-!
 # The parking complex is closed under subsets

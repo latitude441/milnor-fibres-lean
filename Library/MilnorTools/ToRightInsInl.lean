@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.NumberEqAbs
-import Library.MilnorTools.SameFaceCoefficients
-import Library.ThirdParty.Topology.Homotopy.Extension.Collapse
-import Library.ThirdParty.Topology.Homotopy.Extension.CWComplex
-import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
-import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
-import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+module
+
+public import Library.MilnorTools.NumberEqAbs
+public import Library.MilnorTools.SameFaceCoefficients
+public import Library.ThirdParty.Topology.Homotopy.Extension.Collapse
+public import Library.ThirdParty.Topology.Homotopy.Extension.CWComplex
+public import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
+public import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+
+@[expose] public section
 
 /-!
 # Two models of the geometric realization

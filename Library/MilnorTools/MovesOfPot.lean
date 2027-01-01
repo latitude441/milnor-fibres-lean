@@ -2,15 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ShellingOrder
-import Library.MilnorTools.FormSimpleEmbPos
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.TwoMulSumDegree
-import Library.MilnorTools.IsMobiusC
-import Library.MilnorTools.RootFixedOfCommute
+module
+
+import all Library.MilnorTools.CharacteristicEqSignedFixedSpaces
+public import Library.MilnorTools.ShellingOrder
+public import Library.MilnorTools.FormSimpleEmbPos
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.TwoMulSumDegree
+public import Library.MilnorTools.IsMobiusC
+public import Library.MilnorTools.RootFixedOfCommute
+
+@[expose] public section
 
 /-!
 # Polynomial vector fields that are tangent to an arrangement

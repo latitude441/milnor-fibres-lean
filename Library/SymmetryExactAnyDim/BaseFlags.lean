@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.SymmetryExactAnyDim.Frame
-import Library.FacetEveryDimension.PrismFlag
-import Library.FacetEveryDimension.Prism
+module
+
+public import Library.SymmetryExactAnyDim.Frame
+public import Library.FacetEveryDimension.PrismFlag
+public import Library.FacetEveryDimension.Prism
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

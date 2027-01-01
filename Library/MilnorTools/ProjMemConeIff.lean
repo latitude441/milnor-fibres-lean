@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PureMinusOne
+module
+
+public import Library.MilnorTools.PureMinusOne
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The part of a root hyperplane that satisfies all supporting cuts is covered by the cones of the cluster fan
@@ -1061,7 +1067,7 @@ private theorem root_minus (Q : CoxFactor) {r} (hr : r ∈ roots Q.cs) : -r ∈ 
 private theorem pair_pull (Q : CoxFactor) (g : Q.G) (r x : Q.B →₀ ℝ) :
     bf Q r (grp Q g x) = bf Q (grp Q g⁻¹ r) x := by
   conv_lhs => arg 2; rw [← grp_inv_apply Q g r]
-  exact F16.Glue.geometricForm_geometricRepresentation .. 
+  exact F16.Glue.geometricForm_geometricRepresentation ..
 
 private theorem part_pair (Q : CoxFactor) {A : Finset Q.B} {c : Bool} (hc : ∀ i ∈ A, Q.chi.colour i = c)
     {g : Q.G} (hg : ∀ x, grp Q g x = x - ∑ i ∈ A, (2 * bf Q (simpleRoot i) x) • simpleRoot i)

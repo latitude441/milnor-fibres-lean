@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step48.Bw39
-import Library.ParkingComplex.Step48.Subw
-import Library.ParkingComplex.Step48.JvList
-import Library.ParkingComplex.Step48.ExApi
-import Library.ParkingComplex.Step48.Ec
+module
+
+public import Library.ParkingComplex.Step48.Bw39
+public import Library.ParkingComplex.Step48.Subw
+public import Library.ParkingComplex.Step48.JvList
+public import Library.ParkingComplex.Step48.ExApi
+public import Library.ParkingComplex.Step48.Ec
+
+@[expose] public section
 
 /-!
 # A set of roots is a reduced factor of the Coxeter element exactly when it is a clique

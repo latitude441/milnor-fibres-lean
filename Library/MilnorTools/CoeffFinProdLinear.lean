@@ -2,16 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PositiveDimIffMoved
-import Library.MilnorTools.NegOnePowMulEvalNeg
-import Library.MilnorTools.MarkedChamberCoordinates
-import Library.MilnorTools.FlatIffMemMeets
-import Library.MilnorTools.RestrictedFlatSetEq
-import Library.MilnorTools.IntervalRepresentative
-import Library.MilnorTools.CardWXNeZero
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.SubMemMov
+module
+
+import all Library.MilnorTools.RestrictedFlatSetEq
+public import Library.MilnorTools.PositiveDimIffMoved
+public import Library.MilnorTools.NegOnePowMulEvalNeg
+public import Library.MilnorTools.MarkedChamberCoordinates
+public import Library.MilnorTools.FlatIffMemMeets
+public import Library.MilnorTools.RestrictedFlatSetEq
+public import Library.MilnorTools.IntervalRepresentative
+public import Library.MilnorTools.CardWXNeZero
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.SubMemMov
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The flags of flats are finitely many

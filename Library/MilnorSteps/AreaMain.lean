@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.MonoLim
+module
+
+public import Library.MilnorSteps.MonoLim
+
+@[expose] public section
 
 /-!
 # The area of the difference of a square root and its Laurent part

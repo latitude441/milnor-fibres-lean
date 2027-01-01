@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FixedSetLine
+module
+
+public import MilnorFibres.ShortProofs.FixedSetLine
+
+@[expose] public section
 
 /-!
 # Section 7.1, the case `s = 1`: `Γ = μ_D`, and `X_E` and `Y_E` are free transitive `Γ`-sets
@@ -15,12 +19,11 @@ HAND PROOF. Let `s = 1`, `H` closed, and let `N` be the normalizer of `H`. An el
 FIDELITY. `G = GG cs D = W × μ_D`, `D = mh + 2`, acts on `V_ℂ = B → ℂ`. `Fixd H` is `E_H`, `FixD H` is `|Δ|^H`, `Subgroup.normalizer H` is `N_G(H)`. `hE` says `s = 1`; `hc` says that `H` is closed: each `g` in `G` that is the identity on `E_H` is in `H`. `f` is any good form (`IsGood`: homogeneous of degree `D`, `W`-invariant, no critical point outside `0`).
 `line_stage`: (1) a homomorphism `u` of `N_G(H)` onto `μ_D` with the kernel `H`, such that `g` acts on `E` as the number `u(g)`: this is `Γ = μ_D`, acting on `E` by scalars; (2) and (3), for `X_E` and for `Y_E`: the set is not empty, `N_G(H)` keeps it, it is transitive, and an element of `N_G(H)` that fixes one point is in `H`. As `H` acts trivially on both sets, this says that they are free transitive `Γ`-sets, and that no point has a nontrivial stabiliser in `Γ` (`X'_E = ∅`, `Y'_E = ∅`). `W` finite irreducible, `m ≥ 2`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.LineFibre.line_stage`: STRONGER, Section 7.1, the case s = 1: N(H)/H = mu_D acting by scalars, X_E and Y_E not empty, free and transitive (so X'_E is empty); all m >= 2, the paper has odd m >= 3. The good form f is fixed in Section 7.1 also.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.LineFibre
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -90,4 +93,3 @@ theorem line_stage (H : Subgroup (GG cs (m * χ.order + 2))) (hE : Module.finran
     exact k1 ⟨g, hg⟩ (Subtype.ext (Units.ext (h3.trans h4.symm)))
 end MilnorFibres.LineFibre
 end
-#print axioms MilnorFibres.LineFibre.line_stage

@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RegkOf
-import Library.MilnorTools.UniqOfConvex
-import Library.MilnorTools.InAApply
-import Library.MilnorTools.PlaceVa
-import Library.MilnorTools.DomProd
-import Library.MilnorTools.TendsIff
+module
+
+public import Library.MilnorTools.RegkOf
+public import Library.MilnorTools.UniqOfConvex
+public import Library.MilnorTools.InAApply
+public import Library.MilnorTools.PlaceVa
+public import Library.MilnorTools.DomProd
+public import Library.MilnorTools.TendsIff
+
+@[expose] public section
 
 /-!
 # A seam coordinate extends from the tube to all regular points near a vertex
@@ -26,7 +30,6 @@ FIDELITY. This is a support file. It states no printed result of the paper.
 namespace HOLM
 end HOLM
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

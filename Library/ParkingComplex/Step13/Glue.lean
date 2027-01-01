@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step13.Basic
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.ParkingComplex.Step7.Main
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.RootSystem.Bridge
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Library.MilnorBase.CoxeterGroups.ParabolicCosets
+module
+
+public import Library.ParkingComplex.Step13.Basic
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.ParkingComplex.Step7.Main
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.RootSystem.Bridge
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Library.MilnorBase.CoxeterGroups.ParabolicCosets
+
+@[expose] public section
 
 /-!
 # Roots and parabolic subgroups: the statements that the next files use

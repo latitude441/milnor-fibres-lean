@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Tactic.DeriveFintype
-import Library.MilnorBase.RootSystem.FormB
-import Mathlib.Tactic
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.ParkingComplex.Step16.CpfApi
-import Library.MilnorTools.TransCond
+module
+
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Tactic.DeriveFintype
+public import Library.MilnorBase.RootSystem.FormB
+public import Mathlib.Tactic
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.ParkingComplex.Step16.CpfApi
+public import Library.MilnorTools.TransCond
+
+@[expose] public section
 
 namespace DNM9
 

@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step81.Basic
-import Library.ParkingComplex.Step81.Core1
-import Library.ParkingComplex.Step81.MultiA
-import Library.ParkingComplex.Step81.R1In
-import Library.ParkingComplex.Step81.R23In
+module
+
+public import Library.ParkingComplex.Step81.Basic
+public import Library.ParkingComplex.Step81.Core1
+public import Library.ParkingComplex.Step81.MultiA
+public import Library.ParkingComplex.Step81.R1In
+public import Library.ParkingComplex.Step81.R23In
+
+@[expose] public section
 
 /-!
 # Clusters as reduced words, and inputs for the frames: collected statements

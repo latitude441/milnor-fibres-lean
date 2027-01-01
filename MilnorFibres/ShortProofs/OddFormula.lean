@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.CriterionPrinted
-import Library.MilnorSteps.OddRetraction
-import Library.MilnorSteps.OddPositiveSigma
+module
+
+public import MilnorFibres.ShortProofs.CriterionPrinted
+public import Library.MilnorSteps.OddRetraction
+public import Library.MilnorSteps.OddPositiveSigma
+
+@[expose] public section
 
 /-!
 # The text after Theorem 8.1: a formula for the equivalence at odd levels
@@ -15,12 +19,11 @@ HAND PROOF. Theorem 8.1 gives an invariant form `P_0` of degree `D` with `Re P_0
 
 FIDELITY. The types are given by their Coxeter matrices (`A_n`, `n ≥ 1`; `B_n`, `n ≥ 2`; `D_n`, `n ≥ 4`; `H_3`; `I_2(k)`, `k ≥ 3`, where `CoxeterMatrix.I s` has `k = s + 2`), with any two-colouring. `𝒦` is the cone of each period map of Theorem 3.5 (`IsPeriodMap`), and `Parts` are the four parts of Theorem 4.1 for it; part (1) is the printed sentence. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `odd_formula`: STRONGER, the text after Theorem 8.1: All printed types, every colouring, odd m >= 3: a good positive P and the explicit equivalence, and also the parts (2) to (4) of Theorem 4.1. Theorem 8.1 itself (positivity on Sigma) is not stated.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.OddFormula
 open F1 F16 F18 F74 CLCHART VIII10A CLHALF CLFOLDOPP
@@ -87,4 +90,3 @@ theorem odd_formula : ∀ m : ℕ, Odd m → 3 ≤ m →
   · exact of_pos (TYPED.irrD (by omega)) χ hm2 (posD n hn m hm)
 end MilnorFibres.OddFormula
 end
-#print axioms MilnorFibres.OddFormula.odd_formula

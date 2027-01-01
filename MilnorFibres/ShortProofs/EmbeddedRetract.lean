@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RotationArcs
-import MilnorFibres.ShortProofs.Criterion
-import Library.MilnorLevels.LevelOneFree
+module
+
+public import MilnorFibres.ShortProofs.RotationArcs
+public import MilnorFibres.ShortProofs.Criterion
+public import Library.MilnorLevels.LevelOneFree
+
+@[expose] public section
 
 /-!
 # Theorem 4.1 (3) and (4) with the cone C_1 itself, for every level m ≥ 1, so at the level one
@@ -33,14 +37,13 @@ FIDELITY STATEMENT.
 `LEVONE.Cone χ m` is `C_1`, the union of the cones spanned by the `ρ_1(v)`, `v` in a face of `Δ`. `IsGood cs D P`: `P` is homogeneous of degree `D`, invariant, and `0` is its only critical point. `hP.Lev` is `{P = 1}`.
 `GG cs D` is `W × μ_D`. `IsSDR G A σ`: a homotopy through `G`-maps from the identity to `σ` that fixes `A` at all times. `CpfCore`: a closed embedding of `|Δ|` through a `G`-map whose image is such a retract.
 `IsRot χ m s a`: the action `a` of `W × μ_D` on `Δ` is the one of the paper, with the rotation or its inverse. `Ψ = id` throughout: for another `Ψ` as in Remark 9.3 nothing is claimed. No cited hypothesis.
-Reader verdicts, against the last paragraph of Remark 9.3 (a retraction at level one):
+AI reader verdicts, against the last paragraph of Remark 9.3 (a retraction at level one):
 - `first_part`, `embedded_retract`: STRONGER; every m >= 1. The form with positive real part is a hypothesis of `embedded_retract`.
 - `rank_two`: SAME.
 The statements and their definitions were read first, without the proof, and then compared with the printed text, by a separate AI reader. The entry of Remark 9.3 in CORRESPONDENCE.md has the printed text and the full lines.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.EmbeddedRetract
 open F1 F16 F18 F74 CLCHART MILROT N3REC HXP3T95HT MilnorFibres.StrongRetraction
@@ -331,6 +334,3 @@ theorem rank_two (hM : F16.IsIrreducible M) (χ : Bicolouring cs) (hB : Fintype.
 
 end MilnorFibres.EmbeddedRetract
 end
-#print axioms MilnorFibres.EmbeddedRetract.first_part
-#print axioms MilnorFibres.EmbeddedRetract.embedded_retract
-#print axioms MilnorFibres.EmbeddedRetract.rank_two

@@ -2,57 +2,61 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step75.Basic
-import Library.ParkingComplex.Tool6.Main
-import Library.ParkingComplex.Tool8.Main
-import Library.ParkingComplex.Tool11.Main
-import Library.ParkingComplex.Tool12.Main
-import Library.ParkingComplex.Tool13.Main
-import Library.ParkingComplex.Tool14.Main
-import Library.ParkingComplex.Tool15.Main
-import Library.ParkingComplex.Step2.Main
-import Library.ParkingComplex.Step16.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step37.Glue
-import Library.ParkingComplex.Tool22.Main
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-import Library.ParkingComplex.Step9.Main
-import Library.ParkingComplex.Step18.RkPiece
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step56.Base
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step56.Rot
-import Library.ParkingComplex.Step59.Basic
-import Library.ParkingComplex.Step13.Main
-import Library.ParkingComplex.Step13.Glue
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step47.Main
-import Library.ParkingComplex.Step47.MainOpt
-import Library.ParkingComplex.Step59.Orb
-import Library.ParkingComplex.Step59.BaseApi
-import Library.ParkingComplex.Step25.Main
-import Mathlib.LinearAlgebra.Trace
-import Library.ParkingComplex.Step59.OppAux
-import Library.ParkingComplex.Tool34.Main
-import Library.ParkingComplex.Step52.Shared
-import Library.ParkingComplex.Step72.Main
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step43.Main
-import Library.ParkingComplex.Step7.Main
-import Library.ParkingComplex.Step2.Basic
-import Library.ParkingComplex.Step1.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubMemMov
-import Library.MilnorTools.FacePointsNotOpposite
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.WeightImageEqIffCosetEq
+module
+
+public import Mathlib
+public import Library.ParkingComplex.Step75.Basic
+public import Library.ParkingComplex.Tool6.Main
+public import Library.ParkingComplex.Tool8.Main
+public import Library.ParkingComplex.Tool11.Main
+public import Library.ParkingComplex.Tool12.Main
+public import Library.ParkingComplex.Tool13.Main
+public import Library.ParkingComplex.Tool14.Main
+public import Library.ParkingComplex.Tool15.Main
+public import Library.ParkingComplex.Step2.Main
+public import Library.ParkingComplex.Step16.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step37.Glue
+public import Library.ParkingComplex.Tool22.Main
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+public import Library.ParkingComplex.Step9.Main
+public import Library.ParkingComplex.Step18.RkPiece
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step56.Base
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step56.Rot
+public import Library.ParkingComplex.Step59.Basic
+public import Library.ParkingComplex.Step13.Main
+public import Library.ParkingComplex.Step13.Glue
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step47.Main
+public import Library.ParkingComplex.Step47.MainOpt
+public import Library.ParkingComplex.Step59.Orb
+public import Library.ParkingComplex.Step59.BaseApi
+public import Library.ParkingComplex.Step25.Main
+public import Mathlib.LinearAlgebra.Trace
+public import Library.ParkingComplex.Step59.OppAux
+public import Library.ParkingComplex.Tool34.Main
+public import Library.ParkingComplex.Step52.Shared
+public import Library.ParkingComplex.Step72.Main
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step43.Main
+public import Library.ParkingComplex.Step7.Main
+public import Library.ParkingComplex.Step2.Basic
+public import Library.ParkingComplex.Step1.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubMemMov
+public import Library.MilnorTools.FacePointsNotOpposite
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.WeightImageEqIffCosetEq
+
+@[expose] public section
 
 namespace P5C511S
 

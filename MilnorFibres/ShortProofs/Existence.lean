@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.WedgeFix
+module
+
+public import Library.MilnorSteps.WedgeFix
+
+@[expose] public section
 
 /-!
 # Theorems 5.1 and 5.2: good forms exist, and the singular polynomials of Feigin and Silantyev
@@ -33,7 +37,6 @@ READER VERDICTS
 * `singular_polynomials`: STRONGER than the printed statement 5.2: Non-constant invariant f, all partial derivatives singular for c = (mh+1)/h; also for n = 1 and m = 0. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.Existence
 open F1 F16
@@ -60,5 +63,3 @@ theorem singular_polynomials {G : Type} [Group G] [Fintype G] {n : ℕ} {ρ : G 
   rw [← e]; exact h3 j
 end MilnorFibres.Existence
 end
-#print axioms MilnorFibres.Existence.exists_good
-#print axioms MilnorFibres.Existence.singular_polynomials

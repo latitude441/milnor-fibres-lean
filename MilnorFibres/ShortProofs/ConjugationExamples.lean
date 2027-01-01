@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RealLevelSets
-import MilnorFibres.ShortProofs.PlaneArcs
+module
+
+public import Library.MilnorSteps.RealLevelSets
+public import MilnorFibres.ShortProofs.PlaneArcs
+
+@[expose] public section
 
 /-!
 # Remark 6.7: complex conjugation
@@ -33,15 +37,14 @@ FIDELITY STATEMENT
 READER VERDICTS
 
 * `real_level_sets` (Remark 6.7)
-  Reader verdict: STRONGER than the printed Remark 6.7: for any space Y with an action of W x Dih, any D and any finite W; the printed sentence has Y = the complex. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: STRONGER than the printed Remark 6.7: for any space Y with an action of W x Dih, any D and any finite W; the printed sentence has Y = the complex. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `even_example` (Remark 6.7)
-  Reader verdict: SAME as the printed Remark 6.7: -P is good and real, P > 0 on V minus 0, one real level set is empty and the other is not; it also gives that no Y is equivalent to both fibres. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Remark 6.7: -P is good and real, P > 0 on V minus 0, one real level set is empty and the other is not; it also gives that no Y is equivalent to both fibres. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `odd_example` (Remark 6.7)
-  Reader verdict: SAME as the printed Remark 6.7: D = 11, Q_c good and real for c not 2 or -2, the printed value, 3 and 9 open arcs; "one for each sector with Q_c > 0" is not a separate clause, but it follows at once from the value formula. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Remark 6.7: D = 11, Q_c good and real for c not 2 or -2, the printed value, 3 and 9 open arcs; "one for each sector with Q_c > 0" is not a separate clause, but it follows at once from the value formula. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 set_option linter.deprecated false
 noncomputable section
 namespace MilnorFibres.ConjugationExamples

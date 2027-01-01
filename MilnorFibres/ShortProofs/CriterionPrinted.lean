@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Criterion
-import MilnorFibres.ShortProofs.PeriodExistence
-import MilnorFibres.ShortProofs.PeriodStages
-import MilnorFibres.ShortProofs.PeriodCone
-import MilnorFibres.ShortProofs.Existence
-import MilnorFibres.ShortProofs.OddUniform
+module
+
+public import MilnorFibres.ShortProofs.Criterion
+public import MilnorFibres.ShortProofs.PeriodExistence
+public import MilnorFibres.ShortProofs.PeriodStages
+public import MilnorFibres.ShortProofs.PeriodCone
+public import MilnorFibres.ShortProofs.Existence
+public import MilnorFibres.ShortProofs.OddUniform
+
+@[expose] public section
 
 /-!
 # Theorem 4.1 for the period map of Theorem 3.5, without further hypotheses
@@ -18,13 +22,12 @@ HAND PROOF. By `PeriodStages.period_exists` (Theorem 3.5 with the properties of 
 
 FIDELITY. `criterion_printed` has no hypothesis on a homeomorphism: for each finite irreducible `W`, each two-colouring and each `m ≥ 2` it says that the period map of Theorem 3.5 exists and that for each such map the four parts hold for its cone `𝒦`. `IsPeriodMap cs χ st m R Ψ` is the conjunction of the properties (1), (2), (3) of Theorem 3.5 as printed (the clauses of `PeriodExistence.period_map`), and of the two properties `IsHolForm` and `IsPR` of `Ψ^{-1}` from the appendix; the first clause says that a map with all of them exists, so the theorem speaks about the period map that the paper fixes after Theorem 3.5. The involution `st` is unique. `KC cs χ st m Ψ⁻¹` is `𝒦`, and the theorem says that it is `Ψ(C_1) \ {0}`, the set of Definition 3.6. The hypothesis "a good form exists" is dropped in `criterion_all`, because Theorem 5.1 proves it. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `criterion_printed`: SAME, Theorem 4.1: Parts (1) to (4) with the two printed hypotheses (a positive P_0, a good form exists), both signs, for every map with the properties of Theorem 3.5; it also states that such a map exists.
 - `criterion_all`: STRONGER, Theorem 4.1 with Theorem 5.1: The same four parts for each period map, without the hypothesis that a good form exists.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.CriterionPrinted
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -83,5 +86,3 @@ theorem criterion_all (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : 
   exact (k R Ψ hΨ).2 P₀ h1 h2 h3 ⟨_, hQ⟩
 end MilnorFibres.CriterionPrinted
 end
-#print axioms MilnorFibres.CriterionPrinted.criterion_printed
-#print axioms MilnorFibres.CriterionPrinted.criterion_all

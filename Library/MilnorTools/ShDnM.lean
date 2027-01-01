@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LcESBridge
+module
+
+public import Library.MilnorTools.LcESBridge
+
+@[expose] public section
 
 /-!
 # The numbers of the flips over one and two time steps at the belt clusters
@@ -16,7 +20,6 @@ HAND PROOF. The belt cluster `J_s` has the places of the times `s` and `s + 1`, 
 FIDELITY. This is a support file. It states no printed result of the paper. It holds for each irreducible finite group and `m ≥ 1`.
 -/
 
-set_option linter.all false
 
 section
 

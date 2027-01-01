@@ -2,9 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LinkedFan
-import MilnorFibres.ShortProofs.AppendixAllLevels
-import MilnorFibres.ShortProofs.RetractAllLevels
+module
+
+import all Library.MilnorSteps.LinkedFan
+import all Library.MilnorTools.ConeClosed
+import all Library.MilnorTools.RhoSimple
+public import Library.MilnorSteps.LinkedFan
+public import MilnorFibres.ShortProofs.AppendixAllLevels
+public import MilnorFibres.ShortProofs.RetractAllLevels
+
+@[expose] public section
 
 /-!
 # Fact (F1) of Appendix A for every level `m ≥ 1`
@@ -24,8 +31,8 @@ fan, and `VIII11J.maxC` is the set of its maximal cones. `Wa w`, `Rm`, `S1`, `S2
 What it does not say: facts (F2) and (F3), which are in `FanFactsAllLevels`, and the remark of (F1) that "linked" does not depend on the lift.
 -/
 set_option autoImplicit false
-set_option linter.all false
 set_option maxRecDepth 100000
+-- No time limit in this file: `port_level` rewrites long proof terms, and the kernel checks each result.
 set_option maxHeartbeats 0
 port_level PLZ5.fcs_fin PLZ5.fcs_self PLZ5.fanm_pts PLZ5.tau_det VIII11M.p1119
 
@@ -85,4 +92,3 @@ theorem linked_fan_all {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finit
       exact (hlk v v' (hl v hv v' hv')).2.2
 end MilnorFibres.LinkedFanAllLevels
 end
-#print axioms MilnorFibres.LinkedFanAllLevels.linked_fan_all

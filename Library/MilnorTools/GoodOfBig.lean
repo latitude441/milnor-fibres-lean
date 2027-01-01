@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HrtNonneg
-import Library.MilnorTools.DqShiftLinear
-import Library.MilnorTools.DoubleMulMem
-import Library.MilnorTools.ClsOfEq
-import Library.MilnorTools.InvOfBase
-import Library.MilnorTools.NoCircleDyn
-import Library.MilnorTools.HzOfNe
-import Library.MilnorTools.GoodSimples
-import Library.MilnorTools.ChhZeroRight
-import Library.MilnorTools.StabSC
-import Library.MilnorTools.SumNonposZero
-import Library.MilnorTools.UJPmNe
+module
+
+public import Library.MilnorTools.HrtNonneg
+public import Library.MilnorTools.DqShiftLinear
+public import Library.MilnorTools.DoubleMulMem
+public import Library.MilnorTools.ClsOfEq
+public import Library.MilnorTools.InvOfBase
+public import Library.MilnorTools.NoCircleDyn
+public import Library.MilnorTools.HzOfNe
+public import Library.MilnorTools.GoodSimples
+public import Library.MilnorTools.ChhZeroRight
+public import Library.MilnorTools.StabSC
+public import Library.MilnorTools.SumNonposZero
+public import Library.MilnorTools.UJPmNe
+
+@[expose] public section
 
 /-!
 # The stability space of the `N`-Calabi-Yau category of a finite simply laced quiver

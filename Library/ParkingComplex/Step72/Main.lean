@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step72.Basic
-import Library.ParkingComplex.Step72.Prim
-import Library.ParkingComplex.Step72.Points
-import Library.ParkingComplex.Step72.Par
-import Library.ParkingComplex.Step72.Rot
-import Library.ParkingComplex.Step72.Wit
-import Library.ParkingComplex.Step72.Time
-import Library.ParkingComplex.Step72.PosFace
-import Library.ParkingComplex.Step72.FullFace
+module
+
+public import Library.ParkingComplex.Step72.Basic
+public import Library.ParkingComplex.Step72.Prim
+public import Library.ParkingComplex.Step72.Points
+public import Library.ParkingComplex.Step72.Par
+public import Library.ParkingComplex.Step72.Rot
+public import Library.ParkingComplex.Step72.Wit
+public import Library.ParkingComplex.Step72.Time
+public import Library.ParkingComplex.Step72.PosFace
+public import Library.ParkingComplex.Step72.FullFace
+
+@[expose] public section
 
 /-!
 # Points and fixed spaces of faces: collected statements

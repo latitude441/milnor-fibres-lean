@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.DihedralWords
-import Library.MilnorBase.RootSystem.TitsLemma
-import Library.MilnorBase.RootSystem.Faithful
-import Library.ParkingComplex.Step8.Inv
-import Library.MilnorBase.RootSystem.PositiveDefinite
-import Library.MilnorBase.RootSystem.Chambers
-import Library.ParkingComplex.Step8.PF
-import Library.ParkingComplex.Step8.BR
+module
+
+public import Library.MilnorBase.RootSystem.DihedralWords
+public import Library.MilnorBase.RootSystem.TitsLemma
+public import Library.MilnorBase.RootSystem.Faithful
+public import Library.ParkingComplex.Step8.Inv
+public import Library.MilnorBase.RootSystem.PositiveDefinite
+public import Library.MilnorBase.RootSystem.Chambers
+public import Library.ParkingComplex.Step8.PF
+public import Library.ParkingComplex.Step8.BR
+
+@[expose] public section
 
 /-!
 # Root systems of Coxeter groups: the main facts without hypotheses

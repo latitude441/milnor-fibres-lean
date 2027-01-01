@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.AreaSteps
-import Library.MilnorSteps.TruncEval
+module
+
+public import MilnorFibres.ShortProofs.AreaSteps
+public import Library.MilnorSteps.TruncEval
+
+@[expose] public section
 
 /-!
 # Section 8.2: the branches of `g_x` near the poles as convergent series, and the pole orders of `φ_x dp²`
@@ -26,14 +30,13 @@ FIDELITY. `phi m x` is `φ_x`, `zc x` is `a(x)`, `bb m x k` and `aa m x k` are t
 `branch_infty` and `branch_zero` say: the region is connected; the branch is holomorphic on it with the square `φ_x`; each continuous root of `φ_x` on a connected subset is the branch or its negative ("single-valued up to sign"); the sum over all integers `k` of `b_k p^k` (of `a_k p^k`) converges absolutely, its value is the branch, and `b_k = 0` for `k > N` (`a_k = 0` for `k < -m`). They hold for each `m`, and for `n ≥ 1` at `∞`; the paper has `n ≥ 2` and `m` odd.
 `qd φ c w = φ(c(w)) c'(w)²` is the coefficient of `dw²` of the differential `φ dp²` in the coordinate `w` with `p = c(w)`. `pole_orders` uses `c(w) = 1/w` at `∞` and `c(w) = w` at `0`. A pole of the order `d` is the order `-d` of the meromorphic function at `w = 0`. It is for `n ≥ 2` and odd `m`, as in the paper. The bound `2m ≥ 6` has the hypothesis `a_{-1}(x) = r_1(x) = 0`, which the paper has in this place; the other hypotheses of the paper (`x ∈ Π`, `x ≠ 0`, `r_2 = 0`) are not necessary.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.BranchSeries.branch_infty`: STRONGER than its part of the printed text, (8.2) at infinity: the branch g_infinity, the product formula, the series over k <= N, and g_x single-valued up to sign are all there; also n = 1, all m, the full outer domain and absolute convergence.
 - `MilnorFibres.BranchSeries.branch_zero`: STRONGER than its part of the printed text, (8.2) at a pole 0: the branch g_0, the product formula, the series over k >= -m, and g_x single-valued up to sign are all there; also all n and m, the full punctured disc and absolute convergence.
 - `MilnorFibres.BranchSeries.pole_orders`: STRONGER than its part of the printed text, the pole orders: exactly 2N+4 >= 6 at infinity, and 2m >= 6 at a pole 0 with r_1 = 0; x in Pi and r_2 = 0 are not needed. The printed reason r_1 = i^n prod x_k for m = 1 is not stated, only that r_1 is not 0; the formula is in `MilnorFibres.AreaSteps.coefficients`.
 The reader is a separate AI reader. It read the Lean statements and their definitions without the printed text and without the proofs, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.BranchSeries
 open PLZ1 Complex Set

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step72.Rot
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step72.Rot
+
+@[expose] public section
 
 /-!
 # The reflection `σ_1` is a symmetry of the doubled complex, from the pair lemma

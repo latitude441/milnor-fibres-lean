@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SignFan
-import Library.MilnorTools.SheetMemFacets
-import Library.ParkingComplex.Step52.Shared
-import Library.ParkingComplex.Step74.Main
-import Library.ParkingComplex.Step78.Main
-import Library.ParkingComplex.Step80.Opt9x
-import Library.ParkingComplex.Step76.OneSheet
-import Library.ParkingComplex.Step79.Base
-import Library.ParkingComplex.Step4.Main
-import Library.ParkingComplex.Step71.Dim
-import Library.ParkingComplex.Step10.Main
+module
+
+public import Library.MilnorTools.SignFan
+public import Library.MilnorTools.SheetMemFacets
+public import Library.ParkingComplex.Step52.Shared
+public import Library.ParkingComplex.Step74.Main
+public import Library.ParkingComplex.Step78.Main
+public import Library.ParkingComplex.Step80.Opt9x
+public import Library.ParkingComplex.Step76.OneSheet
+public import Library.ParkingComplex.Step79.Base
+public import Library.ParkingComplex.Step4.Main
+public import Library.ParkingComplex.Step71.Dim
+public import Library.ParkingComplex.Step10.Main
+
+@[expose] public section
 
 /-!
 # The orbit complexes of the rotation and of elements of `W` are Cohen-Macaulay

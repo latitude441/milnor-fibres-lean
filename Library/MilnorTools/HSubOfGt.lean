@@ -2,16 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LPLenAll
-import Library.MilnorBase.Koszul.Deformation
-import Library.MilnorTools.ShellingOnFlats
-import Mathlib
-import Library.MilnorTools.EvalZeroOfHom
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
+module
+
+public import Library.MilnorTools.LPLenAll
+public import Library.MilnorBase.Koszul.Deformation
+public import Library.MilnorTools.ShellingOnFlats
+public import Mathlib
+public import Library.MilnorTools.EvalZeroOfHom
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+
+@[expose] public section
 
 /-!
 # The rotation and the group act on the vertices of the full complex
@@ -26,7 +30,6 @@ HAND PROOF. Let `D = mh + 2`, let `R` be the rotation of the vertices of the com
 FIDELITY. This is a support file and states no printed result.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

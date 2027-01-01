@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.EdgeFacts
-import Library.MilnorSteps.OrdWord
-import Library.MilnorTools.PolyEqOfDeriv
-import Library.MilnorSteps.TurnCongr
-import Library.MilnorSteps.FlatYUniq
+module
+
+public import Library.MilnorSteps.EdgeFacts
+public import Library.MilnorSteps.OrdWord
+public import Library.MilnorTools.PolyEqOfDeriv
+public import Library.MilnorSteps.TurnCongr
+public import Library.MilnorSteps.FlatYUniq
+
+@[expose] public section
 
 /-!
 # Proposition 8.12
@@ -534,6 +538,4 @@ theorem sigma_new : PLZ1S.UNIT_FOLDSIG := by
   rw [io_apply] at h1
   exact (mul_eq_zero.1 h1).resolve_left (Complex.ofReal_ne_zero.2 (ray_pos F i).ne')
 
-#print axioms fold_new
-#print axioms sigma_new
 end MilnorFibres.Folding

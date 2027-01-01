@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacesAnyDim.Exact
-import Library.FacesAnyDim.Witness
+module
+
+public import Library.FacesAnyDim.Exact
+public import Library.FacesAnyDim.Witness
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FacetBasis
-import Library.MilnorSteps.EvenRetraction
+module
+
+public import Library.MilnorSteps.FacetBasis
+public import Library.MilnorSteps.EvenRetraction
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -27,12 +31,11 @@ The proof of `Z3EvPer.even_period` shows that the points with `q(x)` real are in
 FIDELITY STATEMENT
 
 * `Z3EvPer.even_period` (Theorem 6.2). `Z2EVEN.even` is for each period map `Φ'` (a homeomorphism with the property `EXTENDM.IsHolForm`) and each polynomial map `q` with the properties of Proposition 6.1, with the equation of the period cone by `q` as one of them; `MilnorFibres.EvenMap.qmap_new` gives such a pair. `Z3EvPer.even_period` has the same conclusion for each period map with the clauses of Theorem 3.5 (`Z3Per.IsPR`) and each flat map `q`; there the equation of the cone is proved and not supposed. The roots have length 1 in Lean and length √2 in the paper. So `⟨q, q⟩` of Lean is one half of the printed form for the same `q`. The theorem holds for each such `q`, so also for `q` times √2; this step is by hand.
-  Reader verdict: SAME as the printed statement 6.2: All three parts, with the uniqueness of the homotopy; the formula for the period cone is not a hypothesis. The map q of Proposition 6.1 enters by its properties. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME as the printed statement 6.2: All three parts, with the uniqueness of the homotopy; the formula for the period cone is not a hypothesis. The map q of Proposition 6.1 enters by its properties. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

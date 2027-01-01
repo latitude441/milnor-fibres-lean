@@ -2,18 +2,28 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.LabelEqOfDiff
-import Library.MilnorTools.ImageEraseOfInjOn
-import Mathlib
-import Library.MilnorTools.BasisFromLinkCycles
-import Library.MilnorTools.ZeroPairingForCompat
-import Library.MilnorTools.UniqueClusterOfCardEq
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.TauImageLabels
-import Library.MilnorTools.DualExtCobOnFace
-import Library.ParkingComplex.Step1.Main
-import Batteries.Tactic.OpenPrivate
+module
+
+import all Library.MilnorTools.DualExtCobOnFace
+import all Library.MilnorTools.IncidenceInOrder
+import all Library.MilnorTools.NonnegOfReducedAppend
+import all Library.MilnorTools.ZeroPairingForCompat
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.LabelEqOfDiff
+public import Library.MilnorTools.ImageEraseOfInjOn
+public import Mathlib
+public import Library.MilnorTools.BasisFromLinkCycles
+public import Library.MilnorTools.ZeroPairingForCompat
+public import Library.MilnorTools.UniqueClusterOfCardEq
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.TauImageLabels
+public import Library.MilnorTools.DualExtCobOnFace
+public import Library.ParkingComplex.Step1.Main
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Dominance for a residual group, the opposite colouring, and a kernel of dual maps

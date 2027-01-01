@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step36.Glue
-import Library.ParkingComplex.Step25.Forest
+module
+
+public import Library.ParkingComplex.Step36.Glue
+public import Library.ParkingComplex.Step25.Forest
+
+@[expose] public section
 
 /-!
 # Lengths on the nodes of a forest from ratios on the edges

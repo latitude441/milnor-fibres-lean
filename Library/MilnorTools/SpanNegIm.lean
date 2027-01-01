@@ -2,28 +2,32 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step74.Basic
-import Library.ParkingComplex.Step76.Coord
-import Library.ParkingComplex.Step79.Kit
-import Library.ParkingComplex.Tool6.Main
-import Library.ParkingComplex.Tool13.Main
-import Library.ParkingComplex.Step24.Glue
-import Library.ParkingComplex.Step79.MainOpt
-import Library.ParkingComplex.Step84.Main
-import Library.ParkingComplex.Step84.Opt
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.ParkingComplex.Step39.SxSign
-import Library.ParkingComplex.Step2.Main
-import Library.ParkingComplex.Step16.Main
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-import Library.MilnorTools.SheetMemFacets
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.ZtZtNe
+module
+
+public import Mathlib
+public import Library.ParkingComplex.Step74.Basic
+public import Library.ParkingComplex.Step76.Coord
+public import Library.ParkingComplex.Step79.Kit
+public import Library.ParkingComplex.Tool6.Main
+public import Library.ParkingComplex.Tool13.Main
+public import Library.ParkingComplex.Step24.Glue
+public import Library.ParkingComplex.Step79.MainOpt
+public import Library.ParkingComplex.Step84.Main
+public import Library.ParkingComplex.Step84.Opt
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.ParkingComplex.Step39.SxSign
+public import Library.ParkingComplex.Step2.Main
+public import Library.ParkingComplex.Step16.Main
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+public import Library.MilnorTools.SheetMemFacets
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.ZtZtNe
+
+@[expose] public section
 
 /-!
 # Vertices of a family of finite sets

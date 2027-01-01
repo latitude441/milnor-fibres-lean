@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RhoSimple
-import Library.MilnorTools.IpSmul
-import Library.MilnorTools.CJCoordOther
-import Library.MilnorTools.LabelExists
-import Library.MilnorTools.ProdFlatMapEq
-import Library.MilnorTools.OrderOfFree
+module
+
+public import Library.MilnorTools.RhoSimple
+public import Library.MilnorTools.IpSmul
+public import Library.MilnorTools.CJCoordOther
+public import Library.MilnorTools.LabelExists
+public import Library.MilnorTools.ProdFlatMapEq
+public import Library.MilnorTools.OrderOfFree
+
+@[expose] public section
 
 /-!
 # Two descriptions of cones, fans and linked facets agree

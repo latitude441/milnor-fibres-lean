@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RealOfHasHeight
-import Library.MilnorSteps.MemPiSetOfPiA
-import Library.MilnorTools.RealPeriodsOfPoint
+module
+
+public import Library.MilnorSteps.RealOfHasHeight
+public import Library.MilnorSteps.MemPiSetOfPiA
+public import Library.MilnorTools.RealPeriodsOfPoint
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -26,7 +30,7 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLZ1.core` (Proposition 8.11). The polynomial is invariant under all signed permutations and symmetric in the `x_k²` for each `m ≥ 1`.
-  Reader verdict: STRONGER, Proposition 8.11: Each m >= 1 (printed: m odd), invariant under all sign changes, and symmetric in the x_k^2 for every m (printed: m = 1). The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: STRONGER, Proposition 8.11: Each m >= 1 (printed: m odd), invariant under all sign changes, and symmetric in the x_k^2 for every m (printed: m = 1). The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 namespace PLZ1

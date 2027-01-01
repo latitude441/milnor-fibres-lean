@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step36.Cryst
-import Library.MilnorTools.ExistsPolyChoose
-import Library.MilnorBase.Noncrossing.InvariantTheory
+module
+
+public import Mathlib
+public import Library.ParkingComplex.Step36.Cryst
+public import Library.MilnorTools.ExistsPolyChoose
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+
+@[expose] public section
 
 /-!
 # Eigenspaces of `W` and roots of unity of order dividing `h + 2`; the trace of the rotation

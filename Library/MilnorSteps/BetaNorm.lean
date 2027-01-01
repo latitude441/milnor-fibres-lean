@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SqrtDer
+module
+
+public import Library.MilnorSteps.SqrtDer
+
+@[expose] public section
 
 /-!
 # Loops and paths between branch points give admissible motions

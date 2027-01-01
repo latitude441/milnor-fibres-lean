@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step19.Glue
-import Library.ParkingComplex.Step19.Defs
-import Mathlib.Algebra.Module.Submodule.Union
-import Library.ParkingComplex.Step27.Irred
-import Mathlib.LinearAlgebra.Transvection.Basic
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.LinearAlgebra.Determinant
+module
+
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step19.Glue
+public import Library.ParkingComplex.Step19.Defs
+public import Mathlib.Algebra.Module.Submodule.Union
+public import Library.ParkingComplex.Step27.Irred
+public import Mathlib.LinearAlgebra.Transvection.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.LinearAlgebra.Determinant
+
+@[expose] public section
 
 /-!
 # A subspace that is stable under all simple reflections is zero or the whole space

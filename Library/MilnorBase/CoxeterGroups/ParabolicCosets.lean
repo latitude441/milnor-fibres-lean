@@ -7,8 +7,14 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE. Authors: The Tau Ceti contributors.
 Source: github.com/TauCetiProject/TauCeti, commit cebc9b6046b14d2bd8d1c1088707109cdbac3a77.
 -/
-import Library.MilnorBase.CoxeterGroups.ExchangeCondition
-import Mathlib.Tactic.Group
+module
+
+public import Library.MilnorBase.CoxeterGroups.ExchangeCondition
+public import Mathlib.Tactic.Group
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace F2.CoxParabolic
 

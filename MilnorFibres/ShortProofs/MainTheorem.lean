@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.MainLevels
+module
+
+public import Library.MilnorSteps.MainLevels
+
+@[expose] public section
 
 /-!
 # Theorem 1.1: the complex is equivariantly homotopy equivalent to the Milnor fibre of each good form
@@ -26,7 +30,6 @@ READER VERDICTS
 * `main`: SAME as the printed statement 1.1: Existence of a good form, and for each good form and both signs of the rotation a W x mu_D-homotopy equivalence, m >= 2; no hypothesis beyond the printed ones. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.MainTheorem
 open F1 F16
@@ -49,4 +52,3 @@ theorem main {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Gro
     subst this; exact e
 end MilnorFibres.MainTheorem
 end
-#print axioms MilnorFibres.MainTheorem.main

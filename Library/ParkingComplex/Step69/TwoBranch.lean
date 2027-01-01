@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step25.Main
-import Library.ParkingComplex.Step25.TVGraph
-import Library.ParkingComplex.Step25.Glue
-import Library.ParkingComplex.Step7.Defs
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Analysis.InnerProductSpace.LinearMap
+module
+
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step25.Main
+public import Library.ParkingComplex.Step25.TVGraph
+public import Library.ParkingComplex.Step25.Glue
+public import Library.ParkingComplex.Step7.Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+@[expose] public section
 
 /-!
 # A Coxeter graph of a finite irreducible group has at most one branch node

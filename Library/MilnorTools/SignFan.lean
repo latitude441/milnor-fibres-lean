@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SheetMemFacets
-import Library.MilnorTools.RfReflOfNotMem
+module
+
+public import Library.MilnorTools.SheetMemFacets
+public import Library.MilnorTools.RfReflOfNotMem
+
+@[expose] public section
 
 /-!
 # The sign law holds and the doubled cluster fan is complete

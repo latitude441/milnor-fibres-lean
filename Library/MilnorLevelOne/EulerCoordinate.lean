@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevelOne.VertexChart
+module
+
+public import Library.MilnorLevelOne.VertexChart
+
+@[expose] public section
 
 /-! Steps of the proof of the period theorem at every level `m ≥ 1`; `MilnorFibres/ShortProofs/PeriodAllLevels.lean` has the theorem and its hand proof.
 The declarations are the forms for `m ≥ 1` of declarations that `Library/MilnorTools/` has for `m ≥ 2`. They have the same names in the namespace `K1`. -/
@@ -11,7 +15,6 @@ set_option linter.ambiguousOpen false
 namespace K1
 
 section Part_TAU1
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter Set
 
@@ -30,7 +33,6 @@ end TAU
 end Part_TAU1
 
 section Part_TAU2
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter Set
 
@@ -45,7 +47,6 @@ end TAU
 end Part_TAU2
 
 section Part_TAU3
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter Set
 
@@ -63,7 +64,6 @@ end TAU
 end Part_TAU3
 
 section Part_TAU4
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter Set
 
@@ -78,7 +78,6 @@ end TAU
 end Part_TAU4
 
 section Part_TAU5
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter Set
 
@@ -91,7 +90,6 @@ end TAU
 end Part_TAU5
 
 section Part_TAUV
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -113,7 +111,6 @@ end TAUV
 end Part_TAUV
 
 section Part_SEQ1
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -136,7 +133,6 @@ end SEQU
 end Part_SEQ1
 
 section Part_TAU6
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter Set
 
@@ -166,7 +162,6 @@ end TAUG
 end Part_TAU6
 
 section Part_TAU7
-set_option linter.all false
 set_option maxHeartbeats 2000000
 open Topology Filter Set
 
@@ -194,7 +189,6 @@ end TAUG
 end Part_TAU7
 
 section Part_TAUK1
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter Set
 
@@ -239,7 +233,6 @@ end TAUG
 end Part_TAUK1
 
 section Part_SCA
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter Set
 
@@ -249,7 +242,6 @@ end SCAL
 end Part_SCA
 
 section Part_TAUK2
-set_option linter.all false
 set_option maxHeartbeats 4000000
 open Topology Filter Set
 
@@ -288,7 +280,6 @@ end TAUG
 end Part_TAUK2
 
 section Part_TAUK3
-set_option linter.all false
 set_option maxHeartbeats 4000000
 open Topology Filter Set
 
@@ -452,7 +443,6 @@ end TAUG
 end Part_TAUK3
 
 section Part_TAUK4
-set_option linter.all false
 set_option maxHeartbeats 4000000
 open Topology Filter Set
 

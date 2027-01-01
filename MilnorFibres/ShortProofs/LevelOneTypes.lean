@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PeriodAllLevels
+module
+
+public import MilnorFibres.ShortProofs.PeriodAllLevels
+
+@[expose] public section
 
 /-!
 # The level one for the types `A`, `B`, `D`, `H₃` and `I₂`
@@ -24,7 +28,6 @@ Reader. A separate AI reader compared each Lean statement, without its proof, wi
 `cone_sig` (Proposition 3.7 (3), every `m ≥ 1`), `form_ex` (Theorem 8.1, every odd `m ≥ 1`) and `level_one_types` (Theorem 8.1 at `m = 1` and the theorem on level one): SAME.
 -/
 
-set_option linter.all false
 set_option autoImplicit false
 
 noncomputable section

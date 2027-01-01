@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TbSupp
-import Library.MilnorTools.LiftCases
-import Library.MilnorTools.FctFaBridge
+module
+
+public import Library.MilnorTools.TbSupp
+public import Library.MilnorTools.LiftCases
+public import Library.MilnorTools.FctFaBridge
+
+@[expose] public section
 
 /-!
 # The transition matrix of two clusters at level one

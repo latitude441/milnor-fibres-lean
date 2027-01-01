@@ -2,7 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.MarkedChamberCoordinates
+module
+
+import all Library.MilnorTools.CompEqOfCommon
+import all Library.MilnorTools.PCEqInterHOfIsComp
+import all Library.MilnorTools.RootFixedOfCommute
+public import Library.MilnorTools.MarkedChamberCoordinates
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Weighted flags of a flat

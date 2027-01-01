@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.DvdOfMem
-import Library.MilnorTools.AngOfPos
+module
+
+public import Library.MilnorSteps.DvdOfMem
+public import Library.MilnorTools.AngOfPos
+
+@[expose] public section
 
 /-!
 # An `A₃` point on a free line of a fixed space
@@ -17,7 +21,6 @@ FIDELITY. This file is a support file. It states no printed result of the paper.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

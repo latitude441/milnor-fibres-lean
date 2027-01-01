@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ExactId
-import Library.MilnorTools.TorusMapMemPiSphere
+module
+
+public import Library.MilnorTools.ExactId
+public import Library.MilnorTools.TorusMapMemPiSphere
+
+@[expose] public section
 
 /-!
 # Flat fields for the root system of type `D`: existence, uniqueness and the pairing

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.Koszul.Duality
-import Mathlib
+module
+
+public import Library.MilnorBase.Koszul.Duality
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The graded trace of a finite group on a complete intersection

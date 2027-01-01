@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FanFacts
-import Library.MilnorTools.CopiesBridge
+module
+
+public import Library.MilnorSteps.FanFacts
+public import Library.MilnorTools.CopiesBridge
+
+@[expose] public section
 
 /-!
 # Facts (F2) and (F3) of Appendix A for every level `m ≥ 1`
@@ -21,7 +25,6 @@ FIDELITY. `W` is any finite irreducible Coxeter group, `χ` any two-colouring, `
 is the one that is linked with `A`. No published theorem is assumed. What the theorems do not say: fact (F1), which is `LinkedFanAllLevels.linked_fan_all`.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 namespace MilnorFibres.FanFactsAllLevels
@@ -247,5 +250,3 @@ theorem next_complement_all (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ 
     rw [map_smul, hA.el b.1 x ((mem_Wn χ).2 ⟨p1.1, by omega, by omega⟩)]
 end MilnorFibres.FanFactsAllLevels
 end
-#print axioms MilnorFibres.FanFactsAllLevels.linked_matrices_all
-#print axioms MilnorFibres.FanFactsAllLevels.next_complement_all

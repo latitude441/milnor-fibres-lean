@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OmmNonneg
-import Library.MilnorTools.BoxCompact
-import Library.MilnorTools.InAApply
-import Library.MilnorTools.ScalOfComm
-import Library.MilnorTools.LiftOfFlat
-import Library.MilnorTools.SmulRealNorm
-import Library.MilnorSteps.LemSigclosed
+module
+
+public import Library.MilnorTools.OmmNonneg
+public import Library.MilnorTools.BoxCompact
+public import Library.MilnorTools.InAApply
+public import Library.MilnorTools.ScalOfComm
+public import Library.MilnorTools.LiftOfFlat
+public import Library.MilnorTools.SmulRealNorm
+public import Library.MilnorSteps.LemSigclosed
+
+@[expose] public section
 
 /-!
 # Section 3.1: the system is integrable, the sum of the projections, and the flat functions (3.1), (3.2)
@@ -29,7 +33,7 @@ FIDELITY. `V_ℂ = B → ℂ` in the coordinates of the simple roots. The roots 
 `sum_projections` is the statement on `h/2`. `integrable`: at each regular point `z`, (1) the derivative of `Ω` is symmetric and (2) the endomorphisms `Ω_z(ξ)`, `Ω_z(η)` commute, so the curvature is `0`; (3) for each `w₀` there is a solution near `z` with the value `w₀` at `z`. `flat_function`: on each open set without mirror points, for `w` with `dw = Ω w` and `f = ⟨x, w⟩/κ`, `df = ⟨w, dx⟩`; the form in Lean is half of `⟨ , ⟩`, on both sides, and `2/(mh+2) = 1/κ`. The converse direction of `BOUNDM.of_flat` (each flat function comes from such a `w`) is `grad_ex`, `to_flat` in the library.
 `homogeneous`: `IsCont cs χ m γ G` says that `G u` are the germs of a flat function continued along `γ`; here `γ(u) = e^(ut) x`. The value of the continued function at the end is `e^(κt)` times that at the start. The two systems are for `m ≥ 1` in (3), for each `m` elsewhere. `W` is finite irreducible. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.Integrable.sum_projections`: SAME, Section 3.1, the sum of the projections: Lean roots have length 1, so (b,x)b is the printed pi_b and the sum is h/2 times x.
 - `MilnorFibres.Integrable.flat_function`: SAME, Section 3.1, the first equation of (3.2): df = <w,dx> for f = <x,w>/kappa, kappa = D/2; the factor 2 between the two forms is on both sides.
 - `MilnorFibres.Integrable.homogeneous`: WEAKER, Section 3.1, the second equation of (3.2): Missing: that f = <x,w>/kappa for a flat vector w is a solution in the sense of the hypothesis (which contains the Euler equation); for such solutions the printed equation along e^{ut}x is complete.
@@ -39,7 +43,6 @@ Reader verdicts:
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.Integrable
 open Topology Filter Set
@@ -314,9 +317,3 @@ theorem homogeneous (χ : Bicolouring cs) (m : ℕ) (x : B → ℂ) (t : ℂ) (G
   rw [← h1, ← mul_assoc, ← Complex.exp_add]; simp
 end MilnorFibres.Integrable
 end
-#print axioms MilnorFibres.Integrable.commutes
-#print axioms MilnorFibres.Integrable.scalar_on_component
-#print axioms MilnorFibres.Integrable.sum_projections
-#print axioms MilnorFibres.Integrable.integrable
-#print axioms MilnorFibres.Integrable.flat_function
-#print axioms MilnorFibres.Integrable.homogeneous

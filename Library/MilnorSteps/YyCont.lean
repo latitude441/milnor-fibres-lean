@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.InnerSmulSmul
-import Library.MilnorSteps.LmApply
-import Library.MilnorSteps.SphInt
+module
+
+public import Mathlib
+public import Library.MilnorTools.InnerSmulSmul
+public import Library.MilnorSteps.LmApply
+public import Library.MilnorSteps.SphInt
+
+@[expose] public section
 
 /-!
 # From the model at an `A₃` point to classes in the homology of a level set

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.AllLevelsOddRetraction
-import MilnorFibres.ShortProofs.LevelOneTypes
+module
+
+public import MilnorFibres.ShortProofs.AllLevelsOddRetraction
+public import MilnorFibres.ShortProofs.LevelOneTypes
+
+@[expose] public section
 
 /-!
 # The retraction of Corollary 8.2 for every odd level `m ≥ 1`

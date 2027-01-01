@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.WallTurns
+module
+
+public import MilnorFibres.ShortProofs.WallTurns
+
+@[expose] public section
 
 /-!
 # Lemma 3.2, step: the numbers of the half turns and the scaling along the tree
@@ -14,7 +18,6 @@ If they are in one component, it is `{j, l}`, it is irreducible, so `m_jl ≥ 3`
 FIDELITY STATEMENT. A support file of Lemma 3.2. `Ga M j k = 2 cos (π/m_jk) = Γ_jk`. `a j k` is the number with `T_j p_k = p_k + a_jk p_j`. That the half turns have this form, and `1 + a_jj = (-1)^(m+1)`, is the general result `HREALM.numbers` of the library. No published theorem is a hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace MilnorFibres.WallNumbers
@@ -151,5 +154,3 @@ theorem scale (hM : IsIrreducible M) (hm : 1 ≤ m) {ω : B → B →₀ ℝ} (h
   · rw [Ga_two h]; simp
   · rw [← hst j k ((hadj j k).2 ⟨hjk, h⟩)]; push_cast; ring
 end MilnorFibres.WallNumbers
-#print axioms MilnorFibres.WallNumbers.nums
-#print axioms MilnorFibres.WallNumbers.scale

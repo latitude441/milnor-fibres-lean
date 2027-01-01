@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step48.RlApi
-import Library.ParkingComplex.Step48.RootApi
-import Library.ParkingComplex.Step48.Ncc
+module
+
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step48.RlApi
+public import Library.ParkingComplex.Step48.RootApi
+public import Library.ParkingComplex.Step48.Ncc
+
+@[expose] public section
 
 /-!
 # Products of reflections below the bipartite Coxeter element

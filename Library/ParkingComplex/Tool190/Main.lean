@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.ParkingComplex.Step26.Main
-import Library.ParkingComplex.Step26.Glue
-import Library.ParkingComplex.Step48.RootApi
-import Library.ParkingComplex.Step48.XApi
-import Mathlib.Algebra.Ring.Periodic
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.ParkingComplex.Step26.Main
+public import Library.ParkingComplex.Step26.Glue
+public import Library.ParkingComplex.Step48.RootApi
+public import Library.ParkingComplex.Step48.XApi
+public import Mathlib.Algebra.Ring.Periodic
+
+@[expose] public section
 
 /-!
 # The simple systems along the bipartite gallery

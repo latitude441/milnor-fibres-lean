@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SubMemMov
+module
+
+public import Library.MilnorTools.SubMemMov
+
+@[expose] public section
 
 /-!
 # Coded m-clusters: half steps, purity, the least facet over a face, the rotation

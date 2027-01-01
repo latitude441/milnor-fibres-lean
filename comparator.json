@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Palomar.theorem_1_1",
+    "Palomar.theorem_1_1_colouring",
+    "Palomar.setting_exists",
+    "Palomar.theorem_1_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

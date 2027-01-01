@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Section 11, item 1: a positive form exists unless a finite convex combination of evaluations vanishes
@@ -13,7 +17,7 @@ HAND PROOF. Let `K` be the compact set of the `x ∈ C_1` with `|x| = 1`, and le
 
 FIDELITY. `positive_iff` is the statement for a compact space and a real vector space of finite dimension of functions on it. `positive_form_iff` is the printed statement: `C` is a closed set of `ℂ^B` that is stable under positive scaling (in the paper `C_1`, a finite union of closed cones), `N` is a norm (any continuous function that is positive outside `0` and homogeneous of degree one, so also the `W`-invariant norm of the paper), `G` is a set of linear maps of `ℂ^B` (in the paper `W`), and the forms are the homogeneous polynomials of degree `D` with complex coefficients that are invariant under `G`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `positive_form_iff`: STRONGER, Section 11, item (1): The printed equivalence for any closed cone, any set of linear maps, any degree and any norm-like function; C_1 with m = 1 is a case.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -228,4 +232,3 @@ theorem positive_form_iff {B : Type} [Fintype B] (G : Set ((B → ℂ) →ₗ[�
     exact (pos_iff_pos_of_mul_pos h1).1 (pow_pos (inv_pos.2 hp) D)
 end MilnorFibres.PositiveFormTest
 end
-#print axioms MilnorFibres.PositiveFormTest.positive_form_iff

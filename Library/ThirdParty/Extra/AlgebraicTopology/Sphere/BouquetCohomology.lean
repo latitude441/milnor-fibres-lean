@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Library.ThirdParty.Extra.AlgebraicTopology.SingularHomology.WedgeSum
-public import Library.ThirdParty.AlgebraicTopology.Cohomology.UniversalCoefficient.Field
+public import Library.ThirdParty.AlgebraicTopology.Cohomology.UniversalCoefficientParts.Field
 public import Library.ThirdParty.AlgebraicTopology.Singular.Sphere
 public import Library.ThirdParty.AlgebraicTopology.Cohomology.HomotopyInvariance
 

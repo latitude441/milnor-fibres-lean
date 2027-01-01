@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FlatYUniq
-import Library.MilnorSteps.RelNear
-import Library.MilnorTools.HopfGeTwo
+module
+
+public import Library.MilnorSteps.FlatYUniq
+public import Library.MilnorSteps.RelNear
+public import Library.MilnorTools.HopfGeTwo
+
+@[expose] public section
 
 /-!
 # Definition 2.4, Lemma 2.6, Lemma 3.1 and Definition 3.3
@@ -46,7 +50,6 @@ READER VERDICTS
 * `sig_sector`: SAME as the printed statement 3.3: The set has the printed definition; it is also stated that a sector exists and that the choice does not matter, as the text after the definition says. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 namespace MilnorFibres.Sectors
@@ -120,7 +123,3 @@ theorem sig_sector (hM : IsIrreducible M) {R : Reg cs → Set ((B → ℂ) → �
   ⟨Iff.rfl, sector_ex hM χ x, fun S hS => sig_iff hM hR (sector_nice hS).1 (sector_nice hS).2.2.1⟩
 end MilnorFibres.Sectors
 end
-#print axioms MilnorFibres.Sectors.good_form
-#print axioms MilnorFibres.Sectors.pencil
-#print axioms MilnorFibres.Sectors.sector
-#print axioms MilnorFibres.Sectors.sig_sector

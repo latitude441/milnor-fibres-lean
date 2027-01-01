@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.HalfO
-import Library.MilnorSteps.SameOn
+module
+
+public import Library.MilnorSteps.HalfO
+public import Library.MilnorSteps.SameOn
+
+@[expose] public section
 
 /-!
 # The turn round the vertex `v_j` of the base facet
@@ -13,7 +17,6 @@ HAND PROOF. (1) `ringO`: the ring of facets round `O ∖ v_j` is a chain of `m +
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

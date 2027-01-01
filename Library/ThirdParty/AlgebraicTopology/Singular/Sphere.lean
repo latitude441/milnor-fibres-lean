@@ -154,7 +154,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Homeomorph
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Normed.Module.Span
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic

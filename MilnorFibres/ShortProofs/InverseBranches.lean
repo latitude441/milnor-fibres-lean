@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Fixed points of an expanding covering are simple
@@ -400,4 +404,3 @@ theorem simple_of_finite [FiniteDimensional ℂ E] {f : E → E} {B : Set E} (hf
 end MilnorFibres.InverseBranches
 end
 
-#print axioms MilnorFibres.InverseBranches.simple_of_finite

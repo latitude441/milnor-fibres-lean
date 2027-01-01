@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.IterateRetraction
-import MilnorFibres.ShortProofs.PeriodicPoints
-import Library.MilnorTools.RootSign
-import Library.MilnorSteps.MainLevels
+module
+
+public import MilnorFibres.ShortProofs.IterateRetraction
+public import MilnorFibres.ShortProofs.PeriodicPoints
+public import Library.MilnorTools.RootSign
+public import Library.MilnorSteps.MainLevels
+
+@[expose] public section
 
 /-!
 # The sentence after Theorem 6.13: the points with `q^r` real and the complex of the level `m'`
@@ -16,13 +20,12 @@ From the theorem: $r\ge1$, $m'=2(\kappa^r-1)/h$, $D'=m'h+2=2\kappa^r$, $P_r(x)=\
 HAND PROOF. As `κ = kh + 1 ≥ 2` and `r ≥ 1`, `κ^r - 1` is a positive multiple of `h`, so `m' ≥ 2` and `m'` is even. By Theorem 6.13 (1) `P_r` is a good form of degree `D'`, and by (2) `Z_r` is a strong deformation retract of `{P_r = 1}` through maps that commute with `G = W × μ_{D'}`. A point `x` of `{P_r = 1}` is in `Z_r` if and only if the end map of the homotopy fixes it. So `Z_r` is stable under `G`, and the inclusion of `Z_r` is a `G`-homotopy equivalence. Theorem 1.1 for the level `m'` and the good form `P_r` says that `{P_r = 1}` is `G`-homotopy equivalent to the complex, where `e^{2πi/D'}` acts as the rotation or as its inverse. Compose the two.
 
 FIDELITY STATEMENT. `cs` is a Coxeter system of the finite irreducible group `W`, `V_ℂ = B → ℂ` in the basis of the simple roots, `h = χ.order`, `m = k + k`, `k ≥ 1`. `q` is ANY map with the properties of Proposition 6.1 (`EVEN.IsQ`), and `pmap q` is the map. The theorem gives `m'` with `m' ≥ 2`, `m'` even and `m'h + 2 = 2(kh+1)^r`, and the form `P`, which is the Coxeter form of `q^r(z)` with itself, is good of degree `m'h + 2`, and has real coefficients in the sense `P(conj z) = conj P(z)`. `Z` is a set of `V_ℂ` that is stable under `W × μ_{D'}` and that consists exactly of the `z` with `q^r(z)` real and `P(z) = 1`. For both directions `s` of the rotation the complex `R (Kx χ m')` of the level `m'` is `W × μ_{D'}`-homotopy equivalent to `Z`. No cited theorem.
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.IterateComplex.iterate_complex`: SAME, the sentence after Theorem 6.13: Z_r is the set of all points with q^r real and P_r = 1; both signs of the rotation. q enters by its properties, as in the paper after Proposition 6.1.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.IterateComplex
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -44,7 +47,7 @@ theorem T_star {n : ℕ} (R : C86.Rlz cs n) (z : B → ℂ) : T R (fun i => (sta
   rw [map_sum]; exact Finset.sum_congr rfl fun b _ => by rw [map_mul, Complex.conj_ofReal]
 
 /-- a stable set to which the level retracts through equivariant maps -/
-theorem retract_equiv {G Y : Type} [Group G] [TopologicalSpace Y] [MulAction G Y] {Z : Type} [TopologicalSpace Z] [MulAction G Z] (j : C(Z, Y)) (hj : Eqv G j) (r : C(Y, Z)) 
+theorem retract_equiv {G Y : Type} [Group G] [TopologicalSpace Y] [MulAction G Y] {Z : Type} [TopologicalSpace Z] [MulAction G Z] (j : C(Z, Y)) (hj : Eqv G j) (r : C(Y, Z))
     (H : C(unitInterval × Y, Y)) (H0 : ∀ y, H (0, y) = y) (H1 : ∀ y, H (1, y) = j (r y)) (H2 : ∀ z, r (j z) = z) (hr : Eqv G r) (Hg : ∀ (g : G) t y, H (t, g • y) = g • H (t, y)) : GEquiv G Y Z := by
   refine ⟨r, j, hr, hj, ?_, ?_⟩
   · refine GHo.symm ⟨⟨H, fun y => H0 y, fun y => H1 y⟩, fun g t y => Hg g t y⟩
@@ -128,4 +131,3 @@ theorem iterate_complex (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {k : �
       (fun g x => Subtype.ext (show ((HL (1, g • x)).1 : B → ℂ) = (g • HL (1, x)).1 from congrArg (fun x : hP.Lev => (x.1 : B → ℂ)) (HLg g 1 x))) HLg
 end MilnorFibres.IterateComplex
 end
-#print axioms MilnorFibres.IterateComplex.iterate_complex

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PositiveCore
+module
+
+public import Library.MilnorSteps.PositiveCore
+
+@[expose] public section
 
 /-!
 # (8.5): scaling of the integrals, and the symmetries of the set `Π_{n,m}`; the two residues are real
@@ -20,7 +24,7 @@ FIDELITY. `IsPath φ Pole δ g s t`: `δ` is a continuous, piecewise `C¹` path 
 `scale`: for each `r ≠ 0` in `ℂ` the path `rδ` with the branch `r^(m(n-1)) g` is a path for `rx`, it has the same zeros at its ends, and its integral is `r^(m(n-1)+1)` times that for `x`. `pi_scale`: for real `r > 0`, `x` is in `Π` if and only if `rx` is. `pi_signed`: for each permutation `τ` and signs `s_k = ±1`, `x` is in `Π` if and only if the vector with the coordinates `s_k x_(τ k)` is.
 `residues_real`: `rho1 m 1 x` and `rho2 m 1 x` are the library numbers `i i^(nm) v_(m-1)(x)` and `i u_(m(n-1)+1)(x)`; here `v_j` and `u_j` are the coefficients of the expansions of `g_x` at `0` and at `∞`, `r_1 = i^(nm) v_(m-1)`, `r_2 = u_(m(n-1)+1)`. So `rho1`, `rho2` are `i r_1`, `i r_2`, and `π i r_1`, `π i r_2` are real because `π` is. This holds also if `0` is no pole (then the number `r_1` of the library is `0`). `n ≥ 1`, `m ≥ 1`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.PiSymmetry.residues_real`: SAME, (8.5): rho_1 = i a_{-1} and rho_2 = i b_{-1}; the text has m odd, n >= 2 and x not 0 in this paragraph, where the statement has content.
 - `MilnorFibres.PiSymmetry.pi_signed`: SAME, Section 8.1, the signed permutations: Pi is stable under all signed permutations (as an equivalence).
 - `MilnorFibres.PiSymmetry.scale`: SAME, (8.1): Factor r^{m(n-1)+1} over corresponding paths, for each complex r not 0.
@@ -28,7 +32,6 @@ Reader verdicts:
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PiSymmetry
 open PLZ1 Set
@@ -125,7 +128,3 @@ theorem residues_real (hn : 1 ≤ n) (hm : 1 ≤ m) {x : Fin n → ℂ} (hx : x 
   exact ⟨by rw [Complex.im_ofReal_mul, h.r1, mul_zero], by rw [Complex.im_ofReal_mul, h.r2, mul_zero]⟩
 end MilnorFibres.PiSymmetry
 end
-#print axioms MilnorFibres.PiSymmetry.scale
-#print axioms MilnorFibres.PiSymmetry.pi_scale
-#print axioms MilnorFibres.PiSymmetry.pi_signed
-#print axioms MilnorFibres.PiSymmetry.residues_real

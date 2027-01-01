@@ -2,19 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.VMSimples
-import Library.MilnorTools.SubShiftLinear
-import Library.MilnorTools.StabSC
-import Library.MilnorTools.DqShiftLin
-import Library.MilnorTools.ChhZeroRight
-import Library.MilnorTools.NoCircleDyn
-import Library.MilnorTools.HzOfNe
-import Library.MilnorTools.SkelChn
-import Library.MilnorTools.PosAgreeDyn
-import Library.MilnorTools.InvOfBase
-import Library.MilnorTools.OmegaUnique
-import Library.MilnorTools.NearOfBall
-import Library.MilnorTools.NodeSkeletons
+module
+
+public import Library.MilnorTools.VMSimples
+public import Library.MilnorTools.SubShiftLinear
+public import Library.MilnorTools.StabSC
+public import Library.MilnorTools.DqShiftLin
+public import Library.MilnorTools.ChhZeroRight
+public import Library.MilnorTools.NoCircleDyn
+public import Library.MilnorTools.HzOfNe
+public import Library.MilnorTools.SkelChn
+public import Library.MilnorTools.PosAgreeDyn
+public import Library.MilnorTools.InvOfBase
+public import Library.MilnorTools.OmegaUnique
+public import Library.MilnorTools.NearOfBall
+public import Library.MilnorTools.NodeSkeletons
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

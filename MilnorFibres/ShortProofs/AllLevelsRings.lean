@@ -2,14 +2,27 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.AllLevelsFixedVertex
+module
+
+import all Library.MilnorSteps.ChainPath
+import all Library.MilnorSteps.InnConst
+import all Library.MilnorSteps.PlFct
+import all Library.MilnorSteps.ProdInvOm
+import all Library.MilnorSteps.QuoHty
+import all Library.MilnorSteps.WallVal
+import all Library.MilnorTools.ConeClosed
+import all Library.MilnorTools.FlatOfCoord
+import all Library.MilnorTools.PerRegOfHolFormm
+import all Library.MilnorTools.ReDual
+public import MilnorFibres.ShortProofs.AllLevelsFixedVertex
+
+@[expose] public section
 
 /-!
 # The ring of facets round a cone of codimension two, and the walk from a facet to its image, for every level `m ≥ 1`
 
 The proofs below are those of the theorems for `m ≥ 2` with the same names (without `LV1.`), with the changes that `m = 1` needs. They are steps for `AppendixAllLevels.lean` and `RetractAllLevels.lean`, which have the statements and the words. At `m = 1` the ring and the walk stay in the first window and end with the last step.
 -/
-set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 100000

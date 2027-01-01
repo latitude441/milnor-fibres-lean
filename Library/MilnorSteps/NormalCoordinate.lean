@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SimpleRR
-import Library.MilnorTools.RootDescend
+module
+
+public import Library.MilnorSteps.SimpleRR
+public import Library.MilnorTools.RootDescend
+
+@[expose] public section
 
 /-!
 # Lemma A.1: the normal form of the system near a flat

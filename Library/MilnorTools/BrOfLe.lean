@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.BasicPair
-import Library.MilnorTools.NegativeSimpleNotPos
-import Library.MilnorTools.MemFix
+module
+
+public import Library.MilnorTools.BasicPair
+public import Library.MilnorTools.NegativeSimpleNotPos
+public import Library.MilnorTools.MemFix
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The number of the chart rays of a chamber that contains a new cell
@@ -737,7 +743,7 @@ def UNIT_DIMCH : Prop := DBRF.DBRF_A → CHT.CHT_F → DCNT.DCNT_A → DIMCH_A
 
 end DIMCH
 
-open private finite_diagram_tree simply_laced_of_branch neighborsIn branchLaw swapDiagram tree_path_or_triod comp_subset comp_connected hasCorrectionBranch correction_as_test correction_component_diagram path_image from Library.MilnorTools.MemFix
+open HXSUMIDAux (finite_diagram_tree simply_laced_of_branch neighborsIn branchLaw swapDiagram tree_path_or_triod comp_subset comp_connected hasCorrectionBranch correction_as_test correction_component_diagram path_image)
 
 namespace HXDKITAux
 
@@ -7561,6 +7567,7 @@ theorem even_of_no_real_eigenvector {V : Type} [AddCommGroup V] [Module ℝ V]
   obtain ⟨v, hv⟩ := ((Module.End.hasEigenvalue_iff_isRoot_charpoly m t).2 ht).exists_hasEigenvector
   exact hv.2 (h t v (Module.End.mem_eigenspace_iff.mp hv.1))
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 theorem even_stable_component (ds : DSYS.UNIT_DSYS) (w y : Q.G) {Z C : Set (Vec Q)}
     (hZ : Z = Smp Q (PS Q y (RP Q {x | grp Q w x = x ∨ grp Q w x = -x})))

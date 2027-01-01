@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SolEmpty
+module
+
+public import Library.MilnorSteps.SolEmpty
+
+@[expose] public section
 
 /-!
 # The period map, the mirrors, and the chart at the base point near one wall
@@ -14,7 +18,6 @@ outside `D = O ∖ v_j`. It does not depend on the facet (`sq_eq`), it is analyt
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

@@ -4,7 +4,12 @@ b141748187099368d1b564de5fc6601026255378.
 Released there under the Apache License 2.0.
 -/
 
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/JordanCurveTheorem/Arcs.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FiniteOfFan
-import Library.ParkingComplex.Step1.Sphere
+module
+
+public import Library.MilnorTools.FiniteOfFan
+public import Library.ParkingComplex.Step1.Sphere
+
+@[expose] public section
 
 /-!
 # Complete simplicial fans from unique coordinates, and the fan of a link

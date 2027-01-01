@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RankTwoComplex
-import MilnorFibres.ShortProofs.EvenLevelsTheorem
-import MilnorFibres.ShortProofs.TypeATwo
+module
+
+public import MilnorFibres.ShortProofs.RankTwoComplex
+public import MilnorFibres.ShortProofs.EvenLevelsTheorem
+public import MilnorFibres.ShortProofs.TypeATwo
+
+@[expose] public section
 
 /-!
 # Example 1.3: the graph with 24 vertices and 72 edges is the complex of Theorem 1.2
@@ -24,13 +28,12 @@ FIDELITY. `cs` is any Coxeter system with two nodes `a`, `b` and `m_ab = 3`, `χ
 `RankTwoComplex`. The bijection also respects the action of `W` (through a surjective homomorphism `e` to `S_3`, which is an isomorphism, because both groups have 6 elements; `R3EVEN.fuAct cs w` is the action of `w`) and the rotation (`R3EVEN.fuR χ 2` is the action of the generator, `[x; y] ↦ [x[1]; -y]`). In the clause on the rotation the vector is written `act (e u) (l (t + 3))`; it is `-y` for `y = act (e u) (l t)`, because `l (t + 3) = -l t` (`RankTwoComplex.br_one`).
 `complex_counts` gives the printed numbers for `MILROT.Kx χ 2` itself. Its last clause is Theorem 1.2 for this complex: `EvenLevels.Properties` holds the strong deformation retraction of `P = 1`, `P = ⟨q, q⟩`, onto the part where `q` is real, and the homeomorphism of that part with the realization of the complex.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.PlaceLink.place_link`: WEAKER than Example 1.3, because it has no printed clause of the example. As a link of the two definitions of the complex it is SAME: vertices, facets and the action of W agree. The rotation in Lean is the inverse of the printed R.
 - `MilnorFibres.PlaceLink.complex_counts`: WEAKER than the whole of Example 1.3; the clauses that it names are there without loss. Missing: the product of 8 linear forms; the genus 21 and the 8 punctures; the wedge of 49 circles; the explicit q and P; the quotient graph with 3 vertices, 9 edges and 8 discs. The missing parts are in the modules RankTwoForm, GenusOfSurface (with a cited hypothesis), RankTwoQuotient, RankTwoGraph, RankTwoDiscs and RankTwoEven.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PlaceLink
 open F1 F16 FUSSPL P1OF

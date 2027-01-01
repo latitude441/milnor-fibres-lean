@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step48.Basic
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step60.Main
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.Basic.Sign.Basic
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step48.Basic
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step60.Main
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.Basic.Sign.Basic
+
+@[expose] public section
 
 /-!
 # The coordinate matrix of two clusters has the quotient of their determinants

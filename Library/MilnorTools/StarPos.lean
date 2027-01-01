@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PerRegOfHolFormm
-import Library.MilnorTools.CopiesBridge
-import Library.MilnorTools.FlipBEx
-import Library.MilnorTools.StcEq
-import Library.MilnorTools.FixIff
-import Library.MilnorTools.OffInt
-import Library.MilnorTools.PsiW
+module
+
+public import Library.MilnorTools.PerRegOfHolFormm
+public import Library.MilnorTools.CopiesBridge
+public import Library.MilnorTools.FlipBEx
+public import Library.MilnorTools.StcEq
+public import Library.MilnorTools.FixIff
+public import Library.MilnorTools.OffInt
+public import Library.MilnorTools.PsiW
+
+@[expose] public section
 
 /-!
 # The flat chart, read after the period map, is one frame of solutions

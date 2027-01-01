@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.UpComplNull
-import Library.MilnorSteps.StDerivBdd
-import Library.MilnorSteps.ImEqOfReal
-import Library.MilnorSteps.ResSingle
-import Mathlib.RingTheory.PowerSeries.Expand
+module
+
+public import Library.MilnorSteps.UpComplNull
+public import Library.MilnorSteps.StDerivBdd
+public import Library.MilnorSteps.ImEqOfReal
+public import Library.MilnorSteps.ResSingle
+public import Mathlib.RingTheory.PowerSeries.Expand
+
+@[expose] public section
 
 /-!
 # Section 8.2, text: the coefficients of `g_∞` and `g_0`, and the function `u = |Im F|`
@@ -18,13 +22,12 @@ HAND PROOF. (Series) The series `(1 - q²)^{m/2}` is the binomial series of `m/2
 
 FIDELITY. `bb m x k`, `aa m x k` are the coefficients `b_k`, `a_k` of (8.2) in the library (`PLZ1`); if some `x_k = 0` the paper uses `a_k = 0` for `k ≤ -1` only, and this is the range of the first theorem in that case. `binom(m/2, j)` is `Ring.choose (m/2 : ℚ) j`. `FromZero φ 𝒫 p v` says that `v` is the integral of a branch of `√φ` over a path from a zero of `φ` to `p` that has no zero in its interior and avoids `𝒫`; `upot` is `u`. A path that passes through zeros has, before its last zero, pieces with real integrals. The word "graph" is proved at the points of `{u = 0}` that are not zeros of `φ` (there the set is a line in the local coordinate `F`); the finite number of the vertices is proved; the local form of `{u = 0}` at a zero is NOT stated here; it is in the module HeightGraph, with the paths from a fixed zero. The module CoefficientForms has the other clauses on `b_k` and `a_k`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `coefficients`: WEAKER, Section 8.2, the text from (8.2) to (8.5): Given: b_k = 0 for the wrong parity, a_k = 0 for even k, formula (8.3), r_2 = 0 for odd n, r_1 = i^n prod x_k not 0 for m = 1. Missing: b_k is a symmetric polynomial in the x_k^2; for k <= -1 a_k is divisible by prod x_l and W(D_n)-invariant; (8.5).
 - `height`: WEAKER, Section 8.2, the function u before Lemma 8.8: Given: values agree up to sign and a real number, u is continuous, u = 0 at the zeros, finitely many zeros, a local coordinate (without r_1 = r_2 = 0). Missing: a path from a zero to each p exists (u is set to 0 where there is none); paths from the fixed zero z_0 that pass through other zeros; {u = 0} is a locally finite graph with analytic edges and vertices at the zeros.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.AreaSteps
 open DNPOS hiding phi
@@ -174,5 +177,3 @@ theorem height {m : ℕ} (hm : m ≠ 0) {x : Fin n → ℂ} (hx : x ∈ PiSet n 
     rw [a6]; exact abs_eq_zero
 end MilnorFibres.AreaSteps
 end
-#print axioms MilnorFibres.AreaSteps.coefficients
-#print axioms MilnorFibres.AreaSteps.height

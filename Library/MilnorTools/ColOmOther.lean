@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LColFalse
+module
+
+public import Library.MilnorTools.LColFalse
+
+@[expose] public section
 
 /-!
 # The complex by places (Section 2.2, for Theorem 2.1)

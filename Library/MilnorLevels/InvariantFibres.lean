@@ -1,9 +1,21 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The proof of `sphere_not_contr` is a changed copy of the proof of `not_contractibleSpace_sphere` in the Tau Ceti project:
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: The Tau Ceti contributors.
+Source: github.com/TauCetiProject/TauCeti, file TauCeti/AlgebraicTopology/Sphere/Contractible.lean, commit cebc9b6046b14d2bd8d1c1088707109cdbac3a77.
+Changed: only the lowest universe level.
 -/
-import Library.MilnorBase.ComplexReflection.GroupsForParking
-import Library.MilnorTools.SphereNotContr
+module
+
+public import Library.MilnorBase.ComplexReflection.GroupsForParking
+public import Library.MilnorTools.SphereNotContr
+
+@[expose] public section
 
 /-!
 # The common zero of the basic invariants (Section 7.5)

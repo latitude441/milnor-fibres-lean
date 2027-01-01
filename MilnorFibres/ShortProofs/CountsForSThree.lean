@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.CellCount
-import MilnorFibres.ShortProofs.RankTwoComplex
-import MilnorFibres.ShortProofs.RankTwoEven
+module
+
+public import MilnorFibres.ShortProofs.CellCount
+public import MilnorFibres.ShortProofs.RankTwoComplex
+public import MilnorFibres.ShortProofs.RankTwoEven
+
+@[expose] public section
 
 /-!
 # Section 11, item (7): the two counts for `S_3` and `m = 2`
@@ -17,12 +21,11 @@ NO CITED THEOREM.
 
 FIDELITY. `hB` and `h3` say that `M` is the matrix of `S_3`. `Properties cs χ 2 p` is the list of the properties of the map `q` in Theorem 1.2 for `m = 2`; `p` is one such map. By `MilnorFibres.RankTwoFlat.flat_eq` each map `q` with the properties of Proposition 6.1 is, in such coordinates, a real multiple of the explicit map; as `q` is homogeneous, another multiple only rescales `Z_1`. `counts` states: `E` maps `V` to `{z_2 = conj z_1}` and the simple reflections to the two formulas; `Z_1`, defined with `p`, is the set `{q ∈ S(V)}` of CellCount; the cells of `S(V)` are the six points `pt j` and the six arcs `pt (j + s)`, `0 < s < 1`; the inverse image of the six points has `48` elements; the inverse image of each arc is homeomorphic to `Fin 16 × (0, 1)` over the arc, so it consists of `16` arcs that `q` maps homeomorphically to it; the complex has `24` vertices, `72` facets and each facet has two vertices. The counts `24` and `72` are of one finite complex, written out in the module RankTwoComplex and evaluated by the kernel there; the printed sentence is on this one example.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.CountsForSThree.counts`: WEAKER than the sentence of Section 11, item (7). The four numbers agree. Missing: that the explicit map p is the map q of Proposition 6.1; only the properties of Theorem 1.2 are stated for it. The missing part is in `MilnorFibres.RankTwoFlat.flat_eq`: in the coordinates each map q of Proposition 6.1 is a real multiple of the explicit map.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.CountsForSThree
 open F1 F16 CLFOLDOPP

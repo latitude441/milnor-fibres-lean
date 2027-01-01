@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Translations
-import MilnorFibres.ShortProofs.ShearMirrors
-import MilnorFibres.ShortProofs.Integrable
+module
+
+public import MilnorFibres.ShortProofs.Translations
+public import MilnorFibres.ShortProofs.ShearMirrors
+public import MilnorFibres.ShortProofs.Integrable
+
+@[expose] public section
 
 /-!
 # Appendix A.6: the translations are affine in the flat functions, and the rotations multiply the continued flat chart by `e^(it)`
@@ -23,13 +27,12 @@ FIDELITY. `𝓜` is written as the pairs of vectors of `V`; `Stc χ st m A` is `
 `rotation_continued`: `ro` is the group of rotations (`IsRot`; it exists and is unique by `ShearMirrors.rotation_group`), `z₀` is any regular point, `c s` is for each real `s` a flat chart at `ϱ_s z₀`, and for `s'` near `s` the charts `c s'` and `c s` are equal near `ϱ_(s') z₀`: this is `Q` continued along the path. Then `c_t(ϱ_t z₀) = e^(it) c_0(z₀)` for ALL real `t`, with no bound on `|t|`.
 `W` finite irreducible, `m ≥ 2`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.FlatSymmetries.translation_affine`: SAME, Section A.6, translations, "is affine in the flat functions": One complex affine map near each regular point, for all flat charts; tau is any map with Q^A -> Q^A + u, which is the printed definition of tau_u. The other clauses of the sentence are in `MilnorFibres.Translations.translations`.
 - `MilnorFibres.FlatSymmetries.rotation_continued`: SAME, Section A.6, rotations, Q(rho_t z) = e^(it) Q(z): The printed formula for every continuation of Q along the orbit and all real t. The group rho is a premise; `MilnorFibres.ShearMirrors.rotation_group` gives its existence.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FlatSymmetries
 open Topology Filter Set
@@ -214,5 +217,3 @@ theorem rotation_continued {ro : ℝ → (V × V) ≃ₜ (V × V)} (hR : IsRot c
   rw [q1, key, Pi.smul_apply, q2]; rfl
 end MilnorFibres.FlatSymmetries
 end
-#print axioms MilnorFibres.FlatSymmetries.translation_affine
-#print axioms MilnorFibres.FlatSymmetries.rotation_continued

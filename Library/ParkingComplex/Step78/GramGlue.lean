@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step78.Basic
-import Library.ParkingComplex.Step78.ClusterGlue
-import Library.ParkingComplex.Tool62.Main
+module
+
+public import Library.ParkingComplex.Step78.Basic
+public import Library.ParkingComplex.Step78.ClusterGlue
+public import Library.ParkingComplex.Tool62.Main
+
+@[expose] public section
 
 /-!
 # The products of the labels of two compatible roots

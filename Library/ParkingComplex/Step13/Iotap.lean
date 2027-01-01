@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step13.Glue
+module
+
+public import Library.ParkingComplex.Step13.Glue
+
+@[expose] public section
 
 /-!
 # The longest element of a parabolic subgroup sends a simple root to minus a simple root

@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.JointCard
-import Library.MilnorTools.DehnSommerville
-import Library.ParkingComplex.Step73.RootApi
-import Library.MilnorTools.FctFaBridge
+module
+
+public import Library.MilnorTools.JointCard
+public import Library.MilnorTools.DehnSommerville
+public import Library.ParkingComplex.Step73.RootApi
+public import Library.MilnorTools.FctFaBridge
+
+@[expose] public section
 
 /-!
 # Two complements of a partial cluster with a negative bracket are consecutive

@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step77.Trace
-import Library.ParkingComplex.Step77.Opp
-import Library.ParkingComplex.Step77.CompAux
-import Library.ParkingComplex.Tool2.Main
-import Library.ParkingComplex.Tool19.Main
-import Library.ParkingComplex.Tool38.Main
-import Library.ParkingComplex.Step69.TV
-import Library.ParkingComplex.Step69.TwoBranch
+module
+
+public import Library.ParkingComplex.Step77.Trace
+public import Library.ParkingComplex.Step77.Opp
+public import Library.ParkingComplex.Step77.CompAux
+public import Library.ParkingComplex.Tool2.Main
+public import Library.ParkingComplex.Tool19.Main
+public import Library.ParkingComplex.Tool38.Main
+public import Library.ParkingComplex.Step69.TV
+public import Library.ParkingComplex.Step69.TwoBranch
+
+@[expose] public section
 
 /-!
 # The two index bounds cannot both be attained

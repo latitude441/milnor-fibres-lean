@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PeriodCone
-import MilnorFibres.ShortProofs.PeriodExistence
-import MilnorFibres.ShortProofs.FixedLine
+module
+
+public import MilnorFibres.ShortProofs.PeriodCone
+public import MilnorFibres.ShortProofs.PeriodExistence
+public import MilnorFibres.ShortProofs.FixedLine
+
+@[expose] public section
 
 /-!
 # Section 7.1: the fixed sets of the complex as rays of the period cone, and the case `s = 1`
@@ -18,13 +22,12 @@ FIDELITY. `G = GG cs D = W × μ_D`, `D = mh + 2`; `HXP3T95HT.R (Kx χ m)` is `|
 `fixed_rays`: there are a period map `Φ'` and a `G`-homeomorphism `e` from `|Δ|` to the rays of the period cone such that for each subgroup `H` (closed or not, each `s`) and each point `x` of `|Δ|` with `e(x)` the ray of `z`: `x` is in `|Δ|^H` if and only if `z` is in `E_H`.
 `fixed_line`, for `dim E_H = 1`: (1) `X_E` is not empty; (2) `N_G(H)` keeps `X_E`; (3) for `x`, `y` in `X_E` there is exactly one `u` in `μ_D` with `y = u x`; (4) each `g` in `N_G(H)` acts on `E` and on `X_E` as one element `u` of `μ_D`; (5) if `H` is closed, `Γ = N_G(H)/H` acts on `X_E` transitively and freely: for `x`, `y` in `X_E` some `g` in `N_G(H)` has `g x = y`, and `g` in `N_G(H)` with `g x = x` is in `H`. So `X'_E` is empty. The period map is not in the statement of `fixed_line`. The part on `Y_E` is in `FixedLine.line`. The theorem is for the action by `R`; the paper reduces to it. `W` finite and irreducible, `m ≥ 2`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.FixedSetLine.fixed_rays`: SAME, Section 7.1 The stages: X_E=|Delta|^H inside K (with Proposition 3.7(2), second clause: K/R_{>0} is G-homeomorphic to |CPF|): A period homeomorphism exists with a G-homeomorphism from |Delta| to the rays of K, and the fixed points of each H correspond to the rays in E_H. The statement does not say if e^{2 pi i/D} acts as R or as its inverse.
 - `MilnorFibres.FixedSetLine.fixed_line`: WEAKER, Section 7.1 The stages, case s=1: "Gamma=mu_D, and X_E and Y_E are free transitive Gamma-sets", X'_E empty: For closed H all of the X_E part (Gamma acts by the scalars mu_D, free and transitive, X'_E empty); missing: the same for Y_E={f=1} in E.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FixedSetLine
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
@@ -148,5 +151,3 @@ theorem fixed_line (H : Subgroup (GG cs (m * χ.order + 2))) (hE : Module.finran
     rw [hu z hz, h1]; simp
 end MilnorFibres.FixedSetLine
 end
-#print axioms MilnorFibres.FixedSetLine.fixed_rays
-#print axioms MilnorFibres.FixedSetLine.fixed_line

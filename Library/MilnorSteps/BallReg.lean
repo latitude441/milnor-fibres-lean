@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.ScaleConst
-import Library.MilnorSteps.FibEx
-import Library.MilnorSteps.FullLoops
+module
+
+public import Library.MilnorSteps.ScaleConst
+public import Library.MilnorSteps.FibEx
+public import Library.MilnorSteps.FullLoops
+
+@[expose] public section
 
 /-!
 # The admissible coordinate at a vertex is the projection of the star
@@ -18,10 +22,7 @@ are continuous, so `P = P̃ ∘ Ψ^(-1)` on the ball (`idK`).
 FIDELITY. This is a support file; it states no printed result by itself. The structure `IsPc` writes out the properties of the coordinate `P` that the appendix of the paper on parking complexes and Milnor fibres uses at a vertex.
 -/
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
 
-set_option linter.all false
 
 open Topology Filter
 

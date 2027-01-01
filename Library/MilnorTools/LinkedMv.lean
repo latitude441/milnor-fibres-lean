@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LiftTrueReal
-import Library.MilnorTools.SinSmall
-import Library.MilnorTools.GoalOddPair
+module
+
+public import Library.MilnorTools.LiftTrueReal
+public import Library.MilnorTools.SinSmall
+public import Library.MilnorTools.GoalOddPair
+
+@[expose] public section
 
 /-!
 # The shift of the places by an even time, and the charts at every place

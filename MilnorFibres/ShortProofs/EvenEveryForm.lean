@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.Criterion
-import Library.MilnorSteps.EvenPeriodRetraction
-import Library.MilnorTools.PlanQmap
+module
+
+public import MilnorFibres.ShortProofs.Criterion
+public import Library.MilnorSteps.EvenPeriodRetraction
+public import Library.MilnorTools.PlanQmap
+
+@[expose] public section
 
 /-!
 # Even levels: the Milnor fibre of every good form retracts onto a copy of the complex
@@ -27,7 +31,6 @@ which fixes each point of `A` at all times and commutes with `W × μ_D`. No hyp
 What it does not say: that the homotopy commutes with complex conjugation (the paper does not claim it), a formula for `H` or `A`, and anything on odd levels.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 namespace MilnorFibres.EvenEveryForm
@@ -133,4 +136,3 @@ theorem even_every_form (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ 
   exact ⟨g • t, j2 g t⟩
 end MilnorFibres.EvenEveryForm
 end
-#print axioms MilnorFibres.EvenEveryForm.even_every_form

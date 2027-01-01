@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FlatSymmetries
+module
+
+public import MilnorFibres.ShortProofs.FlatSymmetries
+
+@[expose] public section
 
 /-!
 # Appendix A.6: the continuation of the chart `Q` along the rotations exists, for all times
@@ -15,12 +19,11 @@ So `E_(s')(y) = e^(i(s'-s)) E_s(ϱ_(-(s'-s))y) = R d(y)` near `ϱ_(s')z₀`, and
 
 FIDELITY. The definitions are those of the module FlatSymmetries. `continued_chart`: for the group `ro` of the rotations, each regular `z₀` and each flat chart `c₀` at `z₀` there is a family `c s`, `s` real, of flat charts at `ϱ_s z₀` such that `c 0` is `c₀` near `z₀`, for `s'` near `s` the charts `c s'` and `c s` agree near `ϱ_(s')z₀`, and `c_t(ϱ_t z₀) = e^(it) c₀(z₀)` for all real `t`. With `FlatSymmetries.rotation_continued` the last formula holds for each such family. `W` finite irreducible, `m ≥ 2`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.ChartContinuation.continued_chart`: SAME, Section A.6, rotations, Q is continued along the path: The continuation exists from each flat chart at a regular point, with the formula of `rotation_continued`; the same premise on rho.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.ChartContinuation
 open Topology Filter Set
@@ -250,4 +253,3 @@ theorem continued_chart {ro : ℝ → (V × V) ≃ₜ (V × V)} (hR : IsRot cs �
   exact ⟨c, h00, fun s => (hc s).1, hcc, fun t => by rw [rotation_continued hM χ hm2 hst hR hz c (fun s => (hc s).1) hcc t, h00.self_of_nhds]⟩
 end MilnorFibres.ChartContinuation
 end
-#print axioms MilnorFibres.ChartContinuation.continued_chart

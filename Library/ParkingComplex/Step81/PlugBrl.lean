@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step81.Basic
-import Library.ParkingComplex.Tool103.Main
-import Library.ParkingComplex.Tool104.Main
-import Library.ParkingComplex.Tool105.Main
-import Library.ParkingComplex.Tool106.Main
-import Library.ParkingComplex.Tool107.Main
-import Library.ParkingComplex.Tool108.Main
+module
+
+public import Library.ParkingComplex.Step81.Basic
+public import Library.ParkingComplex.Tool103.Main
+public import Library.ParkingComplex.Tool104.Main
+public import Library.ParkingComplex.Tool105.Main
+public import Library.ParkingComplex.Tool106.Main
+public import Library.ParkingComplex.Tool107.Main
+public import Library.ParkingComplex.Tool108.Main
+
+@[expose] public section
 
 /-!
 # Facts on the Bruhat order and reduced words

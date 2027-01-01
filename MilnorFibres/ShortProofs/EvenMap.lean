@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RootSign
-import MilnorFibres.ShortProofs.EvenConstruction
-import MilnorFibres.ShortProofs.EvenPeriodCone
-import Library.MilnorTools.LocClosed
-import Library.MilnorTools.ExistsPreMem
+module
+
+public import Library.MilnorTools.RootSign
+public import MilnorFibres.ShortProofs.EvenConstruction
+public import MilnorFibres.ShortProofs.EvenPeriodCone
+public import Library.MilnorTools.LocClosed
+public import Library.MilnorTools.ExistsPreMem
+
+@[expose] public section
 
 /-!
 # Proposition 6.1
@@ -603,5 +607,4 @@ theorem good_new (he : Even m) {q : B → MvPolynomial B ℂ} (hq : ∀ i, (q i)
   · exact DFunLike.congr_fun hb i
 end Main
 
-#print axioms qmap_new
 end MilnorFibres.EvenMap

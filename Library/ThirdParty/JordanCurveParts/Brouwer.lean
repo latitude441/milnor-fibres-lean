@@ -4,8 +4,13 @@ b141748187099368d1b564de5fc6601026255378.
 Released there under the Apache License 2.0.
 -/
 
-import Mathlib
-import Library.ThirdParty.JordanCurve.Arcs
+module
+
+public import Mathlib
+public import Library.ThirdParty.JordanCurveParts.Arcs
+
+@[expose] public section
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/JordanCurveTheorem/Brouwer.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

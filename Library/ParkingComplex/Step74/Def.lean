@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step74.Basic
-import Library.ParkingComplex.Step71.Basic
-import Library.ParkingComplex.Step16.Main
+module
+
+public import Library.ParkingComplex.Step74.Basic
+public import Library.ParkingComplex.Step71.Basic
+public import Library.ParkingComplex.Step16.Main
+
+@[expose] public section
 
 /-!
 # The fixed space of the doubled representation

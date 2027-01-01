@@ -2,14 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevelOne.VertexChart
+module
+
+public import Library.MilnorLevelOne.VertexChart
+
+@[expose] public section
 
 /-! Steps of the proof of the period theorem at every level `m ≥ 1`; `MilnorFibres/ShortProofs/PeriodAllLevels.lean` has the theorem and its hand proof.
 The declarations are the forms for `m ≥ 1` of declarations that `Library/MilnorTools/` has for `m ≥ 2`. They have the same names in the namespace `K1`. -/
 
 set_option linter.ambiguousOpen false
 namespace K1
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -341,7 +344,7 @@ attribute [local instance high] cdec
 def UNIT_SC : Prop :=
   ∀ (B W : Type) [Fintype B] [DecidableEq B] (M : CoxeterMatrix B) [Group W] [Finite W] (cs : CoxeterSystem M W) (hM : IsIrreducible M) (χ : Bicolouring cs) (m : ℕ) (hm2 : 1 ≤ m) (st : B → B) (hst : IsSt cs χ st) (R : Reg cs → Set ((B → ℂ) → ℂ)), IsRealFormm cs χ m R →
     ∀ (i : B) (r : ℕ) (P : Fin r → Set B) (hP : Comps M {i} P) (s' : ∀ c, P c → P c) (hs : ∀ c, IsSt (pcs cs (P c)) (pchi χ (P c)) (s' c)) κ τ (hF : FACETS cs χ st m i P s' κ τ) (hW : LINKM.WALLS cs χ st m i P s' κ τ) R' Φ z t p, Small cs χ m st s' R' Φ → Loc cs χ m R R' i z t p →
-    ∀ ξ, IsSec cs z p ξ → ∀ k, RegK hM χ hm2 hst hP hs κ τ R z p Φ ξ k → 
+    ∀ ξ, IsSec cs z p ξ → ∀ k, RegK hM χ hm2 hst hP hs κ τ R z p Φ ξ k →
       ∃ a : ℂ, ∃ N ∈ 𝓝 (0 : US P), ∃ C al : ℝ, 0 < al ∧ ∀ u ∈ N, URg cs u → ∀ l : ℝ, 0 < l → l ≤ 1 → ∀ u' : US P, fp cs Φ u' = l • fp cs Φ u → ‖(k u' - a) - l * (k u - a)‖ ≤ C * l ^ al
 
 section Main

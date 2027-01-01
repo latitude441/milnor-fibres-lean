@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OffOfHalf
-import Library.MilnorTools.PermOfHeart
+module
+
+public import Library.MilnorTools.OffOfHalf
+public import Library.MilnorTools.PermOfHeart
+
+@[expose] public section
 
 /-!
 # The space of the stability conditions covers the regular quotient

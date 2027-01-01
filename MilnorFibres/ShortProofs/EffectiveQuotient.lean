@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.KeptFacets
+module
+
+public import Library.MilnorLevels.KeptFacets
+
+@[expose] public section
 
 /-!
 # An obstruction for the effective quotient (Example 10.6)
@@ -20,7 +24,7 @@ For each `N` there are a polytope `v` in dimension `4` with more than `N` vertic
 
 DIFFERENCES. (1) A polytope with a facet of the type of a `4`-polytope has dimension `5`; so the dimension of `u` is `5`. (2) `N(H)/K` may be a subgroup `A` of the whole group of `u`; for the whole group take `A = Aut(u)`. So Lean excludes more than the paper. (3) Shape spaces are compared by homeomorphisms only. This also excludes more.
 
-Reader verdict:
+AI reader verdict:
 - `CONN.Quot4.effective_quotient`: STRONGER, Example 10.6: It gives the 4-polytope with the group C_4 and H of order 2, and excludes each 5-polytope with the listed properties; a polytope with a facet of the type of P has dimension 5, so no case is missing. Stronger: the group may be any subgroup of the automorphism group, and P has more than N vertices.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -203,4 +207,3 @@ theorem effective_quotient (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (v : V →
 
 end CONN.Quot4
 end
-#print axioms CONN.Quot4.effective_quotient

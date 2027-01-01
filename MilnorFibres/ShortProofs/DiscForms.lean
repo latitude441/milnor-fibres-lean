@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.DiscTopology
-import MilnorFibres.ShortProofs.DiscArcs
+module
+
+public import MilnorFibres.ShortProofs.DiscTopology
+public import MilnorFibres.ShortProofs.DiscArcs
+
+@[expose] public section
 
 /-!
 # Two binary forms and the faces in the sphere
@@ -54,7 +58,6 @@ FIDELITY. This is a support file for the disc faces of Section 7.2. It states no
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace DISCTOP
 open Topology Set Metric Filter Projectivization
@@ -502,7 +505,3 @@ theorem sphere_t2 : T2Space (ℙ ℂ V) := by
   exact ((mk_eq_mk_iff' ℂ _ _ _ _).2 ⟨r, hr.symm⟩).symm
 end DISCTOP
 end
-#print axioms DISCTOP.faces
-#print axioms DISCTOP.sphere_t2
-#print axioms DISCTOP.sphere_compact
-#print axioms DISCTOP.sphere_loc

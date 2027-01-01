@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OverUniq
-import Library.MilnorTools.RootDescend
+module
+
+public import Library.MilnorTools.OverUniq
+public import Library.MilnorTools.RootDescend
+
+@[expose] public section
 
 /-!
 # The star of a vertex of the parking complex is the join of the complexes of the components

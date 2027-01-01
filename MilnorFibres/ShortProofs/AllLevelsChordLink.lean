@@ -2,15 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.AllLevelsPaths
-import Library.MilnorLevels.LevelOneReduction
+module
+
+import all Library.MilnorTools.ConeClosed
+import all Library.MilnorTools.ConjZp
+import all Library.MilnorTools.HopfGeTwo
+import all Library.MilnorTools.PcSwOne
+import all Library.MilnorTools.RhoSimple
+public import MilnorFibres.ShortProofs.AllLevelsPaths
+public import Library.MilnorLevels.LevelOneReduction
+
+@[expose] public section
 
 /-!
 # The link of a vertex and the rows of the rotation, for every level `m ≥ 1`
 
 The proofs below are those of the theorems for `m ≥ 2` with the same names (without `LV1.`), with the changes that `m = 1` needs. They are steps for `AppendixAllLevels.lean` and `RetractAllLevels.lean`, which have the statements and the words. The complete fan is `LEVONE.kx_fan`.
 -/
-set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 100000

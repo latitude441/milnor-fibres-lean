@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SmulAddVc
-import Library.MilnorTools.PlanOddOfOne
-import Library.MilnorTools.CritChain
-import Library.MilnorTools.PerOfHol
-import Library.MilnorTools.PlanOddRest
+module
+
+public import Library.MilnorTools.SmulAddVc
+public import Library.MilnorTools.PlanOddOfOne
+public import Library.MilnorTools.CritChain
+public import Library.MilnorTools.PerOfHol
+public import Library.MilnorTools.PlanOddRest
+
+@[expose] public section
 
 /-!
 # The flat covering is the orbit map after a period map, for the levels `m ≥ 2`

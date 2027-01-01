@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FlatVectors
+module
+
+public import MilnorFibres.ShortProofs.FlatVectors
+
+@[expose] public section
 
 /-!
 # Section 3.1: the flat functions form a local system of dimension `n`
@@ -15,12 +19,11 @@ NO CITED THEOREM. No hypothesis is a published result.
 
 FIDELITY. `cs` is a Coxeter system of the finite irreducible type `M`, `n = Fintype.card B`, `V_ℂ = B → ℂ` in the coordinates of the simple roots; `NoMirror cs U` says that no root vanishes at a point of `U`, that is `U ⊆ V_reg`; `m` is any natural number. `FlatFn cs χ m U` is the space of the flat functions of level `m` on `U` in the sense of the module FlatVectors, as a subspace of all functions `U → ℂ`; `res h` is the restriction to `V ⊆ U`. `local_system` says: (1) sheaf: on a union of open sets a function is flat if and only if it is flat on each of them; (2) the convex open sets without mirror points form a basis of the topology at each regular point; (3) on each of them, if not empty, the space has the dimension `n`, and the restriction to each nonempty connected open subset is bijective. (1) to (3) together say "locally constant sheaf with fibres of dimension `n`", the meaning of "local system of dimension `n`". The convention for reducible `W` (the product of the systems) is a definition and is not stated.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.LocalSystem.local_system`: STRONGER than the sentence of Section 3.1 on the local system: it is for every m >= 0, and the section has m >= 2. The other sentences of the section are not in it. They are in other modules; see `CORRESPONDENCE.md`.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.LocalSystem
 open Topology Filter Set

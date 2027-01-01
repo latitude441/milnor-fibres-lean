@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.DiscCuts
+module
+
+public import MilnorFibres.ShortProofs.DiscCuts
+
+@[expose] public section
 
 /-!
 # Section 7.2: one more edge in a face that is a disc
@@ -18,7 +22,6 @@ The local injectivity on the circle is clear at the points that go to inner poin
 FIDELITY STATEMENT. Lemmas for `MilnorFibres.PlaneGraph.schoenflies_faces`. No cited hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.FaceSteps
 open Set Metric Topology Filter DiscCuts

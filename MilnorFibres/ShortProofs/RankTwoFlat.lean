@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LocClosed
-import Library.MilnorTools.PlanCloses
-import MilnorFibres.ShortProofs.RankTwoForm
-import MilnorFibres.ShortProofs.RankTwoQuotient
+module
+
+public import Library.MilnorTools.LocClosed
+public import Library.MilnorTools.PlanCloses
+public import MilnorFibres.ShortProofs.RankTwoForm
+public import MilnorFibres.ShortProofs.RankTwoQuotient
+
+@[expose] public section
 
 /-!
 # Example 1.3, the coordinates and the flat map
@@ -30,7 +34,6 @@ READER VERDICTS
 The reader is a separate AI reader. It read the Lean statements and their definitions without the printed text and without the proofs, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RankTwoFlat
 open F1 F16 CLFOLDOPP
@@ -362,4 +365,3 @@ theorem scale [Finite W] {cs : CoxeterSystem M W} {χ : Bicolouring cs} {m : ℕ
       _ = _ := by ring
 end MilnorFibres.RankTwoFlat
 end
-#print axioms MilnorFibres.RankTwoFlat.flat_eq

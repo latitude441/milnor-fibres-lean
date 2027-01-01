@@ -2,7 +2,43 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.AcyclicOfFinrank
+module
+
+import all Library.ThirdParty.Algebra.Homology.Curved.Algebra.Defs
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Abelian
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Biproduct
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.ClosedCategory
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cokernel
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Composition
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Basic
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Exact
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Triangle
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Cone.Triangulated
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.DGCategory
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Defs
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Exact
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Frobenius
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Graded
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.HomComplex
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Homotopy
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Kernel
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Shift
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Stable
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Suspension
+import all Library.ThirdParty.Algebra.Homology.Curved.Module.Right.Triangulated
+import all Library.ThirdParty.Algebra.Homology.DG.Algebra.Defs
+import all Library.ThirdParty.Algebra.Homology.DG.Module.Right.Composition
+import all Library.ThirdParty.Algebra.Homology.DG.Module.Right.Defs
+import all Library.ThirdParty.Algebra.Homology.DG.Module.Right.Hom.Basic
+import all Library.ThirdParty.Algebra.Homology.DG.Module.Right.Hom.Complex
+import all Library.ThirdParty.Algebra.Homology.Ginzburg.Basic
+import all Library.ThirdParty.Algebra.Homology.Ginzburg.ThreeDimensional
+import all Library.ThirdParty.Algebra.Homology.Monoidal.Summand
+import all Library.ThirdParty.Algebra.Homology.Monoidal.Tensor.Differential
+import all Library.ThirdParty.Algebra.Homology.SquareZero
+public import Library.MilnorTools.AcyclicOfFinrank
+
+@[expose] public section
 
 /-!
 # The functor `M ↦ M J` for a dg ideal `J`

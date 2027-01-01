@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FanFacts
-import Library.MilnorSteps.FanSigns
-import Library.MilnorTools.CopiesBridge
+module
+
+public import Library.MilnorSteps.FanFacts
+public import Library.MilnorSteps.FanSigns
+public import Library.MilnorTools.CopiesBridge
+
+@[expose] public section
 
 /-! # The sign rule for linked facets, at every level `m ≥ 1`
 

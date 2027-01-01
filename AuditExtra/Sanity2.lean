@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import AuditExtra.Sanity
-import MilnorFibres.ShortProofs.EvenLevelsTheorem
+module
+
+public import AuditExtra.Sanity
+public import MilnorFibres.ShortProofs.EvenLevelsTheorem
+
+@[expose] public section
 
 /-!
 # More boundary examples for the definitions under Theorems 1.1 and 1.2
@@ -13,7 +17,6 @@ Written on 29 December 2026 by an AI system, for the definitions of `AuditExtra/
 `(t, ())` with `t` even, two different labels are never compatible, and so an `m`-cluster is one label.
 -/
 
-set_option linter.all false
 
 noncomputable section
 

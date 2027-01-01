@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.IsOpenRegS
+module
+
+public import Library.MilnorTools.IsOpenRegS
+
+@[expose] public section
 
 /-!
 # The continuation of flat fields along a path, and a convex neighbourhood of a ray

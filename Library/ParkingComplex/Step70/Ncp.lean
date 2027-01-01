@@ -2,24 +2,28 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step59.Basic
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Logic.Relation
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step59.BaseApi
+module
+
+public import Library.ParkingComplex.Step59.Basic
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Logic.Relation
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step59.BaseApi
+
+@[expose] public section
 
 /-!
 # Products of commuting simple reflections, and a point of the open chamber

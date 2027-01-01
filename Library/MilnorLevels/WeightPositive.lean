@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorLevels.WeightDual
-import Library.MilnorLevels.WeightGlue
+module
+
+public import Mathlib
+public import Library.MilnorLevels.WeightDual
+public import Library.MilnorLevels.WeightGlue
+
+@[expose] public section
 
 /-!
 # The fundamental weights are positive combinations of the simple roots

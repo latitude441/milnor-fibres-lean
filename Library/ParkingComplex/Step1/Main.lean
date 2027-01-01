@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step1.Chain
-import Library.ParkingComplex.Step1.Bridge
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step1.Cols
-import Library.ParkingComplex.Step1.Orient
-import Library.ParkingComplex.Step1.Rows
-import Library.ParkingComplex.Step1.Dual
-import Library.ParkingComplex.Step1.Glue
+module
+
+public import Library.ParkingComplex.Step1.Chain
+public import Library.ParkingComplex.Step1.Bridge
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step1.Cols
+public import Library.ParkingComplex.Step1.Orient
+public import Library.ParkingComplex.Step1.Rows
+public import Library.ParkingComplex.Step1.Dual
+public import Library.ParkingComplex.Step1.Glue
+
+@[expose] public section
 
 /-!
 # Alexander duality for induced subcomplexes of a homology sphere

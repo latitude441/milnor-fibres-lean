@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TransUnique
-import Library.MilnorTools.MulAp
-import Library.MilnorTools.DetNeZero
-import Library.MilnorTools.MemFacFalse
-import Library.MilnorTools.ImageEraseOfInjOn
-import Library.MilnorTools.ZpwImageZero
-import Library.ParkingComplex.Step49.C1Api
+module
+
+public import Library.MilnorTools.TransUnique
+public import Library.MilnorTools.MulAp
+public import Library.MilnorTools.DetNeZero
+public import Library.MilnorTools.MemFacFalse
+public import Library.MilnorTools.ImageEraseOfInjOn
+public import Library.MilnorTools.ZpwImageZero
+public import Library.ParkingComplex.Step49.C1Api
+
+@[expose] public section
 
 /-!
 # Places, frames and canonical decompositions

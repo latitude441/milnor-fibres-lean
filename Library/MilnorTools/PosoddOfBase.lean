@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RayConvex
-import Library.MilnorTools.OmegaToC
-import Library.MilnorTools.SlopeBound
-import Library.MilnorTools.HasHeightOfHt
-import Library.MilnorTools.RealPeriodsOfPoint
+module
+
+public import Library.MilnorTools.RayConvex
+public import Library.MilnorTools.OmegaToC
+public import Library.MilnorTools.SlopeBound
+public import Library.MilnorTools.HasHeightOfHt
+public import Library.MilnorTools.RealPeriodsOfPoint
+
+@[expose] public section
 
 /-!
 # Type `D_n`: from one real point of the chamber to all points of the real locus

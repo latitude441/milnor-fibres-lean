@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Folding of a finite root system, with the cases `E₆ > F₄`, `D₆ > H₃`, `E₈ > H₄`
@@ -1526,6 +1530,7 @@ def blockE8 : Fin 8 → Fin 4 := ![0, 3, 1, 2, 3, 2, 1, 0]
 noncomputable def weightE8 : Fin 8 → ℝ :=
   ![Real.goldenRatio, 1, Real.goldenRatio, Real.goldenRatio, Real.goldenRatio, 1, 1, 1]
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 theorem folding_E6 {a : Fin 6 → E} (ha : HasType a CoxeterMatrix.E₆) :
     IsFolding a blockE6 (fun _ => 1) !![0, 1, 0, 0; 1, 0, 1, 0; 0, 2, 0, 1; 0, 0, 1, 0] := by
@@ -1537,6 +1542,7 @@ theorem folding_E6 {a : Fin 6 → E} (ha : HasType a CoxeterMatrix.E₆) :
     | exact absurd rfl h
     | (simp [blockE6, CoxeterMatrix.E₆]; try norm_num)
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 theorem folding_D6 {a : Fin 6 → E} (ha : ∀ i j, ⟪a i, a j⟫_ℝ = (CartanMatrix.D 6 i j : ℝ)) :
     IsFolding a blockD6 weightD6
@@ -1557,6 +1563,7 @@ theorem folding_D6 {a : Fin 6 → E} (ha : ∀ i j, ⟪a i, a j⟫_ℝ = (Cartan
     | exact absurd rfl h
     | (simp [blockD6, weightD6, CartanMatrix.D]; try nlinarith)
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false in
 theorem folding_E8 {a : Fin 8 → E} (ha : HasType a CoxeterMatrix.E₈) :
     IsFolding a blockE8 weightE8

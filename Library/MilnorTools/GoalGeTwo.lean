@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PlaceVa
-import Library.MilnorTools.AtOfLnk
-import Library.MilnorTools.VrayVa
-import Library.MilnorTools.InAApply
-import Library.MilnorTools.StarsCover
-import Library.MilnorTools.PerRegOfHolFormm
+module
+
+public import Library.MilnorTools.PlaceVa
+public import Library.MilnorTools.AtOfLnk
+public import Library.MilnorTools.VrayVa
+public import Library.MilnorTools.InAApply
+public import Library.MilnorTools.StarsCover
+public import Library.MilnorTools.PerRegOfHolFormm
+
+@[expose] public section
 
 /-!
 # The period theorem at every level `m ≥ 2`, from two statements

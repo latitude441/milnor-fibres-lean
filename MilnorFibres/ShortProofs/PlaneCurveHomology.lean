@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.BranchedCover
-import MilnorFibres.ShortProofs.PlaneCurves
+module
+
+public import MilnorFibres.ShortProofs.BranchedCover
+public import MilnorFibres.ShortProofs.PlaneCurves
+
+@[expose] public section
 
 /-!
 # The first homology of the plane curve `P(x_0, x_1) = x_2^d`
@@ -19,7 +23,6 @@ HAND PROOF. Let `P` be a product of `d ≥ 2` pairwise nonproportional linear fo
 FIDELITY STATEMENT. `curve_homology`: for `d ≥ 2` and each form `P` of degree `d` in two variables whose only critical point is `0`, the first singular homology with integral coefficients of the curve `curve d P`, that is `P(x_0, x_1) = x_2^d` in `ℙ ℂ (Fin 3 → ℂ)`, is free of the rank `(d-1)(d-2)`. This is the case of the degree-genus formula (N. Hitchin, Algebraic Curves, 2009, Theorem 23) that Examples 1.3 and 10.4 need: there `d = 8` and the rank is `42 = 2·21`. No cited theorem.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PlaneCurveHomology
 open MilnorFibres.HomologyOfCovers MilnorFibres.BranchedCover MilnorFibres.GenusOfSurface Set Topology Projectivization
@@ -406,4 +409,3 @@ theorem curve_homology {d : ℕ} (hd : 2 ≤ d) {P : MvPolynomial (Fin 2) ℂ} (
   exact ⟨Module.Free.of_equiv e.symm, by rw [e.finrank_eq, R, mul_comm]⟩
 end MilnorFibres.PlaneCurveHomology
 end
-#print axioms MilnorFibres.PlaneCurveHomology.curve_homology

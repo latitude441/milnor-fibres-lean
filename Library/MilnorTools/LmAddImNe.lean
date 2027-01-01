@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PfFrame
-import Library.MilnorTools.AlPowSj
-import Library.MilnorTools.FrameNhds
-import Library.MilnorTools.CommZero
+module
+
+public import Library.MilnorTools.PfFrame
+public import Library.MilnorTools.AlPowSj
+public import Library.MilnorTools.FrameNhds
+public import Library.MilnorTools.CommZero
+
+@[expose] public section
 
 /-!
 # Lifts of the edge map over the open tubes, `m` odd

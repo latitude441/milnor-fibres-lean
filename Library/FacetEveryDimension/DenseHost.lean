@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.Host
-import Library.FacetEveryDimension.Facts
-import Library.FacetEveryDimension.Parabola
+module
+
+public import Library.FacetEveryDimension.Host
+public import Library.FacetEveryDimension.Facts
+public import Library.FacetEveryDimension.Parabola
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

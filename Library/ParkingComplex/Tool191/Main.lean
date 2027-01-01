@@ -2,19 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step48.Basic
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step48.Main
-import Library.ParkingComplex.Step48.MainOpt
-import Library.ParkingComplex.Step48.RootApi
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step60.Main
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step48.Basic
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step48.Main
+public import Library.ParkingComplex.Step48.MainOpt
+public import Library.ParkingComplex.Step48.RootApi
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step60.Main
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The dual roots of a cluster and the coordinates in a window

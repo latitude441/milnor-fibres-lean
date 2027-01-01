@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SclCoeff
+module
+
+public import Library.MilnorSteps.SclCoeff
+
+@[expose] public section
 
 /-!
 # Forms with only the zero `0`: finiteness, spanning differentials, irreducibility
@@ -17,7 +21,6 @@ FIDELITY. This is a support file; it states no printed result.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step81.Basic
-import Library.ParkingComplex.Step77.Main
-import Library.ParkingComplex.Tool100.Main
+module
+
+public import Library.ParkingComplex.Step81.Basic
+public import Library.ParkingComplex.Step77.Main
+public import Library.ParkingComplex.Tool100.Main
+
+@[expose] public section
 
 /-!
 # The second component has a branch root

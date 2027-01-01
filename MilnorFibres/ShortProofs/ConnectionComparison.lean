@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FrameSymm
-import Library.MilnorTools.DenseRr
-import Library.MilnorTools.PerRegOfHolFormm
+module
+
+public import Library.MilnorTools.FrameSymm
+public import Library.MilnorTools.DenseRr
+public import Library.MilnorTools.PerRegOfHolFormm
+
+@[expose] public section
 
 /-!
 # Proposition A.13, third step: the comparison of the connections
@@ -32,7 +36,6 @@ This is the second paragraph of the printed proof. The theorem of Hartogs is use
 -/
 
 namespace MilnorFibres.ConnectionComparison
-set_option linter.all false
 open Topology Filter
 
 section Gen
@@ -611,4 +614,3 @@ theorem flat_frame {Fl : E → (E → E) → Prop} (D : FlatData cs χ m Fl) (hk
 end Cox
 end MilnorFibres.ConnectionComparison
 
-#print axioms MilnorFibres.ConnectionComparison.flat_frame

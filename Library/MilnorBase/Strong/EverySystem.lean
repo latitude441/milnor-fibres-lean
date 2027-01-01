@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorBase.Koszul.Deformation
-import Library.MilnorBase.ComplexReflection.Groups
-import Library.MilnorBase.Strong.Generic
-import Library.MilnorBase.ComplexReflection.GroupsForParking
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorBase.RootSystem.Fixer
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.Noncrossing.ReflectionLength
-import Library.MilnorBase.Koszul.DeformationForParking
-import Library.MilnorBase.Koszul.DualityForParking
+module
+
+public import Mathlib
+public import Library.MilnorBase.Koszul.Deformation
+public import Library.MilnorBase.ComplexReflection.Groups
+public import Library.MilnorBase.Strong.Generic
+public import Library.MilnorBase.ComplexReflection.GroupsForParking
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.Noncrossing.ReflectionLength
+public import Library.MilnorBase.Koszul.DeformationForParking
+public import Library.MilnorBase.Koszul.DualityForParking
+
+@[expose] public section
 
 /-!
 # Generic systems and every system

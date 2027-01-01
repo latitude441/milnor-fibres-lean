@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.HalfPlanesFlow
+module
+
+public import MilnorFibres.ShortProofs.HalfPlanesFlow
+
+@[expose] public section
 
 /-!
 # Lemma 8.8, part B: the lines at a pole
@@ -31,7 +35,6 @@ FIDELITY. This is a support file for the proof of Lemma 8.8. It does not state t
 
 Lemma 8.8, part B: the coordinate at a pole and the lines that end there.
 -/
-set_option linter.all false
 namespace MilnorFibres.HalfPlanes
 open Complex Set Filter Topology Metric
 

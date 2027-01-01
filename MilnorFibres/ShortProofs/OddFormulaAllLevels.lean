@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.LevelOneTypes
+module
+
+public import MilnorFibres.ShortProofs.LevelOneTypes
+
+@[expose] public section
 
 /-!
 # The sentence after Theorem 8.1, for every odd level `m ≥ 1`
@@ -30,7 +34,6 @@ and for each such `P` there is a continuous map `f : K → {P = 1}` with `f(x) =
 Stronger than the print: the equivalence holds for each good `P` with `Re P > 0` on `𝒦`, and for each period map. Not stated here: Theorem 8.1 itself, which is `K1.LevelOneForms.form_ex` for every odd `m ≥ 1`. No hypothesis is added, and no published theorem is assumed.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.OddFormulaAllLevels
 
@@ -171,5 +174,3 @@ theorem level_one_formula :
 end Main
 end MilnorFibres.OddFormulaAllLevels
 end
-#print axioms MilnorFibres.OddFormulaAllLevels.odd_formula_all
-#print axioms MilnorFibres.OddFormulaAllLevels.level_one_formula

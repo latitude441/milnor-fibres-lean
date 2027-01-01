@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RotationAllLevels
-import MilnorFibres.ShortProofs.TwoTerm
+module
+
+import all MilnorFibres.ShortProofs.ConeSeparation
+import all MilnorFibres.ShortProofs.TwoTerm
+public import MilnorFibres.ShortProofs.RotationAllLevels
+public import MilnorFibres.ShortProofs.TwoTerm
+
+@[expose] public section
 
 /-!
 # Section 4.1: the cone `C_1` is stable under `μ_D`, and the two-term formula, for every level `m ≥ 1`
@@ -22,7 +28,7 @@ FIDELITY. `W` is any finite irreducible Coxeter group, `χ` any two-colouring, `
 What the file does not say: the relation (4.2) for `C_1` itself, which is `RotationAllLevels.separation_all`, and that the point is in the cone of the pair `(A,A)`, which is `RotationArcs.arc`. No cited theorem.
 -/
 set_option autoImplicit false
-set_option linter.all false
+-- No time limit in this file: `port_level` rewrites long proof terms, and the kernel checks each result.
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 port_level CONESEP.two_term
@@ -52,5 +58,3 @@ theorem stable_all (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (h
   rwa [smul_smul, inv_mul_cancel₀ h0, one_smul] at h1
 end MilnorFibres.TwoTermAllLevels
 end
-#print axioms MilnorFibres.TwoTermAllLevels.two_term_all
-#print axioms MilnorFibres.TwoTermAllLevels.stable_all

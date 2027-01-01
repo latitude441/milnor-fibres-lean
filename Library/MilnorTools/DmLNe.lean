@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # A form for the symmetric group with rational coefficients and no critical point but 0
@@ -19,7 +23,6 @@ FIDELITY. Support file. It states no printed result of the paper. It has the gen
 `a = N` and `b = m N + 1`, `f` is the coefficient of `T^(m N + 2)` in `∏ (1 - x_i T)^((m N + 1)/N)`. The printed example has its own theorem in another file.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

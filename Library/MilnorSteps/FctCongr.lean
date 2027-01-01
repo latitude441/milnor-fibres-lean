@@ -2,10 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RegRg
-import Library.MilnorSteps.TurnSmul
+module
 
-set_option linter.all false
+public import Library.MilnorSteps.RegRg
+public import Library.MilnorSteps.TurnSmul
+
+@[expose] public section
+
 
 open Topology Filter
 

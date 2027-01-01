@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.OddLevels
-import Library.MilnorSteps.MainLevels
+module
+
+public import Library.MilnorSteps.OddLevels
+public import Library.MilnorSteps.MainLevels
+
+@[expose] public section
 
 /-!
 # Theorem 1.1 at odd levels, without the classification, for both signs of the rotation
@@ -18,14 +22,13 @@ HAND PROOF. Let `m ≥ 3` be odd. Theorem 7.1 (`PLUF.odd_level`) gives, for the 
 FIDELITY. The statement `uniform` is word for word that of `MilnorFibres.MainTheorem.main` (`m ≥ 2`, all good forms, both signs, the whole group `W × μ_D`). What is new is the proof: at odd `m` it goes through `PLUF.odd_level`. That the classification is not used is a fact about the proof term; it is tested on the compiled file by
 the list of all constants on which the theorem depends. `odd_uniform` is the case of odd `m ≥ 3`. The print has no case `m = 1` in Theorem 1.1: Section 1.3 says "We assume `m ≥ 2`", and Remark 9.3 proves `m = 1` for `n ≤ 2` only.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.OddUniform.uniform`: SAME, the printed statement 1.1: m >= 2, a good form exists, every good form, both signs of the rotation; no hypothesis.
 - `MilnorFibres.OddUniform.odd_uniform`: WEAKER, the printed statement 1.1: Missing: even m. Only odd m >= 3.
 - `MilnorFibres.OddUniform.odd_uniform`: STRONGER, the printed statement 7.1: All of 7.1 (odd m >= 3, every good form, both signs), and a good form exists.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.OddUniform
 open F1 F16
@@ -62,5 +65,3 @@ theorem uniform {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [
   · exact odd_uniform cs hM χ m (by obtain ⟨k, rfl⟩ := ho; omega) ho
 end MilnorFibres.OddUniform
 end
-#print axioms MilnorFibres.OddUniform.odd_uniform
-#print axioms MilnorFibres.OddUniform.uniform

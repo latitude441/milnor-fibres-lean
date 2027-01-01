@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RealQuadric
-import MilnorFibres.ShortProofs.PeriodCone
-import MilnorFibres.ShortProofs.PeriodExistence
+module
+
+public import MilnorFibres.ShortProofs.RealQuadric
+public import MilnorFibres.ShortProofs.PeriodCone
+public import MilnorFibres.ShortProofs.PeriodExistence
+
+@[expose] public section
 
 /-!
 # Section 1.2: the unit sphere of `V` is a simplicial complex
@@ -17,12 +21,11 @@ So the realization of the complex is, with the group action, homeomorphic to the
 
 FIDELITY. `RealSphere M` is the unit sphere of `V` as a subset of `V_ℂ = B → ℂ`, the set of the `x` with real coordinates and `⟨x, x⟩ = 1` (module RealQuadric; its theorem `sphere_retract` is the retraction, which commutes with `W`, `-1` and the conjugation). `GG cs 2` is `W × {1, -1}`, acting on `V_ℂ`. The theorem gives a finite simplicial complex `L` (`F1.IsComplex`: a finite set of finite sets of vertices, with the empty set, closed under subsets) on a finite set of vertices with an action of the group that keeps `L`, vectors `ρ v`, different for different vertices, and a homeomorphism `e` from the realization `|L|` to the sphere that commutes with the group and is `Σ x_v ρ_v` divided by its length. The realization `HXP3T95HT.R L` is the set of the barycentric coordinates with support in a face. `W` is a finite irreducible Coxeter group, as in the paper.
 
-Reader verdict:
+AI reader verdict:
 - `MilnorFibres.SphereComplex.sphere_complex`: WEAKER, Section 1.1, paragraph after Theorem 1.2: "the unit sphere S(V), which the mirrors cut into the Coxeter complex of W, is a retract of the quadric": Some finite complex with an equivariant homeomorphism to S(V); missing: that it is the Coxeter complex cut out by the mirrors, and that the sphere is a retract of the quadric.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.SphereComplex
 open Topology Filter Set
@@ -332,4 +335,3 @@ theorem sphere_complex (hM : F16.IsIrreducible M) (χ : Bicolouring cs) :
   rw [ek, ek, sg, len_G, smul_comm g]
 end MilnorFibres.SphereComplex
 end
-#print axioms MilnorFibres.SphereComplex.sphere_complex

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.OrderStep
+module
+
+public import Library.MilnorSteps.OrderStep
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -34,7 +38,7 @@ The Lean proof writes the polynomial directly, and not from its restriction to a
 FIDELITY STATEMENT
 
 * `PLZ1.square` (Lemma 8.10). The theorem is for `n ≥ 2` and odd `m`.
-  Reader verdict: SAME, Lemma 8.10: n >= 2, m odd; symmetric in the x_k^2, degree 2N+2, the value is real and positive at all the printed points. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME, Lemma 8.10: n >= 2, m odd; symmetric in the x_k^2, degree 2N+2, the value is real and positive at all the printed points. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 namespace PLZ1

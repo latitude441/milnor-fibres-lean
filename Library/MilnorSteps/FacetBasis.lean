@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LemSigclosed
-import Library.MilnorTools.PlanQmap
-import Library.MilnorTools.SectionEEx
-import Library.MilnorTools.LocClosed
-import Library.MilnorTools.ConeDense
+module
+
+public import Library.MilnorSteps.LemSigclosed
+public import Library.MilnorTools.PlanQmap
+public import Library.MilnorTools.SectionEEx
+public import Library.MilnorTools.LocClosed
+public import Library.MilnorTools.ConeDense
+
+@[expose] public section
 
 /-!
 # The period map (Theorem 3.5)
@@ -29,7 +33,6 @@ end HOLM
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

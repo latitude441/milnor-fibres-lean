@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PjChS
+module
+
+public import Library.MilnorSteps.PjChS
+
+@[expose] public section
 
 /-!
 # The coordinate and the section at a vertex point, and functions that are zero on a real form
@@ -13,10 +17,7 @@ HAND PROOF. (1) `pc_ex`: at the real point `2ω_i` the coordinate `P` to the com
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
 
-set_option linter.all false
 
 open Topology Filter
 

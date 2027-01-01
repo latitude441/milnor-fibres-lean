@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.MinorEx
-import Library.MilnorSteps.OddLevelAll
-import Library.MilnorSteps.LocalClasses
+module
+
+public import Library.MilnorSteps.MinorEx
+public import Library.MilnorSteps.OddLevelAll
+public import Library.MilnorSteps.LocalClasses
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -22,12 +26,11 @@ The Lean proof has the same main steps.
 FIDELITY STATEMENT
 
 * `PLUF.odd_level` (Theorem 7.1). `PLZ1M.main_thm` is for each `m ≥ 2` and both actions, by `R` and by `R⁻¹`; it says also that a good form exists. It contains the printed theorem. Its proof for odd `m` is another one than the print: it goes by the types of `W`. `PLUF.odd_level` is proved along the printed proof, without the list of types; it is for odd `m ≥ 3` and the action by `R`. The case `R⁻¹` follows for the form `x ↦ conj f(conj x)`, as in the text. The complex is the library model: its vertices are the coloured almost positive roots.
-  Reader verdict: WEAKER than the printed statement 1.1: Missing: even m, the sign R^{-1}, the existence of a good form. WEAKER than the printed statement 7.1: Missing: the sign R^{-1}. The action by R is complete. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: WEAKER than the printed statement 1.1: Missing: even m, the sign R^{-1}, the existence of a good form. WEAKER than the printed statement 7.1: Missing: the sign R^{-1}. The action by R is complete. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

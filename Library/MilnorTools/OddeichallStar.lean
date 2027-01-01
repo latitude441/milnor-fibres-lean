@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.NotAllZero
+module
+
+public import Library.MilnorTools.NotAllZero
+
+@[expose] public section
 
 /-!
 # Quotients of normalisers, and the Eichler condition
@@ -18,13 +22,11 @@ FIDELITY. This is a support file. It states no printed result of the paper.  `NO
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 section
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

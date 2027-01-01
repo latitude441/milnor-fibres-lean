@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.CoordSelf
-import Library.MilnorTools.NormalFormGoal
-import Library.MilnorTools.ImgFlip
+module
+
+public import Library.MilnorTools.CoordSelf
+public import Library.MilnorTools.NormalFormGoal
+public import Library.MilnorTools.ImgFlip
+
+@[expose] public section
 
 /-!
 # Labels of the cells by the facets, from the labels at one vertex, for even level

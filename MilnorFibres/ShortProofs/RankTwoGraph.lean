@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.RankTwoQuotient
+module
+
+public import MilnorFibres.ShortProofs.RankTwoQuotient
+
+@[expose] public section
 
 /-!
 # Example 1.3, fourth part: the graph on the sphere
@@ -21,7 +25,6 @@ READER VERDICTS
 * `graph`: SAME as its part of the printed statement 1.3: the set is a graph with the 3 vertices t^3 = 1 and 9 edges. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RankTwoGraph
 open Topology Filter Set
@@ -387,4 +390,3 @@ theorem graph :
     · rintro _ ⟨x, hx, rfl⟩; exact hG e x hx
 end MilnorFibres.RankTwoGraph
 end
-#print axioms MilnorFibres.RankTwoGraph.graph

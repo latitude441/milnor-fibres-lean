@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ISqPow
+module
+
+public import Library.MilnorTools.ISqPow
+
+@[expose] public section
 
 /-!
 # Flat functions have limits on the closed chamber of type `D`

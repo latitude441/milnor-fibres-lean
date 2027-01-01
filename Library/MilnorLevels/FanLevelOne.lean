@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.FanUniqueness
-import Library.MilnorLevels.FanZeta
-import Library.MilnorLevels.RankOneComplex
-import Library.MilnorTools.FacesOne
+module
+
+public import Library.MilnorLevels.FanUniqueness
+public import Library.MilnorLevels.FanZeta
+public import Library.MilnorLevels.RankOneComplex
+public import Library.MilnorTools.FacesOne
+
+@[expose] public section
 
 /-!
 # The fan of the m-cluster complex: existence, uniqueness, level one and rank one

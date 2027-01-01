@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.GenusOfSurface
+module
+
+public import MilnorFibres.ShortProofs.GenusOfSurface
+
+@[expose] public section
 
 /-!
 # Examples 1.3 and 10.4: the completed Milnor fibre is a closed oriented surface
@@ -20,7 +24,7 @@ FIDELITY. `IsClosedRiemannSurface S A`: `S` is compact, Hausdorff, connected, wi
 surface. `smooth_curve` is this statement for each smooth connected plane curve and has no cited hypothesis. `closed_surface` is the statement of the two examples: for each good form `Q` of level 2 of `𝔖₃`, the closure `S` of `{Q = 1}` is a closed oriented surface of genus 21, and `{Q = 1}` is `S` without 8 points.
 The genus is read as `H_1(S; ℤ)` free of rank 42. It is proved in `GenusOfSurface` and `PlaneCurveHomology`. No cited theorem. That `M(P)` is homeomorphic to `{Q = 1}` is the theorem of `ShapeSurface`, not restated here.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.ClosedSurface.closed_surface`: WEAKER, the printed statement 1.3: Missing: the 24 vertices and 72 edges, the Euler characteristic, the 49 circles, and the quotient by mu_8 with its graph.
 - `MilnorFibres.ClosedSurface.closed_surface`: WEAKER, the printed statement 10.4: Only "genus 21 with 8 punctures". Missing: all statements on polytopes, the annulus, the subgroups H.
 - `MilnorFibres.ClosedSurface.smooth_curve`: WEAKER, the printed statement 1.3: Only the complex structure of a smooth plane curve, with connectedness as a premise. Missing: genus, punctures, the Milnor fibre.
@@ -28,7 +32,6 @@ Reader verdicts:
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text. The statement of `closed_surface` that was read had the degree-genus formula as a hypothesis; the hypothesis is now proved, and the rest of the statement did not change.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.ClosedSurface
 open MvPolynomial (eval pderiv X C rename)
@@ -380,5 +383,3 @@ theorem closed_surface (cs : CoxeterSystem M W) (χ : F16.Bicolouring cs) {a b :
   exact ⟨A, hA⟩
 end MilnorFibres.ClosedSurface
 end
-#print axioms MilnorFibres.ClosedSurface.smooth_curve
-#print axioms MilnorFibres.ClosedSurface.closed_surface

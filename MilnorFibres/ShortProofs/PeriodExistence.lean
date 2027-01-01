@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.EvenPeriodRetraction
-import Library.MilnorSteps.ConjugationActions
-import Library.MilnorSteps.FixedPlanes
-import Library.MilnorTools.PlanQmap
-import MilnorFibres.ShortProofs.IntegralPhase
+module
+
+public import Library.MilnorSteps.EvenPeriodRetraction
+public import Library.MilnorSteps.ConjugationActions
+public import Library.MilnorSteps.FixedPlanes
+public import Library.MilnorTools.PlanQmap
+public import MilnorFibres.ShortProofs.IntegralPhase
+
+@[expose] public section
 
 /-!
 # The period map and the real form exist
@@ -71,7 +75,6 @@ READER VERDICTS
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

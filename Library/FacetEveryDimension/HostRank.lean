@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FacetEveryDimension.Rim
-import Library.FacetEveryDimension.Link
+module
+
+public import Library.FacetEveryDimension.Rim
+public import Library.FacetEveryDimension.Link
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

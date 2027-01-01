@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.EvenLevelsTheorem
+module
+
+public import MilnorFibres.ShortProofs.EvenLevelsTheorem
+
+@[expose] public section
 
 /-!
 # The text after Proposition 6.6: at even levels the map of 6.6(3) is a `W × Dih`-homotopy equivalence
@@ -13,12 +17,11 @@ HAND PROOF. The map in (3) is the composite of a `W × Dih`-homeomorphism of `|�
 
 FIDELITY. `q` is any map with the properties of Proposition 6.1 (`EVEN.IsQ`), `P = sqQ M q` is `⟨q, q⟩`. `𝒦 = KC cs χ st m Φ'` for the inverse `Φ'` of a period map with its real form (`Z3Per.IsPR`); such a map exists by Theorem 3.5. `σ` is any `W × Dih`-homeomorphism of the complex with `S`; one exists by the first part of the claim. The powers are the principal ones. `DG cs D` is `W × Dih` and acts on `V_ℂ` by `AC` (`IsCj`), on `{P = 1}` by the restriction `AY` and on the complex by the action with the sign `s`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `even_conj`: SAME, the text after Proposition 6.6, even m: The map of 6.6(3) is a homeomorphism onto Z followed by the inclusion and a W x Dih-homotopy equivalence. The map q (Proposition 6.1) and the dihedral action (2.1) are given data, as in the paper.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.EvenConj
 open F1 F16 F18 F74 CLCHART CLHALF CLFOLDOPP FUSSPL
@@ -95,4 +98,3 @@ theorem even_conj (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (he
       · refine GHo.symm ⟨⟨⟨fun u => H u, H.continuous⟩, fun x => H0 x, fun x => (hfp x).symm⟩, fun g u x => H3 g u x⟩
 end MilnorFibres.EvenConj
 end
-#print axioms MilnorFibres.EvenConj.even_conj

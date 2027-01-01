@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorBase.Noncrossing.RotationNumbers
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorBase.RootSystem.Fixer
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.Noncrossing.ReflectionLength
+module
+
+public import Mathlib
+public import Library.MilnorBase.Noncrossing.RotationNumbers
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.Noncrossing.ReflectionLength
+
+@[expose] public section
 
 open MvPolynomial Matrix NCCount
 

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.TwoFive
-import Library.MilnorSteps.OddLevelOfTarget
+module
+
+public import Library.MilnorSteps.TwoFive
+public import Library.MilnorSteps.OddLevelOfTarget
+
+@[expose] public section
 
 /-!
 # Odd `m ≥ 3`: the planes need no condition on the degree
@@ -17,7 +21,6 @@ FIDELITY. This file is a support file. It states no printed result of the paper.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

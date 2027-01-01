@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OrientBelongs
+module
+
+public import Library.MilnorTools.OrientBelongs
+
+@[expose] public section
 
 /-!
 # The twist in a 3-spherical object is an equivalence, and the group of the twists

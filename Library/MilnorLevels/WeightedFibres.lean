@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.FormsFinite
-import Library.MilnorTools.ExistsCoprimeAdd
+module
+
+public import Library.MilnorLevels.FormsFinite
+public import Library.MilnorTools.ExistsCoprimeAdd
+
+@[expose] public section
 
 /-!
 # The level of an invariant form with an isolated critical point does not depend on the form

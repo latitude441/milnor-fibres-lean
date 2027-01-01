@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SubMemMov
-import Library.MilnorTools.LayerCounts
-import Library.MilnorTools.CompEqOfCommon
-import Library.MilnorTools.EqOfAbsOrdOfEqLength
+module
+
+public import Library.MilnorTools.SubMemMov
+public import Library.MilnorTools.LayerCounts
+public import Library.MilnorTools.CompEqOfCommon
+public import Library.MilnorTools.EqOfAbsOrdOfEqLength
+
+@[expose] public section
 
 /-!
 # The counts of chains and faces by the type of a flat

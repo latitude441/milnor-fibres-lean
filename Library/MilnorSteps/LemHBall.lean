@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LemHPz
+module
+
+public import Library.MilnorSteps.LemHPz
+
+@[expose] public section
 
 /-!
 # Lemma A.15 for each small ball `B'`
@@ -18,10 +22,7 @@ READER VERDICTS
 None, because no numbered statement of the paper is in this file.
 -/
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
 
-set_option linter.all false
 
 open Topology Filter
 

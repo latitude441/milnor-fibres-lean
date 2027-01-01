@@ -2,15 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step44.Basic
-import Library.ParkingComplex.Step44.Orth
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step44.Top
-import Library.ParkingComplex.Step44.SLift
-import Library.ParkingComplex.Step44.RLift
-import Library.ParkingComplex.Step44.CpfAut
-import Library.ParkingComplex.Step44.JvS
-import Library.ParkingComplex.Step44.JvSR
+module
+
+public import Library.ParkingComplex.Step44.Basic
+public import Library.ParkingComplex.Step44.Orth
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step44.Top
+public import Library.ParkingComplex.Step44.SLift
+public import Library.ParkingComplex.Step44.RLift
+public import Library.ParkingComplex.Step44.CpfAut
+public import Library.ParkingComplex.Step44.JvS
+public import Library.ParkingComplex.Step44.JvSR
+
+@[expose] public section
 
 /-!
 # The two reflections act on `CPF(W)`

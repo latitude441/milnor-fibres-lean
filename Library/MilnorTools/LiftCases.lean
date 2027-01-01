@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LenStep
+module
+
+public import Library.MilnorTools.LenStep
+
+@[expose] public section
 
 /-!
 # The signs of the two transition matrices of a pair of clusters
@@ -18,7 +22,6 @@ flip of `D`, with the interval moved by one time.
 FIDELITY. A support file. It states no numbered result of the paper; the numbers in the comments of the definitions only name parts of the argument. `W` is any finite irreducible Coxeter group with any two-colouring, and there is no other hypothesis.
 -/
 
-set_option linter.all false
 
 namespace DSHSIGN
 

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ConeClosed
-import Library.MilnorTools.CopiesBridge
+module
+
+public import Library.MilnorTools.ConeClosed
+public import Library.MilnorTools.CopiesBridge
+
+@[expose] public section
 
 /-!
 # The matrices of a linked pair of facets, the flips, and the fan

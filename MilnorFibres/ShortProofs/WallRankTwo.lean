@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.SimpleRR
-import Library.MilnorTools.LcESBridge
+module
+
+public import Library.MilnorSteps.SimpleRR
+public import Library.MilnorTools.LcESBridge
+
+@[expose] public section
 
 /-!
 # Lemma 3.2, step: the number of a half turn in rank two
@@ -21,7 +25,6 @@ FIDELITY STATEMENT. A support file of Lemma 3.2. `R2 χ w b` says that the group
 REMARK ON THE PRINT. The level stays `m`. The print does the same.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.WallRankTwo
 open Topology Filter Set
@@ -92,4 +95,3 @@ theorem num_two (r : R2 χ w b) (hm : 1 ≤ m) {ω : B → B →₀ ℝ} (hω : 
   rw [k4] at k1
   linear_combination k1
 end MilnorFibres.WallRankTwo
-#print axioms MilnorFibres.WallRankTwo.num_two

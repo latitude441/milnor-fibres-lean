@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Tactic.DeriveFintype
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step44.SLift
-import Library.ParkingComplex.Step44.RLift
-import Library.ParkingComplex.Step44.OptApi
-import Library.MilnorTools.LinearOrder
+module
+
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Tactic.DeriveFintype
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step44.SLift
+public import Library.ParkingComplex.Step44.RLift
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.MilnorTools.LinearOrder
+
+@[expose] public section
 
 /-!
 # The Coxeter graph of type `D_n` is connected

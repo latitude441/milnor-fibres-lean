@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.IteratesJoint
-import MilnorFibres.ShortProofs.EvenLevelsTheorem
+module
+
+public import MilnorFibres.ShortProofs.IteratesJoint
+public import MilnorFibres.ShortProofs.EvenLevelsTheorem
+
+@[expose] public section
 
 /-!
 # The text after Theorem 6.13: the case `r = 1`, `Z_1` is homeomorphic to the complex
@@ -16,12 +20,11 @@ NO CITED THEOREM.
 
 FIDELITY. `M` is irreducible, `cs` has a finite group, `k ≥ 1` and `m = k + k`; `q` is any polynomial map with the properties `EVEN.IsQ` of Proposition 6.1. `Zr M q r` is the set `Z_r` of Theorem 6.13: the points whose image under the `r`-th iterate of `q` is real and has the length one (the roots have the length one in Lean, so the form is one half of the printed one; this rescales the sphere, and `q` is fixed up to the scale by `IsQ`). `preimage_one`: `l h = κ^1 - 1` implies `l = k` and `2l = m`; there is an action `AC` of `W × D_{2D}` on `V_ℂ`, given by `W`, the scalar `e^{2πi/D}` and the complex conjugation, that keeps `Z_1`; for both signs `s` of the rotation the complex has the corresponding dihedral action and there is a homeomorphism from its realization to `Z_1` that commutes with the group.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.PreimageOfSphere.preimage_one`: STRONGER than the sentence after Theorem 6.13 on r = 1: the homeomorphism also commutes with W x Dih. The sentences on general r are not in it. They are in `MilnorFibres.IterateComplex.iterate_complex` and `MilnorFibres.IteratesJoint.iterates_joint`.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PreimageOfSphere
 open F1 F16 CLFOLDOPP

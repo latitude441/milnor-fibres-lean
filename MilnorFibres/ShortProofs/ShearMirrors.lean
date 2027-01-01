@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.Tilt
+module
+
+public import Library.MilnorSteps.Tilt
+
+@[expose] public section
 
 /-!
 # The text before Lemma A.11: the shears keep the mirrors, and the group of rotations
@@ -22,13 +26,12 @@ FIDELITY. `𝓜` is written as the pairs (real part, imaginary part) of vectors 
 `FCh χ st m z₀ c`: `c` is a flat chart at `z₀`, a homeomorphism of a neighbourhood onto an open set of `C^n`, such that on each star `St(A)` the coordinates of `c` and the numbers `Q^A_a` are real linear combinations of one another. These charts give the complex structure of `𝓜°` (Lemma A.10).
 "Holomorphic on `𝓜°`" is stated so: `ϱ_t` keeps the regular part, and for each `t` and each regular `z₀` there are flat charts at `z₀` and at `ϱ_t(z₀)` in which `ϱ_t` is near `z₀` a complex linear map. This is more than holomorphic. No other hypothesis; `W` is any finite irreducible Coxeter group and `m ≥ 2`.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.ShearMirrors.shears_keep`: SAME, Section A.6, the shears keep each mirror: Both shears keep each mirror, and they commute with W. The shears are premises; `MilnorFibres.ShearProduct.shear_product` gives their existence.
 - `MilnorFibres.ShearMirrors.rotation_group`: WEAKER, Section A.6, the group of rotations: Missing: Q(rho_t z) = e^(it) Q(z) for every t along the continued chart (`MilnorFibres.FlatSymmetries.rotation_continued` gives it), and the product of shears that defines rho_t (`MilnorFibres.ShearProduct.shear_product` gives it). All other properties are there, and the uniqueness.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 open Topology Filter
 namespace MilnorFibres.ShearMirrors
@@ -131,5 +134,3 @@ theorem rotation_group (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ :
   filter_upwards [s1, s2, s3] with z a1 a2 a3 using ⟨a1, a2, a3⟩
 end MilnorFibres.ShearMirrors
 end
-#print axioms MilnorFibres.ShearMirrors.shears_keep
-#print axioms MilnorFibres.ShearMirrors.rotation_group

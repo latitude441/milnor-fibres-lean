@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.ParkingComplex.Step79.Main
-import Library.ParkingComplex.Step80.Opt77
-import Library.MilnorTools.EarDiagonalAvoids
+module
+
+public import Mathlib
+public import Library.ParkingComplex.Step79.Main
+public import Library.ParkingComplex.Step80.Opt77
+public import Library.MilnorTools.EarDiagonalAvoids
+
+@[expose] public section
 
 /-!
 # The Coxeter element of type A acts on a polygon

@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TurnUniq
-import Library.MilnorTools.OverUniq
-import Library.MilnorTools.PfSum
-import Library.MilnorTools.FlatHomeo
-import Library.MilnorTools.LabNonneg
-import Library.MilnorTools.OvSimpleIff
-import Library.MilnorTools.VecAgree
+module
+
+public import Library.MilnorTools.TurnUniq
+public import Library.MilnorTools.OverUniq
+public import Library.MilnorTools.PfSum
+public import Library.MilnorTools.FlatHomeo
+public import Library.MilnorTools.LabNonneg
+public import Library.MilnorTools.OvSimpleIff
+public import Library.MilnorTools.VecAgree
+
+@[expose] public section
 
 /-!
 # Gluing the maps on the tubes, and the covering of the orbit space

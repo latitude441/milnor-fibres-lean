@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.FormA
-import Library.ParkingComplex.Step7.Main
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.RootSystem.Bridge
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+module
+
+public import Library.MilnorBase.RootSystem.FormA
+public import Library.ParkingComplex.Step7.Main
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.RootSystem.Bridge
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+
+@[expose] public section
 
 /-!
 # The facts on root systems in a second set of names

@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step20.Basic
-import Library.ParkingComplex.Step20.Glue
-import Library.ParkingComplex.Step20.TauApi
+module
+
+public import Library.ParkingComplex.Step20.Basic
+public import Library.ParkingComplex.Step20.Glue
+public import Library.ParkingComplex.Step20.TauApi
+
+@[expose] public section
 
 /-!
 # The walk from a negative simple root to a negative simple root

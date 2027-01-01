@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step10.Defs
-import Library.ParkingComplex.Step10.Stellar
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Logic.Function.Basic
-import Mathlib.Order.Sum.Order
+module
+
+public import Library.ParkingComplex.Step10.Defs
+public import Library.ParkingComplex.Step10.Stellar
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Order.Sum.Order
+
+@[expose] public section
 
 /-!
 # A complete simplicial fan is a homology sphere, from the sweep theorem

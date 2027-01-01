@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step13.Glue
-import Library.ParkingComplex.Step13.Iotap
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Library.ParkingComplex.Step13.CC
+module
+
+public import Library.ParkingComplex.Step13.Glue
+public import Library.ParkingComplex.Step13.Iotap
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Library.ParkingComplex.Step13.CC
+
+@[expose] public section
 
 /-!
 # The longest element of a parabolic subgroup and the simple roots

@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LiftEqOfPreconnected
-import Library.MilnorTools.ExpSmulSmul
-import Library.MilnorTools.OvSimpleIff
-import Library.MilnorTools.BoxCompact
-import Library.MilnorTools.AlRfOut
+module
+
+public import Library.MilnorTools.LiftEqOfPreconnected
+public import Library.MilnorTools.ExpSmulSmul
+public import Library.MilnorTools.OvSimpleIff
+public import Library.MilnorTools.BoxCompact
+public import Library.MilnorTools.AlRfOut
+
+@[expose] public section
 
 /-!
 # The base lift over the half planes, from lifts over the chamber and near the two ends

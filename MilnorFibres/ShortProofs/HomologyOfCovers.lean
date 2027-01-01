@@ -2,8 +2,70 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Natural
-import Mathlib
+module
+
+import all Library.ThirdParty.Algebra.BigOperators.AlternatingSum
+import all Library.ThirdParty.Algebra.BigOperators.Finset.PartialSum
+import all Library.ThirdParty.Algebra.Homology.HomologicalComplex.Basic
+import all Library.ThirdParty.Algebra.Homology.HomologicalComplex.Biprod
+import all Library.ThirdParty.Algebra.Homology.HomologySequenceBiprod
+import all Library.ThirdParty.Algebra.Homology.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialObject.ChainHomotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Fiber
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.DeformationRetract
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Zero
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.InternalHom
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Restrict
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.StdSimplex
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.TopAdj
+import all Library.ThirdParty.AlgebraicTopology.Singular.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Contractible
+import all Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Invariance
+import all Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Natural
+import all Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Reduced
+import all Library.ThirdParty.AlgebraicTopology.Singular.ModuleChains.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Reduced
+import all Library.ThirdParty.AlgebraicTopology.Singular.ReducedRelative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Relative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.AffineChain
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Chains
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Subcomplex
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subspace
+import all Library.ThirdParty.AlgebraicTopology.TopologicalSimplex
+import all Library.ThirdParty.Analysis.Convex.StdSimplex
+import all Library.ThirdParty.Analysis.Normed.Affine.Centroid
+import all Library.ThirdParty.CategoryTheory.Limits.Shapes.Products
+import all Library.ThirdParty.Data.Set.Lattice
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Barycenter
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.ContractibleSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Dist
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.LocallyPathConnectedSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Topology
+import all Library.ThirdParty.LinearAlgebra.AffineSpace.Centroid
+import all Library.ThirdParty.Topology.Category.TopCat.Action
+import all Library.ThirdParty.Topology.Category.TopCat.Fiber
+import all Library.ThirdParty.Topology.Category.TopCat.Subspace
+import all Library.ThirdParty.Topology.Category.TopPair
+import all Library.ThirdParty.Topology.ContinuousMap.RestrictPreimage
+import all Library.ThirdParty.Topology.Homotopy.Contractible
+import all Library.ThirdParty.Topology.Sets.FinTwo
+public import Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Natural
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The first homology of a space with a cyclic symmetry that is glued from two open sets
@@ -15,7 +77,6 @@ HAND PROOF. All homology groups are singular, with integral coefficients. Let `T
 FIDELITY STATEMENT. These are lemmas for the genus of a plane curve; they are not in the paper. `Hh n X` is the singular homology of Mathlib with coefficients in `k`; `k` is a principal ideal domain of characteristic 0, for example `ℤ`. No cited theorem.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.HomologyOfCovers
 open CategoryTheory Limits Topology TauCeti ContinuousMap
@@ -363,5 +424,3 @@ theorem cap (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) (T : C(X,
   exact ⟨Module.Free.of_equiv E, by rw [← E.finrank_eq, rU]⟩
 end MilnorFibres.HomologyOfCovers
 end
-#print axioms MilnorFibres.HomologyOfCovers.glue
-#print axioms MilnorFibres.HomologyOfCovers.cap

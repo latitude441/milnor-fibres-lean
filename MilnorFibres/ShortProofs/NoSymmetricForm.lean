@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Section 11, item 11: a group that is not real has no invariant symmetric bilinear form
@@ -13,7 +17,7 @@ HAND PROOF (Frobenius and Schur). Let `W ⊂ GL(V)` be finite and irreducible, a
 
 FIDELITY. `V` is a complex vector space of finite dimension, `ρ` a representation of a finite group `G` on `V` that is irreducible: a stable subspace is `0` or `V`, and `V ≠ 0`. For the reflection representation of a well-generated irreducible complex reflection group this is the case of the paper. "Real" is: there is a basis of `V` in which all matrices of the group have real entries. `no_symmetric_form`: if the representation is not real, each invariant symmetric bilinear form is `0`. `real_of_symmetric` is the same fact in the positive form. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `no_symmetric_form`: STRONGER, Section 11, item (11): For every finite group with an irreducible complex representation that is not real, not only for reflection groups.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -195,4 +199,3 @@ theorem no_symmetric_form {G V : Type*} [Group G] [Finite G] [AddCommGroup V] [M
   not_not.1 fun h => hW (real_of_symmetric ρ hirr β hs hi h)
 end MilnorFibres.NoSymmetricForm
 end
-#print axioms MilnorFibres.NoSymmetricForm.no_symmetric_form

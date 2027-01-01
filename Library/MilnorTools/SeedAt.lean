@@ -2,16 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FlatOfCoord
-import Library.MilnorTools.TendsIff
-import Library.MilnorTools.GoalOddPair
-import Library.MilnorTools.ZeroIff
-import Library.MilnorTools.WallNear
+module
+
+public import Library.MilnorTools.FlatOfCoord
+public import Library.MilnorTools.TendsIff
+public import Library.MilnorTools.GoalOddPair
+public import Library.MilnorTools.ZeroIff
+public import Library.MilnorTools.WallNear
+
+@[expose] public section
 
 namespace HOLM
 end HOLM
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

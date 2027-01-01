@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.SlackOne
-import Library.MilnorTools.DetOneSubSmul
+module
+
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.SlackOne
+public import Library.MilnorTools.DetOneSubSmul
+
+@[expose] public section
 
 /-!
 # Clusters of level `m` as periodic sets of places: links, matrices, cones and symmetries

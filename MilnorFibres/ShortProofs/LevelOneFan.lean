@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.LevelOneReduction
-import Library.MilnorTools.CompatPTl
+module
+
+public import Library.MilnorLevels.LevelOneReduction
+public import Library.MilnorTools.CompatPTl
+
+@[expose] public section
 
 /-!
 # Remark 9.3: good forms, the fan and the fixed complexes at the level m = 1
@@ -57,7 +61,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.LevelOneFan
 open F1 F16 F18 F74 MILROT N3REC HXP3T95HT Module
@@ -385,6 +388,3 @@ theorem good_level_one (hM : F16.IsIrreducible M) (χ : Bicolouring cs) : ∃ Q 
   exact OddJoin.good_ex χ 1 hM le_rfl
 end MilnorFibres.LevelOneFan
 end
-#print axioms MilnorFibres.LevelOneFan.fan_level
-#print axioms MilnorFibres.LevelOneFan.fixed_level_one
-#print axioms MilnorFibres.LevelOneFan.good_level_one

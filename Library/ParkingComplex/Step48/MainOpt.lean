@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step48.Main
-import Library.ParkingComplex.Step48.Ao2
-import Library.ParkingComplex.Step48.Subw
-import Library.ParkingComplex.Step48.Facet
-import Library.ParkingComplex.Step48.Edge
-import Library.ParkingComplex.Step48.Fc
-import Library.ParkingComplex.Step48.Gamma
+module
+
+public import Library.ParkingComplex.Step48.Main
+public import Library.ParkingComplex.Step48.Ao2
+public import Library.ParkingComplex.Step48.Subw
+public import Library.ParkingComplex.Step48.Facet
+public import Library.ParkingComplex.Step48.Edge
+public import Library.ParkingComplex.Step48.Fc
+public import Library.ParkingComplex.Step48.Gamma
+
+@[expose] public section
 
 /-!
 # Facets of the noncrossing complex: collected statement

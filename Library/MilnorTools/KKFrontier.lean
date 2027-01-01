@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TkConvex
+module
+
+public import Library.MilnorTools.TkConvex
+
+@[expose] public section
 
 /-!
 # The set of the points that see a base point by a regular section is a convex cone
@@ -17,7 +21,6 @@ HAND PROOF. `P` is the polynomial map in question; `z₀` is a regular point and
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter unitInterval
 

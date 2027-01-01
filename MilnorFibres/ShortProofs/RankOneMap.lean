@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PeriodExistence
-import Library.MilnorTools.RhoSimple
+module
+
+public import MilnorFibres.ShortProofs.PeriodExistence
+public import Library.MilnorTools.RhoSimple
+
+@[expose] public section
 
 /-!
 # After Proposition 6.6: for `n = 1` the map of (iii) is a bijection of finite sets
@@ -15,13 +19,12 @@ HAND PROOF. A face of the complex has at most `n` vertices, so for `n = 1` each 
 FIDELITY. `n = 1` is `[Subsingleton B]` (`B` is the set of the simple reflections, not empty since `M` is irreducible). `R (Kx χ m)` is the realization of the complex `Δ` with its topology and `hP.Lev` is `{P = 1}` for a good form `P` of degree `mh + 2`, in the terms of the Lean form of Proposition 6.6 (`MilnorFibres.PeriodExistence.conj_exists`).
 `rank_one`: both spaces are finite, and each continuous map `f` between them that has a homotopy inverse is bijective. `rank_one_map`: for a form `P` as in 6.6 (good, positive on the period cone, real), the equivariant map of 6.6 exists and is a bijection of finite sets. The clause on even `m` is not in this module (it is `even_exists`). `m ≥ 2`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.RankOneMap.rank_one_map`: SAME, Section 6, the text after Proposition 6.6, n = 1: For n = 1, m >= 2 and P real with Re P > 0 on the period cone there is a W x Dih-map |Delta| -> {P=1} that is a bijection of finite sets.
 - `MilnorFibres.RankOneMap.rank_one`: STRONGER, Section 6, the text after Proposition 6.6, n = 1: Both spaces are finite and every homotopy equivalence between them is bijective, for m >= 1 and each good form.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.RankOneMap
 open F1 F16 F18 F74 CLCHART VIII10A CLHALF CLFOLDOPP FUSSPL
@@ -118,5 +121,3 @@ theorem rank_one_map (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} 
   exact ⟨k1, k2, f, hf, k3 f f' ⟨H, h2, h3⟩ ⟨H', h4, h5⟩⟩
 end MilnorFibres.RankOneMap
 end
-#print axioms MilnorFibres.RankOneMap.rank_one
-#print axioms MilnorFibres.RankOneMap.rank_one_map

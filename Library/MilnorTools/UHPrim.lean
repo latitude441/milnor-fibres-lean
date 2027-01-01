@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DerivZeroOfIm
-import Library.MilnorTools.PhiDp
-import Library.MilnorTools.HasHeightOfHt
+module
+
+public import Library.MilnorTools.DerivZeroOfIm
+public import Library.MilnorTools.PhiDp
+public import Library.MilnorTools.HasHeightOfHt
+
+@[expose] public section
 
 /-!
 # Primitives on the upper half plane, and continuation across a real point

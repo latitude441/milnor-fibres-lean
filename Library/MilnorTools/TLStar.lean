@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.QfFlip
+module
+
+public import Library.MilnorTools.QfFlip
+
+@[expose] public section
 
 /-!
 # The normal form of an edge basis near one mirror
@@ -15,7 +19,6 @@ Take the normal form of an edge basis on the star (`ENDSM.nf_ex`): `q_k = α_k^(
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

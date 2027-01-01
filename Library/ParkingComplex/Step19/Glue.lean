@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step19.Basic
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step13.Basic
+module
+
+public import Library.ParkingComplex.Step19.Basic
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step13.Basic
+
+@[expose] public section
 
 /-!
 # Roots of a Coxeter system: the statements that this folder uses

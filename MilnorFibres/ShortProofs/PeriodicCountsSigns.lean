@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FixedCounts
-import MilnorFibres.ShortProofs.PeriodicPointsSigns
+module
+
+public import MilnorFibres.ShortProofs.FixedCounts
+public import MilnorFibres.ShortProofs.PeriodicPointsSigns
+
+@[expose] public section
 
 /-!
 # The fixed points of `q^r` under the larger group, for every map `q` of Proposition 6.1 (Theorem 6.11)
@@ -61,4 +65,3 @@ end MilnorFibres.PeriodicPoints
 
 end
 
-#print axioms MilnorFibres.PeriodicPoints.subgroup_counts_printed

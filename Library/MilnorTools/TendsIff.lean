@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SecOConvex
-import Library.MilnorTools.FrameSymm
-import Library.MilnorTools.FrameNhds
+module
+
+public import Library.MilnorTools.SecOConvex
+public import Library.MilnorTools.FrameSymm
+public import Library.MilnorTools.FrameNhds
+
+@[expose] public section
 
 /-!
 # Rotation of the local forms at a vertex by a complex scalar
@@ -18,7 +22,6 @@ The bound on the imaginary part of `C` holds for `Im C = ± πm/2` because `h �
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 namespace VROT
 

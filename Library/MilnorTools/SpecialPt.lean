@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.StokTransfer
+module
+
+public import Library.MilnorTools.StokTransfer
+
+@[expose] public section
 
 /-!
 # Twists of the special lines on a fixed plane, and one stage of an equivariant map
@@ -19,7 +23,6 @@ FIDELITY. This is a support file. It states no printed result of the paper. `MIL
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -145,7 +148,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -351,7 +353,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -516,7 +517,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -701,7 +701,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -813,7 +812,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -983,7 +981,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 
@@ -1138,7 +1135,6 @@ end
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

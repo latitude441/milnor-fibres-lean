@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Section 11, item 9: in a finite family of real forms the good ones are the complement of a real hypersurface
@@ -13,7 +17,7 @@ HAND PROOF (elimination). Let `b_1, …, b_k` be a basis of the real vector spac
 
 FIDELITY. A real hypersurface is the zero set in a real vector space of a polynomial `R ≠ 0`. `hypersurface` is for any finite family `b` of real forms of degree `D ≥ 2` with one member of the span whose only critical point in `ℂ^n` is `0`; the points of the space are the coefficient vectors `c`. `good_forms_hypersurface` (module `RealGoodForms`) is the case of the invariant forms of `W`. The zero set of `R` can have a smaller dimension than a hypersurface over `ℂ`; the printed sentence is used only for the components of the complement. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `hypersurface`: STRONGER, Section 11, item (9), the general form: For any finite family of real forms of one degree; its hypothesis that one member has the only critical point 0 is Theorem 5.1 in the case of the paper.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -169,4 +173,3 @@ theorem hypersurface {b : ι → MvPolynomial B ℝ} {D : ℕ} (hD : 1 ≤ D) (h
 end
 end MilnorFibres.RealHypersurface
 end
-#print axioms MilnorFibres.RealHypersurface.hypersurface

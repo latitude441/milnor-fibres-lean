@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.BasicPair
-import Library.MilnorTools.BrOfLe
-import Library.MilnorTools.FaceOfSummands
-import Library.MilnorTools.FrontierNotLocallyInKernel
+module
+
+public import Library.MilnorTools.BasicPair
+public import Library.MilnorTools.BrOfLe
+public import Library.MilnorTools.FaceOfSummands
+public import Library.MilnorTools.FrontierNotLocallyInKernel
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # From a component of the space to a component of a chart cone

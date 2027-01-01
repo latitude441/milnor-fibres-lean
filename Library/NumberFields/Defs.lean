@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.DimSix.Main
-import Library.NumberFields.Reduct
-import Library.NumberFields.IntegerPoints
+module
+
+public import Mathlib
+public import Library.DimSix.Main
+public import Library.NumberFields.Reduct
+public import Library.NumberFields.IntegerPoints
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -30,7 +34,7 @@ T_vec. The form of the point (pt(x), pt(z)) at vec(w) is la c^2 + mu d^2 - rho -
 
 === STATEMENTS
 * T_vec : For each ellipse w = (la, mu, rho, c, d) with any real coefficients and all real x, z, the form T of the points (x, x^2) and (z, z^2) has at the coefficient vector of w the value F(x,z) = la (x-c)^2 + mu (z-d)^2 - rho. Here T(p, q)(e) = e_0 + p_1 e_1 + p_2 e_2 + q_1 e_3 + q_2 e_4.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 namespace PT4.Arith

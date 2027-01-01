@@ -8,7 +8,7 @@ module
 public import Library.ThirdParty.Compat437Comp
 public import Library.ThirdParty.Compat437
 public import Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Exact
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Homeomorph
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
 public import Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Compression
 public import Library.ThirdParty.Topology.Homotopy.HomotopyGroup.ConnectedMap.Basic
 public import Library.ThirdParty.Topology.Homotopy.HomotopyGroup.LoopSpace

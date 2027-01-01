@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PairLi
+module
+
+public import Library.MilnorSteps.PairLi
+
+@[expose] public section
 
 /-!
 # The existence of a form with an `A₃` point: the case `m = 3` in the arithmetic of two degrees
@@ -18,7 +22,6 @@ FIDELITY. This file is a support file. It states no printed result of the paper.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

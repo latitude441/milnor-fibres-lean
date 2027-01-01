@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step26.Glue
-import Library.ParkingComplex.Step26.Defs
-import Library.ParkingComplex.Step9.Plane
-import Library.ParkingComplex.Step9.PlaneAlg
-import Library.ParkingComplex.Step9.Angle
-import Library.ParkingComplex.Step9.Word
+module
+
+public import Library.ParkingComplex.Step26.Glue
+public import Library.ParkingComplex.Step26.Defs
+public import Library.ParkingComplex.Step9.Plane
+public import Library.ParkingComplex.Step9.PlaneAlg
+public import Library.ParkingComplex.Step9.Angle
+public import Library.ParkingComplex.Step9.Word
+
+@[expose] public section
 
 /-!
 # Alternating products of colour classes keep simple roots positive

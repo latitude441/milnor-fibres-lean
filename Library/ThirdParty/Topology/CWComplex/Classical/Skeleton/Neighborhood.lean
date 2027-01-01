@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Subcomplex
 public import Mathlib.Topology.Homotopy.Basic
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Radial.Push
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Radial.Push
 public import Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.CellDeformation
 
 /-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/Topology/CWComplex/Classical/Skeleton/Neighborhood.lean). -/

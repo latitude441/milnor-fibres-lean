@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.BiUnionMapAtomEmb
-import Library.ParkingComplex.Step78.FanPlug
-import Library.ParkingComplex.Step76.CertSound
+module
+
+public import Library.MilnorTools.BiUnionMapAtomEmb
+public import Library.ParkingComplex.Step78.FanPlug
+public import Library.ParkingComplex.Step76.CertSound
+
+@[expose] public section
 
 namespace FUSSA1
 

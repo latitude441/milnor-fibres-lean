@@ -2,16 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.IsgnImageInvolution
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.SubMemMov
-import Library.MilnorTools.TriangularOfRegions
-import Library.MilnorTools.BTopEqBot
-import Library.MilnorTools.FormComplex
-import Library.MilnorTools.RootPositiveOrNegative
-import Batteries.Tactic.OpenPrivate
+module
+
+import all Library.MilnorTools.FacesInOppositeFrame
+import all Library.MilnorTools.NotIsNonnegNegSimpleRoot
+import all Library.MilnorTools.TriangularOfRegions
+public import Mathlib
+public import Library.MilnorTools.IsgnImageInvolution
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.SubMemMov
+public import Library.MilnorTools.TriangularOfRegions
+public import Library.MilnorTools.BTopEqBot
+public import Library.MilnorTools.FormComplex
+public import Library.MilnorTools.RootPositiveOrNegative
+public import Batteries.Tactic.OpenPrivate
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Flats in standard position, and the restriction of a shelling

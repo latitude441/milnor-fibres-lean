@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.ToDApply
+module
+
+public import Library.MilnorSteps.ToDApply
+
+@[expose] public section
 
 /-!
 # Lemma 7.12: polynomials with an `A₃` point
@@ -31,11 +35,10 @@ FIDELITY STATEMENT
 READER VERDICTS
 
 * `make_a3` (Lemma 7.12)
-  Reader verdict: STRONGER than the printed Lemma 7.12: both forms, for each complement T; no homogeneity of the coefficients or of the polynomial is needed; E = C^(k+1) in coordinates. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: STRONGER than the printed Lemma 7.12: both forms, for each complement T; no homogeneity of the coefficients or of the polynomial is needed; E = C^(k+1) in coordinates. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 set_option linter.deprecated false
 noncomputable section
 namespace MilnorFibres.SingularPoints

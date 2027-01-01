@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PosAgreeOf
-import Library.MilnorTools.TriZeroRight
-import Library.MilnorTools.ClsOfEq
-import Library.MilnorTools.FacetSkeleton
+module
+
+public import Library.MilnorTools.PosAgreeOf
+public import Library.MilnorTools.TriZeroRight
+public import Library.MilnorTools.ClsOfEq
+public import Library.MilnorTools.FacetSkeleton
+
+@[expose] public section
 
 /-!
 # The cell and the local formula of the point of a stability condition

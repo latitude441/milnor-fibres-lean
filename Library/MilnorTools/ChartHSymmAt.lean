@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.MovedDiffeo
-import Library.MilnorTools.LabelExists
+module
+
+public import Library.MilnorTools.MovedDiffeo
+public import Library.MilnorTools.LabelExists
+
+@[expose] public section
 
 /-!
 # A cluster stability space is the product of the spaces of its components

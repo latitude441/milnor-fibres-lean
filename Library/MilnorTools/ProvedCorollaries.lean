@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PfSubIff
-import Library.MilnorTools.RootImage
-import Library.MilnorTools.LexAsymmNat
-import Library.MilnorTools.MemKIff
-import Library.MilnorTools.ProvedLemmaPairs
-import Library.MilnorTools.ClSubLabels
-import Library.MilnorTools.ProvedLemmaCounts
-import Library.MilnorTools.SimpleSelf
+module
+
+public import Library.MilnorTools.PfSubIff
+public import Library.MilnorTools.RootImage
+public import Library.MilnorTools.LexAsymmNat
+public import Library.MilnorTools.MemKIff
+public import Library.MilnorTools.ProvedLemmaPairs
+public import Library.MilnorTools.ClSubLabels
+public import Library.MilnorTools.ProvedLemmaCounts
+public import Library.MilnorTools.SimpleSelf
+
+@[expose] public section
 
 /-!
 # The shelling theorem for the complex of the positive clusters, from the proved lemmas

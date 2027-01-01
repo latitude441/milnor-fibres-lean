@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.AllLevelsLoops
-import MilnorFibres.ShortProofs.AllLevelsProjection
+module
+
+public import MilnorFibres.ShortProofs.AllLevelsLoops
+public import MilnorFibres.ShortProofs.AllLevelsProjection
+
+@[expose] public section
 
 /-!
 # The lemmas of Appendix A for every level `m ≥ 1`

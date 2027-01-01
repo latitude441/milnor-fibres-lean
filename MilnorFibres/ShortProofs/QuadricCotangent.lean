@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Section 11, item 8: the quadric is the cotangent bundle of the sphere
@@ -13,7 +17,7 @@ HAND PROOF. Write `y = a + i b` with `a, b ∈ V`. Then `⟨y,y⟩ = |a|² - |b|
 
 FIDELITY. `V` is any real inner product space of finite dimension. The point `a + i b` of `V_ℂ` is the pair `(a, b)`; `quad_iff` says for `V = ℝ^ι` that `Σ (a_j + i b_j)² = 1` is the condition of `Quad`. `CoT V` is the cotangent bundle of the unit sphere, embedded in `V × V*`: the pairs `(u, λ)` with `|u| = 1` and `λ(u) = 0`. A map between subsets of vector spaces is smooth if it is the restriction of a smooth map on an open set; so "diffeomorphic" is: two such maps that are inverse to each other. `restrict_iso` says that the forms `λ` with `λ(u) = 0` are the linear forms on `u^⊥`, by restriction. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `quadric_cotangent`: STRONGER, Section 11, item (8): Mutually inverse smooth maps between the quadric and the cotangent bundle of the sphere, the sphere goes to the zero section; the equivariance under all isometries is extra.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
@@ -133,6 +137,3 @@ theorem quadric_cotangent [FiniteDimensional ℝ V] :
       rw [← g.inner_map_map y.2 (g.symm x), g.apply_symm_apply]
 end MilnorFibres.QuadricCotangent
 end
-#print axioms MilnorFibres.QuadricCotangent.quadric_cotangent
-#print axioms MilnorFibres.QuadricCotangent.quad_iff
-#print axioms MilnorFibres.QuadricCotangent.restrict_iso

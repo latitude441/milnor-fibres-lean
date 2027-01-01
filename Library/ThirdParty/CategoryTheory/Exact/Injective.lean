@@ -7,7 +7,7 @@ module
 
 public import Library.ThirdParty.CategoryTheory.Exact.Opposite
 public import Library.ThirdParty.CategoryTheory.Exact.Projective
-public import Library.ThirdParty.CategoryTheory.ObjectProperty.FactorsThrough
+public import Library.ThirdParty.CategoryTheory.ObjectPropertyParts.FactorsThrough
 
 /-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/CategoryTheory/Exact/Injective.lean). -/
 

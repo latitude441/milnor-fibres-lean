@@ -1,45 +1,370 @@
 /-
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
+
+The declarations `sbMap`, `sb_coe`, `sb_image` and `sbCW` (the CW structure of a complex on its own space) are adapted from the PaperLib library:
+Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE. Authors: The PaperLib contributors.
+Source: github.com/google-deepmind/formal-papers, file PaperLib/Topology/CWComplex/JoinCW.lean, commit 91adefe6461210c45db016e24d90cbff62062886.
+Changed: the names, and shorter proofs.
 -/
-import Mathlib
-import Library.ThirdParty.AlgebraicTopology.Homotopy.Whitehead
-import Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Compression
-import Library.MilnorTools.StSumZeroOfLt
-import Library.ThirdParty.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
-import Library.MilnorTools.WedgeFromShelling
-import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
-import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
-import Library.MilnorTools.PhOneRange
-import Library.ThirdParty.Extra.Bouq
-import Library.MilnorTools.OneMemOfInjective
-import Library.MilnorBase.Koszul.Deformation
-import Library.MilnorTools.RankFromShelling
-import Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
-import Library.MilnorTools.RankOfShelling
-import Library.MilnorTools.IsgnImageInvolution
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
-import Library.MilnorTools.FacesInOppositeFrame
-import Library.MilnorTools.IntervalRepresentative
-import Library.MilnorTools.MapMemFacesPush
-import Library.MilnorTools.TriangularOfRegions
-import Library.MilnorTools.RestrictedFlatSetEq
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.ParkingComplex.Step48.Main
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step49.Main
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.RootFixedOfCommute
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Library.MilnorTools.ClusterSpanOfWallZero
-import Library.MilnorTools.LayerCounts
+module
+
+import all Library.ThirdParty.Algebra.BigOperators.AlternatingSum
+import all Library.ThirdParty.Algebra.BigOperators.Finset.PartialSum
+import all Library.ThirdParty.Algebra.Category.ModuleCat.AB
+import all Library.ThirdParty.Algebra.Category.ModuleCat.Colimits
+import all Library.ThirdParty.Algebra.Category.ModuleCat.FilteredColimits
+import all Library.ThirdParty.Algebra.Category.ModuleCat.Finrank
+import all Library.ThirdParty.Algebra.Category.ModuleCat.ULift
+import all Library.ThirdParty.Algebra.Group.ZMultiples
+import all Library.ThirdParty.Algebra.Homology.AcyclicModels
+import all Library.ThirdParty.Algebra.Homology.Boundaries
+import all Library.ThirdParty.Algebra.Homology.ComplexShape.Basic
+import all Library.ThirdParty.Algebra.Homology.EulerCharacteristic.ChainComplex
+import all Library.ThirdParty.Algebra.Homology.Ext.Basic
+import all Library.ThirdParty.Algebra.Homology.Ext.Presentation
+import all Library.ThirdParty.Algebra.Homology.HomologicalComplex.Basic
+import all Library.ThirdParty.Algebra.Homology.HomologicalComplex.Biprod
+import all Library.ThirdParty.Algebra.Homology.HomologicalComplex.Projective.Dimension
+import all Library.ThirdParty.Algebra.Homology.HomologicalComplex.ZeroDifferential
+import all Library.ThirdParty.Algebra.Homology.HomologySequenceBiprod
+import all Library.ThirdParty.Algebra.Homology.Homotopy
+import all Library.ThirdParty.Algebra.Homology.Kronecker
+import all Library.ThirdParty.Algebra.Homology.LinearYoneda
+import all Library.ThirdParty.Algebra.Homology.ModuleCat.Basic
+import all Library.ThirdParty.Algebra.Homology.ModuleCat.Cokernel
+import all Library.ThirdParty.Algebra.Homology.ModuleCat.QuasiIso
+import all Library.ThirdParty.Algebra.Homology.PrincipalIdealRing
+import all Library.ThirdParty.Algebra.Homology.ShortComplex.Colimit
+import all Library.ThirdParty.Algebra.Homology.ShortComplex.FunctorEquivalence
+import all Library.ThirdParty.Algebra.Homology.ShortComplex.ModuleCat
+import all Library.ThirdParty.Algebra.Homology.ShortComplex.PreservesHomology
+import all Library.ThirdParty.Algebra.Homology.ShortComplex.ShortExact
+import all Library.ThirdParty.Algebra.Homology.Split
+import all Library.ThirdParty.Algebra.Homology.UniversalCoefficient.Basic
+import all Library.ThirdParty.Algebra.Module.Equiv.SpanSingleton
+import all Library.ThirdParty.AlgebraicTopology.Cellular.Chains
+import all Library.ThirdParty.AlgebraicTopology.Cellular.CharacteristicMap
+import all Library.ThirdParty.AlgebraicTopology.Cellular.Comparison
+import all Library.ThirdParty.AlgebraicTopology.Cellular.Coproduct
+import all Library.ThirdParty.AlgebraicTopology.Cellular.EulerCharacteristic.Basic
+import all Library.ThirdParty.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+import all Library.ThirdParty.AlgebraicTopology.Cellular.EulerCharacteristic.Singular
+import all Library.ThirdParty.AlgebraicTopology.Cellular.Homology
+import all Library.ThirdParty.AlgebraicTopology.Cellular.Projective
+import all Library.ThirdParty.AlgebraicTopology.Cellular.SkeletonNeighborhood
+import all Library.ThirdParty.AlgebraicTopology.Cohomology.Basic
+import all Library.ThirdParty.AlgebraicTopology.Cohomology.HomotopyInvariance
+import all Library.ThirdParty.AlgebraicTopology.Cohomology.Kronecker
+import all Library.ThirdParty.AlgebraicTopology.Cohomology.Relative
+import all Library.ThirdParty.AlgebraicTopology.Cohomology.UniversalCoefficient
+import all Library.ThirdParty.AlgebraicTopology.Cohomology.UniversalCoefficientParts.Field
+import all Library.ThirdParty.AlgebraicTopology.Disk
+import all Library.ThirdParty.AlgebraicTopology.FundamentalGroup.Basic
+import all Library.ThirdParty.AlgebraicTopology.FundamentalGroupoid.Basic
+import all Library.ThirdParty.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Hurewicz.Absolute
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Hurewicz.Basic
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Hurewicz.Comparison
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Hurewicz.Cubical.Basic
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Hurewicz.Cubical.Relative
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Hurewicz.Isomorphism
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Hurewicz.Relative
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Hurewicz.Sphere
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.BasepointChange
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Basic
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Compression
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Disk
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Exact
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Group
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Hurewicz
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Pair.Class
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Pair.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Relative.Skeleton
+import all Library.ThirdParty.AlgebraicTopology.Homotopy.Whitehead
+import all Library.ThirdParty.AlgebraicTopology.LocalCoefficient
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Cell
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Cone
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Deformation
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.FaceCount
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Geometry
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Sequence
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.ElementaryCollapse
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.IsCone
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.LinkStar
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Maps
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Pure
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.CharacteristicMap
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Map
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Ball
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Realization
+import all Library.ThirdParty.AlgebraicTopology.SimplicialObject.ChainHomotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Fiber
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.DeformationRetract
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Excision
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Relative.Class
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Restrict
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Zero
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.InternalHom
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Restrict
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.StdSimplex
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.TopAdj
+import all Library.ThirdParty.AlgebraicTopology.Singular.Additivity
+import all Library.ThirdParty.AlgebraicTopology.Singular.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Coefficients.MapCoefficients
+import all Library.ThirdParty.AlgebraicTopology.Singular.Coefficients.ULift
+import all Library.ThirdParty.AlgebraicTopology.Singular.Contractible
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Augment
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Based.Deformation
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Based.HomotopyClass
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Based.Retraction
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.ChainComplex
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Chains
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Coefficients
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.CoherentHomotopy
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Comparison.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Comparison.Excision
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Comparison.Models
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Pair
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Compression.Deformation
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Compression.Relative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Compression.Retraction
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Cone
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Deformation
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Normalization
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Normalized
+import all Library.ThirdParty.AlgebraicTopology.Singular.Cubical.Prism
+import all Library.ThirdParty.AlgebraicTopology.Singular.DirectedUnion
+import all Library.ThirdParty.AlgebraicTopology.Singular.DiskSphere
+import all Library.ThirdParty.AlgebraicTopology.Singular.Empty
+import all Library.ThirdParty.AlgebraicTopology.Singular.Excision
+import all Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Invariance
+import all Library.ThirdParty.AlgebraicTopology.Singular.IntervalGenerator
+import all Library.ThirdParty.AlgebraicTopology.Singular.LocalHomology.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Reduced
+import all Library.ThirdParty.AlgebraicTopology.Singular.ModuleChains.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.ModuleChains.Contractible
+import all Library.ThirdParty.AlgebraicTopology.Singular.Reduced
+import all Library.ThirdParty.AlgebraicTopology.Singular.ReducedRelative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Relative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Sphere
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.AffineChain
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Chains
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Relative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Subcomplex
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subspace
+import all Library.ThirdParty.AlgebraicTopology.Singular.Triple
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Equivalence
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Excision
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Functoriality
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Relative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Small.Chains
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Small.Relative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Twisted.Subdivision
+import all Library.ThirdParty.AlgebraicTopology.Sphere.CubeQuotient
+import all Library.ThirdParty.AlgebraicTopology.Sphere.Equator
+import all Library.ThirdParty.AlgebraicTopology.Sphere.HomotopyGroup
+import all Library.ThirdParty.AlgebraicTopology.Sphere.Puncture
+import all Library.ThirdParty.AlgebraicTopology.Sphere.Zero
+import all Library.ThirdParty.AlgebraicTopology.TopologicalSimplex
+import all Library.ThirdParty.Analysis.Complex.Circle
+import all Library.ThirdParty.Analysis.Convex.CoordinateSimplex
+import all Library.ThirdParty.Analysis.Convex.RadialPush
+import all Library.ThirdParty.Analysis.Convex.StdSimplex
+import all Library.ThirdParty.Analysis.InnerProductSpace.OrthogonalLast
+import all Library.ThirdParty.Analysis.Normed.Affine.Centroid
+import all Library.ThirdParty.Analysis.Normed.Group.BallSphere
+import all Library.ThirdParty.Analysis.Normed.Module.Ball
+import all Library.ThirdParty.Analysis.Normed.Module.BallParts.Homeomorph
+import all Library.ThirdParty.Analysis.Normed.Module.BallParts.Radial.Push
+import all Library.ThirdParty.Analysis.Normed.Module.BallParts.Retraction
+import all Library.ThirdParty.Analysis.Normed.Module.FiniteDimension
+import all Library.ThirdParty.Analysis.Normed.Module.Normalize
+import all Library.ThirdParty.CategoryTheory.Abelian.DiagramLemmas.CokernelComp
+import all Library.ThirdParty.CategoryTheory.Abelian.Projective.Dimension
+import all Library.ThirdParty.CategoryTheory.EqToHom
+import all Library.ThirdParty.CategoryTheory.Exact.KernelCokernelPair
+import all Library.ThirdParty.CategoryTheory.Groupoid.SingleObj
+import all Library.ThirdParty.CategoryTheory.Limits.Shapes.Products
+import all Library.ThirdParty.CategoryTheory.Limits.Shapes.ZeroMorphisms
+import all Library.ThirdParty.CategoryTheory.Linear.HomCokernel.Basic
+import all Library.ThirdParty.CategoryTheory.Linear.Yoneda
+import all Library.ThirdParty.CategoryTheory.ObjectProperty
+import all Library.ThirdParty.CategoryTheory.Preadditive.Projective.Basic
+import all Library.ThirdParty.Compat437
+import all Library.ThirdParty.Compat437CW
+import all Library.ThirdParty.Compat437Comp
+import all Library.ThirdParty.Compat437Sph
+import all Library.ThirdParty.Data.Fin.Basic
+import all Library.ThirdParty.Data.Fin.FaceSwap
+import all Library.ThirdParty.Data.Fin.Tuple.Basic
+import all Library.ThirdParty.Data.Set.Lattice
+import all Library.ThirdParty.Extra.AlgebraicTopology.Homotopy.Basic
+import all Library.ThirdParty.Extra.AlgebraicTopology.Homotopy.RelativeHurewicz.CapMap
+import all Library.ThirdParty.Extra.AlgebraicTopology.Homotopy.RelativeHurewicz.FaceRelation
+import all Library.ThirdParty.Extra.AlgebraicTopology.Homotopy.RelativeHurewicz.Theorem
+import all Library.ThirdParty.Extra.AlgebraicTopology.Homotopy.RelativePairConcat
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.FaceVector.Basic
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.Shellability
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+import all Library.ThirdParty.Extra.AlgebraicTopology.SingularHomology.WedgeSum
+import all Library.ThirdParty.Extra.AlgebraicTopology.Sphere.BouquetCohomology
+import all Library.ThirdParty.Extra.Bouq
+import all Library.ThirdParty.Extra.HomWh
+import all Library.ThirdParty.Extra.HurWh
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Barycenter
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.ContractibleSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Defs
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Dist
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.LocallyPathConnectedSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.SimplexHorn
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Topology
+import all Library.ThirdParty.LinearAlgebra.AffineSpace.Centroid
+import all Library.ThirdParty.LinearAlgebra.Dual.Basis
+import all Library.ThirdParty.LinearAlgebra.Dual.FiniteProjective
+import all Library.ThirdParty.LinearAlgebra.End.LocallyNilpotent
+import all Library.ThirdParty.LinearAlgebra.FreeModule.PID
+import all Library.ThirdParty.LinearAlgebra.Graded.LinearMap
+import all Library.ThirdParty.LinearAlgebra.Matrix.OneSubVecMulVec
+import all Library.ThirdParty.LinearAlgebra.QuadraticForm.CartanDieudonne.Basic
+import all Library.ThirdParty.Topology.CWComplex.Classical.CWType
+import all Library.ThirdParty.Topology.CWComplex.Classical.CompactSupport
+import all Library.ThirdParty.Topology.CWComplex.Classical.Compression
+import all Library.ThirdParty.Topology.CWComplex.Classical.Cylinder
+import all Library.ThirdParty.Topology.CWComplex.Classical.FiniteCWType
+import all Library.ThirdParty.Topology.CWComplex.Classical.OpenCells
+import all Library.ThirdParty.Topology.CWComplex.Classical.Quotient
+import all Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Basic
+import all Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.CellDeformation
+import all Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Colimit
+import all Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Compression
+import all Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Homotopy
+import all Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Induction
+import all Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Neighborhood
+import all Library.ThirdParty.Topology.CWComplex.Classical.Sphere.Basic
+import all Library.ThirdParty.Topology.CWComplex.Classical.Subcomplex
+import all Library.ThirdParty.Topology.Category.BasedTopPair
+import all Library.ThirdParty.Topology.Category.TopCat.Action
+import all Library.ThirdParty.Topology.Category.TopCat.Fiber
+import all Library.ThirdParty.Topology.Category.TopCat.Subspace
+import all Library.ThirdParty.Topology.Category.TopPair
+import all Library.ThirdParty.Topology.Category.TopTriple
+import all Library.ThirdParty.Topology.Closure
+import all Library.ThirdParty.Topology.Compactification.OnePoint.UnitBall
+import all Library.ThirdParty.Topology.ContinuousMap.RestrictPreimage
+import all Library.ThirdParty.Topology.Homeomorph.SetCongr
+import all Library.ThirdParty.Topology.Homotopy.AvoidPoint
+import all Library.ThirdParty.Topology.Homotopy.Contractible
+import all Library.ThirdParty.Topology.Homotopy.Cube.Basic
+import all Library.ThirdParty.Topology.Homotopy.Cube.Concatenation
+import all Library.ThirdParty.Topology.Homotopy.Cube.OpenBox
+import all Library.ThirdParty.Topology.Homotopy.Cube.Radius
+import all Library.ThirdParty.Topology.Homotopy.DeformationRetract
+import all Library.ThirdParty.Topology.Homotopy.Extension.Ball
+import all Library.ThirdParty.Topology.Homotopy.Extension.Basic
+import all Library.ThirdParty.Topology.Homotopy.Extension.CWComplex
+import all Library.ThirdParty.Topology.Homotopy.Extension.Collapse
+import all Library.ThirdParty.Topology.Homotopy.Extension.Cube
+import all Library.ThirdParty.Topology.Homotopy.GenLoop.Homeomorph
+import all Library.ThirdParty.Topology.Homotopy.GenLoop.Homotopic
+import all Library.ThirdParty.Topology.Homotopy.GenLoop.Loop
+import all Library.ThirdParty.Topology.Homotopy.GenLoop.Map
+import all Library.ThirdParty.Topology.Homotopy.Homotopic.Rel
+import all Library.ThirdParty.Topology.Homotopy.Homotopic.With
+import all Library.ThirdParty.Topology.Homotopy.HomotopyEquiv
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.BasepointChange
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.Basic
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.Collar
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.ConnectedMap.Basic
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.Homeomorph
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.Homotopy
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.LoopSpace
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.Map
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.TransAt
+import all Library.ThirdParty.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
+import all Library.ThirdParty.Topology.Homotopy.MappingCylinder
+import all Library.ThirdParty.Topology.Homotopy.PuncturedStarConvex
+import all Library.ThirdParty.Topology.Homotopy.Quotient
+import all Library.ThirdParty.Topology.JordanCurve.Basic
+import all Library.ThirdParty.Topology.LocallyConnected
+import all Library.ThirdParty.Topology.MetricSpace.Isometry.Basic
+import all Library.ThirdParty.Topology.PathComponent
+import all Library.ThirdParty.Topology.PiCurry
+import all Library.ThirdParty.Topology.Sets.FinTwo
+import all Library.ThirdParty.Topology.UnitInterval.Contractible
+import all Library.ThirdParty.Topology.WedgeSum
+public import Mathlib
+public import Library.ThirdParty.AlgebraicTopology.Homotopy.Whitehead
+public import Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Compression
+public import Library.MilnorTools.StSumZeroOfLt
+public import Library.ThirdParty.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+public import Library.MilnorTools.WedgeFromShelling
+public import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
+public import Library.MilnorTools.PhOneRange
+public import Library.ThirdParty.Extra.Bouq
+public import Library.MilnorTools.OneMemOfInjective
+public import Library.MilnorBase.Koszul.Deformation
+public import Library.MilnorTools.RankFromShelling
+public import Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+public import Library.MilnorTools.RankOfShelling
+public import Library.MilnorTools.IsgnImageInvolution
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+public import Library.MilnorTools.FacesInOppositeFrame
+public import Library.MilnorTools.IntervalRepresentative
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.MilnorTools.TriangularOfRegions
+public import Library.MilnorTools.RestrictedFlatSetEq
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.ParkingComplex.Step48.Main
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step49.Main
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.RootFixedOfCommute
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Library.MilnorTools.ClusterSpanOfWallZero
+public import Library.MilnorTools.LayerCounts
+
+@[expose] public section
 
 /-!
 # Equivariant homotopy theory for finite groups: tools for a recognition theorem
@@ -140,6 +465,7 @@ theorem ui_coe (t : I) : ui (t : ℝ) = t := projIcc_val _ t
 
 end ball
 
+set_option maxHeartbeats 1600000 in
 /-- **Lifting over one cell.** `g` is a weak homotopy equivalence; a map `κ` of the disk, a lift `φ` of it on the sphere up to the homotopy `h`: both extend to the disk. -/
 theorem help_cell {P Q : Type} [TopologicalSpace P] [TopologicalSpace Q] {g : C(P, Q)} (hg : g.IsWeakHomotopyEquivalence) (n : ℕ)
     (φ : (Fin n → ℝ) → P) (hφ : ContinuousOn φ (sphere 0 1)) (κ : (Fin n → ℝ) → Q) (hκ : ContinuousOn κ (closedBall 0 1))
@@ -1564,6 +1890,7 @@ set_option linter.unusedSimpArgs false
 
 set_option linter.unusedTactic false
 
+-- This proof needs the older, weaker transparency check of isDefEq.
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
@@ -2064,6 +2391,7 @@ theorem nsb_nin (q1 q : V ⊕ P) : nsb q1 (nin q) = q := by rcases q with v | k 
 
 theorem nlb_nin (n : N) (q : V ⊕ P) : nlb n (nin q) = 1 := by rcases q with v | k <;> rfl
 
+set_option maxHeartbeats 1600000 in
 /-- **Elimination of a free vertex** `none` along an edge `none` that joins it to another node. -/
 theorem Pres.elim {y : Sys N (Option V) P (Option J)} (Q : Pres S s y) (q1 : V ⊕ P) (h0 : y.src none = inl none) (h1 : y.tgt none = nin q1) :
     Nonempty (Pres S s (⟨fun j => nsb q1 (y.src (some j)), fun j => nsb q1 (y.tgt (some j)), fun j => (nlb (y.lab none) (y.src (some j)))⁻¹ * y.lab (some j) * nlb (y.lab none) (y.tgt (some j))⟩ : Sys N V P J)) := by
@@ -2554,6 +2882,7 @@ theorem GD.node (hs : ∀ x : S, ∃ (n : N) (k : P), (x : X) = n • (s k : X))
   · exact ⟨n, inl v, h⟩
 
 include G in
+set_option maxHeartbeats 1600000 in
 /-- **A free relative graph has a presentation.** -/
 theorem GD.pres [Nonempty P] (hd : ∀ n ≥ 2, IsEmpty (cell (univ : Set X) n)) (hs : ∀ x : S, ∃ (n : N) (k : P), (x : X) = n • (s k : X)) : ∃ y : Sys N V P J, Nonempty (Pres S s y) := by
   classical
@@ -3167,7 +3496,7 @@ theorem gcell_emb {n : ℕ} (g : G) (c : RealizationCell K n) (i : Fin (n + 1)) 
   exact (congrFun h i).symm
 
 /-- **The realization is a `G`-CW complex.** -/
-def ncwO : @NCW G (Realization K) _ _ _ (realizationCWComplex K) :=
+@[no_expose] def ncwO : @NCW G (Realization K) _ _ _ (realizationCWComplex K) :=
   @NCW.mk G (Realization K) _ _ _ (realizationCWComplex K) (fun n =>
     { smul := fun g c => gcell K g c
       one_smul := fun c => Subtype.ext (Subtype.ext (by change c.1.1.image ((1 : G) • ·) = _; rw [show ((1 : G) • · : Q → Q) = id from funext (one_smul G), Finset.image_id]))

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ConeOfCone
-import Library.MilnorTools.PlanCloses
+module
+
+public import Library.MilnorTools.ConeOfCone
+public import Library.MilnorTools.PlanCloses
+
+@[expose] public section
 
 /-!
 # Values of an equivariant map at the vertices, for even level

@@ -2,18 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step48.Basic
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step44.Bridge
-import Library.ParkingComplex.Step48.Levels
-import Library.ParkingComplex.Step48.EdgeAux
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step49.C1Api
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step48.Basic
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step44.Bridge
+public import Library.ParkingComplex.Step48.Levels
+public import Library.ParkingComplex.Step48.EdgeAux
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step49.C1Api
+
+@[expose] public section
 
 /-!
 # Compatibility is the vanishing of a form

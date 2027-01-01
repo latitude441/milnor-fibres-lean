@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DetOneSubSmul
-import Library.MilnorTools.BasisUnique
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.DetNeZero
-import Library.ParkingComplex.Step9.Carter
-import Library.ParkingComplex.Step9.CarterRoot
-import Mathlib.LinearAlgebra.Determinant
+module
+
+public import Library.MilnorTools.DetOneSubSmul
+public import Library.MilnorTools.BasisUnique
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.DetNeZero
+public import Library.ParkingComplex.Step9.Carter
+public import Library.ParkingComplex.Step9.CarterRoot
+public import Mathlib.LinearAlgebra.Determinant
+
+@[expose] public section
 
 /-!
 # The roots of the lifts of a cluster in one window are linearly independent

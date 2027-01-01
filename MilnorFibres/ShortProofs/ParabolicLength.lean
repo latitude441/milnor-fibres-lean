@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.ChainsInFamily
+module
+
+public import MilnorFibres.ShortProofs.ChainsInFamily
+
+@[expose] public section
 
 /-!
 # The chain length of a parabolic subgroup is the codimension
@@ -17,13 +21,12 @@ HAND PROOF. For intersections `X`, `Y` of mirrors `W_X ⊆ W_Y` if and only if `
 
 FIDELITY STATEMENT. `Fl cs` is the type of the intersections `X ≠ 0, V` of mirrors, `kX s₁ X` is `W_X × 1` carried to `Aut(q)` by the isomorphism `s₁ : W × μ_D ≃ Aut(q)`, `parFam s₁` is `F`, and `card B - finrank X` is the
 codimension. `lenIn` is `l_F` of `ChainsInFamily`. No cited hypothesis.
-Reader verdicts:
+AI reader verdicts:
 - `parabolic_length`, `parabolic_stable`: STRONGER than the two steps; W can be any finite Coxeter group.
 The statements and their definitions were read alone, without the proof, and then compared with the text. CLAIMS.tsv has no row for them, because the paper does not print that proof.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 open Module Set
 open PT4.Grp (combAut)
@@ -222,5 +225,3 @@ theorem parabolic_stable (g : combAut q) (K : Subgroup (combAut q)) (hK : K ∈ 
 
 end CONN.Small.Family
 end
-#print axioms CONN.Small.Family.parabolic_length
-#print axioms CONN.Small.Family.parabolic_stable

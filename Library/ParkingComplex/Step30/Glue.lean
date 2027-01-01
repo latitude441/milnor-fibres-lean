@@ -2,37 +2,41 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step30.Basic
-import Library.ParkingComplex.Step20.Main
-import Library.ParkingComplex.Step20.Basic
-import Library.ParkingComplex.Step20.Glue
-import Library.ParkingComplex.Step20.TauApi
-import Library.ParkingComplex.Step20.L0Api
-import Library.ParkingComplex.Step20.PathApi
-import Library.ParkingComplex.Step20.OrbApi
-import Library.ParkingComplex.Step20.VecApi
-import Library.ParkingComplex.Step16.MainOpt
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step19.Main
-import Library.ParkingComplex.Step22.Basic
-import Library.ParkingComplex.Step13.Main
-import Library.ParkingComplex.Step16.CpfApi
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step19.Glue
-import Library.ParkingComplex.Step19.TProd
-import Library.ParkingComplex.Step26.Main
-import Library.ParkingComplex.Step9.Main
+module
+
+public import Library.ParkingComplex.Step30.Basic
+public import Library.ParkingComplex.Step20.Main
+public import Library.ParkingComplex.Step20.Basic
+public import Library.ParkingComplex.Step20.Glue
+public import Library.ParkingComplex.Step20.TauApi
+public import Library.ParkingComplex.Step20.L0Api
+public import Library.ParkingComplex.Step20.PathApi
+public import Library.ParkingComplex.Step20.OrbApi
+public import Library.ParkingComplex.Step20.VecApi
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step19.Main
+public import Library.ParkingComplex.Step22.Basic
+public import Library.ParkingComplex.Step13.Main
+public import Library.ParkingComplex.Step16.CpfApi
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step19.Glue
+public import Library.ParkingComplex.Step19.TProd
+public import Library.ParkingComplex.Step26.Main
+public import Library.ParkingComplex.Step9.Main
+
+@[expose] public section
 
 /-!
 # Class products and `x_a`: the statements that this folder uses

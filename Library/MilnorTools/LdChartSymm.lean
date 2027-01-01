@@ -2,7 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SumNonposZero
+module
+
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Library.MilnorTools.SumNonposZero
+
+@[expose] public section
 
 /-!
 # Coverings, deck groups and the complex structure of a space of stability conditions

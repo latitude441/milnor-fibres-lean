@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step80.Opt91
-import Library.ParkingComplex.Step80.Opt92
-import Library.ParkingComplex.Step80.Opt93
-import Library.ParkingComplex.Step80.Opt94
-import Library.ParkingComplex.Step80.Opt95
-import Library.ParkingComplex.Step80.Opt96
-import Library.ParkingComplex.Step80.Opt97
+module
+
+public import Library.ParkingComplex.Step80.Opt91
+public import Library.ParkingComplex.Step80.Opt92
+public import Library.ParkingComplex.Step80.Opt93
+public import Library.ParkingComplex.Step80.Opt94
+public import Library.ParkingComplex.Step80.Opt95
+public import Library.ParkingComplex.Step80.Opt96
+public import Library.ParkingComplex.Step80.Opt97
+
+@[expose] public section
 
 /-!
 # The hypotheses on labels and real rays together

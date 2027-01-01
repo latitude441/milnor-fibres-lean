@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.WedgeFromShelling
-import Library.MilnorTools.SwMulSelf
-import Library.MilnorTools.PathConnOfHom
-import Library.ThirdParty.AlgebraicTopology.Singular.Sphere
+module
+
+public import Library.MilnorTools.WedgeFromShelling
+public import Library.MilnorTools.SwMulSelf
+public import Library.MilnorTools.PathConnOfHom
+public import Library.ThirdParty.AlgebraicTopology.Singular.Sphere
+
+@[expose] public section
 
 /-!
 # The join of cyclic sets and the Fermat hypersurface, and quotient models

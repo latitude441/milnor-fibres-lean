@@ -2,14 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.ActVertexInjective
-import Library.MilnorTools.ExtendPartnerOfFolds
-import Library.MilnorTools.DualExtCobOnFace
-import Library.MilnorBase.RootSystem.FormB
-import Library.MilnorTools.EqZeroOfNegEq
-import Library.MilnorTools.ProdOtherColourFundW
-import Library.MilnorTools.IncidenceInOrder
+module
+
+import all Library.MilnorTools.DualExtCobOnFace
+import all Library.MilnorTools.IncidenceInOrder
+public import Mathlib
+public import Library.MilnorTools.ActVertexInjective
+public import Library.MilnorTools.ExtendPartnerOfFolds
+public import Library.MilnorTools.DualExtCobOnFace
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.MilnorTools.EqZeroOfNegEq
+public import Library.MilnorTools.ProdOtherColourFundW
+public import Library.MilnorTools.IncidenceInOrder
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The link cycles of the cluster parking complex: the pairing of top chains, and the basis of cycles in rank two

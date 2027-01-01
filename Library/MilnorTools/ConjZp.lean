@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.BiUnionMapAtomEmb
-import Library.MilnorTools.ZtZtNe
-import Library.ParkingComplex.Step78.FanPlug
-import Library.MilnorTools.ShiftNeg
-import Library.MilnorTools.ReflEl
-import Library.MilnorTools.DetFlip
-import Library.MilnorTools.GGinv
+module
+
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.BiUnionMapAtomEmb
+public import Library.MilnorTools.ZtZtNe
+public import Library.ParkingComplex.Step78.FanPlug
+public import Library.MilnorTools.ShiftNeg
+public import Library.MilnorTools.ReflEl
+public import Library.MilnorTools.DetFlip
+public import Library.MilnorTools.GGinv
+
+@[expose] public section
 
 /-!
 # The doubled fan of the m-cluster complex, and orbit complexes without a fan hypothesis

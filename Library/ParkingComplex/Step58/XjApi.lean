@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step58.Basic
-import Library.ParkingComplex.Step58.BaseApi
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step49.Main
+module
+
+public import Library.ParkingComplex.Step58.Basic
+public import Library.ParkingComplex.Step58.BaseApi
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step49.Main
+
+@[expose] public section
 
 /-!
 # The vector `x_a` for a root of a smaller system

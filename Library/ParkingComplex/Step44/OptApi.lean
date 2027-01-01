@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step44.Vert
+module
+
+public import Library.ParkingComplex.Step44.Vert
+
+@[expose] public section
 
 /-!
 # The levels are a partition of the almost positive roots

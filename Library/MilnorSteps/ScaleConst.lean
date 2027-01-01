@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.TurnSmul
-import Library.MilnorSteps.QuoHty
-import Library.MilnorTools.ConeDense
-import Library.MilnorSteps.SimpleRR
+module
+
+public import Library.MilnorSteps.TurnSmul
+public import Library.MilnorSteps.QuoHty
+public import Library.MilnorTools.ConeDense
+public import Library.MilnorSteps.SimpleRR
+
+@[expose] public section
 
 /-!
 # The coordinate at a vertex, with the same functions `p_l` for the group and the components
@@ -17,7 +21,6 @@ conjugate have the same values `p'_l`. By (6), applied near one point and after 
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

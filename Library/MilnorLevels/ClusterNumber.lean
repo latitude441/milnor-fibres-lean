@@ -2,8 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.LabelCounts
-import Library.MilnorLevels.SignedFixedSpaces
+module
+
+import all Library.MilnorLevels.LabelCounts
+import all Library.MilnorLevels.MobiusExists
+public import Library.MilnorLevels.LabelCounts
+public import Library.MilnorLevels.SignedFixedSpaces
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The number of the clusters and the sum over the fixed spaces

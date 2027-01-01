@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step58.Basic
-import Library.ParkingComplex.Step58.BaseApi
-import Library.ParkingComplex.Step58.XjApi
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step49.Main
+module
+
+public import Library.ParkingComplex.Step58.Basic
+public import Library.ParkingComplex.Step58.BaseApi
+public import Library.ParkingComplex.Step58.XjApi
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step49.Main
+
+@[expose] public section
 
 /-!
 # The formula for the projection of a link

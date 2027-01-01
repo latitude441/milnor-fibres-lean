@@ -2,19 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.CosNonnegOfNeOne
-import Mathlib
-import Library.MilnorTools.ReflApply
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.ParkingComplex.Step13.Para
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.LayerCounts
-import Library.MilnorTools.PCEqInterHOfIsComp
+module
+
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.CosNonnegOfNeOne
+public import Mathlib
+public import Library.MilnorTools.ReflApply
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.ParkingComplex.Step13.Para
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.LayerCounts
+public import Library.MilnorTools.PCEqInterHOfIsComp
+
+@[expose] public section
 
 /-!
 # A finite irreducible reflection group, given by its roots
@@ -120,7 +124,6 @@ end
 
 section
 
-set_option linter.all false
 
 set_option linter.deprecated false
 

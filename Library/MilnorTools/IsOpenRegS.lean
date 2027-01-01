@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SmallEx
+module
+
+public import Library.MilnorTools.SmallEx
+
+@[expose] public section
 
 /-!
 # Real periods are carried along a convex set of regular points

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.VertData
-import Library.MilnorTools.IsExtCl
+module
+
+public import Library.MilnorTools.VertData
+public import Library.MilnorTools.IsExtCl
+
+@[expose] public section
 
 /-!
 # The map from stability conditions to the glued space is a homeomorphism if it is one in local charts

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.QuoHty
+module
+
+public import Library.MilnorSteps.QuoHty
+
+@[expose] public section
 
 /-!
 # Real flat functions of the fan and their continuation along paths
@@ -23,7 +27,6 @@ set_option linter.unusedFintypeInType false
 
 set_option linter.style.longLine false
 
-set_option linter.all false
 
 open Topology Filter
 

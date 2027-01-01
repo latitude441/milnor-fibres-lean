@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HasHeightOfA
-import Library.MilnorTools.FoldingB
-import Library.MilnorTools.TypeDThree
+module
+
+public import Library.MilnorTools.HasHeightOfA
+public import Library.MilnorTools.FoldingB
+public import Library.MilnorTools.TypeDThree
+
+@[expose] public section
 
 /-!
 # Positive forms for odd `m`: all the types in one statement

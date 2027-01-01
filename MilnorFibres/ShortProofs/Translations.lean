@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.Tilt
-import Library.MilnorSteps.IsRootOf
+module
+
+public import Library.MilnorSteps.Tilt
+public import Library.MilnorSteps.IsRootOf
+
+@[expose] public section
 
 /-!
 # Appendix A.6: the local translations
@@ -18,12 +22,11 @@ Let `w` in `W` fix the vertices of `A_0`. As `Q^(wA)(w z)_(wa) = Q^A(z)_a` and `
 FIDELITY. The space of the fan is `V × V`, `z = r + i j`. `Stc χ st m A` is `St(A)`, "`A` is at `z`" is `z ∈ Stc χ st m A`, `QU χ st m A z a` is `Q^A(z)_a`, `psiV` is `ψ`; `Wa cs w` is the action of `w` on the vertices and `FUSSRAY.wL cs w` its action on `V × V`; `OnM M b z` says that `z` is on the mirror of the root `b`. `u` is a function on all vertices that is `0` outside `A₀`. `Tr χ st m A₀ u` is the open set of the text. `A₀` is any finite set of vertices; if it is not a face, the set `Tr` is empty.
 `translations`: `Tr A₀ u` is open, and there is a partial homeomorphism `τ` with the open source `Tr A₀ u` and the open target `Tr A₀ (-u)` (so the text's "onto an open set" is made explicit) such that for each `z` in the source: (1) `A₀ ⊂ A` for each facet `A` at `z`; (2) the facets at `τ z` are the facets at `z`, and `Q^A(τ z) = Q^A(z) + u` for each of them; (3) `τ z` is the only point with this formula for one facet at `z`; (4) `τ z` is on the mirror of `b` if and only if `z` is, for each root `b`; (5) for `w` in `W` that fixes each vertex of `A₀`, `w z` is in the source and `τ (w z) = w (τ z)`; (6) `τ` is affine in the flat functions: near `z`, in each star the coordinates `Q^A(τ z)` are the coordinates `Q^A(z)` plus the constant `u` (2); `EXTENDM.Aff` is the form of this in the library, from which `EXTENDM.aff_ch` gives the affine rule in flat charts. The proof does not use the shears. `W` finite and irreducible, `m ≥ 2`. No cited theorem.
 
-Reader verdict:
+AI reader verdict:
 - `MilnorFibres.Translations.translations`: WEAKER, Section A.6, translations: Domain, homeomorphism, formula, mirrors and W-part match (image set and uniqueness are extra); missing: "affine in the flat functions" as one affine map near a point; the theorem gives an affine map for each pair of facet charts only.
 The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.Translations
 open Topology Filter Set
@@ -237,4 +240,3 @@ theorem translations : IsOpen (Tr χ st m A₀ u) ∧ ∃ τ : OpenPartialHomeom
     rw [Finset.sum_ite_eq' A a fun x => QU χ st m A y x, if_pos ha]
 end MilnorFibres.Translations
 end
-#print axioms MilnorFibres.Translations.translations

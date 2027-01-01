@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.TwoPolygonsJoint.GlueNames
-import Library.TwoPolygonsJoint.CutDepth
-import Library.TwoPolygonsJoint.Glue
+module
+
+public import Library.TwoPolygonsJoint.GlueNames
+public import Library.TwoPolygonsJoint.CutDepth
+public import Library.TwoPolygonsJoint.Glue
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

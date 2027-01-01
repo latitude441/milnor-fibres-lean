@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FctCongr
+module
+
+public import Library.MilnorSteps.FctCongr
+
+@[expose] public section
 
 /-!
 # The facets at a point where only one coordinate can be zero
@@ -13,7 +17,6 @@ each other. (4) `single_flip`: at a flip a form that has only the coefficient `s
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

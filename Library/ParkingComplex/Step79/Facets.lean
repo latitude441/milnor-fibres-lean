@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step79.Basic
-import Library.ParkingComplex.Step74.Act
-import Library.ParkingComplex.Step76.Main
-import Library.ParkingComplex.Tool74.Main
+module
+
+public import Library.ParkingComplex.Step79.Basic
+public import Library.ParkingComplex.Step74.Act
+public import Library.ParkingComplex.Step76.Main
+public import Library.ParkingComplex.Tool74.Main
+
+@[expose] public section
 
 /-!
 # The facets of the doubled complex by clusters

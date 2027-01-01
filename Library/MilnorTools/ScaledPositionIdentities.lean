@@ -2,16 +2,22 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step66.Colour
-import Library.ParkingComplex.Step41.Main
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step16.CpfApi
-import Library.ParkingComplex.Step72.Rot
-import Library.MilnorTools.PosAddTwo
-import Library.MilnorTools.ConjugateOfSignChange
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Library.ParkingComplex.Step66.Colour
+public import Library.ParkingComplex.Step41.Main
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step16.CpfApi
+public import Library.ParkingComplex.Step72.Rot
+public import Library.MilnorTools.PosAddTwo
+public import Library.MilnorTools.ConjugateOfSignChange
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The Euler form on the two parts of a cut expansion has one sign
@@ -389,7 +395,7 @@ theorem walkFrame_succ (back : Bool) (t : ℤ) :
     walkFrame χ back t * χ.prod (timeColour t) = walkFrame χ back (nextTime back t) := by
   cases back
   · exact (frame_succ χ t).symm
-  · simpa [walkFrame, nextTime, frame_succ χ t, mul_assoc, F49.BaseApi.prod_mul_self16 cs χ] 
+  · simpa [walkFrame, nextTime, frame_succ χ t, mul_assoc, F49.BaseApi.prod_mul_self16 cs χ]
 
 theorem walk_word (back : Bool) (t : ℤ) (n : ℕ) :
     walkFrame χ back t * P[walk χ back t n] = walkFrame χ back (endTime back t n) := by

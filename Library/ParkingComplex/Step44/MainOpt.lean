@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.OptApi
-import Library.ParkingComplex.Step18.MainOpt
+module
+
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.ParkingComplex.Step18.MainOpt
+
+@[expose] public section
 
 /-!
 # The two reflections act on `CPF(W)`, without hypotheses

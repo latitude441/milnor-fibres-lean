@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.DimTwo
-import MilnorFibres.ShortProofs.EvaluationMap
-import MilnorFibres.ShortProofs.ConnectionComparison
+module
+
+public import Library.MilnorSteps.DimTwo
+public import MilnorFibres.ShortProofs.EvaluationMap
+public import MilnorFibres.ShortProofs.ConnectionComparison
+
+@[expose] public section
 
 /-!
 # Proposition A.13, fourth step: the period map
@@ -25,7 +29,6 @@ NOTE ON THE ORDER. The proof of `period_of` uses no period theorem. The two quot
 -/
 
 namespace MilnorFibres.PeriodMap
-set_option linter.all false
 open Topology Filter
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
 open FUSSPL VIII11M FLATCHARTS HOMEON CONFN ENDN EXTENDM PLZ5
@@ -234,5 +237,3 @@ theorem period_new (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : Bic
 end A
 end MilnorFibres.PeriodMap
 
-#print axioms MilnorFibres.PeriodMap.period_of
-#print axioms MilnorFibres.PeriodMap.period_new

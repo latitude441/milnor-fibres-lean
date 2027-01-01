@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SmulRealNorm
-import Library.MilnorTools.AlPowSj
-import Library.MilnorTools.CommZero
-import Library.MilnorTools.FrameNhds
-import Library.MilnorTools.SignConst
-import Library.MilnorTools.LiftOfFlat
+module
+
+public import Library.MilnorTools.SmulRealNorm
+public import Library.MilnorTools.AlPowSj
+public import Library.MilnorTools.CommZero
+public import Library.MilnorTools.FrameNhds
+public import Library.MilnorTools.SignConst
+public import Library.MilnorTools.LiftOfFlat
+
+@[expose] public section
 
 /-!
 # The solutions near a vertex of the chamber and the solutions of the parabolic subgroups
@@ -25,7 +29,6 @@ HAND PROOF. `ω_j` is the vertex of the chamber at the node `j`, the sets `P_c` 
 FIDELITY. This is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

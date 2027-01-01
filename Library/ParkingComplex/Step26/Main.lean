@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step26.Glue
-import Library.ParkingComplex.Step26.Defs
-import Library.ParkingComplex.Step26.HFZ
-import Library.ParkingComplex.Step26.Crit
-import Library.ParkingComplex.Step26.Word
-import Library.ParkingComplex.Step26.PlanePos
-import Library.ParkingComplex.Step26.Seq
+module
+
+public import Library.ParkingComplex.Step26.Glue
+public import Library.ParkingComplex.Step26.Defs
+public import Library.ParkingComplex.Step26.HFZ
+public import Library.ParkingComplex.Step26.Crit
+public import Library.ParkingComplex.Step26.Word
+public import Library.ParkingComplex.Step26.PlanePos
+public import Library.ParkingComplex.Step26.Seq
+
+@[expose] public section
 
 /-!
 # The alternating word of `h` colour classes is reduced

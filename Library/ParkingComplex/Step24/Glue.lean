@@ -2,46 +2,50 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step24.Basic
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step7.Main
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Logic.Relation
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Library.ParkingComplex.Step6.Basic
-import Library.ParkingComplex.Step7.Basic
-import Library.ParkingComplex.Step10.Basic
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Library.ParkingComplex.Step6.Main
-import Library.ParkingComplex.Step6.LesMaps
-import Library.ParkingComplex.Step6.LesExact
-import Library.ParkingComplex.Step6.RelChain
-import Library.ParkingComplex.Step5.CC
-import Library.ParkingComplex.Step5.Cone
-import Library.ParkingComplex.Step5.Defs
-import Library.ParkingComplex.Step1.Main
-import Mathlib.Tactic.Abel
-import Library.ParkingComplex.Step5.Cor
-import Library.ParkingComplex.Step2.Main
-import Library.ParkingComplex.Step7.Defs
-import Library.ParkingComplex.Step2.CsContract
-import Library.ParkingComplex.Step10.Main
-import Library.ParkingComplex.Step2.Basic
-import Library.ParkingComplex.Step11.Basic
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step11.Main
-import Library.ParkingComplex.Step10.PureConn
-import Library.ParkingComplex.Step10.Stellar
-import Mathlib.LinearAlgebra.Isomorphisms
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+module
+
+public import Library.ParkingComplex.Step24.Basic
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step7.Main
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Logic.Relation
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Library.ParkingComplex.Step6.Basic
+public import Library.ParkingComplex.Step7.Basic
+public import Library.ParkingComplex.Step10.Basic
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Library.ParkingComplex.Step6.Main
+public import Library.ParkingComplex.Step6.LesMaps
+public import Library.ParkingComplex.Step6.LesExact
+public import Library.ParkingComplex.Step6.RelChain
+public import Library.ParkingComplex.Step5.CC
+public import Library.ParkingComplex.Step5.Cone
+public import Library.ParkingComplex.Step5.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Mathlib.Tactic.Abel
+public import Library.ParkingComplex.Step5.Cor
+public import Library.ParkingComplex.Step2.Main
+public import Library.ParkingComplex.Step7.Defs
+public import Library.ParkingComplex.Step2.CsContract
+public import Library.ParkingComplex.Step10.Main
+public import Library.ParkingComplex.Step2.Basic
+public import Library.ParkingComplex.Step11.Basic
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step11.Main
+public import Library.ParkingComplex.Step10.PureConn
+public import Library.ParkingComplex.Step10.Stellar
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+
+@[expose] public section
 
 /-!
 # Four statements on roots, repeated for this folder

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.RhoMulIntegrable
+module
+
+public import Library.MilnorSteps.RhoMulIntegrable
+
+@[expose] public section
 
 /-!
 # A potential on a connected region, and Laurent polynomials at 0 and at infinity

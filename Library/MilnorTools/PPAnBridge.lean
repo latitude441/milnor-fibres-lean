@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OrthConvex
-import Library.MilnorTools.OmmNonneg
+module
+
+public import Library.MilnorTools.OrthConvex
+public import Library.MilnorTools.OmmNonneg
+
+@[expose] public section
 
 /-!
 # The edge basis on the chamber and the continuation of its inverse

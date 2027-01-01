@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.GramLink
-import Library.MilnorTools.HasHeightOfA
-import Library.MilnorTools.DmLNe
-import Library.MilnorTools.AbsSinAddPi
-import Library.MilnorTools.GoodFMono
-import Library.MilnorTools.ScaleSec
+module
+
+public import Library.MilnorTools.GramLink
+public import Library.MilnorTools.HasHeightOfA
+public import Library.MilnorTools.DmLNe
+public import Library.MilnorTools.AbsSinAddPi
+public import Library.MilnorTools.GoodFMono
+public import Library.MilnorTools.ScaleSec
+
+@[expose] public section
 
 /-!
 # Good forms for the types `A`, `B`, `I_2` and `H_3`
@@ -35,7 +39,6 @@ facts above then give the point 0 (`good_H`). `unitProof_GOODFORM` collects the 
 FIDELITY. This is a support file; no theorem of it is in the list `MilnorFibres/CLAIMS.tsv`. It treats only the four types named above.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

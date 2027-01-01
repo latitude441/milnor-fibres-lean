@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PeriodicPoints
+module
+
+public import MilnorFibres.ShortProofs.PeriodicPoints
+
+@[expose] public section
 
 /-!
 # The periodic points of every map `q` of Proposition 6.1, with either sign (Theorem 6.8)
@@ -261,8 +265,3 @@ end MilnorFibres.PeriodicPoints
 
 end
 
-#print axioms MilnorFibres.PeriodicPoints.real_multiple
-
-#print axioms MilnorFibres.PeriodicPoints.not_both_signs
-
-#print axioms MilnorFibres.PeriodicPoints.periodic_points_printed

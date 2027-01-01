@@ -2,16 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.LevelPort
-import MilnorFibres.ShortProofs.PeriodAppendix
-import MilnorFibres.ShortProofs.PeriodAllLevels
-import MilnorFibres.ShortProofs.CriterionPrinted
-import MilnorFibres.ShortProofs.LevelOneTypes
-import MilnorFibres.ShortProofs.EmbeddedRetract
+module
+
+public import MilnorFibres.ShortProofs.LevelPort
+public import MilnorFibres.ShortProofs.PeriodAppendix
+public import MilnorFibres.ShortProofs.PeriodAllLevels
+public import MilnorFibres.ShortProofs.CriterionPrinted
+public import MilnorFibres.ShortProofs.LevelOneTypes
+public import MilnorFibres.ShortProofs.EmbeddedRetract
+
+@[expose] public section
 
 /-!
 # The period theorem in the form of the library, for every level `m ≥ 1`
 -/
+-- No time limit in this file: the proofs put long terms of other modules together.
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 

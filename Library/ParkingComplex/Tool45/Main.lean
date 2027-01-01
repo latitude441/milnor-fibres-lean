@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step19.Supp
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step47.OptApi
-import Library.ParkingComplex.Step48.XApi
-import Library.ParkingComplex.Step72.Main
-import Library.ParkingComplex.Step73.Main
+module
+
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step19.Supp
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step47.OptApi
+public import Library.ParkingComplex.Step48.XApi
+public import Library.ParkingComplex.Step72.Main
+public import Library.ParkingComplex.Step73.Main
+
+@[expose] public section
 
 /-!
 # The facets that contain a real chamber

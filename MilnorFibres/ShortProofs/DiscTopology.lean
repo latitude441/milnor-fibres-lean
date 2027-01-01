@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DetNeReg
+module
+
+public import Library.MilnorTools.DetNeReg
+
+@[expose] public section
 
 /-!
 # Topology for the disc faces of Section 7.2
@@ -45,7 +49,6 @@ FIDELITY. This is a support file for the disc faces of Section 7.2. It states no
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace DISCTOP
 open Topology Set Metric Filter
@@ -302,5 +305,3 @@ theorem disc_ext {κ : ℕ} {A C X F : Set T} {u : T → ℂ} (h : Half κ A C u
       exact (h.cont.mono (hFA.trans h.sub)).isOpen_inter_preimage oF hU'
 end DISCTOP
 end
-#print axioms DISCTOP.count
-#print axioms DISCTOP.disc_ext

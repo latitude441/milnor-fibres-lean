@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step5.Defs
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step2.Defs
+module
+
+public import Library.ParkingComplex.Step5.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step2.Defs
+
+@[expose] public section
 
 /-!
 # The homology is zero in a degree without faces

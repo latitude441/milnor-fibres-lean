@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.CompatPTl
+module
+
+public import Library.MilnorTools.CompatPTl
+
+@[expose] public section
 
 /-!
 # The levels of good forms are wedges of spheres, and the theorems on the cone that follow
@@ -228,7 +232,6 @@ end
 
 section
 
-set_option linter.all false
 
 set_option autoImplicit false
 
@@ -678,7 +681,6 @@ end
 
 section
 
-set_option linter.all false
 
 set_option autoImplicit false
 
@@ -718,7 +720,6 @@ end
 
 section
 
-set_option linter.all false
 
 set_option autoImplicit false
 
@@ -755,7 +756,6 @@ end
 
 section
 
-set_option linter.all false
 
 set_option autoImplicit false
 
@@ -794,7 +794,6 @@ end
 
 section
 
-set_option linter.all false
 
 set_option autoImplicit false
 

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.WallCompare
-import MilnorFibres.ShortProofs.WallRankTwo
+module
+
+public import MilnorFibres.ShortProofs.WallCompare
+public import MilnorFibres.ShortProofs.WallRankTwo
+
+@[expose] public section
 
 /-!
 # Lemma 3.2, step: the reduction of the half turns to one component
@@ -16,7 +20,6 @@ HAND PROOF. Keep the notation of the comparison file. Let `j ∈ K` and let `T_j
 FIDELITY STATEMENT. A support file of Lemma 3.2. `IsTurnm cs χ m s j f g` says that `g` is the continuation of `f` by the half turn through `H_j` in the direction `s = ±1`. `T : St …` are the data at `z`; `P c` are the components. No published theorem is a hypothesis.
 -/
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace MilnorFibres.WallTurns
@@ -268,5 +271,3 @@ theorem num_diff {c d : Fin n} (hcd : d ≠ c) (j : P c) (l : P d) {s : ℝ} (hs
   linear_combination d1
 end Main
 end MilnorFibres.WallTurns
-#print axioms MilnorFibres.WallTurns.num_same
-#print axioms MilnorFibres.WallTurns.num_diff

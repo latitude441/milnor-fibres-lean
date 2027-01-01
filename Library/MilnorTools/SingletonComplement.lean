@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
-import Library.MilnorTools.UniqueClusterOfCardEq
-import Library.ParkingComplex.Step73.RootApi
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+public import Library.MilnorTools.UniqueClusterOfCardEq
+public import Library.ParkingComplex.Step73.RootApi
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Two maximal cones at a wall, the elements that fix the wall, and the change of orientation

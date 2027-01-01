@@ -2,19 +2,27 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ForkAltProdZero
-import Library.MilnorTools.RankMapField
-import Library.MilnorTools.FinrankRangeEqZeroOf
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.IsgInsert
-import Library.MilnorTools.IsgnImageInvolution
-import Library.MilnorTools.OsignInsertDelete
-import Mathlib
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.MilnorBase.RootSystem.Fixer
-import Library.ParkingComplex.Step71.Dim
-import Library.ParkingComplex.Step11.Main
+module
+
+import all Library.MilnorTools.IsgnImageInvolution
+import all Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.ForkAltProdZero
+public import Library.MilnorTools.RankMapField
+public import Library.MilnorTools.FinrankRangeEqZeroOf
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.IsgInsert
+public import Library.MilnorTools.IsgnImageInvolution
+public import Library.MilnorTools.OsignInsertDelete
+public import Mathlib
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.ParkingComplex.Step71.Dim
+public import Library.ParkingComplex.Step11.Main
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Orbit complexes of subgroups, and characters, of the parking complex at level one

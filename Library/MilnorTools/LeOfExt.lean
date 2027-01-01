@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OverUniq
-import Library.MilnorTools.LiftTrueReal
-import Library.MilnorTools.PlanOddOfOne
+module
+
+public import Library.MilnorTools.OverUniq
+public import Library.MilnorTools.LiftTrueReal
+public import Library.MilnorTools.PlanOddOfOne
+
+@[expose] public section
 
 /-!
 # The full tubes over all clusters in rank two, at an odd level
@@ -19,7 +23,6 @@ So there is a family of full tubes over all clusters that fits at every wall and
 FIDELITY. This is a support file. It states no printed result of the paper. The belts are a hypothesis of the theorem, and the level is odd.
 -/
 
-set_option linter.all false
 
 section
 

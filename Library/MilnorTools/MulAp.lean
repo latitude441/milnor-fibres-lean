@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RfReflOfNotMem
-import Library.ParkingComplex.Step79.Base
+module
+
+public import Library.MilnorTools.RfReflOfNotMem
+public import Library.ParkingComplex.Step79.Base
+
+@[expose] public section
 
 /-!
 # The adjacency of the fan of clusters, on the lifts of the labels

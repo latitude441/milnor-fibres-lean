@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DqShiftLin
-import Library.MilnorTools.FchChn
-import Library.MilnorTools.SkelChn
-import Library.MilnorTools.LamPolarNonneg
-import Library.MilnorTools.MetricSkeleton
-import Library.MilnorTools.LocalSkeleton
-import Library.MilnorTools.NoCircleDyn
-import Library.MilnorTools.ScOfSection
+module
+
+public import Library.MilnorTools.DqShiftLin
+public import Library.MilnorTools.FchChn
+public import Library.MilnorTools.SkelChn
+public import Library.MilnorTools.LamPolarNonneg
+public import Library.MilnorTools.MetricSkeleton
+public import Library.MilnorTools.LocalSkeleton
+public import Library.MilnorTools.NoCircleDyn
+public import Library.MilnorTools.ScOfSection
+
+@[expose] public section
 
 /-!
 # Three standard facts on stability conditions for the category `DQ B`

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SmulSimple
-import Library.MilnorTools.TwoOfCos
+module
+
+public import Library.MilnorTools.SmulSimple
+public import Library.MilnorTools.TwoOfCos
+
+@[expose] public section
 
 /-!
 # The change of the flat chart at a flip, and the facets round a mirror
@@ -19,9 +23,8 @@ The last definitions of the file (`UNIT_CHN`, `UNIT_CNT`, `UNIT_XIT`) are statem
 FIDELITY. This is a support file. It states no printed result.
 -/
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -261,11 +264,10 @@ end Abs
 
 end WALLN
 
-end 
+end
 
-section 
+section
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -329,4 +331,4 @@ def UNIT_XIT : Prop := Under fun B W _ _ M _ _ cs hM χ m hm2 st hst R Hb i r P 
 
 end WALLN
 
-end 
+end

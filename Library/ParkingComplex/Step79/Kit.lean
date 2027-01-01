@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step79.Rays
-import Library.ParkingComplex.Step79.SepFun
-import Library.ParkingComplex.Step79.Base
-import Library.ParkingComplex.Step79.Facets
-import Library.ParkingComplex.Step79.FacetDet
-import Library.ParkingComplex.Step76.Main
-import Library.ParkingComplex.Tool60.Main
+module
+
+public import Library.ParkingComplex.Step79.Rays
+public import Library.ParkingComplex.Step79.SepFun
+public import Library.ParkingComplex.Step79.Base
+public import Library.ParkingComplex.Step79.Facets
+public import Library.ParkingComplex.Step79.FacetDet
+public import Library.ParkingComplex.Step76.Main
+public import Library.ParkingComplex.Tool60.Main
+
+@[expose] public section
 
 /-!
 # Tools for the determinants and the walls of the doubled complex

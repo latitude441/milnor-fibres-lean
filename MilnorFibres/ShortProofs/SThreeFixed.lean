@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.ParabolicShapes
-import MilnorFibres.ShortProofs.TypeATwo
+module
+
+public import Library.MilnorLevels.ParabolicShapes
+public import MilnorFibres.ShortProofs.TypeATwo
+
+@[expose] public section
 
 /-!
 # Example 10.4: the subgroups with fixed points (auxiliary module)
@@ -27,7 +31,6 @@ None, because no numbered statement of the paper is in this file.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.TypeATwo
 open F1 F16 CLFOLDOPP
@@ -298,7 +301,3 @@ theorem six (h3 : M a b = 3) : {H : Subgroup (MILROT.GG cs 8) | ∃ h ξ, RS hB 
   rw [hS, ← Nat.card_coe_set_eq, ← Nat.card_congr (Equiv.ofInjective F hF), Nat.card_prod, card_mu]; simp
 end MilnorFibres.TypeATwo
 end
-#print axioms MilnorFibres.TypeATwo.fix_group
-#print axioms MilnorFibres.TypeATwo.fix_points
-#print axioms MilnorFibres.TypeATwo.normalizer_eq
-#print axioms MilnorFibres.TypeATwo.six

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step6.Defs
-import Library.ParkingComplex.Step5.Cor
+module
+
+public import Library.ParkingComplex.Step6.Defs
+public import Library.ParkingComplex.Step5.Cor
+
+@[expose] public section
 
 /-!
 # When the homology of a complex vanishes, by the connecting maps

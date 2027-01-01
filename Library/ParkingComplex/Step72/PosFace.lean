@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step72.Time
-import Library.ParkingComplex.Step72.Carter
-import Library.ParkingComplex.Step72.Par
-import Library.ParkingComplex.Step72.Points
-import Library.ParkingComplex.Step48.RootApi
+module
+
+public import Library.ParkingComplex.Step72.Time
+public import Library.ParkingComplex.Step72.Carter
+public import Library.ParkingComplex.Step72.Par
+public import Library.ParkingComplex.Step72.Points
+public import Library.ParkingComplex.Step48.RootApi
+
+@[expose] public section
 
 /-!
 # The fixed space of the positive part of a face

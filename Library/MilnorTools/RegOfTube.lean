@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TwoOfCos
-import Library.MilnorTools.LabelValues
-import Library.MilnorTools.NearInv
-import Library.MilnorTools.FrameAt
-import Library.MilnorTools.EmNn
-import Library.MilnorTools.RegBall
+module
+
+public import Library.MilnorTools.TwoOfCos
+public import Library.MilnorTools.LabelValues
+public import Library.MilnorTools.NearInv
+public import Library.MilnorTools.FrameAt
+public import Library.MilnorTools.EmNn
+public import Library.MilnorTools.RegBall
+
+@[expose] public section
 
 /-!
 # The value at a vertex and the start of the shear function
@@ -33,7 +37,6 @@ end HOLM
 
 section Part_SDA
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -189,7 +192,6 @@ end Part_SDA
 
 section Part_SDB
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -303,7 +305,6 @@ end Part_SDB
 
 section Part_SDC
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -526,7 +527,6 @@ end Part_SDC
 
 section Part_SDD
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -733,7 +733,6 @@ end Part_SDD
 
 section Part_SDE
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -961,7 +960,6 @@ end Part_SDE
 
 section Part_SDF
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1124,7 +1122,6 @@ end Part_SDF
 
 section Part_SDG
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1387,7 +1384,6 @@ end Part_SDG
 
 section Part_SDH
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1537,7 +1533,6 @@ end Part_SDH
 
 section Part_SDI
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1701,7 +1696,6 @@ end Part_SDI
 
 section Part_SDJ
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1856,7 +1850,6 @@ end Part_SDJ
 
 section Part_SDK
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LoopsExist
+module
+
+public import Library.MilnorSteps.LoopsExist
+
+@[expose] public section
 
 /-!
 # The star of a vertex as a product, and germs along the fibre
@@ -14,7 +18,6 @@ the coefficient at `v_i` is `1` (`FibD.rep`, `FibD.of_rep`). (3) `FibD.desc`: so
 FIDELITY. This is a support file; it states no printed result.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

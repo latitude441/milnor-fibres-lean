@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevelOne.VertexLabels
-import Library.MilnorLevelOne.ScaledSections
-import Library.MilnorLevelOne.BeltSections
+module
+
+public import Library.MilnorLevelOne.VertexLabels
+public import Library.MilnorLevelOne.ScaledSections
+public import Library.MilnorLevelOne.BeltSections
+
+@[expose] public section
 
 /-! Steps of the proof of the period theorem at every level `m ≥ 1`; `MilnorFibres/ShortProofs/PeriodAllLevels.lean` has the theorem and its hand proof.
 The declarations are the forms for `m ≥ 1` of declarations that `Library/MilnorTools/` has for `m ≥ 2`. They have the same names in the namespace `K1`. -/
@@ -13,7 +17,6 @@ set_option linter.ambiguousOpen false
 namespace K1
 
 section Part_SDA
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -39,7 +42,6 @@ end SEEDU
 end Part_SDA
 
 section Part_SDB
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -68,7 +70,6 @@ end SEEDU
 end Part_SDB
 
 section Part_SDC
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -97,7 +98,6 @@ end SEEDU
 end Part_SDC
 
 section Part_SDD
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -131,7 +131,6 @@ end SEEDU
 end Part_SDD
 
 section Part_SDE
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -164,7 +163,6 @@ end SEEDU
 end Part_SDE
 
 section Part_SDF
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -197,7 +195,6 @@ end SEEDU
 end Part_SDF
 
 section Part_SDG
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -243,7 +240,6 @@ end SEEDU
 end Part_SDG
 
 section Part_SDH
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -279,7 +275,6 @@ end SEEDU
 end Part_SDH
 
 section Part_SDI
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -312,7 +307,6 @@ end SEEDU
 end Part_SDI
 
 section Part_SDJ
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 
@@ -418,7 +412,6 @@ end SEEDU
 end Part_SDJ
 
 section Part_SDK
-set_option linter.all false
 set_option maxHeartbeats 1000000
 open Topology Filter
 

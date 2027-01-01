@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PlaneGraph
-import MilnorFibres.ShortProofs.GraphFaces
+module
+
+public import MilnorFibres.ShortProofs.PlaneGraph
+public import MilnorFibres.ShortProofs.GraphFaces
+
+@[expose] public section
 
 /-!
 # Section 7.2: the faces of the plane graph
@@ -17,13 +21,12 @@ FIDELITY. `PFace X` and `DiscFace` are defined in `GraphFaces`. `PFace X` is the
 `DiscFace F a b` is the printed property of a face: a map `f` on the closed unit disc of `ℂ`, continuous, with image the closure of `F`, a homeomorphism from the open disc onto `F`, and the circle is cut into finitely many arcs, each of which runs once through one edge `b j` (in one of the two directions; `φ` is a continuous bijection of intervals), or, for a graph that is one point, stays at a vertex. This is a closed walk.
 No theorem of this module has a cited hypothesis. The paper cites Mohar and Thomassen, Graphs on Surfaces, 2001, Chapter 2, for the faces of a graph in the sphere; here this is the theorem `schoenflies_faces`, for all connected finite graphs in the sphere of a complex plane. The number of the vertices and edges in `face_disc` is that of `plane_graph`, for the same graph structure.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.PlaneGraph.face_disc`: the reading of an earlier version found that the conclusion matches the printed text (Section 7.2 Planes: "Each face F is an open disc ... maps the boundary circle to a closed walk") and that the statement was WEAKER only by the cited hypothesis SchoenfliesFaces. This hypothesis is now proved and is no longer in the statement; the conclusion did not change. The new statement has no reading of its own yet.
 - `MilnorFibres.PlaneGraph.face_card`: SAME, Section 7.2 Planes: "the complement of X has D components": Exactly mh+2 connected components for each H with dim E_H = 2 and m >= 2; no hypothesis on planar graphs; it holds for every homeomorphism with the listed properties.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PlaneGraph
 open Topology Set Metric
@@ -157,5 +160,3 @@ theorem face_disc {H : Subgroup (GD χ m)} (hI : F16.IsIrreducible M) (hm : 2 �
 end Main
 end MilnorFibres.PlaneGraph
 end
-#print axioms MilnorFibres.PlaneGraph.face_card
-#print axioms MilnorFibres.PlaneGraph.face_disc

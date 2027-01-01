@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TkConvex
-import Library.MilnorTools.RootDescend
+module
+
+public import Library.MilnorTools.TkConvex
+public import Library.MilnorTools.RootDescend
+
+@[expose] public section
 
 /-!
 # The normal form of the flat map of an even level at a flat
@@ -22,7 +26,6 @@ HAND PROOF. `Q` is the equivariant flat map of the even level `m`, homogeneous o
 FIDELITY. This is a support file. It states no printed result.
 -/
 
-set_option linter.all false
 
 set_option linter.unusedSectionVars false
 
@@ -116,7 +119,6 @@ end NFORM
 
 end
 
-set_option linter.all false
 
 section
 
@@ -557,7 +559,6 @@ end NFLIN
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 2000000
 
@@ -766,7 +767,6 @@ end NFLIN
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1106,7 +1106,6 @@ end NFEXP
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1288,7 +1287,6 @@ end NFEXP
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1364,7 +1362,6 @@ end NFEXP
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -1738,7 +1735,6 @@ end NFEXP
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -2012,7 +2008,6 @@ end NFEXP
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -2127,7 +2122,6 @@ end NFEXP
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -2272,7 +2266,6 @@ end NFORM
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -2536,7 +2529,6 @@ end NFORM
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -2769,7 +2761,6 @@ end NFORM
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 
@@ -2920,7 +2911,6 @@ end NFORM
 
 end
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

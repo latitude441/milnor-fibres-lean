@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.FlatSpan
-import Library.MilnorSteps.WallRoot
-import Library.MilnorTools.PeriodOdd
+module
+
+public import Library.MilnorSteps.FlatSpan
+public import Library.MilnorSteps.WallRoot
+public import Library.MilnorTools.PeriodOdd
+
+@[expose] public section
 
 /-!
 # Lemma A.11: a small rotation of a point of the fan, and the group of rotations

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HrtNonneg
-import Library.MilnorTools.IsCoord
+module
+
+public import Library.MilnorTools.HrtNonneg
+public import Library.MilnorTools.IsCoord
+
+@[expose] public section
 
 /-!
 # The change of classes, matrix and coordinates under tilts, in the common notation

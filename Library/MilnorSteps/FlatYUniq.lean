@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LemSigclosed
-import Library.MilnorSteps.TurnCongr
+module
+
+public import Library.MilnorSteps.LemSigclosed
+public import Library.MilnorSteps.TurnCongr
+
+@[expose] public section
 
 /-!
 # Flat functions on a sector: continuous extension and restriction to the mirrors of a point
@@ -15,7 +19,6 @@ FIDELITY. `lem_sector` is the library form of the lemma on sectors, Lemma 3.1 (`
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

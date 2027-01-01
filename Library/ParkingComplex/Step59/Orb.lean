@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step59.BaseApi
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step44.Orth
-import Library.ParkingComplex.Step41.Main
+module
+
+public import Library.ParkingComplex.Step59.BaseApi
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step44.Orth
+public import Library.ParkingComplex.Step41.Main
+
+@[expose] public section
 
 /-!
 # The Coxeter element is not the identity

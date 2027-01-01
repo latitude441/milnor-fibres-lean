@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step73.RootApi
-import Library.ParkingComplex.Step73.Supp
-import Library.ParkingComplex.Step73.Defs
-import Library.ParkingComplex.Step73.Fix
-import Library.ParkingComplex.Step70.MainOpt
+module
+
+public import Library.ParkingComplex.Step73.RootApi
+public import Library.ParkingComplex.Step73.Supp
+public import Library.ParkingComplex.Step73.Defs
+public import Library.ParkingComplex.Step73.Fix
+public import Library.ParkingComplex.Step70.MainOpt
+
+@[expose] public section
 
 /-!
 # The canonical simple roots of a pointwise stabiliser

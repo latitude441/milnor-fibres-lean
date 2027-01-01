@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RotToPMul
-import Library.MilnorTools.GoodFMono
-import Library.MilnorTools.LineOfRange
+module
+
+public import Library.MilnorTools.RotToPMul
+public import Library.MilnorTools.GoodFMono
+public import Library.MilnorTools.LineOfRange
+
+@[expose] public section
 
 /-!
 # Fixed spaces that are not real, for `E₆`, `E₇` and `E₈`

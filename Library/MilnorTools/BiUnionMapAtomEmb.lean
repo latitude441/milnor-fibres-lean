@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LColFalse
-import Library.ParkingComplex.Step59.OppAux
+module
+
+public import Library.MilnorTools.LColFalse
+public import Library.ParkingComplex.Step59.OppAux
+
+@[expose] public section
 
 /-!
 # What an invariant fan on two copies of the complex gives for the orbit complexes

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ClosedWord
-import Library.MilnorTools.TubeOfFlat
+module
+
+public import Library.MilnorTools.ClosedWord
+public import Library.MilnorTools.TubeOfFlat
+
+@[expose] public section
 
 /-!
 # The tube maps glue to a covering map, and one point with one preimage is enough

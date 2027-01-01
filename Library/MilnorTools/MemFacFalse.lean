@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.SignFan
-import Library.MilnorTools.ForkAltProdZero
-import Library.ParkingComplex.Step18.JoinApi
+module
+
+public import Library.MilnorTools.SignFan
+public import Library.MilnorTools.ForkAltProdZero
+public import Library.ParkingComplex.Step18.JoinApi
+
+@[expose] public section
 
 /-!
 # The doubled cluster fan: number of facets, cones and faces

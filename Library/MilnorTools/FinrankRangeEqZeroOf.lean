@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step1.Basic
-import Library.ParkingComplex.Step8.BR
-import Mathlib
+module
+
+public import Library.ParkingComplex.Step1.Basic
+public import Library.ParkingComplex.Step8.BR
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The top Betti number of a Cohen-Macaulay complex from its Euler characteristic

@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.AreaMain
+module
+
+public import Library.MilnorSteps.AreaMain
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -37,7 +41,7 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLZ1.area` (Proposition 8.9). The sum over the components is a convergent sum. The branches `g_∞` and `g_0` are any functions with the right squares and leading terms; the signs `ε_j` are those of Lemma 8.8. `φ_x = S²` is stated outside the pole.
-  Reader verdict: SAME, Proposition 8.9: The area formula with the signs, Re A_0 >= 0, and the case Re A_0 = 0, for each m >= 1. That the integrand is integrable on each component is not a clause; the Lean integral of a function that is not integrable is 0. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME, Proposition 8.9: The area formula with the signs, Re A_0 >= 0, and the case Re A_0 = 0, for each m >= 1. That the integrand is integrable on each component is not a clause; the Lean integral of a function that is not integrable is 0. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 namespace PLZ1

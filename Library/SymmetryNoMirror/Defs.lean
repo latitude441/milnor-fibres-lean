@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Restriction.Defs
-import Library.Group.Aut
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib
-import Library.DimSix.Main
-import Library.Universal.Col
+module
+
+public import Library.Restriction.Defs
+public import Library.Group.Aut
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib
+public import Library.DimSix.Main
+public import Library.Universal.Col
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

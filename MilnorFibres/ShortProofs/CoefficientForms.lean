@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.AreaSteps
+module
+
+public import MilnorFibres.ShortProofs.AreaSteps
+
+@[expose] public section
 
 /-!
 # Section 8.2: the coefficients `b_k` and `a_k` as polynomials
@@ -15,12 +19,11 @@ NO CITED THEOREM.
 
 FIDELITY. `aa m x k` and `bb m x k` are the numbers `a_k(x)` and `b_k(x)` of the modules on Section 8.2 (AreaSteps states their formulas (8.2) and (8.3)); `n` is any natural number and `m` is odd, as in the section. `coefficient_forms`: for each integer `k` there is one symmetric polynomial `T` with `b_k(x) = T(x_1², …, x_n²)` for all `x`; for each `k ≤ -1` there is one polynomial `P` with `a_k(x) = P(x)` for all `x`, `∏ x_l` divides `P` in the polynomial ring, and `P(s_1 x_{τ1}, …, s_n x_{τn}) = P(x)` for each permutation `τ` and all signs with `∏ s_l = 1`. The clause `b_k = 0` unless `k ≡ N` is in the theorem `MilnorFibres.AreaSteps.coefficients`. The printed text puts `a_k = 0` for `k ≤ -1` in the case `a(x) > 0`; the theorem speaks of the coefficients before this convention.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.CoefficientForms.coefficient_forms`: WEAKER than the text of Section 8.2 on the coefficients. Missing: formula (8.3); a_k = 0 for even k; b_k = 0 unless k = N modulo 2; the link of the formal coefficients with the branches of g_x at infinity and at 0. The first three parts are in `MilnorFibres.AreaSteps.coefficients`. The last one is in `MilnorFibres.BranchSeries.branch_infty` and `MilnorFibres.BranchSeries.branch_zero`: the full series (8.2) converge to the two branches.
 The reader is a separate AI reader. It read the Lean statement and its definitions without the printed text and without the proof, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.CoefficientForms
 open DNPOS hiding phi

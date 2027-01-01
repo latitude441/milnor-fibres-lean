@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.HalfPlanesLines
-import Library.MilnorSteps.UpComplNull
+module
+
+public import MilnorFibres.ShortProofs.HalfPlanesLines
+public import Library.MilnorSteps.UpComplNull
+
+@[expose] public section
 
 /-!
 # Lemma 8.8
@@ -41,7 +45,6 @@ The Lean statement:
 The statement is for each `n ≥ 2` and `m ≥ 1`, for `x ≠ 0` in `Π_{n,m}` with `r_1(x) = r_2(x) = 0`; the print has odd `m`. Notation: `upot = u = |Im F|`, `Up = {u > 0}` outside the pole, `Comps` = the components `Ω_j`, `gp u` = the branch `g_j`, `gi`, `g0` = `g_∞`, `g_0` given by their squares and leading terms, `aa`, `bb` at `-1` = `r_1`, `r_2`, `zc x = 0` = "0 is a pole", `Xor'` = "exactly one".
 USED FROM THE LIBRARY: the potential `u` (`pot_phi`), the primitive `H` at the ends and the growth of `φ` (`area_main`, first part only).
 -/
-set_option linter.all false
 namespace MilnorFibres.HalfPlanes
 open Complex Set MeasureTheory Filter Topology Metric PLZ1
 
@@ -462,5 +465,4 @@ theorem half_new (hn : 2 ≤ n) {m : ℕ} (hm : 1 ≤ m) {x : Fin n → ℂ} (hx
       rw [h5, hr2 hz0 p (norm_pos_iff.1 hp0) (hpε.trans_le ((min_le_right _ _).trans (min_le_left _ _)))]
       push_cast; ring
 
-#print axioms half_new
 end MilnorFibres.HalfPlanes

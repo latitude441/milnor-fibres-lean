@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.CoordOfPer
-import Library.MilnorTools.ExpSmulSmul
-import Library.MilnorTools.TubeOfHol
-import Library.MilnorTools.FrameOfIndep
-import Library.MilnorTools.ProdFlatMapEq
-import Library.MilnorTools.OrientBelongs
-import Library.MilnorTools.TframeNear
+module
+
+public import Library.MilnorTools.CoordOfPer
+public import Library.MilnorTools.ExpSmulSmul
+public import Library.MilnorTools.TubeOfHol
+public import Library.MilnorTools.FrameOfIndep
+public import Library.MilnorTools.ProdFlatMapEq
+public import Library.MilnorTools.OrientBelongs
+public import Library.MilnorTools.TframeNear
+
+@[expose] public section
 
 /-!
 # The period map is a real analytic diffeomorphism of the orbit space

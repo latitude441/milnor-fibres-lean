@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.PowEqZeroIffOfPos
+module
+
+public import Library.MilnorSteps.PowEqZeroIffOfPos
+
+@[expose] public section
 
 /-!
 # Integrals of a square root along near paths
@@ -22,11 +26,10 @@ integrals is the difference of a primitive at the two points. The three parts gi
 FIDELITY STATEMENT
 
 A support file of Lemma 8.3. Its theorems are steps of the proof; the paper does not state them alone.
-Reader verdict: none, because no numbered statement of the paper is here.
+AI reader verdict: none, because no numbered statement of the paper is here.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.PathIntegrals
 open Complex Set MeasureTheory Filter Topology Metric

@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step29.Basic
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.ParkingComplex.Step13.Main
-import Library.ParkingComplex.Step13.Glue
-import Library.ParkingComplex.Step19.Main
+module
+
+public import Library.ParkingComplex.Step29.Basic
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.ParkingComplex.Step13.Main
+public import Library.ParkingComplex.Step13.Glue
+public import Library.ParkingComplex.Step19.Main
+
+@[expose] public section
 
 /-!
 # Signs of the form on the simple roots: the statements that this folder uses

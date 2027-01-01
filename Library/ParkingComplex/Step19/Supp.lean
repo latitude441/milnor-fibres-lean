@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step19.Glue
+module
+
+public import Library.ParkingComplex.Step19.Glue
+
+@[expose] public section
 
 /-!
 # A root whose support has no edge is simple up to the sign

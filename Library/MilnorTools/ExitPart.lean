@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.QfFlip
-import Library.MilnorTools.TwoOfCos
+module
+
+public import Library.MilnorTools.QfFlip
+public import Library.MilnorTools.TwoOfCos
+
+@[expose] public section
 
 /-!
 # The root pairings along a section that leaves a stratum point
@@ -27,7 +31,6 @@ is in the tube of the wall. The last statement is (2) for the simple root `l`.
 FIDELITY. Support file: it states no printed result of a paper.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

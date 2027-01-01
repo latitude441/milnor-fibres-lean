@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.MemClTube
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Library.MilnorTools.MemClTube
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 /-!
 # The orbit space as a complex manifold, and period maps as biholomorphic maps
@@ -218,9 +222,17 @@ theorem hol_of {X Y : Type} [TopologicalSpace X] [ChartedSpace (B → ℂ) X] [I
 /-- a homeomorphism between open sets that is holomorphic in both directions, near each point -/
 theorem loc_diffeo {X Y : Type} [TopologicalSpace X] [ChartedSpace (B → ℂ) X] [TopologicalSpace Y] [ChartedSpace (B → ℂ) Y] {f : X → Y} (K : OpenPartialHomeomorph X Y) (hK : ∀ x ∈ K.source, f x = K x) {x : X} (hx : x ∈ K.source)
     (h1 : ∀ x ∈ K.source, ContMDiffAt 𝓘(ℂ, B → ℂ) 𝓘(ℂ, B → ℂ) ω f x) (h2 : ∀ y ∈ K.target, ContMDiffAt 𝓘(ℂ, B → ℂ) 𝓘(ℂ, B → ℂ) ω K.symm y) : IsLocalDiffeomorphAt 𝓘(ℂ, B → ℂ) 𝓘(ℂ, B → ℂ) ω f x := by
-  refine ⟨⟨K.toPartialEquiv, K.open_source, K.open_target, fun x hx => ?_, fun y hy => (h2 y hy).contMDiffWithinAt⟩, hx, hK⟩
-  refine ((h1 x hx).congr_of_eventuallyEq ?_).contMDiffWithinAt
-  filter_upwards [K.open_source.mem_nhds hx] with x' hx' using (hK x' hx').symm
+  let e : PartialEquiv X Y :=
+    { toFun := f
+      invFun := K.symm
+      source := K.source
+      target := K.target
+      map_source' := fun x hx => by rw [hK x hx]; exact K.map_source hx
+      map_target' := fun y hy => K.map_target hy
+      left_inv' := fun x hx => by rw [hK x hx]; exact K.left_inv hx
+      right_inv' := fun y hy => by rw [hK _ (K.map_target hy)]; exact K.right_inv hy }
+  exact PartialDiffeomorph.isLocalDiffeomorphAt 𝓘(ℂ, B → ℂ) 𝓘(ℂ, B → ℂ) ω
+    ⟨e, K.open_source, K.open_target, fun x hx => (h1 x hx).contMDiffWithinAt, fun y hy => (h2 y hy).contMDiffWithinAt⟩ hx
 
 end Gen
 

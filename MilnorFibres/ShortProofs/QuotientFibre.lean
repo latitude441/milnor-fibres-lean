@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.DegreeSymmetry
-import Library.MilnorLevels.ReflectionFibres
+module
+
+public import Library.MilnorLevels.DegreeSymmetry
+public import Library.MilnorLevels.ReflectionFibres
+
+@[expose] public section
 
 /-!
 # Remark 9.1 (the quotient by W): the quotient of the fibre and the number of the spheres
@@ -33,7 +37,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.QuotientFibre
 open MvPolynomial Module Matrix Topology
@@ -109,7 +112,3 @@ theorem degrees_symmetric {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterM
   (L101MS.unitProof_L101MS B W M cs hM χ d hd).1
 end MilnorFibres.QuotientFibre
 end
-#print axioms MilnorFibres.QuotientFibre.fibre_mod_W
-#print axioms MilnorFibres.QuotientFibre.product_eq
-#print axioms MilnorFibres.QuotientFibre.number_of_spheres
-#print axioms MilnorFibres.QuotientFibre.degrees_symmetric

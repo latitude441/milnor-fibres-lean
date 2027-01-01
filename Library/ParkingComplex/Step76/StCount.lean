@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step76.XiBase
-import Library.ParkingComplex.Step76.Coord
-import Library.ParkingComplex.Step76.StarPoint
-import Library.ParkingComplex.Step76.StarOnly
-import Mathlib
+module
+
+public import Library.ParkingComplex.Step76.XiBase
+public import Library.ParkingComplex.Step76.Coord
+public import Library.ParkingComplex.Step76.StarPoint
+public import Library.ParkingComplex.Step76.StarOnly
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # A general point in exactly one cone of the doubled complex

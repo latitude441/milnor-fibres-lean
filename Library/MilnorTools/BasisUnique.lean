@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DetNeZero
-import Library.MilnorTools.ForkAltProdZero
+module
+
+public import Library.MilnorTools.DetNeZero
+public import Library.MilnorTools.ForkAltProdZero
+
+@[expose] public section
 
 /-!
 # The transition element between two clusters

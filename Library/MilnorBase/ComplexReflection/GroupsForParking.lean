@@ -2,21 +2,25 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.ComplexReflection.Groups
-import Mathlib
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorBase.Noncrossing.RotationNumbers
-import Library.MilnorTools.MapMemFacesPush
-import Library.ParkingComplex.Step2.Basic
-import Library.ParkingComplex.Step2.Defs
-import Library.MilnorBase.CoxeterGroups.ParabolicMembership
-import Library.ParkingComplex.Step2.CoxGeom
-import Library.MilnorBase.CoxeterGroups.ParabolicCosets
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Library.ParkingComplex.Step20.Glue
-import Library.MilnorBase.RootSystem.Fixer
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.Noncrossing.ReflectionLength
+module
+
+public import Library.MilnorBase.ComplexReflection.Groups
+public import Mathlib
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorBase.Noncrossing.RotationNumbers
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.ParkingComplex.Step2.Basic
+public import Library.ParkingComplex.Step2.Defs
+public import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+public import Library.ParkingComplex.Step2.CoxGeom
+public import Library.MilnorBase.CoxeterGroups.ParabolicCosets
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Library.ParkingComplex.Step20.Glue
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.Noncrossing.ReflectionLength
+
+@[expose] public section
 
 /-!
 # Factorizations, the duality and the interval below a regular element

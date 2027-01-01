@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step74.SphPerm
-import Library.ParkingComplex.Step74.Fan
-import Library.ParkingComplex.Step74.RowIso
-import Library.MilnorBase.RootSystem.FormABridge
+module
+
+public import Library.ParkingComplex.Step74.SphPerm
+public import Library.ParkingComplex.Step74.Fan
+public import Library.ParkingComplex.Step74.RowIso
+public import Library.MilnorBase.RootSystem.FormABridge
+
+@[expose] public section
 
 /-!
 # Restriction to a set of vertices, and an isomorphism

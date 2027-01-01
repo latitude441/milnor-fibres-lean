@@ -8,16 +8,21 @@ The upstream copyright and author notices are retained below.
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Authors: Álvaro Begué
 -/
-import Library.ThirdParty.Schoenflies.RefinementStars
-import Library.ThirdParty.Schoenflies.OverlayGraph
-import Library.ThirdParty.Schoenflies.SkeletonAccess
-import Library.ThirdParty.Schoenflies.Graph.RelativeEar
-import Library.ThirdParty.Schoenflies.Graph.Relabel
-import Library.ThirdParty.Schoenflies.Graph.CycleJordan
-import Library.ThirdParty.Schoenflies.JordanClosed
-import Library.ThirdParty.Schoenflies.BoundaryCyclesGenerated
-import Library.ThirdParty.Schoenflies.MatchedSplit
-import Library.ThirdParty.Schoenflies.MatchedArc
+module
+
+public import Library.ThirdParty.Schoenflies.RefinementStars
+public import Library.ThirdParty.Schoenflies.OverlayGraph
+public import Library.ThirdParty.Schoenflies.SkeletonAccess
+public import Library.ThirdParty.Schoenflies.Graph.RelativeEar
+public import Library.ThirdParty.Schoenflies.Graph.Relabel
+public import Library.ThirdParty.Schoenflies.Graph.CycleJordan
+public import Library.ThirdParty.Schoenflies.JordanClosed
+public import Library.ThirdParty.Schoenflies.BoundaryCyclesGenerated
+public import Library.ThirdParty.Schoenflies.MatchedSplit
+public import Library.ThirdParty.Schoenflies.MatchedArc
+
+@[expose] public section
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/SchoenfliesTheorem/FiniteTransfer.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

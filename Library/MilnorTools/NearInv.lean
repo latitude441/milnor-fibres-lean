@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TwoOfCos
-import Library.MilnorTools.SmulSimple
+module
+
+public import Library.MilnorTools.TwoOfCos
+public import Library.MilnorTools.SmulSimple
+
+@[expose] public section
 
 /-!
 # The start section near a vertex, and its formula
@@ -21,7 +25,6 @@ FIDELITY. This is a support file. It states no printed result of the paper.
 namespace HOLM
 end HOLM
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

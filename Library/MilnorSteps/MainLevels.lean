@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RowsAll
-import Library.MilnorTools.RootSign
+module
+
+public import Library.MilnorTools.RowsAll
+public import Library.MilnorTools.RootSign
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -21,7 +25,7 @@ The Lean proof is not this one for `PLZ1M.main_thm` at odd levels: there it goes
 FIDELITY STATEMENT
 
 * `PLZ1M.main_thm` (Theorem 7.1). `PLZ1M.main_thm` is for each `m ≥ 2` and both actions, by `R` and by `R⁻¹`; it says also that a good form exists. It contains the printed theorem. Its proof for odd `m` is another one than the print: it goes by the types of `W`. `PLUF.odd_level` is proved along the printed proof, without the list of types; it is for odd `m ≥ 3` and the action by `R`. The case `R⁻¹` follows for the form `x ↦ conj f(conj x)`, as in the text. The complex is the library model: its vertices are the coloured almost positive roots.
-  Reader verdict: STRONGER than the printed statement 7.1: All of 7.1, and also even m and the existence of a good form. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: STRONGER than the printed statement 7.1: All of 7.1, and also even m and the existence of a good form. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 noncomputable section

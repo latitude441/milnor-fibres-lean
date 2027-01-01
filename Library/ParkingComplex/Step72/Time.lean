@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step72.Lev
-import Library.ParkingComplex.Step72.Points
-import Library.ParkingComplex.Step72.Rot
-import Library.ParkingComplex.Step59.BaseApi
+module
+
+public import Library.ParkingComplex.Step72.Lev
+public import Library.ParkingComplex.Step72.Points
+public import Library.ParkingComplex.Step72.Rot
+public import Library.ParkingComplex.Step59.BaseApi
+
+@[expose] public section
 
 /-!
 # Orthogonality of compatible positive roots in the order of the levels

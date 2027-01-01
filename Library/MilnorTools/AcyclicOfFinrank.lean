@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.OrientBelongs
-import Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.TrivialCoeff
+module
+
+import all Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.Grading
+import all Library.ThirdParty.Algebra.Homology.Ginzburg.ThreeDimensional
+public import Library.MilnorTools.OrientBelongs
+public import Library.ThirdParty.RepresentationTheory.Quiver.PathAlgebra.TrivialCoeff
+
+@[expose] public section
 
 /-!
 # The simple objects of the finite-dimensional derived category of a Ginzburg algebra: existence, uniqueness, generation

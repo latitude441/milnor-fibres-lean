@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step62.Basic
-import Library.ParkingComplex.Step62.Shared
-import Library.ParkingComplex.Step62.Iso
-import Library.ParkingComplex.Step62.Exch
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Step43.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step47.Main
+module
+
+public import Library.ParkingComplex.Step62.Basic
+public import Library.ParkingComplex.Step62.Shared
+public import Library.ParkingComplex.Step62.Iso
+public import Library.ParkingComplex.Step62.Exch
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Step43.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step47.Main
+
+@[expose] public section
 
 /-!
 # The orbit complexes of the two colourings

@@ -2,27 +2,31 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step37.Basic
-import Library.ParkingComplex.Step29.Glue
-import Library.ParkingComplex.Step29.Basic
-import Library.ParkingComplex.Step25.Main
-import Library.ParkingComplex.Step27.Glue
-import Library.ParkingComplex.Step27.Basic
-import Library.ParkingComplex.Step27.Irred
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.GroupTheory.Perm.List
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.SetTheory.Cardinal.Order
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Library.ParkingComplex.Step19.Main
-import Library.ParkingComplex.Step13.Main
-import Library.ParkingComplex.Step13.Glue
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorBase.RootSystem.FormABridge
-import Library.MilnorBase.RootSystem.Main
+module
+
+public import Library.ParkingComplex.Step37.Basic
+public import Library.ParkingComplex.Step29.Glue
+public import Library.ParkingComplex.Step29.Basic
+public import Library.ParkingComplex.Step25.Main
+public import Library.ParkingComplex.Step27.Glue
+public import Library.ParkingComplex.Step27.Basic
+public import Library.ParkingComplex.Step27.Irred
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.GroupTheory.Perm.List
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.SetTheory.Cardinal.Order
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Library.ParkingComplex.Step19.Main
+public import Library.ParkingComplex.Step13.Main
+public import Library.ParkingComplex.Step13.Glue
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorBase.RootSystem.FormABridge
+public import Library.MilnorBase.RootSystem.Main
+
+@[expose] public section
 
 /-!
 # Two properties of the form: the statements that this folder uses

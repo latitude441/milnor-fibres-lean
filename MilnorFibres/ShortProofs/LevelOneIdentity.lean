@@ -2,12 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorLevels.LevelOneReduction
-import Library.MilnorTools.ProdOtherColourFundW
-import Library.MilnorTools.BasisOfTri
-import Library.MilnorTools.GCSimple
-import Library.MilnorTools.SegSwapE
+module
+
+public import Mathlib
+public import Library.MilnorLevels.LevelOneReduction
+public import Library.MilnorTools.ProdOtherColourFundW
+public import Library.MilnorTools.BasisOfTri
+public import Library.MilnorTools.GCSimple
+public import Library.MilnorTools.SegSwapE
+
+@[expose] public section
 
 /-!
 # Level one: the identity is not a possible choice of the map `Ψ` for `B_n`, `n ≥ 79`, and `D_n`, `n ≥ 80`
@@ -877,7 +881,6 @@ end Core6
 
 section Arm1
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace ARM
 open F1 F16 FUSSPL Finset
@@ -1060,7 +1063,6 @@ end Arm1
 
 section Arm2
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace ARM
 open F1 F16 FUSSPL Finset
@@ -1168,7 +1170,6 @@ end Arm2
 
 section Arm3
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace ARM
 open F1 F16 F18 FUSSPL Finset MILROT LEVONE MvPolynomial
@@ -1258,7 +1259,6 @@ end Arm3
 
 section Arm4
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace ARM
 open F1 F16 F18 FUSSPL Finset MILROT LEVONE MvPolynomial
@@ -1455,7 +1455,6 @@ end Arm4
 
 section Arm5
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace ARM
 open F1 F16 F18 FUSSPL Finset MILROT LEVONE MvPolynomial

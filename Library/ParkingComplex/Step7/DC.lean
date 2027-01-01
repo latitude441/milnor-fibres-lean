@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step7.Defs
-import Library.ParkingComplex.Step7.Bridge
-import Library.MilnorBase.CoxeterGroups.ParabolicCosets
-import Library.MilnorBase.CoxeterGroups.ExchangeCondition
+module
+
+public import Library.ParkingComplex.Step7.Defs
+public import Library.ParkingComplex.Step7.Bridge
+public import Library.MilnorBase.CoxeterGroups.ParabolicCosets
+public import Library.MilnorBase.CoxeterGroups.ExchangeCondition
+
+@[expose] public section
 
 /-!
 # Minimal coset representatives and the lemma of Deodhar

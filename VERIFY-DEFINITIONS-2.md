@@ -1,11 +1,11 @@
 # Verification guide, third part, continued: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.5`. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 725 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.9`. Lean printed the definitions for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The file names and the line numbers are those of this release. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 725 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
 
 ### File `Library/MilnorTools/RightForm.lean`
 
 <a id="def-dnpos-kap"></a>
-**`DNPOS.kap`** (line 30). `κ = m (n - 1) + 1`, half of the degree.
+**`DNPOS.kap`** (line 34). `κ = m (n - 1) + 1`, half of the degree.
 
 ```lean
 def DNPOS.kap : ℕ → ℕ → ℕ :=
@@ -13,7 +13,7 @@ fun (n m : ℕ) ↦ m * (n - 1) + 1
 ```
 
 <a id="def-dnpos-rho2"></a>
-**`DNPOS.rho2`** (line 36). The residue at infinity.
+**`DNPOS.rho2`** (line 40). The residue at infinity.
 
 ```lean
 def DNPOS.rho2 : {n : ℕ} → ℕ → ℂ → (Fin n → ℂ) → ℂ :=
@@ -23,7 +23,7 @@ fun {n : ℕ} (m : ℕ) (e : ℂ) (x : Fin n → ℂ) ↦ e * Complex.I * DNPOS.
 Uses: [`DNPOS.uc`](VERIFY-DEFINITIONS.md#def-dnpos-uc), [`DNPOS.kap`](#def-dnpos-kap).
 
 <a id="def-dnpos-rho1"></a>
-**`DNPOS.rho1`** (line 39). The residue at zero.
+**`DNPOS.rho1`** (line 43). The residue at zero.
 
 ```lean
 def DNPOS.rho1 : {n : ℕ} → ℕ → ℂ → (Fin n → ℂ) → ℂ :=
@@ -35,7 +35,7 @@ Uses: [`DNPOS.vc`](VERIFY-DEFINITIONS.md#def-dnpos-vc).
 ### File `Library/MilnorTools/RootDescend.lean`
 
 <a id="def-fusslink-setfin"></a>
-**`FUSSLINK.setFin`** (line 118). The finite set structure of a set of nodes (any one would do).
+**`FUSSLINK.setFin`** (line 122). The finite set structure of a set of nodes (any one would do).
 
 ```lean
 @[instance_reducible] def FUSSLINK.setFin : {B : Type} → [Fintype B] → (K : Set B) → Fintype ↑K :=
@@ -43,7 +43,7 @@ fun {B : Type} [Fintype B] (K : Set B) ↦ Fintype.ofFinite ↑K
 ```
 
 <a id="def-fusslink-pcs"></a>
-**`FUSSLINK.pcs`** (line 132). The standard parabolic subgroup `W_K` with its Coxeter system.
+**`FUSSLINK.pcs`** (line 136). The standard parabolic subgroup `W_K` with its Coxeter system.
 
 ```lean
 @[reducible] def FUSSLINK.pcs : {B W : Type} →
@@ -58,7 +58,7 @@ fun {B W : Type} [Group W] [Finite W] {M : CoxeterMatrix B} (cs : CoxeterSystem 
 Uses: [`F13.parabolic`](#def-f13-parabolic), [`F13.restrictMatrix`](#def-f13-restrictmatrix), [`F59.OppAux.compCs`](#def-f59-oppaux-compcs).
 
 <a id="def-fusslink-em"></a>
-**`FUSSLINK.em`** (line 135). The inclusion of the span of the simple roots of `K`.
+**`FUSSLINK.em`** (line 139). The inclusion of the span of the simple roots of `K`.
 
 ```lean
 @[reducible] def FUSSLINK.em : {B : Type} → (K : Set B) → (↑K →₀ ℝ) → B →₀ ℝ :=
@@ -66,7 +66,7 @@ fun {B : Type} (K : Set B) ↦ Finsupp.mapDomain Subtype.val
 ```
 
 <a id="def-fusslink-pchi"></a>
-**`FUSSLINK.pchi`** (line 138). The colouring of `K`.
+**`FUSSLINK.pchi`** (line 142). The colouring of `K`.
 
 ```lean
 @[reducible] def FUSSLINK.pchi : {B W : Type} →
@@ -82,7 +82,7 @@ fun {B W : Type} [Group W] [Finite W] {M : CoxeterMatrix B} {cs : CoxeterSystem 
 Uses: [`F59.OppAux.compChi`](#def-f59-oppaux-compchi), [`F13.parabolic`](#def-f13-parabolic), [`F13.restrictMatrix`](#def-f13-restrictmatrix), [`FUSSLINK.pcs`](#def-fusslink-pcs), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-fusslink-comps"></a>
-**`FUSSLINK.Comps`** (line 268). **THE COMPONENTS OF THE COMPLEMENT OF `N`**: the sets `P 0, ..., P (r-1)` of nodes are the vertex sets of the connected components of the Coxeter graph on the nodes outside `N`: they cover the complement of `N`, they are disjoint, nodes of different sets commute, and each `P j` carries a connected Coxeter graph.
+**`FUSSLINK.Comps`** (line 272). **THE COMPONENTS OF THE COMPLEMENT OF `N`**: the sets `P 0, ..., P (r-1)` of nodes are the vertex sets of the connected components of the Coxeter graph on the nodes outside `N`: they cover the complement of `N`, they are disjoint, nodes of different sets commute, and each `P j` carries a connected Coxeter graph.
 
 ```lean
 structure FUSSLINK.Comps {B : Type} (M : CoxeterMatrix B) (N : Finset B) {r : ℕ} (P : Fin r → Set B) : Prop
@@ -104,7 +104,7 @@ Uses: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F13.restrictMatr
 ### File `Library/MilnorTools/RotToPMul.lean`
 
 <a id="def-rotlev-eigc"></a>
-**`ROTLEV.EigC`** (line 40). The eigenspace `{ x ∈ V_ℂ : w x = exp(2πi j/(mh + 2)) x }` of a pair `p = (j, w)`; `V_ℂ = ℂ ⊗ V`, `h` is the order of the Coxeter element (`χ.order`).
+**`ROTLEV.EigC`** (line 44). The eigenspace `{ x ∈ V_ℂ : w x = exp(2πi j/(mh + 2)) x }` of a pair `p = (j, w)`; `V_ℂ = ℂ ⊗ V`, `h` is the order of the Coxeter element (`χ.order`).
 
 ```lean
 def ROTLEV.EigC : {B W : Type} →
@@ -120,7 +120,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem
 Uses: [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-rotlev-em"></a>
-**`ROTLEV.EM`** (line 45). The space `E(D, H)` of the `x ∈ V_ℂ` with `g x = x` for each `g ∈ D` and `w x = exp(2πi j/(mh + 2)) x` for each `(j, w) ∈ H`.
+**`ROTLEV.EM`** (line 49). The space `E(D, H)` of the `x ∈ V_ℂ` with `g x = x` for each `g ∈ D` and `w x = exp(2πi j/(mh + 2)) x` for each `(j, w) ∈ H`.
 
 ```lean
 def ROTLEV.EM : {B W : Type} →
@@ -139,7 +139,7 @@ Uses: [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`ROTLEV.EigC`](#def-rotlev-eigc),
 ### File `Library/MilnorTools/ScalOfComm.lean`
 
 <a id="def-clhreal-dj"></a>
-**`CLHREAL.Dj`** (line 43). The convex set `D_j^±` (`s = 1` or `s = -1`): `Re (b, z) > 0` for each positive root `b` that is not `α_j`, and `s Im (α_j, z) > 0`.
+**`CLHREAL.Dj`** (line 47). The convex set `D_j^±` (`s = 1` or `s = -1`): `Re (b, z) > 0` for each positive root `b` that is not `α_j`, and `s Im (α_j, z) > 0`.
 
 ```lean
 def CLHREAL.Dj : {B W : Type} →
@@ -153,7 +153,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`F16.aPos`](VERIFY.md#def-f16-apos), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`VIII10A.Lbl`](VERIFY.md#def-viii10a-lbl), [`F16.IsNonneg`](VERIFY.md#def-f16-isnonneg), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-clhreal-wa"></a>
-**`CLHREAL.wa`** (line 47). The action of `g ∈ W` on `V_ℂ`, in the complex coordinates.
+**`CLHREAL.wa`** (line 51). The action of `g ∈ W` on `V_ℂ`, in the complex coordinates.
 
 ```lean
 def CLHREAL.wa : {B W : Type} →
@@ -167,7 +167,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`CLFOLDOPP.vc`](VERIFY.md#def-clfoldopp-vc), [`CLFOLDOPP.vcH`](VERIFY-DEFINITIONS.md#def-clfoldopp-vch), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`CLCHART.instMulActionVC`](VERIFY.md#def-clchart-instmulactionvc).
 
 <a id="def-clhreal-pr"></a>
-**`CLHREAL.PR`** (line 974). The finite set of the positive roots.
+**`CLHREAL.PR`** (line 978). The finite set of the positive roots.
 
 ```lean
 def CLHREAL.PR : {B W : Type} →
@@ -179,7 +179,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`F16.aPos`](VERIFY.md#def-f16-apos), [`F16.IsNonneg`](VERIFY.md#def-f16-isnonneg).
 
 <a id="def-clhreal-wc"></a>
-**`CLHREAL.wC`** (line 1138). The action of `g` on `V_ℂ` as a linear map.
+**`CLHREAL.wC`** (line 1142). The action of `g` on `V_ℂ` as a linear map.
 
 ```lean
 def CLHREAL.wC : {B W : Type} →
@@ -195,7 +195,7 @@ Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersys
 ### File `Library/MilnorTools/SeedAt.lean`
 
 <a id="def-vtx-us"></a>
-**`VTX.US`** (line 60). The space `U = Π_c V_c`, in the coordinates of the simple roots.
+**`VTX.US`** (line 63). The space `U = Π_c V_c`, in the coordinates of the simple roots.
 
 ```lean
 @[reducible] def VTX.US : {B : Type} → {r : ℕ} → (Fin r → Set B) → Type :=
@@ -203,7 +203,7 @@ fun {B : Type} {r : ℕ} (P : Fin r → Set B) ↦ (c : Fin r) → ↑(P c) → 
 ```
 
 <a id="def-vtx-ac"></a>
-**`VTX.ac`** (line 63). The action of `W` on the coordinates.
+**`VTX.ac`** (line 66). The action of `W` on the coordinates.
 
 ```lean
 def VTX.ac : {B W : Type} →
@@ -217,7 +217,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`CLFOLDOPP.vc`](VERIFY.md#def-clfoldopp-vc), [`CLFOLDOPP.vcH`](VERIFY-DEFINITIONS.md#def-clfoldopp-vch), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`CLCHART.instMulActionVC`](VERIFY.md#def-clchart-instmulactionvc).
 
 <a id="def-vtx-issec"></a>
-**`VTX.IsSec`** (line 72). `ξ` is a holomorphic, equivariant section of the local forms `p` near the point `z` of the ray: `p (ξ u) = u`, `ξ 0 = z`.
+**`VTX.IsSec`** (line 75). `ξ` is a holomorphic, equivariant section of the local forms `p` near the point `z` of the ray: `p (ξ u) = u`, `ξ 0 = z`.
 
 ```lean
 structure VTX.IsSec {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
@@ -247,7 +247,7 @@ Uses: [`VTX.ac`](#def-vtx-ac), [`FUSSLINK.setFin`](#def-fusslink-setfin), [`VTX.
 ### File `Library/MilnorTools/ShWinInj.lean`
 
 <a id="def-linkm-va"></a>
-**`LINKM.va`** (line 40). The place of the vertex `v_i`: `(0, i)` for a node of the colour `0` (`false`), `(-1, i)` for a node of the colour `1` (`true`).
+**`LINKM.va`** (line 44). The place of the vertex `v_i`: `(0, i)` for a node of the colour `0` (`false`), `(-1, i)` for a node of the colour `1` (`true`).
 
 ```lean
 def LINKM.va : {B W : Type} →
@@ -259,7 +259,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} (χ : 
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-linkm-vt"></a>
-**`LINKM.vt`** (line 43). The vertex `g v_i = [va i; g ω_i]`; its stabiliser in `W` is `g W_(I - i) g⁻¹`.
+**`LINKM.vt`** (line 47). The vertex `g v_i = [va i; g ω_i]`; its stabiliser in `W` is `g W_(I - i) g⁻¹`.
 
 ```lean
 def LINKM.vt : {B W : Type} →
@@ -274,7 +274,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`LINKM.va`](#def-linkm-va), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`TUBE.Vx`](VERIFY-DEFINITIONS.md#def-tube-vx), [`VIII11M.cl`](VERIFY.md#def-viii11m-cl), [`TWM.fundW`](VERIFY.md#def-twm-fundw).
 
 <a id="def-linkm-pm"></a>
-**`LINKM.pm`** (line 49). The map on pairs `(place, vector)` of the component `W_c`: `(x', y') ↦ (κ x', g (y' + τ(x') ω_i))`.
+**`LINKM.pm`** (line 53). The map on pairs `(place, vector)` of the component `W_c`: `(x', y') ↦ (κ x', g (y' + τ(x') ω_i))`.
 
 ```lean
 def LINKM.pm : {B W : Type} →
@@ -295,7 +295,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} {r : ℕ} {P : Fin r → Set B}
 Uses: [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSLINK.em`](#def-fusslink-em), [`TWM.fundW`](VERIFY.md#def-twm-fundw).
 
 <a id="def-linkm-ph"></a>
-**`LINKM.ph`** (line 53). **the vertex map** `φ_c`: a vertex `[x'; y']` of the complex of `W_c` goes to `[κ x'; g (y' + τ(x') ω_i)]`.
+**`LINKM.ph`** (line 57). **the vertex map** `φ_c`: a vertex `[x'; y']` of the complex of `W_c` goes to `[κ x'; g (y' + τ(x') ω_i)]`.
 
 ```lean
 def LINKM.ph : {B W : Type} →
@@ -315,7 +315,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} {r : ℕ} {P : Fin r → Set B}
 Uses: [`LINKM.pm`](#def-linkm-pm), [`TUBE.Vx`](VERIFY-DEFINITIONS.md#def-tube-vx).
 
 <a id="def-linkm-star"></a>
-**`LINKM.Star`** (line 56). **the facet at `g v_i` of a family of facets of the components**: `g v_i` and the images of the vertices of all `F c`.
+**`LINKM.Star`** (line 60). **the facet at `g v_i` of a family of facets of the components**: `g v_i` and the images of the vertices of all `F c`.
 
 ```lean
 def LINKM.Star : {B W : Type} →
@@ -340,7 +340,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`LINKM.ph`](#def-linkm-ph), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`TUBE.Vx`](VERIFY-DEFINITIONS.md#def-tube-vx), [`LINKM.vt`](#def-linkm-vt).
 
 <a id="def-linkm-cstar"></a>
-**`LINKM.CStar`** (line 60). The cluster at `v_i` of a family of clusters of the components.
+**`LINKM.CStar`** (line 64). The cluster at `v_i` of a family of clusters of the components.
 
 ```lean
 def LINKM.CStar : {B W : Type} →
@@ -361,7 +361,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.SL`](VERIFY.md#def-viii11m-sl), [`LINKM.va`](#def-linkm-va), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-linkm-pg"></a>
-**`LINKM.Pg`** (line 64). The cluster of the places at the time `s` and of the places at the time `s + 1 + p h`; it is the cluster of the times `s` and `s - 1 - (m - p) h`, so `Pg 0 p = TUBE.Pos (m - p)`.
+**`LINKM.Pg`** (line 68). The cluster of the places at the time `s` and of the places at the time `s + 1 + p h`; it is the cluster of the times `s` and `s - 1 - (m - p) h`, so `Pg 0 p = TUBE.Pos (m - p)`.
 
 ```lean
 def LINKM.Pg : {B W : Type} →
@@ -376,7 +376,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.SL`](VERIFY.md#def-viii11m-sl), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-linkm-pts"></a>
-**`LINKM.Pts`** (line 68). `u_c` are the parts of `w ∈ W_(I - i)` in the components.
+**`LINKM.Pts`** (line 72). `u_c` are the parts of `w ∈ W_(I - i)` in the components.
 
 ```lean
 def LINKM.Pts : {B W : Type} →
@@ -395,7 +395,7 @@ fun {B W : Type} [Group W] [Finite W] {M : CoxeterMatrix B} {r : ℕ} {P : Fin r
 Uses: [`F13.parabolic`](#def-f13-parabolic), [`F13.restrictMatrix`](#def-f13-restrictmatrix), [`FUSSLINK.pcs`](#def-fusslink-pcs), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`FUSSLINK.em`](#def-fusslink-em).
 
 <a id="def-linkm-labels"></a>
-**`LINKM.LABELS`** (line 79). **THE LABELS** (Lemma 1.2 (a) to (d)).
+**`LINKM.LABELS`** (line 83). **THE LABELS** (Lemma 1.2 (a) to (d)).
 
 ```lean
 structure LINKM.LABELS {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
@@ -550,7 +550,7 @@ constructor:
 Uses: [`FUSSPL.shk`](VERIFY.md#def-fusspl-shk), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`VIII11M.Cp`](VERIFY.md#def-viii11m-cp), [`VIII11M.bk`](VERIFY.md#def-viii11m-bk), [`F13.parabolic`](#def-f13-parabolic), [`F13.restrictMatrix`](#def-f13-restrictmatrix), [`VIII11M.Lp`](VERIFY.md#def-viii11m-lp), [`VIII11M.SL`](VERIFY.md#def-viii11m-sl), [`FUSSPL.up`](VERIFY.md#def-fusspl-up), [`FUSSPL.sgv`](VERIFY.md#def-fusspl-sgv), [`FUSSLINK.pchi`](#def-fusslink-pchi), [`FUSSLINK.setFin`](#def-fusslink-setfin), [`LINKM.va`](#def-linkm-va), [`FUSSLINK.pcs`](#def-fusslink-pcs), [`FUSSLINK.em`](#def-fusslink-em), [`FUSSPL.lv`](VERIFY.md#def-fusspl-lv), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl), [`TWM.fundW`](VERIFY.md#def-twm-fundw), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-linkm-clusters"></a>
-**`LINKM.CLUSTERS`** (line 102). **THE CLUSTERS**: the `m`-clusters that contain the label of `v_i` correspond one to one to the families of `m`-clusters of the components; the clusters `Pg s p`, `s` the time of `v_i`, correspond to each other.
+**`LINKM.CLUSTERS`** (line 106). **THE CLUSTERS**: the `m`-clusters that contain the label of `v_i` correspond one to one to the families of `m`-clusters of the components; the clusters `Pg s p`, `s` the time of `v_i`, correspond to each other.
 
 ```lean
 def LINKM.CLUSTERS : {B W : Type} →
@@ -580,7 +580,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 Uses: [`F13.parabolic`](#def-f13-parabolic), [`F13.restrictMatrix`](#def-f13-restrictmatrix), [`FUSSLINK.pchi`](#def-fusslink-pchi), [`FUSSLINK.setFin`](#def-fusslink-setfin), [`LINKM.va`](#def-linkm-va), [`FUSSLINK.pcs`](#def-fusslink-pcs), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`LINKM.Pg`](#def-linkm-pg), [`LINKM.CStar`](#def-linkm-cstar), [`VIII11M.IsCl`](VERIFY.md#def-viii11m-iscl).
 
 <a id="def-linkm-facets"></a>
-**`LINKM.FACETS`** (line 107). **THE FACETS** (Lemma 1.2 (f)): for each `g` the facets that contain `g v_i` correspond one to one to the families of facets of the components; `φ_c v` is in the facet of `F` if and only if `v` is in `F c`, and it is not `g v_i` (that `φ_c` is one to one follows by hand from `sh`, `inj` and `tw`); the group element; the group `W_(I - i)`.
+**`LINKM.FACETS`** (line 111). **THE FACETS** (Lemma 1.2 (f)): for each `g` the facets that contain `g v_i` correspond one to one to the families of facets of the components; `φ_c v` is in the facet of `F` if and only if `v` is in `F c`, and it is not `g v_i` (that `φ_c` is one to one follows by hand from `sh`, `inj` and `tw`); the group element; the group `W_(I - i)`.
 
 ```lean
 def LINKM.FACETS : {B W : Type} →
@@ -627,7 +627,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 Uses: [`VIII11M.Vtx`](VERIFY-DEFINITIONS.md#def-viii11m-vtx), [`F16.parabolic`](VERIFY-DEFINITIONS.md#def-f16-parabolic), [`LINKM.ph`](#def-linkm-ph), [`F13.parabolic`](#def-f13-parabolic), [`F13.restrictMatrix`](#def-f13-restrictmatrix), [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`FUSSLINK.pchi`](#def-fusslink-pchi), [`FUSSLINK.setFin`](#def-fusslink-setfin), [`FUSSLINK.pcs`](#def-fusslink-pcs), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`TUBE.Vx`](VERIFY-DEFINITIONS.md#def-tube-vx), [`LINKM.vt`](#def-linkm-vt), [`LINKM.Star`](#def-linkm-star), [`LINKM.CStar`](#def-linkm-cstar), [`VIII11M.IsCl`](VERIFY.md#def-viii11m-iscl), [`VIII11M.Wa`](VERIFY-DEFINITIONS.md#def-viii11m-wa), [`VIII11M.fac`](VERIFY.md#def-viii11m-fac), [`LINKM.Pts`](#def-linkm-pts).
 
 <a id="def-linkm-walls"></a>
-**`LINKM.WALLS`** (line 116). **THE WALLS** (Lemma 1.2 (e)): the walls of the facet at a vertex that is not `g v_i` are the walls of the facets of the components, next to next, with the same coefficients; the coefficients at the vertices of the other components are `0`.
+**`LINKM.WALLS`** (line 120). **THE WALLS** (Lemma 1.2 (e)): the walls of the facet at a vertex that is not `g v_i` are the walls of the facets of the components, next to next, with the same coefficients; the coefficients at the vertices of the other components are `0`.
 
 ```lean
 def LINKM.WALLS : {B W : Type} →
@@ -672,7 +672,7 @@ Uses: [`LINKM.ph`](#def-linkm-ph), [`F13.parabolic`](#def-f13-parabolic), [`F13.
 ### File `Library/MilnorTools/SimplexSignEq.lean`
 
 <a id="def-paperiv-unitsphere"></a>
-**`PaperIV.UnitSphere`** (line 18). The source file has no comment on this definition; its meaning is the text below.
+**`PaperIV.UnitSphere`** (line 22). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def PaperIV.UnitSphere : ℕ → Type :=
@@ -680,7 +680,7 @@ fun (d : ℕ) ↦ { x : Fin (d + 1) → ℝ // ∑ i : Fin (d + 1), x i ^ 2 = 1 
 ```
 
 <a id="def-paperiv-northpole"></a>
-**`PaperIV.northPole`** (line 20). The source file has no comment on this definition; its meaning is the text below.
+**`PaperIV.northPole`** (line 24). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def PaperIV.northPole : (d : ℕ) → PaperIV.UnitSphere d :=
@@ -692,7 +692,7 @@ fun (d : ℕ) ↦
 Uses: [`PaperIV.UnitSphere`](#def-paperiv-unitsphere).
 
 <a id="def-paperiv-iswedgepoint"></a>
-**`PaperIV.isWedgePoint`** (line 29). The source file has no comment on this definition; its meaning is the text below.
+**`PaperIV.isWedgePoint`** (line 33). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def PaperIV.isWedgePoint : {d m : ℕ} → Fin m × PaperIV.UnitSphere d ⊕ Unit → Prop :=
@@ -705,7 +705,7 @@ fun {d m : ℕ} (x : Fin m × PaperIV.UnitSphere d ⊕ Unit) ↦
 Uses: [`PaperIV.UnitSphere`](#def-paperiv-unitsphere), [`PaperIV.northPole`](#def-paperiv-northpole).
 
 <a id="def-paperiv-wedgerelation"></a>
-**`PaperIV.wedgeRelation`** (line 33). The source file has no comment on this definition; its meaning is the text below.
+**`PaperIV.wedgeRelation`** (line 37). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def PaperIV.wedgeRelation : (d m : ℕ) → Setoid (Fin m × PaperIV.UnitSphere d ⊕ Unit) :=
@@ -717,7 +717,7 @@ fun (d m : ℕ) ↦
 Uses: [`PaperIV.isWedgePoint`](#def-paperiv-iswedgepoint), [`PaperIV.UnitSphere`](#def-paperiv-unitsphere).
 
 <a id="def-paperiv-spherewedge"></a>
-**`PaperIV.SphereWedge`** (line 45). The quotient wedge of `m` copies of the `d`-sphere.
+**`PaperIV.SphereWedge`** (line 49). The quotient wedge of `m` copies of the `d`-sphere.
 
 ```lean
 @[reducible] def PaperIV.SphereWedge : ℕ → ℕ → Type :=
@@ -727,7 +727,7 @@ fun (d m : ℕ) ↦ Quotient (PaperIV.wedgeRelation d m)
 Uses: [`PaperIV.wedgeRelation`](#def-paperiv-wedgerelation), [`PaperIV.UnitSphere`](#def-paperiv-unitsphere).
 
 <a id="def-paperiv-homotopyequivalent"></a>
-**`PaperIV.HomotopyEquivalent`** (line 49). The source file has no comment on this definition; its meaning is the text below.
+**`PaperIV.HomotopyEquivalent`** (line 53). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def PaperIV.HomotopyEquivalent : (X Y : Type) → [TopologicalSpace X] → [TopologicalSpace Y] → Prop :=
@@ -738,7 +738,7 @@ fun (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] ↦
 ### File `Library/MilnorTools/SmulMemCl.lean`
 
 <a id="def-obedge-prr"></a>
-**`OBEDGE.prR`** (line 42). The linear form `x ↦ (u, x)` on the real space `V`; `x` has its coordinates in the basis of the simple roots, and `( , )` is the reflection form (the roots have length 1).
+**`OBEDGE.prR`** (line 46). The linear form `x ↦ (u, x)` on the real space `V`; `x` has its coordinates in the basis of the simple roots, and `( , )` is the reflection form (the roots have length 1).
 
 ```lean
 def OBEDGE.prR : {B : Type} → [Fintype B] → CoxeterMatrix B → (B →₀ ℝ) → (B → ℝ) →L[ℝ] ℝ :=
@@ -749,7 +749,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) (u : B →₀ ℝ) ↦
 Uses: [`F16.CoxeterMatrix.geometricForm`](VERIFY.md#def-f16-coxetermatrix-geometricform), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-obedge-och"></a>
-**`OBEDGE.oCh`** (line 46). The open chamber `C`: `(α_j, x) > 0` for each simple root `α_j`.
+**`OBEDGE.oCh`** (line 50). The open chamber `C`: `(α_j, x) > 0` for each simple root `α_j`.
 
 ```lean
 def OBEDGE.oCh : {B : Type} → [Fintype B] → CoxeterMatrix B → Set (B → ℝ) :=
@@ -759,7 +759,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) ↦ {x : B → ℝ | ∀ (j : B
 Uses: [`OBEDGE.prR`](#def-obedge-prr), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-obedge-cch"></a>
-**`OBEDGE.cCh`** (line 49). The closed chamber: `(α_j, x) ≥ 0` for each simple root `α_j`.
+**`OBEDGE.cCh`** (line 53). The closed chamber: `(α_j, x) ≥ 0` for each simple root `α_j`.
 
 ```lean
 def OBEDGE.cCh : {B : Type} → [Fintype B] → CoxeterMatrix B → Set (B → ℝ) :=
@@ -769,7 +769,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) ↦ {x : B → ℝ | ∀ (j : B
 Uses: [`OBEDGE.prR`](#def-obedge-prr), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot).
 
 <a id="def-obedge-re2c"></a>
-**`OBEDGE.re2c`** (line 52). A real point as a point of `V_ℂ`.
+**`OBEDGE.re2c`** (line 56). A real point as a point of `V_ℂ`.
 
 ```lean
 def OBEDGE.re2c : {B : Type} → (B → ℝ) → B → ℂ :=
@@ -779,7 +779,7 @@ fun {B : Type} (x : B → ℝ) (i : B) ↦ ↑(x i)
 ### File `Library/MilnorTools/SmulRealNorm.lean`
 
 <a id="def-lf-eqv"></a>
-**`LF.Eqv`** (line 1663). A symmetry `g` of the system that fixes `z`, with its action `g'` on the component.
+**`LF.Eqv`** (line 1658). A symmetry `g` of the system that fixes `z`, with its action `g'` on the component.
 
 ```lean
 structure LF.Eqv {ι E E' : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup E'] [NormedSpace ℂ E']
@@ -802,7 +802,7 @@ constructor:
 ```
 
 <a id="def-cxv-ix"></a>
-**`CXV.Ix`** (line 2672). All roots, each `m` times.
+**`CXV.Ix`** (line 2663). All roots, each `m` times.
 
 ```lean
 @[reducible] def CXV.Ix : {B W : Type} →
@@ -814,7 +814,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`CLSOL.RR`](#def-clsol-rr).
 
 <a id="def-cxv-af"></a>
-**`CXV.aF`** (line 2675). The forms of the roots.
+**`CXV.aF`** (line 2666). The forms of the roots.
 
 ```lean
 def CXV.aF : {B W : Type} →
@@ -829,7 +829,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`CLSOL.RR`](#def-clsol-rr), [`CXV.Ix`](#def-cxv-ix), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr).
 
 <a id="def-cxv-vf"></a>
-**`CXV.vF`** (line 2678). The vectors of the roots.
+**`CXV.vF`** (line 2669). The vectors of the roots.
 
 ```lean
 def CXV.vF : {B W : Type} →
@@ -844,7 +844,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`CLSOL.RR`](#def-clsol-rr), [`CXV.Ix`](#def-cxv-ix), [`CLFOLDOPP.cv`](VERIFY.md#def-clfoldopp-cv).
 
 <a id="def-cxv-prl"></a>
-**`CXV.prL`** (line 2737). The orthogonal projection onto the span of the simple roots of `K`.
+**`CXV.prL`** (line 2728). The orthogonal projection onto the span of the simple roots of `K`.
 
 ```lean
 def CXV.prL : {B W : Type} →
@@ -861,7 +861,7 @@ Uses: [`NFORM.IsProj`](VERIFY-DEFINITIONS.md#def-nform-isproj).
 ### File `Library/MilnorTools/SpecialPt.lean`
 
 <a id="def-fr1q-mk"></a>
-**`Fr1Q.Mk`** (line 158). A point with a stabilizer in `N(H)/H`.
+**`Fr1Q.Mk`** (line 160). A point with a stabilizer in `N(H)/H`.
 
 ```lean
 def Fr1Q.Mk : {A N : Type} → [inst : Group N] → [MulAction N A] → A → Prop :=
@@ -871,7 +871,7 @@ fun {A N : Type} [Group N] [MulAction N A] (y : A) ↦ ∃ (n : N), n ≠ 1 ∧ 
 ### File `Library/MilnorTools/SphereNotContr.lean`
 
 <a id="def-crgfib-fib"></a>
-**`CRGFIB.Fib`** (line 31). The fibre `{g = 1}` in `ℂ^m`, with the subspace topology.
+**`CRGFIB.Fib`** (line 35). The fibre `{g = 1}` in `ℂ^m`, with the subspace topology.
 
 ```lean
 @[reducible] def CRGFIB.Fib : {m : ℕ} → MvPolynomial (Fin m) ℂ → Type :=
@@ -879,7 +879,7 @@ fun {m : ℕ} (g : MvPolynomial (Fin m) ℂ) ↦ { x : Fin m → ℂ // (MvPolyn
 ```
 
 <a id="def-crgfib-milnornumber"></a>
-**`CRGFIB.milnorNumber`** (line 34). The Milnor number: the length of `ℂ[x]` modulo the partial derivatives of `g`.
+**`CRGFIB.milnorNumber`** (line 38). The Milnor number: the length of `ℂ[x]` modulo the partial derivatives of `g`.
 
 ```lean
 def CRGFIB.milnorNumber : {m : ℕ} → MvPolynomial (Fin m) ℂ → ℕ :=
@@ -888,7 +888,7 @@ fun {m : ℕ} (g : MvPolynomial (Fin m) ℂ) ↦
 ```
 
 <a id="def-crgfib-milnorbouquet"></a>
-**`CRGFIB.MilnorBouquet`** (line 38). **cited: Milnor 1968, Theorem 6.5 with 7.2, and Lemma 9.4**; that the number of spheres is the length of a ring: V.
+**`CRGFIB.MilnorBouquet`** (line 42). **cited: Milnor 1968, Theorem 6.5 with 7.2, and Lemma 9.4**; that the number of spheres is the length of a ring: V.
 
 ```lean
 def CRGFIB.MilnorBouquet : Prop :=
@@ -903,7 +903,7 @@ def CRGFIB.MilnorBouquet : Prop :=
 Uses: [`PaperIV.wedgeRelation`](#def-paperiv-wedgerelation), [`PaperIV.UnitSphere`](#def-paperiv-unitsphere), [`PaperIV.SphereWedge`](#def-paperiv-spherewedge), [`CRGFIB.milnorNumber`](#def-crgfib-milnornumber), [`CRGFIB.Fib`](#def-crgfib-fib), [`NCL.Dat.grad`](VERIFY-DEFINITIONS.md#def-ncl-dat-grad), [`PaperIV.HomotopyEquivalent`](#def-paperiv-homotopyequivalent).
 
 <a id="def-crgfib-milnororlik"></a>
-**`CRGFIB.MilnorOrlik`** (line 46). **cited: Milnor-Orlik 1970, Theorem 1**.
+**`CRGFIB.MilnorOrlik`** (line 50). **cited: Milnor-Orlik 1970, Theorem 1**.
 
 ```lean
 def CRGFIB.MilnorOrlik : Prop :=
@@ -919,7 +919,7 @@ Uses: [`CRGFIB.milnorNumber`](#def-crgfib-milnornumber), [`NCL.Dat.grad`](VERIFY
 ### File `Library/MilnorTools/StSumZeroOfLt.lean`
 
 <a id="def-n3lat-repmod"></a>
-**`N3LAT.repMod`** (line 860). The source file has no comment on this definition; its meaning is the text below.
+**`N3LAT.repMod`** (line 1136). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def N3LAT.repMod : {N : Type} →
@@ -930,7 +930,7 @@ fun {N : Type} [Group N] {M : Type} [AddCommGroup M] (ρ : N →* Module.End ℤ
 ```
 
 <a id="def-n3lat-hh"></a>
-**`N3LAT.Hh`** (line 1743). `H_k(Z; ℤ)`, the integral singular homology.
+**`N3LAT.Hh`** (line 2019). `H_k(Z; ℤ)`, the integral singular homology.
 
 ```lean
 def N3LAT.Hh : ℕ → (Z : Type) → [TopologicalSpace Z] → Type :=
@@ -940,7 +940,7 @@ fun (k : ℕ) (Z : Type) [TopologicalSpace Z] ↦ ↑(HomologicalComplex.homolog
 Uses: [`TauCeti.singularChains`](#def-tauceti-singularchains).
 
 <a id="def-n3lat-instaddcommgrouphh"></a>
-**`N3LAT.instAddCommGroupHh`** (line 1746). An instance: `AddCommGroup (N3LAT.Hh k Z)`.
+**`N3LAT.instAddCommGroupHh`** (line 2022). An instance: `AddCommGroup (N3LAT.Hh k Z)`.
 
 ```lean
 @[instance_reducible] def N3LAT.instAddCommGroupHh : (k : ℕ) →
@@ -960,7 +960,7 @@ fun (k : ℕ) (Z : Type) [TopologicalSpace Z] ↦
 Uses: [`N3LAT.Hh`](#def-n3lat-hh).
 
 <a id="def-n3lat-hh-2"></a>
-**`N3LAT.hh`** (line 1749). The map in homology of a continuous map.
+**`N3LAT.hh`** (line 2025). The map in homology of a continuous map.
 
 ```lean
 def N3LAT.hh : (k : ℕ) →
@@ -973,7 +973,7 @@ fun (k : ℕ) {Z Z' : Type} [TopologicalSpace Z] [TopologicalSpace Z'] (f : C(Z,
 Uses: [`N3LAT.instAddCommGroupHh`](#def-n3lat-instaddcommgrouphh), [`N3LAT.Hh`](#def-n3lat-hh), [`TauCeti.singularChains`](#def-tauceti-singularchains), [`ContinuousMap.singularHomologyMap`](#def-continuousmap-singularhomologymap).
 
 <a id="def-n3lat-hrept"></a>
-**`N3LAT.hrepT`** (line 1812). The action of `N` on homology, twisted by a sign character.
+**`N3LAT.hrepT`** (line 2088). The action of `N` on homology, twisted by a sign character.
 
 ```lean
 def N3LAT.hrepT : {N : Type} →
@@ -995,7 +995,7 @@ fun {N : Type} [Group N] (χ : N →* ℤˣ) (k : ℕ) (Z : Type) [TopologicalSp
 Uses: [`N3LAT.instAddCommGroupHh`](#def-n3lat-instaddcommgrouphh), [`N3LAT.hh`](#def-n3lat-hh-2), [`N3LAT.Hh`](#def-n3lat-hh).
 
 <a id="def-n3lat-ktw"></a>
-**`N3LAT.KTw`** (line 1828). The source file has no comment on this definition; its meaning is the text below.
+**`N3LAT.KTw`** (line 2104). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def N3LAT.KTw : {N : Type} → [inst : Group N] → (N →* ℤˣ) → ℕ → (Z : Type) → [TopologicalSpace Z] → Type :=
@@ -1005,7 +1005,7 @@ fun {N : Type} [Group N] (_χ : N →* ℤˣ) (k : ℕ) (Z : Type) [TopologicalS
 Uses: [`N3LAT.Hh`](#def-n3lat-hh).
 
 <a id="def-n3lat-instaddcommgroupktw"></a>
-**`N3LAT.instAddCommGroupKTw`** (line 1830). An instance: `AddCommGroup (N3LAT.KTw χ k Z)`.
+**`N3LAT.instAddCommGroupKTw`** (line 2106). An instance: `AddCommGroup (N3LAT.KTw χ k Z)`.
 
 ```lean
 @[instance_reducible] def N3LAT.instAddCommGroupKTw : {N : Type} →
@@ -1026,7 +1026,7 @@ fun {N : Type} [Group N] (χ : N →* ℤˣ) (k : ℕ) (Z : Type) [TopologicalSp
 Uses: [`N3LAT.KTw`](#def-n3lat-ktw).
 
 <a id="def-n3lat-instmodulemonoidalgebraintktwofcontinuousconstsmul"></a>
-**`N3LAT.instModuleMonoidAlgebraIntKTwOfContinuousConstSMul`** (line 1832). An instance: `_root_.Module (MonoidAlgebra ℤ N) (N3LAT.KTw χ k Z)`.
+**`N3LAT.instModuleMonoidAlgebraIntKTwOfContinuousConstSMul`** (line 2108). An instance: `_root_.Module (MonoidAlgebra ℤ N) (N3LAT.KTw χ k Z)`.
 
 ```lean
 @[instance_reducible] def N3LAT.instModuleMonoidAlgebraIntKTwOfContinuousConstSMul : {N : Type} →
@@ -1045,7 +1045,7 @@ fun {N : Type} [Group N] (χ : N →* ℤˣ) (k : ℕ) (Z : Type) [TopologicalSp
 Uses: [`N3LAT.hrepT`](#def-n3lat-hrept), [`N3LAT.instAddCommGroupKTw`](#def-n3lat-instaddcommgroupktw), [`N3LAT.repMod`](#def-n3lat-repmod), [`N3LAT.KTw`](#def-n3lat-ktw).
 
 <a id="def-n3lat-ncw"></a>
-**`N3LAT.NCW`** (line 1959). **`N`-CW structure** on a CW complex `X` with an action of the discrete group `N`: `N` acts on the set of cells of each dimension, and the characteristic map of `g • e` is `g` after the characteristic map of `e` on the closed ball.
+**`N3LAT.NCW`** (line 2235). **`N`-CW structure** on a CW complex `X` with an action of the discrete group `N`: `N` acts on the set of cells of each dimension, and the characteristic map of `g • e` is `g` after the characteristic map of `e` on the closed ball.
 
 ```lean
 structure N3LAT.NCW (N X : Type) [Group N] [TopologicalSpace X] [MulAction N X] [Topology.CWComplex Set.univ] : Type
@@ -1068,7 +1068,7 @@ constructor:
 ### File `Library/MilnorTools/StokTransfer.lean`
 
 <a id="def-fr1g3-dm"></a>
-**`Fr1G3.dm`** (line 143). The complex dimension of the fixed space `E^H`.
+**`Fr1G3.dm`** (line 399). The complex dimension of the fixed space `E^H`.
 
 ```lean
 @[reducible] def Fr1G3.dm : (E : Type) →
@@ -1083,7 +1083,7 @@ fun (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] {G : Type} [Grou
 Uses: [`N3RATL.EH`](VERIFY-DEFINITIONS.md#def-n3ratl-eh), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua).
 
 <a id="def-fr1g3-closed"></a>
-**`Fr1G3.Closed`** (line 146). `H` is the pointwise stabilizer of its fixed space: each larger subgroup has a smaller fixed space.
+**`Fr1G3.Closed`** (line 402). `H` is the pointwise stabilizer of its fixed space: each larger subgroup has a smaller fixed space.
 
 ```lean
 def Fr1G3.Closed : (E : Type) →
@@ -1098,7 +1098,7 @@ fun (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] {G : Type} [Grou
 Uses: [`Fr1G3.dm`](#def-fr1g3-dm), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua).
 
 <a id="def-fr1g3-hp"></a>
-**`Fr1G3.Hp`** (line 1180). The pairs `(k, w)` of the elements of `H`.
+**`Fr1G3.Hp`** (line 1430). The pairs `(k, w)` of the elements of `H`.
 
 ```lean
 def Fr1G3.Hp : {B W : Type} →
@@ -1114,7 +1114,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`Fr1G3.pr`](VERIFY.md#def-fr1g3-pr), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd).
 
 <a id="def-fr1g3-keepl"></a>
-**`Fr1G3.KeepL`** (line 1301). `g` maps the line of `x` to itself.
+**`Fr1G3.KeepL`** (line 1550). `g` maps the line of `x` to itself.
 
 ```lean
 def Fr1G3.KeepL : {G : Type} →
@@ -1126,7 +1126,7 @@ fun {G : Type} [Group G] {E : Type} [NormedAddCommGroup E] [InnerProductSpace �
 ```
 
 <a id="def-fr1g3-scalaron"></a>
-**`Fr1G3.ScalarOn`** (line 1304). `g` acts on the fixed space of `H` as a scalar.
+**`Fr1G3.ScalarOn`** (line 1553). `g` acts on the fixed space of `H` as a scalar.
 
 ```lean
 def Fr1G3.ScalarOn : {G : Type} →
@@ -1142,7 +1142,7 @@ fun {G : Type} [Group G] {E : Type} [NormedAddCommGroup E] [InnerProductSpace �
 Uses: [`N3RATL.EH`](VERIFY-DEFINITIONS.md#def-n3ratl-eh), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua).
 
 <a id="def-fr1g3-xc"></a>
-**`Fr1G3.Xc`** (line 1325). The space `|CPF^(m)(W)|` with the cells of the barycentric subdivision.
+**`Fr1G3.Xc`** (line 1574). The space `|CPF^(m)(W)|` with the cells of the barycentric subdivision.
 
 ```lean
 @[reducible] def Fr1G3.Xc : {B W : Type} →
@@ -1160,7 +1160,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} {cs : Co
 Uses: [`Fr1G3.VA`](VERIFY.md#def-fr1g3-va), [`Fr1G3.instFintypeVA`](VERIFY.md#def-fr1g3-instfintypeva), [`Fr1G3.instDecidableEqVA`](VERIFY.md#def-fr1g3-instdecidableeqva), [`AbstractSimplicialComplex.Realization`](#def-abstractsimplicialcomplex-realization), [`Fr1G3.KA`](VERIFY.md#def-fr1g3-ka), [`N3REC.ChC`](VERIFY-DEFINITIONS.md#def-n3rec-chc), [`N3REC.Fc`](VERIFY-DEFINITIONS.md#def-n3rec-fc), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd), [`N3Cor.Vx`](VERIFY.md#def-n3cor-vx).
 
 <a id="def-fr1g3-fs"></a>
-**`Fr1G3.FS`** (line 1328). The fixed space of `H ≤ W × μ_D` in `V_ℂ`.
+**`Fr1G3.FS`** (line 1577). The fixed space of `H ≤ W × μ_D` in `V_ℂ`.
 
 ```lean
 @[reducible] def Fr1G3.FS : {B W : Type} →
@@ -1177,7 +1177,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`Fr1G3.Hp`](#def-fr1g3-hp), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`ROTLEV.EM`](#def-rotlev-em), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd).
 
 <a id="def-fr1g3-ds"></a>
-**`Fr1G3.ds`** (line 1331). Its complex dimension.
+**`Fr1G3.ds`** (line 1580). Its complex dimension.
 
 ```lean
 @[reducible] def Fr1G3.ds : {B W : Type} →
@@ -1195,7 +1195,7 @@ Uses: [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`F16.Bicolouring`](VERIFY.md#def-
 ### File `Library/MilnorTools/TendsIff.lean`
 
 <a id="def-vrot-islocc"></a>
-**`VROT.IsLocC`** (line 61). `P` is a local form at `z` with a COMPLEX factor `τ`: the fields of `VEDGE.IsLoc` with `τ ≠ 0` in the place of `0 < t`.
+**`VROT.IsLocC`** (line 64). `P` is a local form at `z` with a COMPLEX factor `τ`: the fields of `VEDGE.IsLoc` with `τ ≠ 0` in the place of `0 < t`.
 
 ```lean
 structure VROT.IsLocC {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W]
@@ -1244,7 +1244,7 @@ Uses: [`LF.Eqv`](#def-lf-eqv), [`CLSOL.RR`](#def-clsol-rr), [`SOLM.IsSolm`](VERI
 ### File `Library/MilnorTools/TorusMapMemPiSphere.lean`
 
 <a id="def-clsol-nomirror"></a>
-**`CLSOL.NoMirror`** (line 31). `U` has no mirror points: no form of a positive root vanishes at a point of `U`.
+**`CLSOL.NoMirror`** (line 35). `U` has no mirror points: no form of a positive root vanishes at a point of `U`.
 
 ```lean
 def CLSOL.NoMirror : {B W : Type} →
@@ -1256,7 +1256,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`F16.aPos`](VERIFY.md#def-f16-apos), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`VIII10A.Lbl`](VERIFY.md#def-viii10a-lbl), [`F16.IsNonneg`](VERIFY.md#def-f16-isnonneg).
 
 <a id="def-clsol-rr"></a>
-**`CLSOL.RR`** (line 612). The finite set of the roots.
+**`CLSOL.RR`** (line 616). The finite set of the roots.
 
 ```lean
 def CLSOL.RR : {B W : Type} →
@@ -1270,7 +1270,7 @@ Uses: [`F16.roots`](VERIFY.md#def-f16-roots).
 ### File `Library/MilnorTools/TurnUniq.lean`
 
 <a id="def-hrealm-isturnm"></a>
-**`HREALM.IsTurnm`** (line 42). `g` is the half turn of `f` through `D_j^±`: the function `f` on the tube `C + iV` has the continuation `F` through `D_j^±` to the tube `s_j(C + iV)`, and `g(z) = F(s_j z)`.
+**`HREALM.IsTurnm`** (line 46). `g` is the half turn of `f` through `D_j^±`: the function `f` on the tube `C + iV` has the continuation `F` through `D_j^±` to the tube `s_j(C + iV)`, and `g(z) = F(s_j z)`.
 
 ```lean
 def HREALM.IsTurnm : {B W : Type} →
@@ -1293,7 +1293,7 @@ Uses: [`SOLM.IsSolm`](VERIFY.md#def-solm-issolm), [`CLHREAL.wa`](#def-clhreal-wa
 ### File `Library/MilnorTools/VecAgree.lean`
 
 <a id="def-fiveflips-rem"></a>
-**`FIVEFLIPS.Rem`** (line 49). `N = C - b`: the lifts of `C` that are not lifts of the `m`-label of `b`.
+**`FIVEFLIPS.Rem`** (line 53). `N = C - b`: the lifts of `C` that are not lifts of the `m`-label of `b`.
 
 ```lean
 def FIVEFLIPS.Rem : {B W : Type} →
@@ -1309,7 +1309,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.SL`](VERIFY.md#def-viii11m-sl), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-fiveflips-add"></a>
-**`FIVEFLIPS.Add`** (line 52). `N + q`: the lifts in `N` and the lifts of the `m`-label of `q`.
+**`FIVEFLIPS.Add`** (line 56). `N + q`: the lifts in `N` and the lifts of the `m`-label of `q`.
 
 ```lean
 def FIVEFLIPS.Add : {B W : Type} →
@@ -1325,7 +1325,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`VIII11M.SL`](VERIFY.md#def-viii11m-sl), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-fiveflips-isnext"></a>
-**`FIVEFLIPS.IsNext`** (line 55). The source file has no comment on this definition; its meaning is the text below.
+**`FIVEFLIPS.IsNext`** (line 59). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 structure FIVEFLIPS.IsNext {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
@@ -1354,7 +1354,7 @@ Uses: [`FUSSPL.dv`](VERIFY.md#def-fusspl-dv), [`VIII11M.bk`](VERIFY.md#def-viii1
 ### File `Library/MilnorTools/WaRmFix.lean`
 
 <a id="def-flatcharts-isrf"></a>
-**`FLATCHARTS.IsRf`** (line 196). `w` is a reflection of `W`: a conjugate of a simple reflection.
+**`FLATCHARTS.IsRf`** (line 200). `w` is a reflection of `W`: a conjugate of a simple reflection.
 
 ```lean
 def FLATCHARTS.IsRf : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Prop :=
@@ -1363,7 +1363,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (w : W
 ```
 
 <a id="def-flatcharts-onmir"></a>
-**`FLATCHARTS.OnMir`** (line 552). `z` is on a mirror: a reflection of `W` (a conjugate of a simple reflection) fixes `z`; `W` acts on both parts of `V × V`.
+**`FLATCHARTS.OnMir`** (line 556). `z` is on a mirror: a reflection of `W` (a conjugate of a simple reflection) fixes `z`; `W` acts on both parts of `V × V`.
 
 ```lean
 def FLATCHARTS.OnMir : {B W : Type} →
@@ -1380,7 +1380,7 @@ Uses: [`FLATCHARTS.IsRf`](#def-flatcharts-isrf), [`F16.CoxeterSystem.geometricRe
 ### File `Library/ParkingComplex/Step13/Basic.lean`
 
 <a id="def-f13-parabolic"></a>
-**`F13.parabolic`** (line 88). The standard parabolic subgroup `W_J` of a Coxeter system: the subgroup generated by the simple reflections `s_j`, `j ∈ J`.
+**`F13.parabolic`** (line 92). The standard parabolic subgroup `W_J` of a Coxeter system: the subgroup generated by the simple reflections `s_j`, `j ∈ J`.
 
 ```lean
 def F13.parabolic.{u_1, u_2} : {B : Type u_1} →
@@ -1390,7 +1390,7 @@ fun {B : Type u_1} {W : Type u_2} [Group W] {M : CoxeterMatrix B} (cs : CoxeterS
 ```
 
 <a id="def-f13-restrictmatrix"></a>
-**`F13.restrictMatrix`** (line 136). The Coxeter matrix `M|_K` on the subtype `K`: the labels `M i j`, `i, j ∈ K`, unchanged.
+**`F13.restrictMatrix`** (line 140). The Coxeter matrix `M|_K` on the subtype `K`: the labels `M i j`, `i, j ∈ K`, unchanged.
 
 ```lean
 def F13.restrictMatrix.{u_1} : {B : Type u_1} → CoxeterMatrix B → (K : Set B) → CoxeterMatrix ↑K :=
@@ -1402,7 +1402,7 @@ fun {B : Type u_1} (M : CoxeterMatrix B) (K : Set B) ↦
 ### File `Library/ParkingComplex/Step59/OppAux.lean`
 
 <a id="def-f59-oppaux-compcs"></a>
-**`F59.OppAux.compCs`** (line 148). The source file has no comment on this definition; its meaning is the text below.
+**`F59.OppAux.compCs`** (line 152). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def F59.OppAux.compCs : {B W : Type} →
@@ -1417,7 +1417,7 @@ fun {B W : Type} [Group W] {M : CoxeterMatrix B} [Finite W] (cs : CoxeterSystem 
 Uses: [`F13.parabolic`](#def-f13-parabolic), [`F13.restrictMatrix`](#def-f13-restrictmatrix).
 
 <a id="def-f59-oppaux-compchi"></a>
-**`F59.OppAux.compChi`** (line 156). The source file has no comment on this definition; its meaning is the text below.
+**`F59.OppAux.compChi`** (line 160). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def F59.OppAux.compChi : {B W : Type} →
@@ -1435,7 +1435,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F13.parabolic`](#def
 ### File `Library/ParkingComplex/Tool190/Main.lean`
 
 <a id="def-hxt190-gt"></a>
-**`HXT190.gT`** (line 76). (`g_t`, `t ∈ ℤ`): `g_(2m+1) = c^m`, `g_(2m+2) = c^m t-` (`c = t- t+ = χ.prod true * χ.prod false`, `t- = c_b = χ.prod true`, `t+ = c_w = χ.prod false`): `g_1 = 1`, `g_2 = t-`, `g_0 = t+`, `g_(t+1) = g_t τ_t` (`gT_succ`), `g_(t+2) = c g_t` (`gT_add_two`), and on `ℕ` it is `gLev` (`gT_natCast`).
+**`HXT190.gT`** (line 80). (`g_t`, `t ∈ ℤ`): `g_(2m+1) = c^m`, `g_(2m+2) = c^m t-` (`c = t- t+ = χ.prod true * χ.prod false`, `t- = c_b = χ.prod true`, `t+ = c_w = χ.prod false`): `g_1 = 1`, `g_2 = t-`, `g_0 = t+`, `g_(t+1) = g_t τ_t` (`gT_succ`), `g_(t+2) = c g_t` (`gT_add_two`), and on `ℕ` it is `gLev` (`gT_natCast`).
 
 ```lean
 def HXT190.gT : {B W : Type} →
@@ -1646,7 +1646,7 @@ Uses: [`TauCeti.singularChains`](#def-tauceti-singularchains).
 ### File `MilnorFibres/ShortProofs/AllLevelsCharts.lean`
 
 <a id="def-lv1-flatcharts-unit-flatch4"></a>
-**`LV1.FLATCHARTS.UNIT_FLATCH4`** (line None). The proposition that `LV1.MilnorFibres.FlatCoordinates.flatchart_new` proves.
+**`LV1.FLATCHARTS.UNIT_FLATCH4`** (made by the command `port_level`, so it has no line of its own). The proposition that `LV1.MilnorFibres.FlatCoordinates.flatchart_new` proves.
 
 ```lean
 def LV1.FLATCHARTS.UNIT_FLATCH4 : Prop :=
@@ -1674,7 +1674,7 @@ Uses: [`FLATCHARTS.FLAT4`](VERIFY-DEFINITIONS.md#def-flatcharts-flat4), [`F16.Is
 ### File `MilnorFibres/ShortProofs/AllLevelsCriterion.lean`
 
 <a id="def-lv1-milrot-kk"></a>
-**`LV1.MILROT.KK`** (line None). The source file has no comment on this definition; its meaning is the text below.
+**`LV1.MILROT.KK`** (made by the command `port_level`, so it has no line of its own). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def LV1.MILROT.KK : {B W : Type} →
@@ -1709,7 +1709,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`FUSSPL.Fw`](VERIFY.md#def-fusspl-fw), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`EXTENDM.IsHolForm`](VERIFY.md#def-extendm-isholform), [`F16.CoxeterSystem.geometricRepresentation`](VERIFY.md#def-f16-coxetersystem-geometricrepresentation), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`SETCMP.KC`](VERIFY.md#def-setcmp-kc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`F16.simpleRoot`](VERIFY.md#def-f16-simpleroot), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-lv1-milrot-vta"></a>
-**`LV1.MILROT.vtA`** (line None). The source file has no comment on this definition; its meaning is the text below.
+**`LV1.MILROT.vtA`** (made by the command `port_level`, so it has no line of its own). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def LV1.MILROT.vtA : {B W : Type} →
@@ -1731,7 +1731,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`LV1.MILROT.mvx`](#def-lv1-milrot-mvx), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-lv1-milrot-mvx"></a>
-**`LV1.MILROT.mvx`** (line None). The source file has no comment on this definition; its meaning is the text below.
+**`LV1.MILROT.mvx`** (made by the command `port_level`, so it has no line of its own). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def LV1.MILROT.mvx : {B W : Type} →
@@ -1755,7 +1755,7 @@ Uses: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.verts`](VERI
 ### File `MilnorFibres/ShortProofs/AllLevelsProjection.lean`
 
 <a id="def-lv1-plz5-projst"></a>
-**`LV1.PLZ5.ProjSt`** (line None). The source file has no comment on this definition; its meaning is the text below.
+**`LV1.PLZ5.ProjSt`** (made by the command `port_level`, so it has no line of its own). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def LV1.PLZ5.ProjSt : {B W : Type} →
@@ -1868,7 +1868,7 @@ Uses: [`PLZ5.QC`](VERIFY-DEFINITIONS.md#def-plz5-qc), [`F16.parabolic`](VERIFY-D
 ### File `MilnorFibres/ShortProofs/BranchSeries.lean`
 
 <a id="def-milnorfibres-branchseries-ginf"></a>
-**`MilnorFibres.BranchSeries.ginf`** (line 131). The printed `g_∞ = p^N ∏ (1 - x_k²/p²)^(m/2)`, `N = m (n - 1)`, with principal powers.
+**`MilnorFibres.BranchSeries.ginf`** (line 134). The printed `g_∞ = p^N ∏ (1 - x_k²/p²)^(m/2)`, `N = m (n - 1)`, with principal powers.
 
 ```lean
 def MilnorFibres.BranchSeries.ginf : {n : ℕ} → ℕ → (Fin n → ℂ) → ℂ → ℂ :=
@@ -1876,7 +1876,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) (p : ℂ) ↦ p ^ (m * (n - 1)) * �
 ```
 
 <a id="def-milnorfibres-branchseries-gzero"></a>
-**`MilnorFibres.BranchSeries.gzero`** (line 134). The printed `g_0 = i^(nm) (∏ x_k)^m p^(-m) ∏ (1 - p²/x_k²)^(m/2)`, with principal powers.
+**`MilnorFibres.BranchSeries.gzero`** (line 137). The printed `g_0 = i^(nm) (∏ x_k)^m p^(-m) ∏ (1 - p²/x_k²)^(m/2)`, with principal powers.
 
 ```lean
 def MilnorFibres.BranchSeries.gzero : {n : ℕ} → ℕ → (Fin n → ℂ) → ℂ → ℂ :=
@@ -1885,7 +1885,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) (p : ℂ) ↦
 ```
 
 <a id="def-milnorfibres-branchseries-uinf"></a>
-**`MilnorFibres.BranchSeries.Uinf`** (line 137). The neighbourhood of `∞`: all `p` outside the disc that contains the zeros `± x_k`.
+**`MilnorFibres.BranchSeries.Uinf`** (line 140). The neighbourhood of `∞`: all `p` outside the disc that contains the zeros `± x_k`.
 
 ```lean
 def MilnorFibres.BranchSeries.Uinf : {n : ℕ} → (Fin n → ℂ) → Set ℂ :=
@@ -1893,7 +1893,7 @@ fun {n : ℕ} (x : Fin n → ℂ) ↦ {p : ℂ | p ≠ 0 ∧ ∀ (k : Fin n), �
 ```
 
 <a id="def-milnorfibres-branchseries-uzero"></a>
-**`MilnorFibres.BranchSeries.Uzero`** (line 140). The punctured neighbourhood of `0`: the punctured disc up to the first zero.
+**`MilnorFibres.BranchSeries.Uzero`** (line 143). The punctured neighbourhood of `0`: the punctured disc up to the first zero.
 
 ```lean
 def MilnorFibres.BranchSeries.Uzero : {n : ℕ} → (Fin n → ℂ) → Set ℂ :=
@@ -1901,7 +1901,7 @@ fun {n : ℕ} (x : Fin n → ℂ) ↦ {p : ℂ | p ≠ 0 ∧ ∀ (k : Fin n), �
 ```
 
 <a id="def-milnorfibres-branchseries-qd"></a>
-**`MilnorFibres.BranchSeries.qd`** (line 299). The quadratic differential `φ dp²` in the coordinate `w`, where `p = c(w)`: the coefficient of `dw²`.
+**`MilnorFibres.BranchSeries.qd`** (line 302). The quadratic differential `φ dp²` in the coordinate `w`, where `p = c(w)`: the coefficient of `dw²`.
 
 ```lean
 def MilnorFibres.BranchSeries.qd : (ℂ → ℂ) → (ℂ → ℂ) → ℂ → ℂ :=
@@ -1911,7 +1911,7 @@ fun (φ c : ℂ → ℂ) (w : ℂ) ↦ φ (c w) * deriv c w ^ 2
 ### File `MilnorFibres/ShortProofs/CellCount.lean`
 
 <a id="def-milnorfibres-cellcount-q"></a>
-**`MilnorFibres.CellCount.q`** (line 86). The map `q` of Example 1.3.
+**`MilnorFibres.CellCount.q`** (line 89). The map `q` of Example 1.3.
 
 ```lean
 def MilnorFibres.CellCount.q : ℂ × ℂ → ℂ × ℂ :=
@@ -1919,7 +1919,7 @@ fun (z : ℂ × ℂ) ↦ (z.1 ^ 4 + 2 * (z.1 * z.2 ^ 3), z.2 ^ 4 + 2 * (z.1 ^ 3 
 ```
 
 <a id="def-milnorfibres-cellcount-sv"></a>
-**`MilnorFibres.CellCount.SV`** (line 89). The unit circle of `V`.
+**`MilnorFibres.CellCount.SV`** (line 92). The unit circle of `V`.
 
 ```lean
 def MilnorFibres.CellCount.SV : Set (ℂ × ℂ) :=
@@ -1927,7 +1927,7 @@ def MilnorFibres.CellCount.SV : Set (ℂ × ℂ) :=
 ```
 
 <a id="def-milnorfibres-cellcount-onmirror"></a>
-**`MilnorFibres.CellCount.OnMirror`** (line 92). The point `w` is fixed by a reflection.
+**`MilnorFibres.CellCount.OnMirror`** (line 95). The point `w` is fixed by a reflection.
 
 ```lean
 def MilnorFibres.CellCount.OnMirror : ℂ × ℂ → Prop :=
@@ -1935,7 +1935,7 @@ fun (w : ℂ × ℂ) ↦ ∃ (ξ : ℂ), ξ ^ 3 = 1 ∧ (ξ * w.2, ξ⁻¹ * w.1
 ```
 
 <a id="def-milnorfibres-cellcount-pt"></a>
-**`MilnorFibres.CellCount.pt`** (line 95). The point of the unit circle of `V` with `u = exp(πia/3)`.
+**`MilnorFibres.CellCount.pt`** (line 98). The point of the unit circle of `V` with `u = exp(πia/3)`.
 
 ```lean
 def MilnorFibres.CellCount.pt : ℝ → ℂ × ℂ :=
@@ -1945,7 +1945,7 @@ fun (a : ℝ) ↦ (Complex.exp (↑(Real.pi * a / 3) * Complex.I), Complex.exp (
 ### File `MilnorFibres/ShortProofs/ClassicalForms.lean`
 
 <a id="def-milnorfibres-classicalforms-ex"></a>
-**`MilnorFibres.ClassicalForms.ex`** (line 42). The exponent `(mN+1)/N`.
+**`MilnorFibres.ClassicalForms.ex`** (line 46). The exponent `(mN+1)/N`.
 
 ```lean
 def MilnorFibres.ClassicalForms.ex : ℕ → ℕ → ℚ :=
@@ -1953,7 +1953,7 @@ fun (N m : ℕ) ↦ ↑(m * N + 1) / ↑N
 ```
 
 <a id="def-milnorfibres-classicalforms-bin"></a>
-**`MilnorFibres.ClassicalForms.bin`** (line 45). The binomial series of `(1 - x T)^a` in `T`, for a number `a` and an element `x` of a ring `A`: the coefficient of `T^k` is `binom(a, k) (-x)^k`.
+**`MilnorFibres.ClassicalForms.bin`** (line 49). The binomial series of `(1 - x T)^a` in `T`, for a number `a` and an element `x` of a ring `A`: the coefficient of `T^k` is `binom(a, k) (-x)^k`.
 
 ```lean
 def MilnorFibres.ClassicalForms.bin : {A : Type} → [inst : CommRing A] → [Algebra ℚ A] → ℚ → A → PowerSeries A :=
@@ -1962,7 +1962,7 @@ fun {A : Type} [CommRing A] [Algebra ℚ A] (a : ℚ) (x : A) ↦
 ```
 
 <a id="def-milnorfibres-classicalforms-symform"></a>
-**`MilnorFibres.ClassicalForms.symForm`** (line 48). The form of (1): the coefficient of `T^(mN+2)` in the product of the `(1 - x_i T)^((mN+1)/N)`.
+**`MilnorFibres.ClassicalForms.symForm`** (line 52). The form of (1): the coefficient of `T^(mN+2)` in the product of the `(1 - x_i T)^((mN+1)/N)`.
 
 ```lean
 def MilnorFibres.ClassicalForms.symForm : (N : ℕ) → ℕ → MvPolynomial (Fin N) ℂ :=
@@ -1974,7 +1974,7 @@ fun (N m : ℕ) ↦
 Uses: [`MilnorFibres.ClassicalForms.bin`](#def-milnorfibres-classicalforms-bin), [`MilnorFibres.ClassicalForms.ex`](#def-milnorfibres-classicalforms-ex).
 
 <a id="def-milnorfibres-classicalforms-powerform"></a>
-**`MilnorFibres.ClassicalForms.powerForm`** (line 361). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.ClassicalForms.powerForm`** (line 365). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.ClassicalForms.powerForm : (n : ℕ) → ℕ → MvPolynomial (Fin n) ℂ :=
@@ -1982,7 +1982,7 @@ fun (n D : ℕ) ↦ ∑ i : Fin n, MvPolynomial.X i ^ D
 ```
 
 <a id="def-milnorfibres-classicalforms-dihform"></a>
-**`MilnorFibres.ClassicalForms.dihForm`** (line 385). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.ClassicalForms.dihForm`** (line 389). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.ClassicalForms.dihForm : ℕ → MvPolynomial (Fin 2) ℂ :=
@@ -1990,7 +1990,7 @@ fun (N : ℕ) ↦ MvPolynomial.X 0 * MvPolynomial.X 1 * (MvPolynomial.X 0 ^ N + 
 ```
 
 <a id="def-milnorfibres-classicalforms-isgoodon"></a>
-**`MilnorFibres.ClassicalForms.IsGoodOn`** (line 433). `P` is a good form for the group `S` of linear maps of the space `E ⊆ ℂⁿ`: homogeneous of degree `D`, invariant, and `0` is the only critical point of the restriction of `P` to `E`.
+**`MilnorFibres.ClassicalForms.IsGoodOn`** (line 437). `P` is a good form for the group `S` of linear maps of the space `E ⊆ ℂⁿ`: homogeneous of degree `D`, invariant, and `0` is the only critical point of the restriction of `P` to `E`.
 
 ```lean
 structure MilnorFibres.ClassicalForms.IsGoodOn {n : ℕ} (E : Submodule ℂ (Fin n → ℂ)) (S : Set ((Fin n → ℂ) → Fin n → ℂ))
@@ -2011,7 +2011,7 @@ constructor:
 ```
 
 <a id="def-milnorfibres-classicalforms-sumzero"></a>
-**`MilnorFibres.ClassicalForms.sumZero`** (line 492). The vectors with sum `0`.
+**`MilnorFibres.ClassicalForms.sumZero`** (line 496). The vectors with sum `0`.
 
 ```lean
 def MilnorFibres.ClassicalForms.sumZero : (N : ℕ) → Submodule ℂ (Fin N → ℂ) :=
@@ -2021,7 +2021,7 @@ fun (N : ℕ) ↦ (∑ i : Fin N, LinearMap.proj i).ker
 ### File `MilnorFibres/ShortProofs/ClosedSurface.lean`
 
 <a id="def-milnorfibres-closedsurface-c3"></a>
-**`MilnorFibres.ClosedSurface.C3`** (line 41). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.ClosedSurface.C3`** (line 44). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def MilnorFibres.ClosedSurface.C3 : Type :=
@@ -2029,7 +2029,7 @@ Fin 3 → ℂ
 ```
 
 <a id="def-milnorfibres-closedsurface-nice"></a>
-**`MilnorFibres.ClosedSurface.Nice`** (line 182). A chart of the curve that is a quotient of two linear forms and whose inverse has a holomorphic lift to `ℂ³`.
+**`MilnorFibres.ClosedSurface.Nice`** (line 185). A chart of the curve that is a quotient of two linear forms and whose inverse has a holomorphic lift to `ℂ³`.
 
 ```lean
 def MilnorFibres.ClosedSurface.Nice : (F : MvPolynomial (Fin 3) ℂ) →
@@ -2045,7 +2045,7 @@ fun (F : MvPolynomial (Fin 3) ℂ) (e : OpenPartialHomeomorph ↑(MilnorFibres.G
 Uses: [`MilnorFibres.ClosedSurface.C3`](#def-milnorfibres-closedsurface-c3), [`MilnorFibres.GenusOfSurface.planeCurve`](#def-milnorfibres-genusofsurface-planecurve), [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane).
 
 <a id="def-milnorfibres-closedsurface-isclosedriemannsurface"></a>
-**`MilnorFibres.ClosedSurface.IsClosedRiemannSurface`** (line 330). **a closed oriented surface**: a compact Hausdorff space with a countable basis and an atlas of charts to `ℂ` whose changes are holomorphic, so that they preserve the orientation of `ℂ = ℝ²`.
+**`MilnorFibres.ClosedSurface.IsClosedRiemannSurface`** (line 333). **a closed oriented surface**: a compact Hausdorff space with a countable basis and an atlas of charts to `ℂ` whose changes are holomorphic, so that they preserve the orientation of `ℂ = ℝ²`.
 
 ```lean
 structure MilnorFibres.ClosedSurface.IsClosedRiemannSurface (T : Type) [TopologicalSpace T] (A : ChartedSpace ℂ T) :
@@ -2071,7 +2071,7 @@ constructor:
 ### File `MilnorFibres/ShortProofs/ConeSeparation.lean`
 
 <a id="def-conesep-c1"></a>
-**`CONESEP.C1`** (line 50). The cone `C_1` over the complex, in the fan itself (no period map), as a subset of `ℂ^B`.
+**`CONESEP.C1`** (line 54). The cone `C_1` over the complex, in the fan itself (no period map), as a subset of `ℂ^B`.
 
 ```lean
 def CONESEP.C1 : {B W : Type} →
@@ -2087,7 +2087,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`CLCHART.instAddCommGroupVC`](VERIFY.md#def-clchart-instaddcommgroupvc), [`SETCMP.Cone1`](VERIFY.md#def-setcmp-cone1), [`CLCHART.toVC`](VERIFY.md#def-clchart-tovc), [`MILROT.kap`](VERIFY-DEFINITIONS.md#def-milrot-kap), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`CLCHART.instModuleRealVC`](VERIFY.md#def-clchart-instmodulerealvc).
 
 <a id="def-conesep-fp"></a>
-**`CONESEP.fp`** (line 53). The first part of a point of the fan, in the coordinates of `ℂ^B`.
+**`CONESEP.fp`** (line 57). The first part of a point of the fan, in the coordinates of `ℂ^B`.
 
 ```lean
 def CONESEP.fp : {B W : Type} →
@@ -2103,7 +2103,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MILROT.kap`](VERIFY-DEFINITIONS.md#def-milrot-kap), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MILROT.rt`](VERIFY-DEFINITIONS.md#def-milrot-rt).
 
 <a id="def-conesep-al"></a>
-**`CONESEP.al`** (line 56). The angle `π / D`, `D = m h + 2`.
+**`CONESEP.al`** (line 60). The angle `π / D`, `D = m h + 2`.
 
 ```lean
 def CONESEP.al : {B W : Type} →
@@ -2117,7 +2117,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.orde
 ### File `MilnorFibres/ShortProofs/ConjugationExamples.lean`
 
 <a id="def-milnorfibres-conjugationexamples-reallevel"></a>
-**`MilnorFibres.ConjugationExamples.RealLevel`** (line 92). The real level set `{P = 1} ∩ V`.
+**`MilnorFibres.ConjugationExamples.RealLevel`** (line 95). The real level set `{P = 1} ∩ V`.
 
 ```lean
 def MilnorFibres.ConjugationExamples.RealLevel : {B : Type} → MvPolynomial B ℂ → Set (B → ℝ) :=
@@ -2125,7 +2125,7 @@ fun {B : Type} (P : MvPolynomial B ℂ) ↦ {v : B → ℝ | (MvPolynomial.eval 
 ```
 
 <a id="def-milnorfibres-conjugationexamples-islevelaction"></a>
-**`MilnorFibres.ConjugationExamples.IsLevelAction`** (line 95). `W × Dih` acts on `{P = 1}` by `W`, by the multiplication with `exp(2πi/D)` and by complex conjugation.
+**`MilnorFibres.ConjugationExamples.IsLevelAction`** (line 98). `W × Dih` acts on `{P = 1}` by `W`, by the multiplication with `exp(2πi/D)` and by complex conjugation.
 
 ```lean
 def MilnorFibres.ConjugationExamples.IsLevelAction : {B W : Type} →
@@ -2147,7 +2147,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg).
 
 <a id="def-milnorfibres-conjugationexamples-om"></a>
-**`MilnorFibres.ConjugationExamples.om`** (line 187). The cube root of unity `ω = exp(2πi/3)`.
+**`MilnorFibres.ConjugationExamples.om`** (line 190). The cube root of unity `ω = exp(2πi/3)`.
 
 ```lean
 def MilnorFibres.ConjugationExamples.om : ℂ :=
@@ -2155,7 +2155,7 @@ def MilnorFibres.ConjugationExamples.om : ℂ :=
 ```
 
 <a id="def-milnorfibres-conjugationexamples-z1"></a>
-**`MilnorFibres.ConjugationExamples.z1`** (line 203). The coordinates `(z_1, z_2)` of the text; `x_i`, `x_j` are the coordinates in the simple roots.
+**`MilnorFibres.ConjugationExamples.z1`** (line 206). The coordinates `(z_1, z_2)` of the text; `x_i`, `x_j` are the coordinates in the simple roots.
 
 ```lean
 def MilnorFibres.ConjugationExamples.z1 : {B : Type} → B → B → (B → ℂ) → ℂ :=
@@ -2165,7 +2165,7 @@ fun {B : Type} (i j : B) (x : B → ℂ) ↦ Complex.I * (x i + MilnorFibres.Con
 Uses: [`MilnorFibres.ConjugationExamples.om`](#def-milnorfibres-conjugationexamples-om).
 
 <a id="def-milnorfibres-conjugationexamples-z2"></a>
-**`MilnorFibres.ConjugationExamples.z2`** (line 205). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.ConjugationExamples.z2`** (line 208). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.ConjugationExamples.z2 : {B : Type} → B → B → (B → ℂ) → ℂ :=
@@ -2175,7 +2175,7 @@ fun {B : Type} (i j : B) (x : B → ℂ) ↦ -Complex.I * (x i + MilnorFibres.Co
 Uses: [`MilnorFibres.ConjugationExamples.om`](#def-milnorfibres-conjugationexamples-om).
 
 <a id="def-milnorfibres-conjugationexamples-z1-2"></a>
-**`MilnorFibres.ConjugationExamples.Z1`** (line 206). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.ConjugationExamples.Z1`** (line 209). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.ConjugationExamples.Z1 : {B : Type} → B → B → MvPolynomial B ℂ :=
@@ -2187,7 +2187,7 @@ fun {B : Type} (i j : B) ↦
 Uses: [`MilnorFibres.ConjugationExamples.om`](#def-milnorfibres-conjugationexamples-om).
 
 <a id="def-milnorfibres-conjugationexamples-z2-2"></a>
-**`MilnorFibres.ConjugationExamples.Z2`** (line 207). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.ConjugationExamples.Z2`** (line 210). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.ConjugationExamples.Z2 : {B : Type} → B → B → MvPolynomial B ℂ :=
@@ -2199,7 +2199,7 @@ fun {B : Type} (i j : B) ↦
 Uses: [`MilnorFibres.ConjugationExamples.om`](#def-milnorfibres-conjugationexamples-om).
 
 <a id="def-milnorfibres-conjugationexamples-qc"></a>
-**`MilnorFibres.ConjugationExamples.Qc`** (line 212). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.ConjugationExamples.Qc`** (line 215). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.ConjugationExamples.Qc : {B : Type} → B → B → ℝ → MvPolynomial B ℂ :=
@@ -2216,7 +2216,7 @@ Uses: [`MilnorFibres.ConjugationExamples.Z2`](#def-milnorfibres-conjugationexamp
 ### File `MilnorFibres/ShortProofs/CrassMap.lean`
 
 <a id="def-milnorfibres-crassmap-crass"></a>
-**`MilnorFibres.CrassMap.crass`** (line 34). The component `g_l = u_l³ ∑_k (-1)^k (k+1)/(k+3) u_l^k S_{N-2-k}` of the map of Crass, `N = n + 1`, in his coordinates `u_1, …, u_{N-1}`.
+**`MilnorFibres.CrassMap.crass`** (line 37). The component `g_l = u_l³ ∑_k (-1)^k (k+1)/(k+3) u_l^k S_{N-2-k}` of the map of Crass, `N = n + 1`, in his coordinates `u_1, …, u_{N-1}`.
 
 ```lean
 def MilnorFibres.CrassMap.crass : (n : ℕ) → Fin n → MvPolynomial (Fin n) ℂ :=
@@ -2227,7 +2227,7 @@ fun (n : ℕ) (l : Fin n) ↦
 ```
 
 <a id="def-milnorfibres-crassmap-uc"></a>
-**`MilnorFibres.CrassMap.uc`** (line 195). The coordinates `u_l = x_l - x_N` of Crass on the vectors with sum `0`, given by the simple roots.
+**`MilnorFibres.CrassMap.uc`** (line 198). The coordinates `u_l = x_l - x_N` of Crass on the vectors with sum `0`, given by the simple roots.
 
 ```lean
 def MilnorFibres.CrassMap.uc : (n : ℕ) → (Fin n → ℂ) →ₗ[ℂ] Fin n → ℂ :=
@@ -2240,7 +2240,7 @@ Uses: [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`F16.simpleRoot`](VERIFY.md
 ### File `MilnorFibres/ShortProofs/DegreesInvariants.lean`
 
 <a id="def-milnorfibres-degrees-cj"></a>
-**`MilnorFibres.Degrees.cj`** (line 77). conjugation.
+**`MilnorFibres.Degrees.cj`** (line 81). conjugation.
 
 ```lean
 def MilnorFibres.Degrees.cj : {n : ℕ} → (Fin n → ℂ) → Fin n → ℂ :=
@@ -2248,7 +2248,7 @@ fun {n : ℕ} (x : Fin n → ℂ) (i : Fin n) ↦ (starRingEnd ℂ) (x i)
 ```
 
 <a id="def-milnorfibres-degrees-fe"></a>
-**`MilnorFibres.Degrees.FE`** (line 96). The fixed space `E_H` of a group `H` of pairs `(w, z)`, `(w, z) x = z w x`.
+**`MilnorFibres.Degrees.FE`** (line 100). The fixed space `E_H` of a group `H` of pairs `(w, z)`, `(w, z) x = z w x`.
 
 ```lean
 def MilnorFibres.Degrees.FE : {n : ℕ} → Subgroup ((NCL.EV n ≃ₗᵢ[ℝ] NCL.EV n) × ℂˣ) → Submodule ℂ (Fin n → ℂ) :=
@@ -2261,7 +2261,7 @@ fun {n : ℕ} (H : Subgroup ((NCL.EV n ≃ₗᵢ[ℝ] NCL.EV n) × ℂˣ)) ↦
 Uses: [`NCL.cmat`](VERIFY.md#def-ncl-cmat), [`NCL.EV`](VERIFY.md#def-ncl-ev).
 
 <a id="def-milnorfibres-degrees-eo"></a>
-**`MilnorFibres.Degrees.eo`** (line 109). The order of the image of `H` in the scalars.
+**`MilnorFibres.Degrees.eo`** (line 113). The order of the image of `H` in the scalars.
 
 ```lean
 def MilnorFibres.Degrees.eo : {n : ℕ} → Subgroup ((NCL.EV n ≃ₗᵢ[ℝ] NCL.EV n) × ℂˣ) → ℕ :=
@@ -2274,7 +2274,7 @@ Uses: [`NCL.EV`](VERIFY.md#def-ncl-ev).
 ### File `MilnorFibres/ShortProofs/EffectiveQuotient.lean`
 
 <a id="def-conn-quot4-c4"></a>
-**`CONN.Quot4.C4`** (line 39). The cyclic group of order four.
+**`CONN.Quot4.C4`** (line 43). The cyclic group of order four.
 
 ```lean
 @[reducible] def CONN.Quot4.C4 : Type :=
@@ -2282,7 +2282,7 @@ Multiplicative (ZMod 4)
 ```
 
 <a id="def-conn-quot4-fx"></a>
-**`CONN.Quot4.Fx`** (line 113). `M(P)^H`.
+**`CONN.Quot4.Fx`** (line 117). `M(P)^H`.
 
 ```lean
 @[reducible] def CONN.Quot4.Fx : {V : Type} → {d : ℕ} → {v : V → Fin d → ℝ} → Subgroup ↥(PT4.Grp.combAut v) → Type :=
@@ -2293,7 +2293,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (H : Subgroup ↥(PT4.Grp.com
 Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PL.N1.clsAct`](VERIFY.md#def-pl-n1-clsact).
 
 <a id="def-conn-quot4-nact"></a>
-**`CONN.Quot4.nAct`** (line 116). `N_G(H)` acts on `M(P)^H`.
+**`CONN.Quot4.nAct`** (line 120). `N_G(H)` acts on `M(P)^H`.
 
 ```lean
 @[instance_reducible] def CONN.Quot4.nAct : {V : Type} →
@@ -2308,7 +2308,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (H : Subgroup ↥(PT4.Grp.com
 Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`CONN.Quot4.Fx`](#def-conn-quot4-fx), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PL.N1.clsAct`](VERIFY.md#def-pl-n1-clsact).
 
 <a id="def-conn-quot4-kt"></a>
-**`CONN.Quot4.Kt`** (line 124). `K`: the elements of `N_G(H)` that act trivially on `M(P)^H`.
+**`CONN.Quot4.Kt`** (line 128). `K`: the elements of `N_G(H)` that act trivially on `M(P)^H`.
 
 ```lean
 @[reducible] def CONN.Quot4.Kt : {V : Type} →
@@ -2320,7 +2320,7 @@ fun {V : Type} {d : ℕ} {v : V → Fin d → ℝ} (H : Subgroup ↥(PT4.Grp.com
 Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`CONN.Quot4.Fx`](#def-conn-quot4-fx), [`CONN.Quot4.nAct`](#def-conn-quot4-nact).
 
 <a id="def-conn-quot4-kept"></a>
-**`CONN.Quot4.Kept`** (line 131). The polytope `u` of dimension `d + 1` has the shape space `M(P)^H` with the group `N_G(H)/K`, and a facet of the type of `P` that this group keeps and whose restriction map is the inclusion into `M(P)`: `A` is a group of automorphisms of `u`, `α` an isomorphism of `N_G(H)/K` with `A`, `Φ` an equivariant homeomorphism of the shape space of `u` with `M(P)^H`, and `e` a marked facet of the type of `P`.
+**`CONN.Quot4.Kept`** (line 135). The polytope `u` of dimension `d + 1` has the shape space `M(P)^H` with the group `N_G(H)/K`, and a facet of the type of `P` that this group keeps and whose restriction map is the inclusion into `M(P)`: `A` is a group of automorphisms of `u`, `α` an isomorphism of `N_G(H)/K` with `A`, `Φ` an equivariant homeomorphism of the shape space of `u` with `M(P)^H`, and `e` a marked facet of the type of `P`.
 
 ```lean
 def CONN.Quot4.Kept : {V : Type} →
@@ -2337,7 +2337,7 @@ Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`PT4.Mp.IsRes`](VERIF
 ### File `MilnorFibres/ShortProofs/EmbeddedRetract.lean`
 
 <a id="def-milnorfibres-embeddedretract-al"></a>
-**`MilnorFibres.EmbeddedRetract.al`** (line 68). The angle `π / D`.
+**`MilnorFibres.EmbeddedRetract.al`** (line 71). The angle `π / D`.
 
 ```lean
 def MilnorFibres.EmbeddedRetract.al : {B W : Type} →
@@ -2351,7 +2351,7 @@ Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.Bicolouring.orde
 ### File `MilnorFibres/ShortProofs/EulerFibre.lean`
 
 <a id="def-milnorfibres-ranktwoeuler-hn"></a>
-**`MilnorFibres.RankTwoEuler.Hn`** (line 35). `H_n(X; ℤ)`, the integral singular homology.
+**`MilnorFibres.RankTwoEuler.Hn`** (line 39). `H_n(X; ℤ)`, the integral singular homology.
 
 ```lean
 @[reducible] def MilnorFibres.RankTwoEuler.Hn : ℕ → (X : Type) → [TopologicalSpace X] → ModuleCat ℤ :=
@@ -2360,7 +2360,7 @@ fun (n : ℕ) (X : Type) [TopologicalSpace X] ↦
 ```
 
 <a id="def-milnorfibres-ranktwoeuler-eulerchar"></a>
-**`MilnorFibres.RankTwoEuler.eulerChar`** (line 39). The Euler characteristic of a space: the alternating sum of the ranks of its integral singular homology.
+**`MilnorFibres.RankTwoEuler.eulerChar`** (line 43). The Euler characteristic of a space: the alternating sum of the ranks of its integral singular homology.
 
 ```lean
 def MilnorFibres.RankTwoEuler.eulerChar : (X : Type) → [TopologicalSpace X] → ℤ :=
@@ -2372,7 +2372,7 @@ Uses: [`MilnorFibres.RankTwoEuler.Hn`](#def-milnorfibres-ranktwoeuler-hn).
 ### File `MilnorFibres/ShortProofs/EvaluationMap.lean`
 
 <a id="def-milnorfibres-evaluationmap-eval"></a>
-**`MilnorFibres.EvaluationMap.Eval`** (line 39). **Lemma A.17 for `X = V`**: the homeomorphism `u` is a holomorphic coordinate of the fan space without `0`, all charts of the complex structure are the charts that are holomorphic in `u`, and `u` carries the action `*` to the scalar multiplication.
+**`MilnorFibres.EvaluationMap.Eval`** (line 42). **Lemma A.17 for `X = V`**: the homeomorphism `u` is a holomorphic coordinate of the fan space without `0`, all charts of the complex structure are the charts that are holomorphic in `u`, and `u` carries the action `*` to the scalar multiplication.
 
 ```lean
 structure MilnorFibres.EvaluationMap.Eval {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W]
@@ -2398,7 +2398,7 @@ Uses: [`FLATCHARTS.vtop`](VERIFY-DEFINITIONS.md#def-flatcharts-vtop), [`PLZ5.At0
 ### File `MilnorFibres/ShortProofs/EvenMapRemarks.lean`
 
 <a id="def-milnorfibres-evenmapremarks-qf"></a>
-**`MilnorFibres.EvenMapRemarks.Qf`** (line 49). The map `q`.
+**`MilnorFibres.EvenMapRemarks.Qf`** (line 52). The map `q`.
 
 ```lean
 @[reducible] def MilnorFibres.EvenMapRemarks.Qf : {B : Type} → (B → MvPolynomial B ℂ) → (B → ℂ) → B → ℂ :=
@@ -2406,7 +2406,7 @@ fun {B : Type} (q : B → MvPolynomial B ℂ) (z : B → ℂ) (i : B) ↦ (MvPol
 ```
 
 <a id="def-milnorfibres-evenmapremarks-dq"></a>
-**`MilnorFibres.EvenMapRemarks.Dq`** (line 319). `dq_x` on the quotients: the differential of the induced map of the projective space at `[x]`.
+**`MilnorFibres.EvenMapRemarks.Dq`** (line 322). `dq_x` on the quotients: the differential of the induced map of the projective space at `[x]`.
 
 ```lean
 def MilnorFibres.EvenMapRemarks.Dq : {B : Type} →
@@ -2427,7 +2427,7 @@ Uses: [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf).
 ### File `MilnorFibres/ShortProofs/FibreByInvariants.lean`
 
 <a id="def-milnorfibres-fibrebyinvariants-pc"></a>
-**`MilnorFibres.FibreByInvariants.pC`** (line 34). The basic invariant `p_i` as a complex polynomial.
+**`MilnorFibres.FibreByInvariants.pC`** (line 37). The basic invariant `p_i` as a complex polynomial.
 
 ```lean
 def MilnorFibres.FibreByInvariants.pC : {B W : Type} →
@@ -2445,7 +2445,7 @@ Uses: [`PaperII.BasicInvariants`](VERIFY-DEFINITIONS.md#def-paperii-basicinvaria
 ### File `MilnorFibres/ShortProofs/FixedLine.lean`
 
 <a id="def-milnorfibres-fixedline-fixd"></a>
-**`MilnorFibres.FixedLine.Fixd`** (line 39). The fixed space of `H`.
+**`MilnorFibres.FixedLine.Fixd`** (line 42). The fixed space of `H`.
 
 ```lean
 def MilnorFibres.FixedLine.Fixd : {B W : Type} →
@@ -2466,7 +2466,7 @@ Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdi
 ### File `MilnorFibres/ShortProofs/FixedSetLine.lean`
 
 <a id="def-milnorfibres-fixedsetline-actd"></a>
-**`MilnorFibres.FixedSetLine.actD`** (line 44). The action of `G = W × μ_D` on `|Δ|`.
+**`MilnorFibres.FixedSetLine.actD`** (line 47). The action of `G = W × μ_D` on `|Δ|`.
 
 ```lean
 @[reducible] def MilnorFibres.FixedSetLine.actD : {B W : Type} →
@@ -2488,7 +2488,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`MILROT.vtA`](VERIFY.md#def-milrot-vta), [`MILROT.instFintypeVT`](VERIFY.md#def-milrot-instfintypevt), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MILROT.instDecidableEqVT`](VERIFY.md#def-milrot-instdecidableeqvt), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`N3REC.ractR`](VERIFY.md#def-n3rec-ractr), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MILROT.Kx`](VERIFY.md#def-milrot-kx), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-milnorfibres-fixedsetline-scal"></a>
-**`MilnorFibres.FixedSetLine.scal`** (line 50). The scalar `u` as an element of `G = W × μ_D`.
+**`MilnorFibres.FixedSetLine.scal`** (line 53). The scalar `u` as an element of `G = W × μ_D`.
 
 ```lean
 def MilnorFibres.FixedSetLine.scal : {B W : Type} →
@@ -2500,7 +2500,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem M W} {D : �
 Uses: [`MILROT.GG`](VERIFY.md#def-milrot-gg).
 
 <a id="def-milnorfibres-fixedsetline-fixd"></a>
-**`MilnorFibres.FixedSetLine.FixD`** (line 53). `|Δ|^H`.
+**`MilnorFibres.FixedSetLine.FixD`** (line 56). `|Δ|^H`.
 
 ```lean
 def MilnorFibres.FixedSetLine.FixD : {B W : Type} →
@@ -2525,7 +2525,7 @@ Uses: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`MILROT.GG`](VERI
 ### File `MilnorFibres/ShortProofs/FixedSetMaps.lean`
 
 <a id="def-milnorfibres-fixedsetmaps-incl"></a>
-**`MilnorFibres.FixedSetMaps.incl`** (line 32). The inclusion of the fixed set of `H` in the fixed set of a smaller group `K`.
+**`MilnorFibres.FixedSetMaps.incl`** (line 35). The inclusion of the fixed set of `H` in the fixed set of a smaller group `K`.
 
 ```lean
 def MilnorFibres.FixedSetMaps.incl : {G : Type} →
@@ -2540,7 +2540,7 @@ Uses: [`N3REC.Fx`](VERIFY.md#def-n3rec-fx).
 ### File `MilnorFibres/ShortProofs/FlatIntegrals.lean`
 
 <a id="def-milnorfibres-flatintegrals-motion"></a>
-**`MilnorFibres.FlatIntegrals.Motion`** (line 48). `(Δ x, G x)`, `x ∈ U`, is a path with a branch of the square root of `φ x` along it, and it moves continuously with `x`.
+**`MilnorFibres.FlatIntegrals.Motion`** (line 51). `(Δ x, G x)`, `x ∈ U`, is a path with a branch of the square root of `φ x` along it, and it moves continuously with `x`.
 
 ```lean
 structure MilnorFibres.FlatIntegrals.Motion {n : ℕ} (φ : (Fin n → ℂ) → ℂ → ℂ) (Pole : Set ℂ) (U : Set (Fin n → ℂ))
@@ -2562,7 +2562,7 @@ Uses: [`PLZ1.IsPath`](VERIFY-DEFINITIONS.md#def-plz1-ispath).
 ### File `MilnorFibres/ShortProofs/FlatScaling.lean`
 
 <a id="def-milnorfibres-flatscaling-fl"></a>
-**`MilnorFibres.FlatScaling.fl`** (line 39). `⟨x, w(x)⟩/κ`.
+**`MilnorFibres.FlatScaling.fl`** (line 42). `⟨x, w(x)⟩/κ`.
 
 ```lean
 def MilnorFibres.FlatScaling.fl : {B W : Type} →
@@ -2577,7 +2577,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`LOC6Z.bil`](VERIFY-DEFINITIONS.md#def-loc6z-bil), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-milnorfibres-flatscaling-isbranch"></a>
-**`MilnorFibres.FlatScaling.IsBranch`** (line 42). `w u` are the branches of a flat vector along the path `e^(ut) x`, `0 ≤ u ≤ 1`.
+**`MilnorFibres.FlatScaling.IsBranch`** (line 45). `w u` are the branches of a flat vector along the path `e^(ut) x`, `0 ≤ u ≤ 1`.
 
 ```lean
 structure MilnorFibres.FlatScaling.IsBranch {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W]
@@ -2604,7 +2604,7 @@ Uses: [`CLSOL.NoMirror`](#def-clsol-nomirror), [`BOUNDM.IsFlatm`](VERIFY-DEFINIT
 ### File `MilnorFibres/ShortProofs/FoldingExamples.lean`
 
 <a id="def-milnorfibres-foldingexamples-foldsto"></a>
-**`MilnorFibres.FoldingExamples.FoldsTo`** (line 47). Proposition 8.12 applies to the diagram `MI` with the blocks `π` and the numbers `d`, and the group on `U` has the diagram `MJ`.
+**`MilnorFibres.FoldingExamples.FoldsTo`** (line 50). Proposition 8.12 applies to the diagram `MI` with the blocks `π` and the numbers `d`, and the group on `U` has the diagram `MJ`.
 
 ```lean
 def MilnorFibres.FoldingExamples.FoldsTo : {I J : Type} →
@@ -2672,7 +2672,7 @@ fun {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] (MI : C
 Uses: [`FOLDU.incl`](VERIFY-DEFINITIONS.md#def-foldu-incl), [`FOLDU.refl`](VERIFY.md#def-foldu-refl), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`SETCMP.TC`](VERIFY.md#def-setcmp-tc), [`THMRED.IsForm`](VERIFY.md#def-thmred-isform), [`FOLDU.IsRootSystem`](VERIFY.md#def-foldu-isrootsystem), [`Z3Flat.Sig`](VERIFY.md#def-z3flat-sig), [`FOLDU.blockVec`](VERIFY-DEFINITIONS.md#def-foldu-blockvec), [`Z3Flat.IsRl`](VERIFY.md#def-z3flat-isrl), [`CLCHART.Reg`](VERIFY.md#def-clchart-reg), [`FOLDU.coxElt`](VERIFY-DEFINITIONS.md#def-foldu-coxelt), [`FOLDU.foldRoots`](VERIFY-DEFINITIONS.md#def-foldu-foldroots), [`SETCMP.IsGram`](VERIFY.md#def-setcmp-isgram), [`FOLDU.foldSpace`](VERIFY-DEFINITIONS.md#def-foldu-foldspace), [`FOLDU.Irred`](VERIFY.md#def-foldu-irred), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`FOLDU.foldSimple`](VERIFY-DEFINITIONS.md#def-foldu-foldsimple), [`FOLDU.blockList`](VERIFY-DEFINITIONS.md#def-foldu-blocklist), [`FOLDU.IsSimpleSystem`](VERIFY.md#def-foldu-issimplesystem), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`FOLDU.reflGroup`](VERIFY.md#def-foldu-reflgroup).
 
 <a id="def-milnorfibres-foldingexamples-pi6"></a>
-**`MilnorFibres.FoldingExamples.pi6`** (line 136). The blocks `{1, 6}, {3, 5}, {4}, {2}` of `E_6` (numbers from 1; the chain is 1, 3, 4, 5, 6, and 2 is joined to 4).
+**`MilnorFibres.FoldingExamples.pi6`** (line 139). The blocks `{1, 6}, {3, 5}, {4}, {2}` of `E_6` (numbers from 1; the chain is 1, 3, 4, 5, 6, and 2 is joined to 4).
 
 ```lean
 def MilnorFibres.FoldingExamples.pi6 : Fin 6 → Fin 4 :=
@@ -2680,7 +2680,7 @@ def MilnorFibres.FoldingExamples.pi6 : Fin 6 → Fin 4 :=
 ```
 
 <a id="def-milnorfibres-foldingexamples-gold"></a>
-**`MilnorFibres.FoldingExamples.gold`** (line 143). The golden ratio.
+**`MilnorFibres.FoldingExamples.gold`** (line 146). The golden ratio.
 
 ```lean
 def MilnorFibres.FoldingExamples.gold : ℝ :=
@@ -2688,7 +2688,7 @@ def MilnorFibres.FoldingExamples.gold : ℝ :=
 ```
 
 <a id="def-milnorfibres-foldingexamples-pi8"></a>
-**`MilnorFibres.FoldingExamples.pi8`** (line 149). The blocks `{1, 8}, {3, 7}, {4, 6}, {2, 5}` of `E_8` (the chain is 1, 3, 4, 5, 6, 7, 8, and 2 is joined to 4).
+**`MilnorFibres.FoldingExamples.pi8`** (line 152). The blocks `{1, 8}, {3, 7}, {4, 6}, {2, 5}` of `E_8` (the chain is 1, 3, 4, 5, 6, 7, 8, and 2 is joined to 4).
 
 ```lean
 def MilnorFibres.FoldingExamples.pi8 : Fin 8 → Fin 4 :=
@@ -2696,7 +2696,7 @@ def MilnorFibres.FoldingExamples.pi8 : Fin 8 → Fin 4 :=
 ```
 
 <a id="def-milnorfibres-foldingexamples-d8"></a>
-**`MilnorFibres.FoldingExamples.d8`** (line 151). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.FoldingExamples.d8`** (line 154). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.FoldingExamples.d8 : Fin 8 → ℝ :=
@@ -2709,7 +2709,7 @@ Uses: [`MilnorFibres.FoldingExamples.gold`](#def-milnorfibres-foldingexamples-go
 ### File `MilnorFibres/ShortProofs/FreeSummands.lean`
 
 <a id="def-milnorfibres-freesummands-freesummand"></a>
-**`MilnorFibres.FreeSummands.FreeSummand`** (line 28). `A[G]^r` is a direct summand of the `A[G]`-module `H`.
+**`MilnorFibres.FreeSummands.FreeSummand`** (line 32). `A[G]^r` is a direct summand of the `A[G]`-module `H`.
 
 ```lean
 def MilnorFibres.FreeSummands.FreeSummand : {G : Type} →
@@ -2725,7 +2725,7 @@ fun {G : Type} [Group G] (A : Type) [CommRing A] {H : Type} [AddCommGroup H] [_r
 ```
 
 <a id="def-milnorfibres-freesummands-overq"></a>
-**`MilnorFibres.FreeSummands.overQ`** (line 195). The representation on `ℚ ⊗ H`.
+**`MilnorFibres.FreeSummands.overQ`** (line 199). The representation on `ℚ ⊗ H`.
 
 ```lean
 def MilnorFibres.FreeSummands.overQ : {Γ H : Type} →
@@ -2738,7 +2738,7 @@ fun {Γ H : Type} [Group Γ] [AddCommGroup H] (ρ : Representation ℤ Γ H) ↦
 ### File `MilnorFibres/ShortProofs/GoodForms.lean`
 
 <a id="def-milnorfibres-goodforms-fixe"></a>
-**`MilnorFibres.GoodForms.fixE`** (line 91). The fixed space of a group of linear maps.
+**`MilnorFibres.GoodForms.fixE`** (line 94). The fixed space of a group of linear maps.
 
 ```lean
 def MilnorFibres.GoodForms.fixE : {N : ℕ} → Subgroup ((Fin N → ℂ) ≃ₗ[ℂ] Fin N → ℂ) → Submodule ℂ (Fin N → ℂ) :=
@@ -2750,7 +2750,7 @@ fun {N : ℕ} (Γ : Subgroup ((Fin N → ℂ) ≃ₗ[ℂ] Fin N → ℂ)) ↦
 ### File `MilnorFibres/ShortProofs/GradientMap.lean`
 
 <a id="def-milnorfibres-gradientmap-bl"></a>
-**`MilnorFibres.GradientMap.bl`** (line 36). The bilinear form `⟨x, y⟩` on `V_ℂ`.
+**`MilnorFibres.GradientMap.bl`** (line 39). The bilinear form `⟨x, y⟩` on `V_ℂ`.
 
 ```lean
 def MilnorFibres.GradientMap.bl : {B : Type} → [Fintype B] → CoxeterMatrix B → (B → ℂ) → (B → ℂ) → ℂ :=
@@ -2763,7 +2763,7 @@ Uses: [`F16.CoxeterMatrix.geometricForm`](VERIFY.md#def-f16-coxetermatrix-geomet
 ### File `MilnorFibres/ShortProofs/Gradients.lean`
 
 <a id="def-milnorfibres-gradients-v2"></a>
-**`MilnorFibres.Gradients.V2`** (line 201). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.Gradients.V2`** (line 204). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def MilnorFibres.Gradients.V2 : Type :=
@@ -2771,7 +2771,7 @@ Fin 2 → ℂ
 ```
 
 <a id="def-milnorfibres-gradients-e2"></a>
-**`MilnorFibres.Gradients.E2`** (line 202). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.Gradients.E2`** (line 205). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def MilnorFibres.Gradients.E2 : Type :=
@@ -2779,7 +2779,7 @@ EuclideanSpace ℂ (Fin 2)
 ```
 
 <a id="def-milnorfibres-gradients-s"></a>
-**`MilnorFibres.Gradients.s`** (line 203). `x^2 + y^2`.
+**`MilnorFibres.Gradients.s`** (line 206). `x^2 + y^2`.
 
 ```lean
 def MilnorFibres.Gradients.s : MvPolynomial (Fin 2) ℂ :=
@@ -2787,7 +2787,7 @@ MvPolynomial.X 0 ^ 2 + MvPolynomial.X 1 ^ 2
 ```
 
 <a id="def-milnorfibres-gradients-f"></a>
-**`MilnorFibres.Gradients.F`** (line 205). `x^10 + y^10`.
+**`MilnorFibres.Gradients.F`** (line 208). `x^10 + y^10`.
 
 ```lean
 def MilnorFibres.Gradients.F : MvPolynomial (Fin 2) ℂ :=
@@ -2795,7 +2795,7 @@ MvPolynomial.X 0 ^ 10 + MvPolynomial.X 1 ^ 10
 ```
 
 <a id="def-milnorfibres-gradients-q"></a>
-**`MilnorFibres.Gradients.Q`** (line 207). `s^5 + s x^4 y^4`.
+**`MilnorFibres.Gradients.Q`** (line 210). `s^5 + s x^4 y^4`.
 
 ```lean
 def MilnorFibres.Gradients.Q : MvPolynomial (Fin 2) ℂ :=
@@ -2805,7 +2805,7 @@ MilnorFibres.Gradients.s ^ 5 + MilnorFibres.Gradients.s * MvPolynomial.X 0 ^ 4 *
 Uses: [`MilnorFibres.Gradients.s`](#def-milnorfibres-gradients-s).
 
 <a id="def-milnorfibres-gradients-grad"></a>
-**`MilnorFibres.Gradients.grad`** (line 209). The gradient of `P` for the bilinear form `x x' + y y'`.
+**`MilnorFibres.Gradients.grad`** (line 212). The gradient of `P` for the bilinear form `x x' + y y'`.
 
 ```lean
 def MilnorFibres.Gradients.grad : MvPolynomial (Fin 2) ℂ → MilnorFibres.Gradients.V2 → MilnorFibres.Gradients.V2 :=
@@ -2816,7 +2816,7 @@ fun (P : MvPolynomial (Fin 2) ℂ) (x : MilnorFibres.Gradients.V2) (i : Fin 2) �
 Uses: [`MilnorFibres.Gradients.V2`](#def-milnorfibres-gradients-v2).
 
 <a id="def-milnorfibres-gradients-ang"></a>
-**`MilnorFibres.Gradients.ang`** (line 211). The angular polynomial `x P_y - y P_x`.
+**`MilnorFibres.Gradients.ang`** (line 214). The angular polynomial `x P_y - y P_x`.
 
 ```lean
 def MilnorFibres.Gradients.ang : MvPolynomial (Fin 2) ℂ → MvPolynomial (Fin 2) ℂ :=
@@ -2825,7 +2825,7 @@ fun (P : MvPolynomial (Fin 2) ℂ) ↦
 ```
 
 <a id="def-milnorfibres-gradients-isg"></a>
-**`MilnorFibres.Gradients.IsG`** (line 376). `x -> z (e_i x_{σ i})_i` with `σ` a permutation, signs `e_i` and `z^10 = 1`: the group `W x mu_D` for `W = B_2`, `D = 10`, acting on `C^2`.
+**`MilnorFibres.Gradients.IsG`** (line 379). `x -> z (e_i x_{σ i})_i` with `σ` a permutation, signs `e_i` and `z^10 = 1`: the group `W x mu_D` for `W = B_2`, `D = 10`, acting on `C^2`.
 
 ```lean
 def MilnorFibres.Gradients.IsG : (MilnorFibres.Gradients.E2 ≃ₗᵢ[ℂ] MilnorFibres.Gradients.E2) → Prop :=
@@ -2838,7 +2838,7 @@ fun (g : MilnorFibres.Gradients.E2 ≃ₗᵢ[ℂ] MilnorFibres.Gradients.E2) ↦
 Uses: [`MilnorFibres.Gradients.E2`](#def-milnorfibres-gradients-e2).
 
 <a id="def-milnorfibres-gradients-g"></a>
-**`MilnorFibres.Gradients.G`** (line 381). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.Gradients.G`** (line 384). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.Gradients.G : Subgroup (MilnorFibres.Gradients.E2 ≃ₗᵢ[ℂ] MilnorFibres.Gradients.E2) :=
@@ -2850,7 +2850,7 @@ def MilnorFibres.Gradients.G : Subgroup (MilnorFibres.Gradients.E2 ≃ₗᵢ[ℂ
 Uses: [`MilnorFibres.Gradients.E2`](#def-milnorfibres-gradients-e2), [`MilnorFibres.Gradients.IsG`](#def-milnorfibres-gradients-isg).
 
 <a id="def-milnorfibres-gradients-dirs"></a>
-**`MilnorFibres.Gradients.dirs`** (line 477). The points of `P^1` on which `P` (homogeneous) vanishes.
+**`MilnorFibres.Gradients.dirs`** (line 480). The points of `P^1` on which `P` (homogeneous) vanishes.
 
 ```lean
 def MilnorFibres.Gradients.dirs : MvPolynomial (Fin 2) ℂ → Set (Projectivization ℂ MilnorFibres.Gradients.V2) :=
@@ -2860,7 +2860,7 @@ fun (P : MvPolynomial (Fin 2) ℂ) ↦ {l : Projectivization ℂ MilnorFibres.Gr
 Uses: [`MilnorFibres.Gradients.V2`](#def-milnorfibres-gradients-v2).
 
 <a id="def-milnorfibres-gradients-sp"></a>
-**`MilnorFibres.Gradients.sp`** (line 563). The signed permutation `x ↦ (e_i x_(σ i))_i`.
+**`MilnorFibres.Gradients.sp`** (line 566). The signed permutation `x ↦ (e_i x_(σ i))_i`.
 
 ```lean
 def MilnorFibres.Gradients.sp : Equiv.Perm (Fin 2) →
@@ -2871,7 +2871,7 @@ fun (σ : Equiv.Perm (Fin 2)) (e : Fin 2 → ℂ) (x : MilnorFibres.Gradients.V2
 Uses: [`MilnorFibres.Gradients.V2`](#def-milnorfibres-gradients-v2).
 
 <a id="def-milnorfibres-gradients-issystem"></a>
-**`MilnorFibres.Gradients.IsSystem`** (line 566). A system of `(W, 2)`: a map that commutes with the signed permutations, with homogeneous coordinates of degree `2·4 + 1`, and with the only zero `0`.
+**`MilnorFibres.Gradients.IsSystem`** (line 569). A system of `(W, 2)`: a map that commutes with the signed permutations, with homogeneous coordinates of degree `2·4 + 1`, and with the only zero `0`.
 
 ```lean
 def MilnorFibres.Gradients.IsSystem : (MilnorFibres.Gradients.V2 → MilnorFibres.Gradients.V2) → Prop :=
@@ -2888,7 +2888,7 @@ fun (T : MilnorFibres.Gradients.V2 → MilnorFibres.Gradients.V2) ↦
 Uses: [`MilnorFibres.Gradients.sp`](#def-milnorfibres-gradients-sp), [`MilnorFibres.Gradients.V2`](#def-milnorfibres-gradients-v2).
 
 <a id="def-milnorfibres-gradients-simple"></a>
-**`MilnorFibres.Gradients.Simple`** (line 571). `x` is simple for `T`: the differential of `T` at `x` does not have the eigenvalue `1`.
+**`MilnorFibres.Gradients.Simple`** (line 574). `x` is simple for `T`: the differential of `T` at `x` does not have the eigenvalue `1`.
 
 ```lean
 def MilnorFibres.Gradients.Simple : (MilnorFibres.Gradients.V2 → MilnorFibres.Gradients.V2) →
@@ -2902,7 +2902,7 @@ Uses: [`MilnorFibres.Gradients.V2`](#def-milnorfibres-gradients-v2).
 ### File `MilnorFibres/ShortProofs/GraphFaces.lean`
 
 <a id="def-milnorfibres-planegraph-pface"></a>
-**`MilnorFibres.PlaneGraph.PFace`** (line 32). The faces of a set: the components of its complement.
+**`MilnorFibres.PlaneGraph.PFace`** (line 35). The faces of a set: the components of its complement.
 
 ```lean
 def MilnorFibres.PlaneGraph.PFace : {T : Type} → [TopologicalSpace T] → Set T → Set (Set T) :=
@@ -2910,7 +2910,7 @@ fun {T : Type} [TopologicalSpace T] (X : Set T) ↦ {C : Set T | ∃ l ∈ Xᶜ,
 ```
 
 <a id="def-milnorfibres-planegraph-discface"></a>
-**`MilnorFibres.PlaneGraph.DiscFace`** (line 35). The face `F` of the graph with the vertices `a` and the edges `b` is an open disc, and its boundary is a closed walk.
+**`MilnorFibres.PlaneGraph.DiscFace`** (line 38). The face `F` of the graph with the vertices `a` and the edges `b` is an open disc, and its boundary is a closed walk.
 
 ```lean
 def MilnorFibres.PlaneGraph.DiscFace : {T : Type} →
@@ -2936,7 +2936,7 @@ fun {T : Type} [TopologicalSpace T] (F : Set T) {v e : ℕ} (a : Fin v → T) (b
 ### File `MilnorFibres/ShortProofs/GraphQuotient.lean`
 
 <a id="def-milnorfibres-planegraph-isgr"></a>
-**`MilnorFibres.PlaneGraph.IsGr`** (line 28). The points `a i` and the paths `b j` on `[-1, 1]` are the vertices and the edges of a finite graph with the point set `X`.
+**`MilnorFibres.PlaneGraph.IsGr`** (line 31). The points `a i` and the paths `b j` on `[-1, 1]` are the vertices and the edges of a finite graph with the point set `X`.
 
 ```lean
 def MilnorFibres.PlaneGraph.IsGr : {T : Type} →
@@ -2951,7 +2951,7 @@ fun {T : Type} [TopologicalSpace T] (X : Set T) {v e : ℕ} (a : Fin v → T) (b
 ```
 
 <a id="def-milnorfibres-planegraph-fingraph"></a>
-**`MilnorFibres.PlaneGraph.FinGraph`** (line 35). `X` is a finite graph with `v` vertices and `e` edges.
+**`MilnorFibres.PlaneGraph.FinGraph`** (line 38). `X` is a finite graph with `v` vertices and `e` edges.
 
 ```lean
 def MilnorFibres.PlaneGraph.FinGraph : {T : Type} → [TopologicalSpace T] → Set T → ℕ → ℕ → Prop :=
@@ -2964,7 +2964,7 @@ Uses: [`MilnorFibres.PlaneGraph.IsGr`](#def-milnorfibres-planegraph-isgr).
 ### File `MilnorFibres/ShortProofs/HeightGraph.lean`
 
 <a id="def-milnorfibres-heightgraph-chain"></a>
-**`MilnorFibres.HeightGraph.Chain`** (line 34). `v` is a value of `F(p) = ∫ √φ` along a path from `z₀` to `p` that can pass through zeros: the path is a finite sequence of pieces without zeros in their interiors, and on each piece a branch is chosen.
+**`MilnorFibres.HeightGraph.Chain`** (line 37). `v` is a value of `F(p) = ∫ √φ` along a path from `z₀` to `p` that can pass through zeros: the path is a finite sequence of pieces without zeros in their interiors, and on each piece a branch is chosen.
 
 ```lean
 inductive MilnorFibres.HeightGraph.Chain : (ℂ → ℂ) → Set ℂ → ℂ → ℂ → ℂ → Prop
@@ -2981,7 +2981,7 @@ MilnorFibres.HeightGraph.Chain.step : ∀ {φ : ℂ → ℂ} {Pole : Set ℂ} {z
 Uses: [`PLZ1.IsPath`](VERIFY-DEFINITIONS.md#def-plz1-ispath), [`PLZ1.val`](VERIFY-DEFINITIONS.md#def-plz1-val).
 
 <a id="def-milnorfibres-heightgraph-dir"></a>
-**`MilnorFibres.HeightGraph.dir`** (line 298). The direction `exp(2πij/N)`.
+**`MilnorFibres.HeightGraph.dir`** (line 301). The direction `exp(2πij/N)`.
 
 ```lean
 def MilnorFibres.HeightGraph.dir : (N : ℕ) → Fin N → ℂ :=
@@ -2989,7 +2989,7 @@ fun (N : ℕ) (j : Fin N) ↦ Complex.exp (2 * ↑Real.pi * Complex.I * (↑↑j
 ```
 
 <a id="def-milnorfibres-heightgraph-gam"></a>
-**`MilnorFibres.HeightGraph.Gam`** (line 379). The set `{u = 0}` in `ℂ \ 𝒫`.
+**`MilnorFibres.HeightGraph.Gam`** (line 382). The set `{u = 0}` in `ℂ \ 𝒫`.
 
 ```lean
 def MilnorFibres.HeightGraph.Gam : {n : ℕ} → ℕ → (Fin n → ℂ) → Set ℂ :=
@@ -2999,7 +2999,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) ↦ {p : ℂ | p ∉ PLZ1.pole x ∧
 Uses: [`PLZ1.phi`](VERIFY-DEFINITIONS.md#def-plz1-phi), [`PLZ1.pole`](VERIFY-DEFINITIONS.md#def-plz1-pole), [`PLZ1.upot`](VERIFY-DEFINITIONS.md#def-plz1-upot).
 
 <a id="def-milnorfibres-heightgraph-zer"></a>
-**`MilnorFibres.HeightGraph.Zer`** (line 381). The zeros of `φ`, the vertices.
+**`MilnorFibres.HeightGraph.Zer`** (line 384). The zeros of `φ`, the vertices.
 
 ```lean
 def MilnorFibres.HeightGraph.Zer : {n : ℕ} → ℕ → (Fin n → ℂ) → Set ℂ :=
@@ -3009,7 +3009,7 @@ fun {n : ℕ} (m : ℕ) (x : Fin n → ℂ) ↦ {p : ℂ | p ∉ PLZ1.pole x ∧
 Uses: [`PLZ1.phi`](VERIFY-DEFINITIONS.md#def-plz1-phi), [`PLZ1.pole`](VERIFY-DEFINITIONS.md#def-plz1-pole).
 
 <a id="def-milnorfibres-heightgraph-edges"></a>
-**`MilnorFibres.HeightGraph.Edges`** (line 383). The edges: the components of `{u = 0}` without the zeros.
+**`MilnorFibres.HeightGraph.Edges`** (line 386). The edges: the components of `{u = 0}` without the zeros.
 
 ```lean
 def MilnorFibres.HeightGraph.Edges : {n : ℕ} → ℕ → (Fin n → ℂ) → Set (Set ℂ) :=
@@ -3024,7 +3024,7 @@ Uses: [`MilnorFibres.HeightGraph.Gam`](#def-milnorfibres-heightgraph-gam), [`Mil
 ### File `MilnorFibres/ShortProofs/HomologyOfCovers.lean`
 
 <a id="def-milnorfibres-homologyofcovers-hh"></a>
-**`MilnorFibres.HomologyOfCovers.Hh`** (line 25). The singular homology of degree `n` with coefficients in the ring `k`. The source file explains it in its first comment.
+**`MilnorFibres.HomologyOfCovers.Hh`** (line 86). The singular homology of degree `n` with coefficients in the ring `k`. The source file explains it in its first comment.
 
 ```lean
 @[reducible] def MilnorFibres.HomologyOfCovers.Hh : (k : Type) → [inst : CommRing k] → ℕ → (X : Type) → [TopologicalSpace X] → ModuleCat k :=
@@ -3037,7 +3037,7 @@ Uses: [`TauCeti.singularChains`](#def-tauceti-singularchains).
 ### File `MilnorFibres/ShortProofs/Integrable.lean`
 
 <a id="def-milnorfibres-integrable-van"></a>
-**`MilnorFibres.Integrable.Van`** (line 58). The chosen roots that vanish on `X`.
+**`MilnorFibres.Integrable.Van`** (line 61). The chosen roots that vanish on `X`.
 
 ```lean
 def MilnorFibres.Integrable.Van : {B W : Type} →
@@ -3050,7 +3050,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] (cs : Co
 Uses: [`CLHREAL.PR`](#def-clhreal-pr), [`F16.CoxeterMatrix.geometricForm`](VERIFY.md#def-f16-coxetermatrix-geometricform).
 
 <a id="def-milnorfibres-integrable-rfl-prime"></a>
-**`MilnorFibres.Integrable.rfl'`** (line 63). The real reflection in the root `b`.
+**`MilnorFibres.Integrable.rfl'`** (line 66). The real reflection in the root `b`.
 
 ```lean
 def MilnorFibres.Integrable.rfl' : {B : Type} → CoxeterMatrix B → (B →₀ ℝ) → (B →₀ ℝ) → B →₀ ℝ :=
@@ -3062,7 +3062,7 @@ Uses: [`F16.CoxeterMatrix.geometricForm`](VERIFY.md#def-f16-coxetermatrix-geomet
 ### File `MilnorFibres/ShortProofs/IterateRetraction.lean`
 
 <a id="def-itretract-fam"></a>
-**`ITRETRACT.Fam`** (line 63). A continuous family `T_t`, `0 ≤ t ≤ 1`, of `W`-maps of `V_C` with `T_0 = id`, that can be run back from each time `t1 ≠ 1`.
+**`ITRETRACT.Fam`** (line 67). A continuous family `T_t`, `0 ≤ t ≤ 1`, of `W`-maps of `V_C` with `T_0 = id`, that can be run back from each time `t1 ≠ 1`.
 
 ```lean
 structure ITRETRACT.Fam {n : ℕ} (W : Subgroup (NCL.EV n ≃ₗᵢ[ℝ] NCL.EV n))
@@ -3101,7 +3101,7 @@ Uses: [`NCL.cmat`](VERIFY.md#def-ncl-cmat), [`NCL.EV`](VERIFY.md#def-ncl-ev).
 ### File `MilnorFibres/ShortProofs/KeptExample.lean`
 
 <a id="def-milnorfibres-keptexample-sph"></a>
-**`MilnorFibres.KeptExample.Sph`** (line 84). The unit sphere of `ℂ²` in real coordinates.
+**`MilnorFibres.KeptExample.Sph`** (line 87). The unit sphere of `ℂ²` in real coordinates.
 
 ```lean
 def MilnorFibres.KeptExample.Sph : Set (Fin 4 → ℝ) :=
@@ -3109,7 +3109,7 @@ def MilnorFibres.KeptExample.Sph : Set (Fin 4 → ℝ) :=
 ```
 
 <a id="def-milnorfibres-keptexample-gmap"></a>
-**`MilnorFibres.KeptExample.gmap`** (line 86). `(z, w) ↦ (-z, i w)`.
+**`MilnorFibres.KeptExample.gmap`** (line 89). `(z, w) ↦ (-z, i w)`.
 
 ```lean
 def MilnorFibres.KeptExample.gmap : (Fin 4 → ℝ) → Fin 4 → ℝ :=
@@ -3117,7 +3117,7 @@ fun (x : Fin 4 → ℝ) ↦ ![-x 0, -x 1, -x 3, x 2]
 ```
 
 <a id="def-milnorfibres-keptexample-fixs"></a>
-**`MilnorFibres.KeptExample.FixS`** (line 118). The fixed set `M(P)^H`.
+**`MilnorFibres.KeptExample.FixS`** (line 121). The fixed set `M(P)^H`.
 
 ```lean
 def MilnorFibres.KeptExample.FixS : {I : Type} →
@@ -3128,7 +3128,7 @@ fun {I : Type} {r : ℕ} {q : I → Fin r → ℝ} (H : Subgroup ↥(PT4.Grp.com
 Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PL.N1.clsAct`](VERIFY.md#def-pl-n1-clsact).
 
 <a id="def-milnorfibres-keptexample-actn"></a>
-**`MilnorFibres.KeptExample.actN`** (line 120). The normalizer acts on the fixed set.
+**`MilnorFibres.KeptExample.actN`** (line 123). The normalizer acts on the fixed set.
 
 ```lean
 @[instance_reducible] def MilnorFibres.KeptExample.actN : {I : Type} →
@@ -3145,7 +3145,7 @@ fun {I : Type} {r : ℕ} {q : I → Fin r → ℝ} (H : Subgroup ↥(PT4.Grp.com
 Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PL.N1.clsAct`](VERIFY.md#def-pl-n1-clsact), [`MilnorFibres.KeptExample.FixS`](#def-milnorfibres-keptexample-fixs).
 
 <a id="def-milnorfibres-keptexample-kr"></a>
-**`MilnorFibres.KeptExample.Kr`** (line 130). `K`: the elements of `N(H)` that act trivially on `M(P)^H`.
+**`MilnorFibres.KeptExample.Kr`** (line 133). `K`: the elements of `N(H)` that act trivially on `M(P)^H`.
 
 ```lean
 def MilnorFibres.KeptExample.Kr : {I : Type} →
@@ -3157,7 +3157,7 @@ fun {I : Type} {r : ℕ} {q : I → Fin r → ℝ} (H : Subgroup ↥(PT4.Grp.com
 Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`MilnorFibres.KeptExample.actN`](#def-milnorfibres-keptexample-actn), [`MilnorFibres.KeptExample.FixS`](#def-milnorfibres-keptexample-fixs).
 
 <a id="def-milnorfibres-keptexample-described"></a>
-**`MilnorFibres.KeptExample.Described`** (line 136). The properties before the example, for the polytope `v` of dimension `r + 1`.
+**`MilnorFibres.KeptExample.Described`** (line 139). The properties before the example, for the polytope `v` of dimension `r + 1`.
 
 ```lean
 def MilnorFibres.KeptExample.Described : {I : Type} →
@@ -3177,7 +3177,7 @@ Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`PT4.Mp.IsRes`](VERIF
 ### File `MilnorFibres/ShortProofs/LevelOneRankTwo.lean`
 
 <a id="def-milnorfibres-leveloneranktwo-e"></a>
-**`MilnorFibres.LevelOneRankTwo.e`** (line 44). `e(x) = exp(ix)`.
+**`MilnorFibres.LevelOneRankTwo.e`** (line 47). `e(x) = exp(ix)`.
 
 ```lean
 def MilnorFibres.LevelOneRankTwo.e : ℝ → ℂ :=
@@ -3185,7 +3185,7 @@ fun (x : ℝ) ↦ Complex.exp (↑x * Complex.I)
 ```
 
 <a id="def-milnorfibres-leveloneranktwo-f"></a>
-**`MilnorFibres.LevelOneRankTwo.f`** (line 55). The good form `z₁ z₂ (z₁^h + z₂^h)` of level one.
+**`MilnorFibres.LevelOneRankTwo.f`** (line 58). The good form `z₁ z₂ (z₁^h + z₂^h)` of level one.
 
 ```lean
 def MilnorFibres.LevelOneRankTwo.f : ℕ → ℂ × ℂ → ℂ :=
@@ -3193,7 +3193,7 @@ fun (h : ℕ) (z : ℂ × ℂ) ↦ z.1 * z.2 * (z.1 ^ h + z.2 ^ h)
 ```
 
 <a id="def-milnorfibres-leveloneranktwo-ev"></a>
-**`MilnorFibres.LevelOneRankTwo.ev`** (line 57). The vector `e_t` of `V`: `z₁(e_t) = exp(πit/h)`, `z₂ = conj z₁`.
+**`MilnorFibres.LevelOneRankTwo.ev`** (line 60). The vector `e_t` of `V`: `z₁(e_t) = exp(πit/h)`, `z₂ = conj z₁`.
 
 ```lean
 def MilnorFibres.LevelOneRankTwo.ev : ℕ → ℤ → ℂ × ℂ :=
@@ -3204,7 +3204,7 @@ fun (h : ℕ) (t : ℤ) ↦
 Uses: [`MilnorFibres.LevelOneRankTwo.e`](#def-milnorfibres-leveloneranktwo-e).
 
 <a id="def-milnorfibres-leveloneranktwo-ze"></a>
-**`MilnorFibres.LevelOneRankTwo.ze`** (line 59). `ζ = exp(πi/(h+2))`.
+**`MilnorFibres.LevelOneRankTwo.ze`** (line 62). `ζ = exp(πi/(h+2))`.
 
 ```lean
 def MilnorFibres.LevelOneRankTwo.ze : ℕ → ℂ :=
@@ -3214,7 +3214,7 @@ fun (h : ℕ) ↦ MilnorFibres.LevelOneRankTwo.e (Real.pi / (↑h + 2))
 Uses: [`MilnorFibres.LevelOneRankTwo.e`](#def-milnorfibres-leveloneranktwo-e).
 
 <a id="def-milnorfibres-leveloneranktwo-c"></a>
-**`MilnorFibres.LevelOneRankTwo.c`** (line 61). The coefficients `c_j`; the binomial number with `j - 1` is `0` for `j = 0`.
+**`MilnorFibres.LevelOneRankTwo.c`** (line 64). The coefficients `c_j`; the binomial number with `j - 1` is `0` for `j = 0`.
 
 ```lean
 def MilnorFibres.LevelOneRankTwo.c : ℕ → ℕ → ℝ :=
@@ -3227,7 +3227,7 @@ fun (h j : ℕ) ↦
 ### File `MilnorFibres/ShortProofs/LevelOneSteps.lean`
 
 <a id="def-milnorfibres-levelonesteps-rv"></a>
-**`MilnorFibres.LevelOneSteps.rv`** (line 56). A real vector in `V_ℂ`.
+**`MilnorFibres.LevelOneSteps.rv`** (line 59). A real vector in `V_ℂ`.
 
 ```lean
 def MilnorFibres.LevelOneSteps.rv : {B : Type} → (B →₀ ℝ) → B → ℂ :=
@@ -3235,7 +3235,7 @@ fun {B : Type} (v : B →₀ ℝ) (i : B) ↦ ↑(v i)
 ```
 
 <a id="def-milnorfibres-levelonesteps-pt"></a>
-**`MilnorFibres.LevelOneSteps.pt`** (line 58). The point `a ζ^t e_t + b ζ^{t'} e_{t'}`.
+**`MilnorFibres.LevelOneSteps.pt`** (line 61). The point `a ζ^t e_t + b ζ^{t'} e_{t'}`.
 
 ```lean
 def MilnorFibres.LevelOneSteps.pt : {B : Type} → ℂ → (ℤ → B →₀ ℝ) → ℤ → ℤ → ℝ → ℝ → B → ℂ :=
@@ -3248,7 +3248,7 @@ Uses: [`MilnorFibres.LevelOneSteps.rv`](#def-milnorfibres-levelonesteps-rv).
 ### File `MilnorFibres/ShortProofs/LocalSystem.lean`
 
 <a id="def-milnorfibres-localsystem-flatfn"></a>
-**`MilnorFibres.LocalSystem.FlatFn`** (line 48). The flat functions of level `m` on `U`: the functions `f(x) = ⟨x, w(x)⟩/κ` for the solutions `w` of `dw = Ω w` on `U`.
+**`MilnorFibres.LocalSystem.FlatFn`** (line 51). The flat functions of level `m` on `U`: the functions `f(x) = ⟨x, w(x)⟩/κ` for the solutions `w` of `dw = Ω w` on `U`.
 
 ```lean
 def MilnorFibres.LocalSystem.FlatFn : {B W : Type} →
@@ -3272,7 +3272,7 @@ fun {B W : Type} [inst : Fintype B] [inst_1 : DecidableEq B] {M : CoxeterMatrix 
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`BOUNDM.IsFlatm`](VERIFY-DEFINITIONS.md#def-boundm-isflatm), [`LOC6Z.bil`](VERIFY-DEFINITIONS.md#def-loc6z-bil), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-milnorfibres-localsystem-res"></a>
-**`MilnorFibres.LocalSystem.res`** (line 60). The restriction of functions.
+**`MilnorFibres.LocalSystem.res`** (line 63). The restriction of functions.
 
 ```lean
 def MilnorFibres.LocalSystem.res : {B : Type} → {U V : Set (B → ℂ)} → V ⊆ U → (↑U → ℂ) →ₗ[ℂ] ↑V → ℂ :=
@@ -3282,7 +3282,7 @@ fun {B : Type} {U V : Set (B → ℂ)} (h : V ⊆ U) ↦ LinearMap.funLeft ℂ �
 ### File `MilnorFibres/ShortProofs/MarkedFaceText.lean`
 
 <a id="def-milnorfibres-markedfacetext-fixs"></a>
-**`MilnorFibres.MarkedFaceText.FixS`** (line 99). The fixed set `M(P)^H`.
+**`MilnorFibres.MarkedFaceText.FixS`** (line 102). The fixed set `M(P)^H`.
 
 ```lean
 def MilnorFibres.MarkedFaceText.FixS : {I : Type} →
@@ -3293,7 +3293,7 @@ fun {I : Type} {r : ℕ} {q : I → Fin r → ℝ} (H : Subgroup ↥(PT4.Grp.com
 Uses: [`PT4.Grp.combAut`](VERIFY.md#def-pt4-grp-combaut), [`PT4.G.Cls`](VERIFY.md#def-pt4-g-cls), [`PL.N1.clsAct`](VERIFY.md#def-pl-n1-clsact).
 
 <a id="def-milnorfibres-markedfacetext-actn"></a>
-**`MilnorFibres.MarkedFaceText.actN`** (line 102). The normalizer acts on the fixed set.
+**`MilnorFibres.MarkedFaceText.actN`** (line 105). The normalizer acts on the fixed set.
 
 ```lean
 @[instance_reducible] def MilnorFibres.MarkedFaceText.actN : {I : Type} →
@@ -3312,7 +3312,7 @@ Uses: [`MilnorFibres.MarkedFaceText.FixS`](#def-milnorfibres-markedfacetext-fixs
 ### File `MilnorFibres/ShortProofs/NoSymmetricForm.lean`
 
 <a id="def-milnorfibres-nosymmetricform-isreal"></a>
-**`MilnorFibres.NoSymmetricForm.IsReal`** (line 25). There is a basis in which all matrices are real.
+**`MilnorFibres.NoSymmetricForm.IsReal`** (line 29). There is a basis in which all matrices are real.
 
 ```lean
 def MilnorFibres.NoSymmetricForm.IsReal.{u_1, u_2} : {G : Type u_1} →
@@ -3323,7 +3323,7 @@ fun {G : Type u_1} {V : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ 
 ```
 
 <a id="def-milnorfibres-nosymmetricform-irr"></a>
-**`MilnorFibres.NoSymmetricForm.Irr`** (line 29). A stable subspace is `0` or `V`.
+**`MilnorFibres.NoSymmetricForm.Irr`** (line 33). A stable subspace is `0` or `V`.
 
 ```lean
 def MilnorFibres.NoSymmetricForm.Irr.{u_1, u_2} : {G : Type u_1} →
@@ -3336,7 +3336,7 @@ fun {G : Type u_1} {V : Type u_2} [Group G] [AddCommGroup V] [_root_.Module ℂ 
 ### File `MilnorFibres/ShortProofs/OddFormula.lean`
 
 <a id="def-milnorfibres-oddformula-formula"></a>
-**`MilnorFibres.OddFormula.Formula`** (line 35). There is a period map, and for the cone of each period map the four parts of Theorem 4.1 hold.
+**`MilnorFibres.OddFormula.Formula`** (line 38). There is a period map, and for the cone of each period map the four parts of Theorem 4.1 hold.
 
 ```lean
 def MilnorFibres.OddFormula.Formula : {B W : Type} →
@@ -3361,7 +3361,7 @@ Uses: [`MilnorFibres.CriterionPrinted.Parts`](VERIFY.md#def-milnorfibres-criteri
 ### File `MilnorFibres/ShortProofs/OnePolytope.lean`
 
 <a id="def-milnorfibres-onepolytope-clauses"></a>
-**`MilnorFibres.OnePolytope.Clauses`** (line 45). The clauses of Example 10.4 for the polytope `P` with the vertex list `v` and the isomorphism `s : G ≃ Aut(P)`; `Cx X` says that the space `X` with an action of `G` is equivariantly homotopy equivalent to the complex.
+**`MilnorFibres.OnePolytope.Clauses`** (line 48). The clauses of Example 10.4 for the polytope `P` with the vertex list `v` and the isomorphism `s : G ≃ Aut(P)`; `Cx X` says that the space `X` with an action of `G` is equivariantly homotopy equivalent to the complex.
 
 ```lean
 def MilnorFibres.OnePolytope.Clauses : {B W : Type} →
@@ -3449,7 +3449,7 @@ Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdi
 ### File `MilnorFibres/ShortProofs/ParkingRemark.lean`
 
 <a id="def-milnorfibres-parkingremark-qf"></a>
-**`MilnorFibres.ParkingRemark.Qf`** (line 287). The map `q`.
+**`MilnorFibres.ParkingRemark.Qf`** (line 290). The map `q`.
 
 ```lean
 @[reducible] def MilnorFibres.ParkingRemark.Qf : {B : Type} → (B → MvPolynomial B ℂ) → (B → ℂ) → B → ℂ :=
@@ -3459,7 +3459,7 @@ fun {B : Type} (q : B → MvPolynomial B ℂ) (z : B → ℂ) (i : B) ↦ (MvPol
 ### File `MilnorFibres/ShortProofs/PeriodCone.lean`
 
 <a id="def-milnorfibres-periodcone-rayset"></a>
-**`MilnorFibres.PeriodCone.raySet`** (line 43). Two points are on the same ray.
+**`MilnorFibres.PeriodCone.raySet`** (line 46). Two points are on the same ray.
 
 ```lean
 def MilnorFibres.PeriodCone.raySet : {G : Type} →
@@ -3473,7 +3473,7 @@ fun {G : Type} [Group G] {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [
 ```
 
 <a id="def-milnorfibres-periodcone-ray"></a>
-**`MilnorFibres.PeriodCone.Ray`** (line 49). The space `C / ℝ_{>0}` of the rays of `C`, with the quotient topology.
+**`MilnorFibres.PeriodCone.Ray`** (line 52). The space `C / ℝ_{>0}` of the rays of `C`, with the quotient topology.
 
 ```lean
 def MilnorFibres.PeriodCone.Ray : {G : Type} →
@@ -3488,7 +3488,7 @@ fun {G : Type} [Group G] {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [
 Uses: [`MilnorFibres.PeriodCone.raySet`](#def-milnorfibres-periodcone-rayset).
 
 <a id="def-milnorfibres-periodcone-insttopologicalspaceray"></a>
-**`MilnorFibres.PeriodCone.instTopologicalSpaceRay`** (line 51). An instance: `TopologicalSpace (MilnorFibres.PeriodCone.Ray C)`.
+**`MilnorFibres.PeriodCone.instTopologicalSpaceRay`** (line 54). An instance: `TopologicalSpace (MilnorFibres.PeriodCone.Ray C)`.
 
 ```lean
 @[instance_reducible] def MilnorFibres.PeriodCone.instTopologicalSpaceRay : {G : Type} →
@@ -3508,7 +3508,7 @@ fun {G : Type} [Group G] {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [
 Uses: [`MilnorFibres.PeriodCone.Ray`](#def-milnorfibres-periodcone-ray).
 
 <a id="def-milnorfibres-periodcone-ray-mk"></a>
-**`MilnorFibres.PeriodCone.Ray.mk`** (line 52). The ray of a point.
+**`MilnorFibres.PeriodCone.Ray.mk`** (line 55). The ray of a point.
 
 ```lean
 def MilnorFibres.PeriodCone.Ray.mk : {G : Type} →
@@ -3525,7 +3525,7 @@ fun {G : Type} [Group G] {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [
 Uses: [`MilnorFibres.PeriodCone.raySet`](#def-milnorfibres-periodcone-rayset), [`MilnorFibres.PeriodCone.Ray`](#def-milnorfibres-periodcone-ray).
 
 <a id="def-milnorfibres-periodcone-instmulactionray"></a>
-**`MilnorFibres.PeriodCone.instMulActionRay`** (line 56). `G` acts on the rays.
+**`MilnorFibres.PeriodCone.instMulActionRay`** (line 59). `G` acts on the rays.
 
 ```lean
 @[instance_reducible] def MilnorFibres.PeriodCone.instMulActionRay : {G : Type} →
@@ -3547,7 +3547,7 @@ Uses: [`MilnorFibres.PeriodCone.raySet`](#def-milnorfibres-periodcone-rayset), [
 ### File `MilnorFibres/ShortProofs/PeriodMap.lean`
 
 <a id="def-milnorfibres-periodmap-localmodels"></a>
-**`MilnorFibres.PeriodMap.LocalModels`** (line 42). **The local models of Lemma A.16.** At each point `z₀ ≠ 0` there is a holomorphic chart `φ` that commutes with the stabiliser of `z₀`, whose value at `z₀` has no larger stabiliser, and in which the flat charts are affine functions of a frame of flat functions.
+**`MilnorFibres.PeriodMap.LocalModels`** (line 45). **The local models of Lemma A.16.** At each point `z₀ ≠ 0` there is a holomorphic chart `φ` that commutes with the stabiliser of `z₀`, whose value at `z₀` has no larger stabiliser, and in which the flat charts are affine functions of a frame of flat functions.
 
 ```lean
 def MilnorFibres.PeriodMap.LocalModels : {B W : Type} →
@@ -3583,7 +3583,7 @@ Uses: [`FLATCHARTS.vtop`](VERIFY-DEFINITIONS.md#def-flatcharts-vtop), [`LINEZ.En
 ### File `MilnorFibres/ShortProofs/PeriodStages.lean`
 
 <a id="def-milnorfibres-periodstages-conj"></a>
-**`MilnorFibres.PeriodStages.Conj`** (line 94). The text of Proposition 6.6 for the cone `KC` of the map `Φ'`; the action of `W × Dih` on `V_ℂ` exists and is unique, and so does the one on the complex, for both signs of the rotation.
+**`MilnorFibres.PeriodStages.Conj`** (line 97). The text of Proposition 6.6 for the cone `KC` of the map `Φ'`; the action of `W × Dih` on `V_ℂ` exists and is unique, and so does the one on the complex, for both signs of the rotation.
 
 ```lean
 def MilnorFibres.PeriodStages.Conj : {B W : Type} →
@@ -3638,7 +3638,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw-coord), [`PLDIH.IsCj`](VERIFY.md#def-pldih-iscj), [`MILROT.instFintypeVT`](VERIFY.md#def-milrot-instfintypevt), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`PLDIH.IsDih`](VERIFY.md#def-pldih-isdih), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`MILROT.instDecidableEqVT`](VERIFY.md#def-milrot-instdecidableeqvt), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r), [`SETCMP.KC`](VERIFY.md#def-setcmp-kc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`N3REC.ractR`](VERIFY.md#def-n3rec-ractr), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MILROT.cjv`](VERIFY.md#def-milrot-cjv), [`MILROT.Kx`](VERIFY.md#def-milrot-kx), [`PLDIH.DG`](VERIFY.md#def-pldih-dg), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-milnorfibres-periodstages-onezero"></a>
-**`MilnorFibres.PeriodStages.OneZero`** (line 132). The text of Lemma 7.3 for the cone of the map `Φ'`: each model `E` of `V_ℂ`, each `H` with `dim E_H = 2`.
+**`MilnorFibres.PeriodStages.OneZero`** (line 135). The text of Lemma 7.3 for the cone of the map `Φ'`: each model `E` of `V_ℂ`, each `H` with `dim E_H = 2`.
 
 ```lean
 def MilnorFibres.PeriodStages.OneZero : {B W : Type} →
@@ -3676,7 +3676,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`Fr1Pl.Uc`](VERIFY-DEFINITIONS.md#def-fr1pl-uc), [`Z3Planes.Face`](VERIFY-DEFINITIONS.md#def-z3planes-face), [`Fr1G3.IsVC`](VERIFY.md#def-fr1g3-isvc), [`N3RATL.EH`](VERIFY-DEFINITIONS.md#def-n3ratl-eh), [`Fr1G3.ds`](#def-fr1g3-ds), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`Fr1Pl.Kp`](VERIFY-DEFINITIONS.md#def-fr1pl-kp), [`N3RATL.PolF`](VERIFY.md#def-n3ratl-polf), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-milnorfibres-periodstages-special"></a>
-**`MilnorFibres.PeriodStages.Special`** (line 149). The text of Lemma 7.4 for the cone of the map `Φ'`.
+**`MilnorFibres.PeriodStages.Special`** (line 152). The text of Lemma 7.4 for the cone of the map `Φ'`.
 
 ```lean
 def MilnorFibres.PeriodStages.Special : {B W : Type} →
@@ -3708,7 +3708,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`N3REC.Nm`](VERIFY-DEFINITIONS.md#def-n3rec-nm), [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`Fr1G3.Closed`](#def-fr1g3-closed), [`Z3Planes.InX`](VERIFY-DEFINITIONS.md#def-z3planes-inx), [`Fr1G3.IsVC`](VERIFY.md#def-fr1g3-isvc), [`N3RATL.ehDist`](VERIFY-DEFINITIONS.md#def-n3ratl-ehdist), [`Fr1G3.dm`](#def-fr1g3-dm), [`N3RATL.Iv`](VERIFY.md#def-n3ratl-iv), [`N3RATL.EH`](VERIFY-DEFINITIONS.md#def-n3ratl-eh), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`N3RATL.PolF`](VERIFY.md#def-n3ratl-polf), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`Z3Planes.SpL`](VERIFY-DEFINITIONS.md#def-z3planes-spl), [`N3REC.Nq`](VERIFY-DEFINITIONS.md#def-n3rec-nq), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-milnorfibres-periodstages-planestage"></a>
-**`MilnorFibres.PeriodStages.PlaneStage`** (line 160). The text of Lemma 7.6 for the cone of the map `Φ'`.
+**`MilnorFibres.PeriodStages.PlaneStage`** (line 163). The text of Lemma 7.6 for the cone of the map `Φ'`.
 
 ```lean
 def MilnorFibres.PeriodStages.PlaneStage : {B W : Type} →
@@ -3745,7 +3745,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`Fr1G3.VA`](VERIFY.md#def-fr1g3-va), [`N3RATL.lvAct`](VERIFY.md#def-n3ratl-lvact), [`Fr1G3.instFintypeVA`](VERIFY.md#def-fr1g3-instfintypeva), [`Fr1G3.instDecidableEqVA`](VERIFY.md#def-fr1g3-instdecidableeqva), [`ROTHOM.VC`](VERIFY.md#def-rothom-vc), [`Fr1G3.IsFull`](VERIFY.md#def-fr1g3-isfull), [`Fr1G3.Closed`](#def-fr1g3-closed), [`AbstractSimplicialComplex.instTopologicalSpaceRealization`](#def-abstractsimplicialcomplex-insttopologicalspacerealization), [`Z3Planes.InX`](VERIFY-DEFINITIONS.md#def-z3planes-inx), [`Fr1G3.instMulActionGDVA`](VERIFY.md#def-fr1g3-instmulactiongdva), [`Fr1G3.IsVC`](VERIFY.md#def-fr1g3-isvc), [`Fr1G3.KA`](VERIFY.md#def-fr1g3-ka), [`N3REC.ChC`](VERIFY-DEFINITIONS.md#def-n3rec-chc), [`N3REC.Fc`](VERIFY-DEFINITIONS.md#def-n3rec-fc), [`N3RATL.instTopologicalSpaceLv`](VERIFY.md#def-n3ratl-insttopologicalspacelv), [`Fr1G3.dm`](#def-fr1g3-dm), [`N3RATL.Lv`](VERIFY.md#def-n3ratl-lv), [`N3RATL.Iv`](VERIFY.md#def-n3ratl-iv), [`N3RATL.EH`](VERIFY-DEFINITIONS.md#def-n3ratl-eh), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`N3RATL.UA`](VERIFY.md#def-n3ratl-ua), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`Z3Stage.StP`](VERIFY-DEFINITIONS.md#def-z3stage-stp), [`N3RATL.PolF`](VERIFY.md#def-n3ratl-polf), [`CLCHART.VC`](VERIFY.md#def-clchart-vc), [`Fr1G3.dg`](VERIFY.md#def-fr1g3-dg), [`N3REC.ractO`](VERIFY-DEFINITIONS.md#def-n3rec-racto), [`Fr1G3.Xc`](#def-fr1g3-xc), [`CLCHART.instTopologicalSpaceVC`](VERIFY.md#def-clchart-insttopologicalspacevc), [`Z3Planes.SpL`](VERIFY-DEFINITIONS.md#def-z3planes-spl), [`N3REC.instMulActionFcOfGInv`](VERIFY-DEFINITIONS.md#def-n3rec-instmulactionfcofginv), [`Fr1G3.GD`](VERIFY.md#def-fr1g3-gd), [`N3REC.instLinearOrderFc`](VERIFY-DEFINITIONS.md#def-n3rec-instlinearorderfc), [`N3Cor.Vx`](VERIFY.md#def-n3cor-vx), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order).
 
 <a id="def-milnorfibres-periodstages-models"></a>
-**`MilnorFibres.PeriodStages.Models`** (line 173). The objects over which Lemmas 7.3, 7.4 and 7.6 quantify exist: a unitary model `E` of `V_ℂ`, and the action `A` of the group on the vertices, which keeps the faces.
+**`MilnorFibres.PeriodStages.Models`** (line 176). The objects over which Lemmas 7.3, 7.4 and 7.6 quantify exist: a unitary model `E` of `V_ℂ`, and the action `A` of the group on the vertices, which keeps the faces.
 
 ```lean
 def MilnorFibres.PeriodStages.Models : {B W : Type} →
@@ -3764,7 +3764,7 @@ Uses: [`Fr1G3.VA`](VERIFY.md#def-fr1g3-va), [`Fr1G3.instDecidableEqVA`](VERIFY.m
 ### File `MilnorFibres/ShortProofs/PlaneCurves.lean`
 
 <a id="def-milnorfibres-genusofsurface-plane"></a>
-**`MilnorFibres.GenusOfSurface.Plane`** (line 30). The complex projective plane, with the quotient topology.
+**`MilnorFibres.GenusOfSurface.Plane`** (line 33). The complex projective plane, with the quotient topology.
 
 ```lean
 @[reducible] def MilnorFibres.GenusOfSurface.Plane : Type :=
@@ -3772,7 +3772,7 @@ Projectivization ℂ (Fin 3 → ℂ)
 ```
 
 <a id="def-milnorfibres-genusofsurface-planecurve"></a>
-**`MilnorFibres.GenusOfSurface.planeCurve`** (line 32). The zero set of the form `F` in the complex projective plane.
+**`MilnorFibres.GenusOfSurface.planeCurve`** (line 35). The zero set of the form `F` in the complex projective plane.
 
 ```lean
 def MilnorFibres.GenusOfSurface.planeCurve : MvPolynomial (Fin 3) ℂ → Set MilnorFibres.GenusOfSurface.Plane :=
@@ -3783,7 +3783,7 @@ fun (F : MvPolynomial (Fin 3) ℂ) ↦
 Uses: [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane).
 
 <a id="def-milnorfibres-genusofsurface-infinity"></a>
-**`MilnorFibres.GenusOfSurface.infinity`** (line 34). The line at infinity `x_2 = 0`.
+**`MilnorFibres.GenusOfSurface.infinity`** (line 37). The line at infinity `x_2 = 0`.
 
 ```lean
 def MilnorFibres.GenusOfSurface.infinity : Set MilnorFibres.GenusOfSurface.Plane :=
@@ -3793,7 +3793,7 @@ def MilnorFibres.GenusOfSurface.infinity : Set MilnorFibres.GenusOfSurface.Plane
 Uses: [`MilnorFibres.GenusOfSurface.Plane`](#def-milnorfibres-genusofsurface-plane).
 
 <a id="def-milnorfibres-genusofsurface-h1"></a>
-**`MilnorFibres.GenusOfSurface.H1`** (line 36). The first singular homology with integral coefficients.
+**`MilnorFibres.GenusOfSurface.H1`** (line 39). The first singular homology with integral coefficients.
 
 ```lean
 @[reducible] def MilnorFibres.GenusOfSurface.H1 : (T : Type) → [TopologicalSpace T] → ModuleCat ℤ :=
@@ -3801,7 +3801,7 @@ fun (T : Type) [TopologicalSpace T] ↦ ((AlgebraicTopology.singularHomologyFunc
 ```
 
 <a id="def-milnorfibres-genusofsurface-hasgenus"></a>
-**`MilnorFibres.GenusOfSurface.HasGenus`** (line 39). The genus read off from the homology: `H_1` is free of the rank `2g` (Hatcher, Algebraic Topology, Example 2.36).
+**`MilnorFibres.GenusOfSurface.HasGenus`** (line 42). The genus read off from the homology: `H_1` is free of the rank `2g` (Hatcher, Algebraic Topology, Example 2.36).
 
 ```lean
 def MilnorFibres.GenusOfSurface.HasGenus : (T : Type) → [TopologicalSpace T] → ℕ → Prop :=
@@ -3814,7 +3814,7 @@ Uses: [`MilnorFibres.GenusOfSurface.H1`](#def-milnorfibres-genusofsurface-h1).
 ### File `MilnorFibres/ShortProofs/PlaneGraph.lean`
 
 <a id="def-milnorfibres-planegraph-lines"></a>
-**`MilnorFibres.PlaneGraph.Lines`** (line 164). The lines of a complex vector space that contain a point of `K`.
+**`MilnorFibres.PlaneGraph.Lines`** (line 167). The lines of a complex vector space that contain a point of `K`.
 
 ```lean
 def MilnorFibres.PlaneGraph.Lines : {V : Type} →
@@ -3826,7 +3826,7 @@ fun {V : Type} [AddCommGroup V] [_root_.Module ℂ V] (K : Set V) ↦
 ### File `MilnorFibres/ShortProofs/PreimageOfSphere.lean`
 
 <a id="def-milnorfibres-preimageofsphere-zr"></a>
-**`MilnorFibres.PreimageOfSphere.Zr`** (line 34). The inverse image `Z_r` of the unit sphere of `V` under the iterate `q^r`.
+**`MilnorFibres.PreimageOfSphere.Zr`** (line 37). The inverse image `Z_r` of the unit sphere of `V` under the iterate `q^r`.
 
 ```lean
 def MilnorFibres.PreimageOfSphere.Zr : {B : Type} →
@@ -3847,7 +3847,7 @@ Uses: [`F16.CoxeterMatrix.geometricForm`](VERIFY.md#def-f16-coxetermatrix-geomet
 ### File `MilnorFibres/ShortProofs/ProjectiveComplement.lean`
 
 <a id="def-projq-mu"></a>
-**`PROJQ.mu`** (line 42). The element `(1, ζ)`.
+**`PROJQ.mu`** (line 45). The element `(1, ζ)`.
 
 ```lean
 def PROJQ.mu : {B W : Type} →
@@ -3859,7 +3859,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] {D : ℕ} (cs : CoxeterSystem M
 Uses: [`MILROT.GG`](VERIFY.md#def-milrot-gg).
 
 <a id="def-projq-qm"></a>
-**`PROJQ.QM`** (line 46). The space `X/μ_D` with the quotient topology, for a space `X` with an action of `W × μ_D`.
+**`PROJQ.QM`** (line 49). The space `X/μ_D` with the quotient topology, for a space `X` with an action of `W × μ_D`.
 
 ```lean
 @[reducible] def PROJQ.QM : {B W : Type} →
@@ -3873,7 +3873,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (D : �
 Uses: [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`PROJQ.mu`](#def-projq-mu), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg).
 
 <a id="def-projq-wo"></a>
-**`PROJQ.wo`** (line 48). The element `(w, 1)`.
+**`PROJQ.wo`** (line 51). The element `(w, 1)`.
 
 ```lean
 def PROJQ.wo : {B W : Type} →
@@ -3884,7 +3884,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (D : �
 Uses: [`MILROT.GG`](VERIFY.md#def-milrot-gg).
 
 <a id="def-projq-wact"></a>
-**`PROJQ.wAct`** (line 50). `W` acts on `X/μ_D` by `w [x] = [(w, 1) x]`.
+**`PROJQ.wAct`** (line 53). `W` acts on `X/μ_D` by `w [x] = [(w, 1) x]`.
 
 ```lean
 @[instance_reducible] def PROJQ.wAct : {B W : Type} →
@@ -3909,7 +3909,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`PROJQ.QM`](#def-projq-qm), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`PROJQ.mu`](#def-projq-mu), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`PROJQ.wo`](#def-projq-wo).
 
 <a id="def-projq-nz"></a>
-**`PROJQ.NZ`** (line 91). The points `z` of `V_C` with `Q z ≠ 0`.
+**`PROJQ.NZ`** (line 94). The points `z` of `V_C` with `Q z ≠ 0`.
 
 ```lean
 @[reducible] def PROJQ.NZ : {B : Type} → MvPolynomial B ℂ → Type :=
@@ -3917,7 +3917,7 @@ fun {B : Type} (Q : MvPolynomial B ℂ) ↦ { z : B → ℂ // (MvPolynomial.eva
 ```
 
 <a id="def-projq-pc"></a>
-**`PROJQ.PC`** (line 93). The complement of `{Q = 0}` in the projective space of `V_C`: the lines `ℂ z` with `Q z ≠ 0`, with the quotient topology.
+**`PROJQ.PC`** (line 96). The complement of `{Q = 0}` in the projective space of `V_C`: the lines `ℂ z` with `Q z ≠ 0`, with the quotient topology.
 
 ```lean
 @[reducible] def PROJQ.PC : {B : Type} → MvPolynomial B ℂ → Type :=
@@ -3927,7 +3927,7 @@ fun {B : Type} (Q : MvPolynomial B ℂ) ↦ Quot fun (x y : PROJQ.NZ Q) ↦ ∃ 
 Uses: [`PROJQ.NZ`](#def-projq-nz).
 
 <a id="def-projq-pact"></a>
-**`PROJQ.pAct`** (line 110). `W` acts on the complement by `w [z] = [w z]`.
+**`PROJQ.pAct`** (line 113). `W` acts on the complement by `w [z] = [w z]`.
 
 ```lean
 @[instance_reducible] def PROJQ.pAct : {B W : Type} →
@@ -3955,7 +3955,7 @@ Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`PROJQ.NZ`](#def-projq-nz), [`P
 ### File `MilnorFibres/ShortProofs/PuncturedSurface.lean`
 
 <a id="def-milnorfibres-puncturedsurface-nd"></a>
-**`MilnorFibres.PuncturedSurface.nd`** (line 58). The numbering of the two nodes.
+**`MilnorFibres.PuncturedSurface.nd`** (line 61). The numbering of the two nodes.
 
 ```lean
 def MilnorFibres.PuncturedSurface.nd : {B : Type} →
@@ -3969,7 +3969,7 @@ fun {B : Type} [DecidableEq B] {a b : B} (hB : ∀ (i : B), i = a ∨ i = b) (ha
 ### File `MilnorFibres/ShortProofs/QuadricCotangent.lean`
 
 <a id="def-milnorfibres-quadriccotangent-quad"></a>
-**`MilnorFibres.QuadricCotangent.Quad`** (line 26). The quadric `⟨y,y⟩ = 1`, with `y = a + i b`.
+**`MilnorFibres.QuadricCotangent.Quad`** (line 30). The quadric `⟨y,y⟩ = 1`, with `y = a + i b`.
 
 ```lean
 def MilnorFibres.QuadricCotangent.Quad.{u_2} : (V : Type u_2) →
@@ -3979,7 +3979,7 @@ fun (V : Type u_2) [NormedAddCommGroup V] [InnerProductSpace ℝ V] ↦
 ```
 
 <a id="def-milnorfibres-quadriccotangent-cot"></a>
-**`MilnorFibres.QuadricCotangent.CoT`** (line 28). The cotangent bundle of the unit sphere of `V`.
+**`MilnorFibres.QuadricCotangent.CoT`** (line 32). The cotangent bundle of the unit sphere of `V`.
 
 ```lean
 def MilnorFibres.QuadricCotangent.CoT.{u_2} : (V : Type u_2) →
@@ -3988,7 +3988,7 @@ fun (V : Type u_2) [NormedAddCommGroup V] [InnerProductSpace ℝ V] ↦ {p : V �
 ```
 
 <a id="def-milnorfibres-quadriccotangent-tocot"></a>
-**`MilnorFibres.QuadricCotangent.toCoT`** (line 64). The map `(a, b) ↦ (a/|a|, ⟨b, ·⟩)`.
+**`MilnorFibres.QuadricCotangent.toCoT`** (line 68). The map `(a, b) ↦ (a/|a|, ⟨b, ·⟩)`.
 
 ```lean
 def MilnorFibres.QuadricCotangent.toCoT.{u_1} : {V : Type u_1} →
@@ -3997,7 +3997,7 @@ fun {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (y : V × V)
 ```
 
 <a id="def-milnorfibres-quadriccotangent-ofcot"></a>
-**`MilnorFibres.QuadricCotangent.ofCoT`** (line 66). The map `(u, ⟨v, ·⟩) ↦ (√(1+|v|²) u, v)`.
+**`MilnorFibres.QuadricCotangent.ofCoT`** (line 70). The map `(u, ⟨v, ·⟩) ↦ (√(1+|v|²) u, v)`.
 
 ```lean
 def MilnorFibres.QuadricCotangent.ofCoT.{u_1} : {V : Type u_1} →
@@ -4010,7 +4010,7 @@ fun {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimen
 ### File `MilnorFibres/ShortProofs/QuotedCycles.lean`
 
 <a id="def-milnorfibres-quotedcycles-crit"></a>
-**`MilnorFibres.QuotedCycles.Crit`** (line 48). The vectors `x ≠ 0` whose points `[x]` are critical points of the map `[x] ↦ [f(x)]`: its differential `V/ℂx → V/ℂf(x)` at `[x]` is not surjective.
+**`MilnorFibres.QuotedCycles.Crit`** (line 51). The vectors `x ≠ 0` whose points `[x]` are critical points of the map `[x] ↦ [f(x)]`: its differential `V/ℂx → V/ℂf(x)` at `[x]` is not surjective.
 
 ```lean
 def MilnorFibres.QuotedCycles.Crit : {ι : Type} →
@@ -4023,7 +4023,7 @@ fun {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι ℂ} {
 Uses: [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.EvenMapRemarks.Dq`](#def-milnorfibres-evenmapremarks-dq).
 
 <a id="def-milnorfibres-quotedcycles-postcrit"></a>
-**`MilnorFibres.QuotedCycles.PostCrit`** (line 51). The vectors over the post-critical set `⋃_{j ≥ 1} F^j(C_F)` of the map `F[x] = [f(x)]`.
+**`MilnorFibres.QuotedCycles.PostCrit`** (line 54). The vectors over the post-critical set `⋃_{j ≥ 1} F^j(C_F)` of the map `F[x] = [f(x)]`.
 
 ```lean
 def MilnorFibres.QuotedCycles.PostCrit : {ι : Type} →
@@ -4036,7 +4036,7 @@ fun {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι ℂ} {
 Uses: [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.QuotedCycles.Crit`](#def-milnorfibres-quotedcycles-crit).
 
 <a id="def-milnorfibres-quotedcycles-pcf"></a>
-**`MilnorFibres.QuotedCycles.PCF`** (line 54). `F` is post-critically finite: the post-critical set is a proper algebraic subset of the projective space, the zero set of homogeneous polynomials.
+**`MilnorFibres.QuotedCycles.PCF`** (line 57). `F` is post-critically finite: the post-critical set is a proper algebraic subset of the projective space, the zero set of homogeneous polynomials.
 
 ```lean
 def MilnorFibres.QuotedCycles.PCF : {ι : Type} →
@@ -4051,7 +4051,7 @@ fun {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι ℂ} {
 Uses: [`MilnorFibres.QuotedCycles.PostCrit`](#def-milnorfibres-quotedcycles-postcrit).
 
 <a id="def-milnorfibres-quotedcycles-dcyc"></a>
-**`MilnorFibres.QuotedCycles.Dcyc`** (line 66). The differential of `F^a` at the point `[p]`, where `f^a(p) = p`: the map of `V/ℂp` that `d(f^a)_p` induces.
+**`MilnorFibres.QuotedCycles.Dcyc`** (line 69). The differential of `F^a` at the point `[p]`, where `f^a(p) = p`: the map of `V/ℂp` that `d(f^a)_p` induces.
 
 ```lean
 def MilnorFibres.QuotedCycles.Dcyc : {ι : Type} →
@@ -4070,7 +4070,7 @@ fun {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι ℂ} {
 Uses: [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf).
 
 <a id="def-milnorfibres-quotedcycles-leall"></a>
-**`MilnorFibres.QuotedCycles.LeAll`** (line 70). **CITED HYPOTHESIS.** V.
+**`MilnorFibres.QuotedCycles.LeAll`** (line 73). **CITED HYPOTHESIS.** V.
 
 ```lean
 def MilnorFibres.QuotedCycles.LeAll : Prop :=
@@ -4087,7 +4087,7 @@ def MilnorFibres.QuotedCycles.LeAll : Prop :=
 Uses: [`MilnorFibres.QuotedCycles.Dcyc`](#def-milnorfibres-quotedcycles-dcyc), [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.QuotedCycles.PCF`](#def-milnorfibres-quotedcycles-pcf).
 
 <a id="def-milnorfibres-quotedcycles-leplane"></a>
-**`MilnorFibres.QuotedCycles.LePlane`** (line 75). **CITED HYPOTHESIS.** V.
+**`MilnorFibres.QuotedCycles.LePlane`** (line 78). **CITED HYPOTHESIS.** V.
 
 ```lean
 def MilnorFibres.QuotedCycles.LePlane : Prop :=
@@ -4104,7 +4104,7 @@ def MilnorFibres.QuotedCycles.LePlane : Prop :=
 Uses: [`MilnorFibres.QuotedCycles.Dcyc`](#def-milnorfibres-quotedcycles-dcyc), [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.QuotedCycles.PCF`](#def-milnorfibres-quotedcycles-pcf).
 
 <a id="def-milnorfibres-quotedcycles-leoutside"></a>
-**`MilnorFibres.QuotedCycles.LeOutside`** (line 80). **CITED HYPOTHESIS.** The same paper of Le (2022), Theorem 2: "Let `f` be a post-critically algebraic endomorphism of `CP^n` of degree `d ≥ 2` and `λ` be an eigenvalue of `f` along a periodic cycle outside the post-critical set.
+**`MilnorFibres.QuotedCycles.LeOutside`** (line 83). **CITED HYPOTHESIS.** The same paper of Le (2022), Theorem 2: "Let `f` be a post-critically algebraic endomorphism of `CP^n` of degree `d ≥ 2` and `λ` be an eigenvalue of `f` along a periodic cycle outside the post-critical set.
 
 ```lean
 def MilnorFibres.QuotedCycles.LeOutside : Prop :=
@@ -4126,7 +4126,7 @@ Uses: [`MilnorFibres.QuotedCycles.Dcyc`](#def-milnorfibres-quotedcycles-dcyc), [
 ### File `MilnorFibres/ShortProofs/QuotientByW.lean`
 
 <a id="def-milnorfibres-quotientbyw-w1"></a>
-**`MilnorFibres.QuotientByW.W1`** (line 137). `W × 1` in `W × μ_D`.
+**`MilnorFibres.QuotientByW.W1`** (line 140). `W × 1` in `W × μ_D`.
 
 ```lean
 def MilnorFibres.QuotientByW.W1 : {B W : Type} →
@@ -4140,7 +4140,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [inst : Group W] (cs : CoxeterSystem M W)
 Uses: [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg).
 
 <a id="def-milnorfibres-quotientbyw-qw"></a>
-**`MilnorFibres.QuotientByW.QW`** (line 144). The space `X/W` with the quotient topology.
+**`MilnorFibres.QuotientByW.QW`** (line 147). The space `X/W` with the quotient topology.
 
 ```lean
 @[reducible] def MilnorFibres.QuotientByW.QW : {B W : Type} →
@@ -4154,7 +4154,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (D : �
 Uses: [`MilnorFibres.QuotientByW.W1`](#def-milnorfibres-quotientbyw-w1), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg).
 
 <a id="def-milnorfibres-quotientbyw-mu"></a>
-**`MilnorFibres.QuotientByW.mu`** (line 146). The element `(1, ζ)`.
+**`MilnorFibres.QuotientByW.mu`** (line 149). The element `(1, ζ)`.
 
 ```lean
 def MilnorFibres.QuotientByW.mu : {B W : Type} →
@@ -4166,7 +4166,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] {D : ℕ} (cs : CoxeterSystem M
 Uses: [`MILROT.GG`](VERIFY.md#def-milrot-gg).
 
 <a id="def-milnorfibres-quotientbyw-qact"></a>
-**`MilnorFibres.QuotientByW.qAct`** (line 149). `μ_D` acts on `X/W` by `ζ [x] = [(1, ζ) x]`.
+**`MilnorFibres.QuotientByW.qAct`** (line 152). `μ_D` acts on `X/W` by `ζ [x] = [(1, ζ) x]`.
 
 ```lean
 @[instance_reducible] def MilnorFibres.QuotientByW.qAct : {B W : Type} →
@@ -4195,7 +4195,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MilnorFibres.QuotientByW.QW`](#def-milnorfibres-quotientbyw-qw), [`MilnorFibres.QuotientByW.W1`](#def-milnorfibres-quotientbyw-w1), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MilnorFibres.QuotientByW.mu`](#def-milnorfibres-quotientbyw-mu).
 
 <a id="def-milnorfibres-quotientbyw-lab"></a>
-**`MilnorFibres.QuotientByW.Lab`** (line 194). The `m`-labels: the vertices of the complex of the `m`-clusters.
+**`MilnorFibres.QuotientByW.Lab`** (line 197). The `m`-labels: the vertices of the complex of the `m`-clusters.
 
 ```lean
 def MilnorFibres.QuotientByW.Lab : {B W : Type} →
@@ -4209,7 +4209,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] {cs : Co
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`P1OF.gammaP`](VERIFY.md#def-p1of-gammap).
 
 <a id="def-milnorfibres-quotientbyw-instfintypelab"></a>
-**`MilnorFibres.QuotientByW.instFintypeLab`** (line 199). An instance: `Fintype (MilnorFibres.QuotientByW.Lab χ m)`.
+**`MilnorFibres.QuotientByW.instFintypeLab`** (line 202). An instance: `Fintype (MilnorFibres.QuotientByW.Lab χ m)`.
 
 ```lean
 @[instance_reducible] def MilnorFibres.QuotientByW.instFintypeLab : {B W : Type} →
@@ -4226,7 +4226,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] {cs : Co
 Uses: [`MilnorFibres.QuotientByW.Lab`](#def-milnorfibres-quotientbyw-lab), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-milnorfibres-quotientbyw-instdecidableeqlab"></a>
-**`MilnorFibres.QuotientByW.instDecidableEqLab`** (line 200). An instance: `DecidableEq (MilnorFibres.QuotientByW.Lab χ m)`.
+**`MilnorFibres.QuotientByW.instDecidableEqLab`** (line 203). An instance: `DecidableEq (MilnorFibres.QuotientByW.Lab χ m)`.
 
 ```lean
 @[instance_reducible] def MilnorFibres.QuotientByW.instDecidableEqLab : {B W : Type} →
@@ -4244,7 +4244,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] {cs : Co
 Uses: [`MilnorFibres.QuotientByW.Lab`](#def-milnorfibres-quotientbyw-lab), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring).
 
 <a id="def-milnorfibres-quotientbyw-lv"></a>
-**`MilnorFibres.QuotientByW.lv`** (line 201). A label as a pair (root, colour).
+**`MilnorFibres.QuotientByW.lv`** (line 204). A label as a pair (root, colour).
 
 ```lean
 def MilnorFibres.QuotientByW.lv : {B W : Type} →
@@ -4262,7 +4262,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] [Finite W] {cs : Co
 Uses: [`MilnorFibres.QuotientByW.Lab`](#def-milnorfibres-quotientbyw-lab), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`P1OF.gammaP`](VERIFY.md#def-p1of-gammap).
 
 <a id="def-milnorfibres-quotientbyw-clus"></a>
-**`MilnorFibres.QuotientByW.Clus`** (line 203). The generalized cluster complex on the `m`-labels: its facets are the `m`-clusters.
+**`MilnorFibres.QuotientByW.Clus`** (line 206). The generalized cluster complex on the `m`-labels: its facets are the `m`-clusters.
 
 ```lean
 def MilnorFibres.QuotientByW.Clus : {B W : Type} →
@@ -4281,7 +4281,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MilnorFibres.QuotientByW.lv`](#def-milnorfibres-quotientbyw-lv), [`MilnorFibres.QuotientByW.Lab`](#def-milnorfibres-quotientbyw-lab), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MilnorFibres.QuotientByW.instFintypeLab`](#def-milnorfibres-quotientbyw-instfintypelab), [`P1OF.gammaP`](VERIFY.md#def-p1of-gammap).
 
 <a id="def-milnorfibres-quotientbyw-lab-2"></a>
-**`MilnorFibres.QuotientByW.lab`** (line 256). The `m`-label of a vertex.
+**`MilnorFibres.QuotientByW.lab`** (line 259). The `m`-label of a vertex.
 
 ```lean
 def MilnorFibres.QuotientByW.lab : {B W : Type} →
@@ -4300,7 +4300,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`FUSS.FussVtx`](VERIFY.md#def-fuss-fussvtx), [`MilnorFibres.QuotientByW.Lab`](#def-milnorfibres-quotientbyw-lab), [`MILROT.vv`](VERIFY.md#def-milrot-vv), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`P1OF.gammaP`](VERIFY.md#def-p1of-gammap).
 
 <a id="def-milnorfibres-quotientbyw-rotl"></a>
-**`MilnorFibres.QuotientByW.rotL`** (line 310). The rotation on the pairs (root, colour), by its formula.
+**`MilnorFibres.QuotientByW.rotL`** (line 313). The rotation on the pairs (root, colour), by its formula.
 
 ```lean
 def MilnorFibres.QuotientByW.rotL : {B W : Type} →
@@ -4318,7 +4318,7 @@ Uses: [`FUSS.FussVtx`](VERIFY.md#def-fuss-fussvtx), [`R3EVEN.fuR`](VERIFY.md#def
 ### File `MilnorFibres/ShortProofs/RankOne.lean`
 
 <a id="def-milnorfibres-rankone-d"></a>
-**`MilnorFibres.RankOne.D`** (line 42). The degree `D = mh + 2`, with `h = 2`.
+**`MilnorFibres.RankOne.D`** (line 46). The degree `D = mh + 2`, with `h = 2`.
 
 ```lean
 def MilnorFibres.RankOne.D : ℕ → ℕ :=
@@ -4326,7 +4326,7 @@ fun (m : ℕ) ↦ m * 2 + 2
 ```
 
 <a id="def-milnorfibres-rankone-ze"></a>
-**`MilnorFibres.RankOne.ze`** (line 44). `ζ = exp(πi/D)`.
+**`MilnorFibres.RankOne.ze`** (line 48). `ζ = exp(πi/D)`.
 
 ```lean
 def MilnorFibres.RankOne.ze : ℕ → ℂ :=
@@ -4336,7 +4336,7 @@ fun (m : ℕ) ↦ Complex.exp (↑Real.pi * Complex.I / ↑(MilnorFibres.RankOne
 Uses: [`MilnorFibres.RankOne.D`](#def-milnorfibres-rankone-d).
 
 <a id="def-milnorfibres-rankone-sg"></a>
-**`MilnorFibres.RankOne.sg`** (line 46). The action of `W = {1, -1}` on `V = ℝ`: the number `±1`.
+**`MilnorFibres.RankOne.sg`** (line 50). The action of `W = {1, -1}` on `V = ℝ`: the number `±1`.
 
 ```lean
 def MilnorFibres.RankOne.sg : ℤˣ → ℝ :=
@@ -4344,7 +4344,7 @@ fun (u : ℤˣ) ↦ ↑↑u
 ```
 
 <a id="def-milnorfibres-rankone-al"></a>
-**`MilnorFibres.RankOne.al`** (line 48). The simple root, `⟨α, α⟩ = 2`.
+**`MilnorFibres.RankOne.al`** (line 52). The simple root, `⟨α, α⟩ = 2`.
 
 ```lean
 def MilnorFibres.RankOne.al : ℝ :=
@@ -4352,7 +4352,7 @@ def MilnorFibres.RankOne.al : ℝ :=
 ```
 
 <a id="def-milnorfibres-rankone-om"></a>
-**`MilnorFibres.RankOne.om`** (line 50). The dual vector `ω₁`, `⟨ω₁, α⟩ = 1`.
+**`MilnorFibres.RankOne.om`** (line 54). The dual vector `ω₁`, `⟨ω₁, α⟩ = 1`.
 
 ```lean
 def MilnorFibres.RankOne.om : ℝ :=
@@ -4360,7 +4360,7 @@ def MilnorFibres.RankOne.om : ℝ :=
 ```
 
 <a id="def-milnorfibres-rankone-f"></a>
-**`MilnorFibres.RankOne.F`** (line 57). `F_t`, given by `F_0 = 1` and `F_{t+1} = F_t c_t` (`F_zero`, `F_succ`).
+**`MilnorFibres.RankOne.F`** (line 61). `F_t`, given by `F_0 = 1` and `F_{t+1} = F_t c_t` (`F_zero`, `F_succ`).
 
 ```lean
 def MilnorFibres.RankOne.F : Fin 2 → ℤ → ℤˣ :=
@@ -4368,7 +4368,7 @@ fun (t₀ : Fin 2) (t : ℤ) ↦ (-1) ^ ((t + 1 - ↑↑t₀) / 2)
 ```
 
 <a id="def-milnorfibres-rankone-place"></a>
-**`MilnorFibres.RankOne.Place`** (line 59). A place: a pair `(t, 1)` with `1 ∈ I_t`.
+**`MilnorFibres.RankOne.Place`** (line 63). A place: a pair `(t, 1)` with `1 ∈ I_t`.
 
 ```lean
 @[reducible] def MilnorFibres.RankOne.Place : Fin 2 → Type :=
@@ -4376,7 +4376,7 @@ fun (t₀ : Fin 2) ↦ { t : ℤ // (t - ↑↑t₀) % 2 = 0 }
 ```
 
 <a id="def-milnorfibres-rankone-d-2"></a>
-**`MilnorFibres.RankOne.d`** (line 62). `d_x = F_t α`.
+**`MilnorFibres.RankOne.d`** (line 66). `d_x = F_t α`.
 
 ```lean
 def MilnorFibres.RankOne.d : {t₀ : Fin 2} → MilnorFibres.RankOne.Place t₀ → ℝ :=
@@ -4387,7 +4387,7 @@ fun {t₀ : Fin 2} (x : MilnorFibres.RankOne.Place t₀) ↦
 Uses: [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place), [`MilnorFibres.RankOne.al`](#def-milnorfibres-rankone-al), [`MilnorFibres.RankOne.F`](#def-milnorfibres-rankone-f).
 
 <a id="def-milnorfibres-rankone-l"></a>
-**`MilnorFibres.RankOne.l`** (line 64). `l_x = F_t ω₁`.
+**`MilnorFibres.RankOne.l`** (line 68). `l_x = F_t ω₁`.
 
 ```lean
 def MilnorFibres.RankOne.l : {t₀ : Fin 2} → MilnorFibres.RankOne.Place t₀ → ℝ :=
@@ -4398,7 +4398,7 @@ fun {t₀ : Fin 2} (x : MilnorFibres.RankOne.Place t₀) ↦
 Uses: [`MilnorFibres.RankOne.om`](#def-milnorfibres-rankone-om), [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place), [`MilnorFibres.RankOne.F`](#def-milnorfibres-rankone-f).
 
 <a id="def-milnorfibres-rankone-br"></a>
-**`MilnorFibres.RankOne.br`** (line 66). `x[r] = (t + rh, 1)`.
+**`MilnorFibres.RankOne.br`** (line 70). `x[r] = (t + rh, 1)`.
 
 ```lean
 def MilnorFibres.RankOne.br : {t₀ : Fin 2} → ℤ → MilnorFibres.RankOne.Place t₀ → MilnorFibres.RankOne.Place t₀ :=
@@ -4408,7 +4408,7 @@ fun {t₀ : Fin 2} (r : ℤ) (x : MilnorFibres.RankOne.Place t₀) ↦ ⟨↑x +
 Uses: [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place).
 
 <a id="def-milnorfibres-rankone-shk"></a>
-**`MilnorFibres.RankOne.shk`** (line 68). The `k`-th power of the shift, `t ↦ t + kD`.
+**`MilnorFibres.RankOne.shk`** (line 72). The `k`-th power of the shift, `t ↦ t + kD`.
 
 ```lean
 def MilnorFibres.RankOne.shk : ℕ → {t₀ : Fin 2} → ℤ → MilnorFibres.RankOne.Place t₀ → MilnorFibres.RankOne.Place t₀ :=
@@ -4419,7 +4419,7 @@ fun (m : ℕ) {t₀ : Fin 2} (k : ℤ) (x : MilnorFibres.RankOne.Place t₀) ↦
 Uses: [`MilnorFibres.RankOne.D`](#def-milnorfibres-rankone-d), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place).
 
 <a id="def-milnorfibres-rankone-labs"></a>
-**`MilnorFibres.RankOne.labS`** (line 75). `m`-labels: the orbits of the shift.
+**`MilnorFibres.RankOne.labS`** (line 79). `m`-labels: the orbits of the shift.
 
 ```lean
 def MilnorFibres.RankOne.labS : ℕ → (t₀ : Fin 2) → Setoid (MilnorFibres.RankOne.Place t₀) :=
@@ -4431,7 +4431,7 @@ fun (m : ℕ) (t₀ : Fin 2) ↦
 Uses: [`MilnorFibres.RankOne.shk`](#def-milnorfibres-rankone-shk), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place).
 
 <a id="def-milnorfibres-rankone-label"></a>
-**`MilnorFibres.RankOne.Label`** (line 80). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankOne.Label`** (line 84). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankOne.Label : ℕ → Fin 2 → Type :=
@@ -4441,7 +4441,7 @@ fun (m : ℕ) (t₀ : Fin 2) ↦ Quotient (MilnorFibres.RankOne.labS m t₀)
 Uses: [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place), [`MilnorFibres.RankOne.labS`](#def-milnorfibres-rankone-labs).
 
 <a id="def-milnorfibres-rankone-lab"></a>
-**`MilnorFibres.RankOne.lab`** (line 82). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankOne.lab`** (line 86). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankOne.lab : (m : ℕ) →
@@ -4452,7 +4452,7 @@ fun (m : ℕ) {t₀ : Fin 2} (x : MilnorFibres.RankOne.Place t₀) ↦ ⟦x⟧
 Uses: [`MilnorFibres.RankOne.Label`](#def-milnorfibres-rankone-label), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place), [`MilnorFibres.RankOne.labS`](#def-milnorfibres-rankone-labs).
 
 <a id="def-milnorfibres-rankone-compat"></a>
-**`MilnorFibres.RankOne.Compat`** (line 84). Two different labels are compatible if `⟨d_y, l_x⟩ = 0` for lifts `x`, `y` with `0 ≤ t_x - t_y ≤ D - 1`.
+**`MilnorFibres.RankOne.Compat`** (line 88). Two different labels are compatible if `⟨d_y, l_x⟩ = 0` for lifts `x`, `y` with `0 ≤ t_x - t_y ≤ D - 1`.
 
 ```lean
 def MilnorFibres.RankOne.Compat : {m : ℕ} →
@@ -4469,7 +4469,7 @@ fun {m : ℕ} {t₀ : Fin 2} (L L' : MilnorFibres.RankOne.Label m t₀) ↦
 Uses: [`MilnorFibres.RankOne.d`](#def-milnorfibres-rankone-d-2), [`MilnorFibres.RankOne.lab`](#def-milnorfibres-rankone-lab), [`MilnorFibres.RankOne.D`](#def-milnorfibres-rankone-d), [`MilnorFibres.RankOne.l`](#def-milnorfibres-rankone-l), [`MilnorFibres.RankOne.Label`](#def-milnorfibres-rankone-label), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place).
 
 <a id="def-milnorfibres-rankone-iscluster"></a>
-**`MilnorFibres.RankOne.IsCluster`** (line 86). An `m`-cluster: a maximal set of pairwise compatible labels.
+**`MilnorFibres.RankOne.IsCluster`** (line 90). An `m`-cluster: a maximal set of pairwise compatible labels.
 
 ```lean
 def MilnorFibres.RankOne.IsCluster : {m : ℕ} → {t₀ : Fin 2} → Set (MilnorFibres.RankOne.Label m t₀) → Prop :=
@@ -4481,7 +4481,7 @@ fun {m : ℕ} {t₀ : Fin 2} (C : Set (MilnorFibres.RankOne.Label m t₀)) ↦
 Uses: [`MilnorFibres.RankOne.Label`](#def-milnorfibres-rankone-label), [`MilnorFibres.RankOne.Compat`](#def-milnorfibres-rankone-compat).
 
 <a id="def-milnorfibres-rankone-pair"></a>
-**`MilnorFibres.RankOne.Pair`** (line 90). The pairs of a place `x` and a vector `y ∈ W l_x`.
+**`MilnorFibres.RankOne.Pair`** (line 94). The pairs of a place `x` and a vector `y ∈ W l_x`.
 
 ```lean
 @[reducible] def MilnorFibres.RankOne.Pair : Fin 2 → Type :=
@@ -4492,7 +4492,7 @@ fun (t₀ : Fin 2) ↦
 Uses: [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.RankOne.l`](#def-milnorfibres-rankone-l), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place).
 
 <a id="def-milnorfibres-rankone-vers"></a>
-**`MilnorFibres.RankOne.verS`** (line 124). The relation given by `[sh x; (-1)^m y] = [x; y]`.
+**`MilnorFibres.RankOne.verS`** (line 128). The relation given by `[sh x; (-1)^m y] = [x; y]`.
 
 ```lean
 def MilnorFibres.RankOne.verS : ℕ → (t₀ : Fin 2) → Setoid (MilnorFibres.RankOne.Pair t₀) :=
@@ -4507,7 +4507,7 @@ fun (m : ℕ) (t₀ : Fin 2) ↦
 Uses: [`MilnorFibres.RankOne.shk`](#def-milnorfibres-rankone-shk), [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.RankOne.l`](#def-milnorfibres-rankone-l), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-vertex"></a>
-**`MilnorFibres.RankOne.Vertex`** (line 132). The vertices of `CPF^(m)(W)`: the classes `[x; y]`.
+**`MilnorFibres.RankOne.Vertex`** (line 136). The vertices of `CPF^(m)(W)`: the classes `[x; y]`.
 
 ```lean
 def MilnorFibres.RankOne.Vertex : ℕ → Fin 2 → Type :=
@@ -4517,7 +4517,7 @@ fun (m : ℕ) (t₀ : Fin 2) ↦ Quotient (MilnorFibres.RankOne.verS m t₀)
 Uses: [`MilnorFibres.RankOne.verS`](#def-milnorfibres-rankone-vers), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-mk"></a>
-**`MilnorFibres.RankOne.mk`** (line 135). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankOne.mk`** (line 139). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankOne.mk : (m : ℕ) →
@@ -4528,7 +4528,7 @@ fun (m : ℕ) {t₀ : Fin 2} (p : MilnorFibres.RankOne.Pair t₀) ↦ ⟦p⟧
 Uses: [`MilnorFibres.RankOne.Vertex`](#def-milnorfibres-rankone-vertex), [`MilnorFibres.RankOne.verS`](#def-milnorfibres-rankone-vers), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-wp"></a>
-**`MilnorFibres.RankOne.wP`** (line 137). The action of `W`: `u [x; y] = [x; u y]`.
+**`MilnorFibres.RankOne.wP`** (line 141). The action of `W`: `u [x; y] = [x; u y]`.
 
 ```lean
 def MilnorFibres.RankOne.wP : {t₀ : Fin 2} → ℤˣ → MilnorFibres.RankOne.Pair t₀ → MilnorFibres.RankOne.Pair t₀ :=
@@ -4539,7 +4539,7 @@ fun {t₀ : Fin 2} (u : ℤˣ) (p : MilnorFibres.RankOne.Pair t₀) ↦
 Uses: [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.RankOne.l`](#def-milnorfibres-rankone-l), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-wv"></a>
-**`MilnorFibres.RankOne.wV`** (line 139). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankOne.wV`** (line 143). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankOne.wV : (m : ℕ) →
@@ -4550,7 +4550,7 @@ fun (m : ℕ) {t₀ : Fin 2} (u : ℤˣ) ↦ Quotient.map (MilnorFibres.RankOne.
 Uses: [`MilnorFibres.RankOne.Vertex`](#def-milnorfibres-rankone-vertex), [`MilnorFibres.RankOne.verS`](#def-milnorfibres-rankone-vers), [`MilnorFibres.RankOne.wP`](#def-milnorfibres-rankone-wp), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-rp"></a>
-**`MilnorFibres.RankOne.RP`** (line 141). The rotation: `R [x; y] = [x[-1]; -y]`.
+**`MilnorFibres.RankOne.RP`** (line 145). The rotation: `R [x; y] = [x[-1]; -y]`.
 
 ```lean
 def MilnorFibres.RankOne.RP : {t₀ : Fin 2} → MilnorFibres.RankOne.Pair t₀ → MilnorFibres.RankOne.Pair t₀ :=
@@ -4561,7 +4561,7 @@ fun {t₀ : Fin 2} (p : MilnorFibres.RankOne.Pair t₀) ↦
 Uses: [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.RankOne.l`](#def-milnorfibres-rankone-l), [`MilnorFibres.RankOne.br`](#def-milnorfibres-rankone-br), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-rv"></a>
-**`MilnorFibres.RankOne.RV`** (line 149). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankOne.RV`** (line 153). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankOne.RV : (m : ℕ) →
@@ -4572,7 +4572,7 @@ fun (m : ℕ) {t₀ : Fin 2} ↦ Quotient.map MilnorFibres.RankOne.RP (MilnorFib
 Uses: [`MilnorFibres.RankOne.Vertex`](#def-milnorfibres-rankone-vertex), [`MilnorFibres.RankOne.verS`](#def-milnorfibres-rankone-vers), [`MilnorFibres.RankOne.RP`](#def-milnorfibres-rankone-rp), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-rhp"></a>
-**`MilnorFibres.RankOne.rhP`** (line 170). `ρ₁ [x; y] = ζ^(m t_x) y`.
+**`MilnorFibres.RankOne.rhP`** (line 174). `ρ₁ [x; y] = ζ^(m t_x) y`.
 
 ```lean
 def MilnorFibres.RankOne.rhP : ℕ → {t₀ : Fin 2} → MilnorFibres.RankOne.Pair t₀ → ℂ :=
@@ -4582,7 +4582,7 @@ fun (m : ℕ) {t₀ : Fin 2} (p : MilnorFibres.RankOne.Pair t₀) ↦ MilnorFibr
 Uses: [`MilnorFibres.RankOne.ze`](#def-milnorfibres-rankone-ze), [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.RankOne.l`](#def-milnorfibres-rankone-l), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-rh"></a>
-**`MilnorFibres.RankOne.rh`** (line 172). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankOne.rh`** (line 176). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankOne.rh : (m : ℕ) → {t₀ : Fin 2} → MilnorFibres.RankOne.Vertex m t₀ → ℂ :=
@@ -4592,7 +4592,7 @@ fun (m : ℕ) {t₀ : Fin 2} ↦ Quotient.lift (MilnorFibres.RankOne.rhP m) (Mil
 Uses: [`MilnorFibres.RankOne.Vertex`](#def-milnorfibres-rankone-vertex), [`MilnorFibres.RankOne.verS`](#def-milnorfibres-rankone-vers), [`MilnorFibres.RankOne.rhP`](#def-milnorfibres-rankone-rhp), [`MilnorFibres.RankOne.Pair`](#def-milnorfibres-rankone-pair).
 
 <a id="def-milnorfibres-rankone-facet"></a>
-**`MilnorFibres.RankOne.facet`** (line 293). The facet `[C, u]` for the window `[s, s + D - 1]`.
+**`MilnorFibres.RankOne.facet`** (line 297). The facet `[C, u]` for the window `[s, s + D - 1]`.
 
 ```lean
 def MilnorFibres.RankOne.facet : (m : ℕ) →
@@ -4611,7 +4611,7 @@ fun (m : ℕ) {t₀ : Fin 2} (s : ℤ) (C : Set (MilnorFibres.RankOne.Label m t�
 Uses: [`MilnorFibres.RankOne.Vertex`](#def-milnorfibres-rankone-vertex), [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.RankOne.lab`](#def-milnorfibres-rankone-lab), [`MilnorFibres.RankOne.D`](#def-milnorfibres-rankone-d), [`MilnorFibres.RankOne.l`](#def-milnorfibres-rankone-l), [`MilnorFibres.RankOne.mk`](#def-milnorfibres-rankone-mk), [`MilnorFibres.RankOne.Label`](#def-milnorfibres-rankone-label), [`MilnorFibres.RankOne.Place`](#def-milnorfibres-rankone-place).
 
 <a id="def-milnorfibres-rankone-isgood"></a>
-**`MilnorFibres.RankOne.IsGood`** (line 371). Definition 2.4 for `n = 1`: `P` is homogeneous of degree `D`, invariant under `W = {1, -1}`, and its only critical point is `0`.
+**`MilnorFibres.RankOne.IsGood`** (line 375). Definition 2.4 for `n = 1`: `P` is homogeneous of degree `D`, invariant under `W = {1, -1}`, and its only critical point is `0`.
 
 ```lean
 def MilnorFibres.RankOne.IsGood : ℕ → MvPolynomial (Fin 1) ℂ → Prop :=
@@ -4627,7 +4627,7 @@ Uses: [`MilnorFibres.RankOne.sg`](#def-milnorfibres-rankone-sg), [`MilnorFibres.
 ### File `MilnorFibres/ShortProofs/RankTwoComplex.lean`
 
 <a id="def-milnorfibres-ranktwocomplex-w"></a>
-**`MilnorFibres.RankTwoComplex.W`** (line 28). The group `W = S_3`.
+**`MilnorFibres.RankTwoComplex.W`** (line 32). The group `W = S_3`.
 
 ```lean
 @[reducible] def MilnorFibres.RankTwoComplex.W : Type :=
@@ -4635,7 +4635,7 @@ Equiv.Perm (Fin 3)
 ```
 
 <a id="def-milnorfibres-ranktwocomplex-vec"></a>
-**`MilnorFibres.RankTwoComplex.Vec`** (line 30). The vectors of `V = {v ∈ ℚ³ : v_0 + v_1 + v_2 = 0}`, multiplied by 3.
+**`MilnorFibres.RankTwoComplex.Vec`** (line 34). The vectors of `V = {v ∈ ℚ³ : v_0 + v_1 + v_2 = 0}`, multiplied by 3.
 
 ```lean
 @[reducible] def MilnorFibres.RankTwoComplex.Vec : Type :=
@@ -4643,7 +4643,7 @@ Fin 3 → ℤ
 ```
 
 <a id="def-milnorfibres-ranktwocomplex-act"></a>
-**`MilnorFibres.RankTwoComplex.act`** (line 32). `W` permutes the coordinates.
+**`MilnorFibres.RankTwoComplex.act`** (line 36). `W` permutes the coordinates.
 
 ```lean
 def MilnorFibres.RankTwoComplex.act : MilnorFibres.RankTwoComplex.W →
@@ -4654,7 +4654,7 @@ fun (w : MilnorFibres.RankTwoComplex.W) (v : MilnorFibres.RankTwoComplex.Vec) (i
 Uses: [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec), [`MilnorFibres.RankTwoComplex.W`](#def-milnorfibres-ranktwocomplex-w).
 
 <a id="def-milnorfibres-ranktwocomplex-dot"></a>
-**`MilnorFibres.RankTwoComplex.dot`** (line 34). The inner product, in the scale of the coroots and three times the weights.
+**`MilnorFibres.RankTwoComplex.dot`** (line 38). The inner product, in the scale of the coroots and three times the weights.
 
 ```lean
 def MilnorFibres.RankTwoComplex.dot : MilnorFibres.RankTwoComplex.Vec → MilnorFibres.RankTwoComplex.Vec → ℤ :=
@@ -4664,7 +4664,7 @@ fun (v w : MilnorFibres.RankTwoComplex.Vec) ↦ ∑ i : Fin 3, v i * w i
 Uses: [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec).
 
 <a id="def-milnorfibres-ranktwocomplex-c"></a>
-**`MilnorFibres.RankTwoComplex.c`** (line 36). The simple reflections; the colours are `I_0 = {0}` and `I_1 = {1}`.
+**`MilnorFibres.RankTwoComplex.c`** (line 40). The simple reflections; the colours are `I_0 = {0}` and `I_1 = {1}`.
 
 ```lean
 def MilnorFibres.RankTwoComplex.c : ℤ → MilnorFibres.RankTwoComplex.W :=
@@ -4674,7 +4674,7 @@ fun (t : ℤ) ↦ if t % 2 = 0 then Equiv.swap 0 1 else Equiv.swap 1 2
 Uses: [`MilnorFibres.RankTwoComplex.W`](#def-milnorfibres-ranktwocomplex-w).
 
 <a id="def-milnorfibres-ranktwocomplex-alpha"></a>
-**`MilnorFibres.RankTwoComplex.alpha`** (line 38). The simple roots.
+**`MilnorFibres.RankTwoComplex.alpha`** (line 42). The simple roots.
 
 ```lean
 def MilnorFibres.RankTwoComplex.alpha : ℤ → MilnorFibres.RankTwoComplex.Vec :=
@@ -4684,7 +4684,7 @@ fun (t : ℤ) ↦ if t % 2 = 0 then ![1, -1, 0] else ![0, 1, -1]
 Uses: [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec).
 
 <a id="def-milnorfibres-ranktwocomplex-omega3"></a>
-**`MilnorFibres.RankTwoComplex.omega3`** (line 40). Three times the dual basis.
+**`MilnorFibres.RankTwoComplex.omega3`** (line 44). Three times the dual basis.
 
 ```lean
 def MilnorFibres.RankTwoComplex.omega3 : ℤ → MilnorFibres.RankTwoComplex.Vec :=
@@ -4694,7 +4694,7 @@ fun (t : ℤ) ↦ if t % 2 = 0 then ![2, -1, -1] else ![1, 1, -2]
 Uses: [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec).
 
 <a id="def-milnorfibres-ranktwocomplex-gam"></a>
-**`MilnorFibres.RankTwoComplex.gam`** (line 42). The Coxeter element.
+**`MilnorFibres.RankTwoComplex.gam`** (line 46). The Coxeter element.
 
 ```lean
 def MilnorFibres.RankTwoComplex.gam : MilnorFibres.RankTwoComplex.W :=
@@ -4704,7 +4704,7 @@ MilnorFibres.RankTwoComplex.c 0 * MilnorFibres.RankTwoComplex.c 1
 Uses: [`MilnorFibres.RankTwoComplex.W`](#def-milnorfibres-ranktwocomplex-w), [`MilnorFibres.RankTwoComplex.c`](#def-milnorfibres-ranktwocomplex-c).
 
 <a id="def-milnorfibres-ranktwocomplex-f"></a>
-**`MilnorFibres.RankTwoComplex.F`** (line 44). `F_t`, with `F_0 = 1` and `F_{t+1} = F_t c_t` (`F_zero`, `F_succ`).
+**`MilnorFibres.RankTwoComplex.F`** (line 48). `F_t`, with `F_0 = 1` and `F_{t+1} = F_t c_t` (`F_zero`, `F_succ`).
 
 ```lean
 def MilnorFibres.RankTwoComplex.F : ℤ → MilnorFibres.RankTwoComplex.W :=
@@ -4714,7 +4714,7 @@ fun (t : ℤ) ↦ MilnorFibres.RankTwoComplex.gam ^ (t / 2) * if t % 2 = 0 then 
 Uses: [`MilnorFibres.RankTwoComplex.W`](#def-milnorfibres-ranktwocomplex-w), [`MilnorFibres.RankTwoComplex.c`](#def-milnorfibres-ranktwocomplex-c), [`MilnorFibres.RankTwoComplex.gam`](#def-milnorfibres-ranktwocomplex-gam).
 
 <a id="def-milnorfibres-ranktwocomplex-d"></a>
-**`MilnorFibres.RankTwoComplex.d`** (line 60). `d_x = F_t α_i`.
+**`MilnorFibres.RankTwoComplex.d`** (line 64). `d_x = F_t α_i`.
 
 ```lean
 def MilnorFibres.RankTwoComplex.d : ℤ → MilnorFibres.RankTwoComplex.Vec :=
@@ -4724,7 +4724,7 @@ fun (x : ℤ) ↦ MilnorFibres.RankTwoComplex.act (MilnorFibres.RankTwoComplex.F
 Uses: [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec), [`MilnorFibres.RankTwoComplex.alpha`](#def-milnorfibres-ranktwocomplex-alpha), [`MilnorFibres.RankTwoComplex.F`](#def-milnorfibres-ranktwocomplex-f), [`MilnorFibres.RankTwoComplex.act`](#def-milnorfibres-ranktwocomplex-act).
 
 <a id="def-milnorfibres-ranktwocomplex-l"></a>
-**`MilnorFibres.RankTwoComplex.l`** (line 62). `l_x = F_t ω_i`, multiplied by 3.
+**`MilnorFibres.RankTwoComplex.l`** (line 66). `l_x = F_t ω_i`, multiplied by 3.
 
 ```lean
 def MilnorFibres.RankTwoComplex.l : ℤ → MilnorFibres.RankTwoComplex.Vec :=
@@ -4734,7 +4734,7 @@ fun (x : ℤ) ↦ MilnorFibres.RankTwoComplex.act (MilnorFibres.RankTwoComplex.F
 Uses: [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec), [`MilnorFibres.RankTwoComplex.F`](#def-milnorfibres-ranktwocomplex-f), [`MilnorFibres.RankTwoComplex.act`](#def-milnorfibres-ranktwocomplex-act), [`MilnorFibres.RankTwoComplex.omega3`](#def-milnorfibres-ranktwocomplex-omega3).
 
 <a id="def-milnorfibres-ranktwocomplex-labs"></a>
-**`MilnorFibres.RankTwoComplex.labS`** (line 91). The `2`-labels: the orbits of the shift.
+**`MilnorFibres.RankTwoComplex.labS`** (line 95). The `2`-labels: the orbits of the shift.
 
 ```lean
 def MilnorFibres.RankTwoComplex.labS : Setoid ℤ :=
@@ -4742,7 +4742,7 @@ def MilnorFibres.RankTwoComplex.labS : Setoid ℤ :=
 ```
 
 <a id="def-milnorfibres-ranktwocomplex-label"></a>
-**`MilnorFibres.RankTwoComplex.Label`** (line 95). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankTwoComplex.Label`** (line 99). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankTwoComplex.Label : Type :=
@@ -4752,7 +4752,7 @@ Quotient MilnorFibres.RankTwoComplex.labS
 Uses: [`MilnorFibres.RankTwoComplex.labS`](#def-milnorfibres-ranktwocomplex-labs).
 
 <a id="def-milnorfibres-ranktwocomplex-lab"></a>
-**`MilnorFibres.RankTwoComplex.lab`** (line 96). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankTwoComplex.lab`** (line 100). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankTwoComplex.lab : ℤ → MilnorFibres.RankTwoComplex.Label :=
@@ -4762,7 +4762,7 @@ fun (x : ℤ) ↦ ⟦x⟧
 Uses: [`MilnorFibres.RankTwoComplex.labS`](#def-milnorfibres-ranktwocomplex-labs), [`MilnorFibres.RankTwoComplex.Label`](#def-milnorfibres-ranktwocomplex-label).
 
 <a id="def-milnorfibres-ranktwocomplex-compat"></a>
-**`MilnorFibres.RankTwoComplex.Compat`** (line 97). Two different labels are compatible if `⟨d_y, l_x⟩ = 0` for lifts `x`, `y` with `0 ≤ t_x - t_y ≤ D - 1 = 7`.
+**`MilnorFibres.RankTwoComplex.Compat`** (line 101). Two different labels are compatible if `⟨d_y, l_x⟩ = 0` for lifts `x`, `y` with `0 ≤ t_x - t_y ≤ D - 1 = 7`.
 
 ```lean
 def MilnorFibres.RankTwoComplex.Compat : MilnorFibres.RankTwoComplex.Label → MilnorFibres.RankTwoComplex.Label → Prop :=
@@ -4779,7 +4779,7 @@ fun (L L' : MilnorFibres.RankTwoComplex.Label) ↦
 Uses: [`MilnorFibres.RankTwoComplex.l`](#def-milnorfibres-ranktwocomplex-l), [`MilnorFibres.RankTwoComplex.Label`](#def-milnorfibres-ranktwocomplex-label), [`MilnorFibres.RankTwoComplex.lab`](#def-milnorfibres-ranktwocomplex-lab), [`MilnorFibres.RankTwoComplex.d`](#def-milnorfibres-ranktwocomplex-d), [`MilnorFibres.RankTwoComplex.dot`](#def-milnorfibres-ranktwocomplex-dot).
 
 <a id="def-milnorfibres-ranktwocomplex-iscluster"></a>
-**`MilnorFibres.RankTwoComplex.IsCluster`** (line 99). A `2`-cluster: a maximal set of pairwise compatible labels.
+**`MilnorFibres.RankTwoComplex.IsCluster`** (line 103). A `2`-cluster: a maximal set of pairwise compatible labels.
 
 ```lean
 def MilnorFibres.RankTwoComplex.IsCluster : Set MilnorFibres.RankTwoComplex.Label → Prop :=
@@ -4791,7 +4791,7 @@ fun (C : Set MilnorFibres.RankTwoComplex.Label) ↦
 Uses: [`MilnorFibres.RankTwoComplex.Compat`](#def-milnorfibres-ranktwocomplex-compat), [`MilnorFibres.RankTwoComplex.Label`](#def-milnorfibres-ranktwocomplex-label).
 
 <a id="def-milnorfibres-ranktwocomplex-pair"></a>
-**`MilnorFibres.RankTwoComplex.Pair`** (line 102). The pairs of a place `x` and a vector `y ∈ W l_x`.
+**`MilnorFibres.RankTwoComplex.Pair`** (line 106). The pairs of a place `x` and a vector `y ∈ W l_x`.
 
 ```lean
 @[reducible] def MilnorFibres.RankTwoComplex.Pair : Type :=
@@ -4802,7 +4802,7 @@ Uses: [`MilnorFibres.RankTwoComplex.Compat`](#def-milnorfibres-ranktwocomplex-co
 Uses: [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec), [`MilnorFibres.RankTwoComplex.l`](#def-milnorfibres-ranktwocomplex-l), [`MilnorFibres.RankTwoComplex.W`](#def-milnorfibres-ranktwocomplex-w), [`MilnorFibres.RankTwoComplex.act`](#def-milnorfibres-ranktwocomplex-act).
 
 <a id="def-milnorfibres-ranktwocomplex-vers"></a>
-**`MilnorFibres.RankTwoComplex.verS`** (line 104). The relation given by `[sh x; (-1)^2 y] = [x; y]`.
+**`MilnorFibres.RankTwoComplex.verS`** (line 108). The relation given by `[sh x; (-1)^2 y] = [x; y]`.
 
 ```lean
 def MilnorFibres.RankTwoComplex.verS : Setoid MilnorFibres.RankTwoComplex.Pair :=
@@ -4813,7 +4813,7 @@ def MilnorFibres.RankTwoComplex.verS : Setoid MilnorFibres.RankTwoComplex.Pair :
 Uses: [`MilnorFibres.RankTwoComplex.Pair`](#def-milnorfibres-ranktwocomplex-pair), [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec), [`MilnorFibres.RankTwoComplex.l`](#def-milnorfibres-ranktwocomplex-l), [`MilnorFibres.RankTwoComplex.W`](#def-milnorfibres-ranktwocomplex-w), [`MilnorFibres.RankTwoComplex.act`](#def-milnorfibres-ranktwocomplex-act).
 
 <a id="def-milnorfibres-ranktwocomplex-vertex"></a>
-**`MilnorFibres.RankTwoComplex.Vertex`** (line 108). The vertices of `CPF^(2)(S_3)`: the classes `[x; y]`.
+**`MilnorFibres.RankTwoComplex.Vertex`** (line 112). The vertices of `CPF^(2)(S_3)`: the classes `[x; y]`.
 
 ```lean
 def MilnorFibres.RankTwoComplex.Vertex : Type :=
@@ -4823,7 +4823,7 @@ Quotient MilnorFibres.RankTwoComplex.verS
 Uses: [`MilnorFibres.RankTwoComplex.Pair`](#def-milnorfibres-ranktwocomplex-pair), [`MilnorFibres.RankTwoComplex.verS`](#def-milnorfibres-ranktwocomplex-vers).
 
 <a id="def-milnorfibres-ranktwocomplex-mk"></a>
-**`MilnorFibres.RankTwoComplex.mk`** (line 110). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankTwoComplex.mk`** (line 114). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankTwoComplex.mk : MilnorFibres.RankTwoComplex.Pair → MilnorFibres.RankTwoComplex.Vertex :=
@@ -4833,7 +4833,7 @@ fun (p : MilnorFibres.RankTwoComplex.Pair) ↦ ⟦p⟧
 Uses: [`MilnorFibres.RankTwoComplex.Pair`](#def-milnorfibres-ranktwocomplex-pair), [`MilnorFibres.RankTwoComplex.Vertex`](#def-milnorfibres-ranktwocomplex-vertex), [`MilnorFibres.RankTwoComplex.verS`](#def-milnorfibres-ranktwocomplex-vers).
 
 <a id="def-milnorfibres-ranktwocomplex-facet"></a>
-**`MilnorFibres.RankTwoComplex.facet`** (line 111). The facet `[C, u] = {[a; u l_a] : a a lift in [s, s + 7] of a label of C}`.
+**`MilnorFibres.RankTwoComplex.facet`** (line 115). The facet `[C, u] = {[a; u l_a] : a a lift in [s, s + 7] of a label of C}`.
 
 ```lean
 def MilnorFibres.RankTwoComplex.facet : ℤ →
@@ -4853,7 +4853,7 @@ fun (s : ℤ) (C : Set MilnorFibres.RankTwoComplex.Label) (u : MilnorFibres.Rank
 Uses: [`MilnorFibres.RankTwoComplex.Vec`](#def-milnorfibres-ranktwocomplex-vec), [`MilnorFibres.RankTwoComplex.l`](#def-milnorfibres-ranktwocomplex-l), [`MilnorFibres.RankTwoComplex.W`](#def-milnorfibres-ranktwocomplex-w), [`MilnorFibres.RankTwoComplex.mk`](#def-milnorfibres-ranktwocomplex-mk), [`MilnorFibres.RankTwoComplex.Vertex`](#def-milnorfibres-ranktwocomplex-vertex), [`MilnorFibres.RankTwoComplex.Label`](#def-milnorfibres-ranktwocomplex-label), [`MilnorFibres.RankTwoComplex.act`](#def-milnorfibres-ranktwocomplex-act), [`MilnorFibres.RankTwoComplex.lab`](#def-milnorfibres-ranktwocomplex-lab).
 
 <a id="def-milnorfibres-ranktwocomplex-facets"></a>
-**`MilnorFibres.RankTwoComplex.Facets`** (line 282). The facets of `CPF^(2)(S_3)`, for the window that begins at `s`.
+**`MilnorFibres.RankTwoComplex.Facets`** (line 286). The facets of `CPF^(2)(S_3)`, for the window that begins at `s`.
 
 ```lean
 def MilnorFibres.RankTwoComplex.Facets : ℤ → Set (Set MilnorFibres.RankTwoComplex.Vertex) :=
@@ -4868,7 +4868,7 @@ Uses: [`MilnorFibres.RankTwoComplex.IsCluster`](#def-milnorfibres-ranktwocomplex
 ### File `MilnorFibres/ShortProofs/RankTwoEven.lean`
 
 <a id="def-milnorfibres-ranktwoeven-ongraph"></a>
-**`MilnorFibres.RankTwoEven.OnGraph`** (line 85). The graph `|t⁴ + 2t| = |2t³ + 1|` in the sphere without the zeros of `P`.
+**`MilnorFibres.RankTwoEven.OnGraph`** (line 88). The graph `|t⁴ + 2t| = |2t³ + 1|` in the sphere without the zeros of `P`.
 
 ```lean
 def MilnorFibres.RankTwoEven.OnGraph : ↑MilnorFibres.RankTwoQuotient.Zerᶜ → Prop :=
@@ -4880,7 +4880,7 @@ Uses: [`MilnorFibres.RankTwoQuotient.Zer`](#def-milnorfibres-ranktwoquotient-zer
 ### File `MilnorFibres/ShortProofs/RankTwoFlat.lean`
 
 <a id="def-milnorfibres-ranktwoflat-om"></a>
-**`MilnorFibres.RankTwoFlat.om`** (line 42). `ω = exp(2πi/3)`.
+**`MilnorFibres.RankTwoFlat.om`** (line 45). `ω = exp(2πi/3)`.
 
 ```lean
 def MilnorFibres.RankTwoFlat.om : ℂ :=
@@ -4888,7 +4888,7 @@ def MilnorFibres.RankTwoFlat.om : ℂ :=
 ```
 
 <a id="def-milnorfibres-ranktwoflat-tt"></a>
-**`MilnorFibres.RankTwoFlat.TT`** (line 69). The coordinates: `α_a ↦ (i, -i)`, `α_b ↦ (iω, -iω²)`.
+**`MilnorFibres.RankTwoFlat.TT`** (line 72). The coordinates: `α_a ↦ (i, -i)`, `α_b ↦ (iω, -iω²)`.
 
 ```lean
 def MilnorFibres.RankTwoFlat.TT : {B : Type} → B → B → (B → ℂ) →ₗ[ℂ] MilnorFibres.RankTwoQuotient.V2 :=
@@ -4903,7 +4903,7 @@ fun {B : Type} (a b : B) ↦
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.RankTwoFlat.om`](#def-milnorfibres-ranktwoflat-om).
 
 <a id="def-milnorfibres-ranktwoflat-ts"></a>
-**`MilnorFibres.RankTwoFlat.TS`** (line 74). The inverse coordinates.
+**`MilnorFibres.RankTwoFlat.TS`** (line 77). The inverse coordinates.
 
 ```lean
 def MilnorFibres.RankTwoFlat.TS : {B : Type} → [DecidableEq B] → B → B → MilnorFibres.RankTwoQuotient.V2 →ₗ[ℂ] B → ℂ :=
@@ -4920,7 +4920,7 @@ fun {B : Type} [DecidableEq B] (a b : B) ↦
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.RankTwoFlat.om`](#def-milnorfibres-ranktwoflat-om).
 
 <a id="def-milnorfibres-ranktwoflat-t"></a>
-**`MilnorFibres.RankTwoFlat.T`** (line 103). The coordinates as a linear homeomorphism.
+**`MilnorFibres.RankTwoFlat.T`** (line 106). The coordinates as a linear homeomorphism.
 
 ```lean
 def MilnorFibres.RankTwoFlat.T : {B : Type} →
@@ -4936,7 +4936,7 @@ Uses: [`MilnorFibres.RankTwoFlat.TT`](#def-milnorfibres-ranktwoflat-tt), [`Milno
 ### File `MilnorFibres/ShortProofs/RankTwoForm.lean`
 
 <a id="def-milnorfibres-ranktwoform-v2"></a>
-**`MilnorFibres.RankTwoForm.V2`** (line 43). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankTwoForm.V2`** (line 46). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 @[reducible] def MilnorFibres.RankTwoForm.V2 : Type :=
@@ -4944,7 +4944,7 @@ Fin 2 → ℂ
 ```
 
 <a id="def-milnorfibres-ranktwoform-lin"></a>
-**`MilnorFibres.RankTwoForm.lin`** (line 44). The linear form `a_0 z_1 + a_1 z_2`.
+**`MilnorFibres.RankTwoForm.lin`** (line 47). The linear form `a_0 z_1 + a_1 z_2`.
 
 ```lean
 def MilnorFibres.RankTwoForm.lin : MilnorFibres.RankTwoForm.V2 → MvPolynomial (Fin 2) ℂ :=
@@ -4955,7 +4955,7 @@ fun (a : MilnorFibres.RankTwoForm.V2) ↦
 Uses: [`MilnorFibres.RankTwoForm.V2`](#def-milnorfibres-ranktwoform-v2).
 
 <a id="def-milnorfibres-ranktwoform-det"></a>
-**`MilnorFibres.RankTwoForm.det`** (line 47). The determinant of two linear forms; they are proportional if and only if it is `0`.
+**`MilnorFibres.RankTwoForm.det`** (line 50). The determinant of two linear forms; they are proportional if and only if it is `0`.
 
 ```lean
 def MilnorFibres.RankTwoForm.det : MilnorFibres.RankTwoForm.V2 → MilnorFibres.RankTwoForm.V2 → ℂ :=
@@ -4965,7 +4965,7 @@ fun (a b : MilnorFibres.RankTwoForm.V2) ↦ a 0 * b 1 - a 1 * b 0
 Uses: [`MilnorFibres.RankTwoForm.V2`](#def-milnorfibres-ranktwoform-v2).
 
 <a id="def-milnorfibres-ranktwoform-curve"></a>
-**`MilnorFibres.RankTwoForm.curve`** (line 202). The form `P(z_1, z_2) - w^D` in three variables.
+**`MilnorFibres.RankTwoForm.curve`** (line 205). The form `P(z_1, z_2) - w^D` in three variables.
 
 ```lean
 def MilnorFibres.RankTwoForm.curve : ℕ → MvPolynomial (Fin 2) ℂ → MvPolynomial (Fin 3) ℂ :=
@@ -4973,7 +4973,7 @@ fun (D : ℕ) (P : MvPolynomial (Fin 2) ℂ) ↦ (MvPolynomial.rename Fin.castSu
 ```
 
 <a id="def-milnorfibres-ranktwoform-zeros"></a>
-**`MilnorFibres.RankTwoForm.zeros`** (line 235). The points of the projective line at which the form is `0`: the points of the curve with `w = 0`.
+**`MilnorFibres.RankTwoForm.zeros`** (line 238). The points of the projective line at which the form is `0`: the points of the curve with `w = 0`.
 
 ```lean
 def MilnorFibres.RankTwoForm.zeros : MvPolynomial (Fin 2) ℂ → Set (Projectivization ℂ MilnorFibres.RankTwoForm.V2) :=
@@ -4986,7 +4986,7 @@ Uses: [`MilnorFibres.RankTwoForm.V2`](#def-milnorfibres-ranktwoform-v2).
 ### File `MilnorFibres/ShortProofs/RankTwoGraph.lean`
 
 <a id="def-milnorfibres-ranktwograph-gam-2"></a>
-**`MilnorFibres.RankTwoGraph.Gam`** (line 30). The set `|t⁴ + 2t| = |2t³ + 1|`.
+**`MilnorFibres.RankTwoGraph.Gam`** (line 33). The set `|t⁴ + 2t| = |2t³ + 1|`.
 
 ```lean
 def MilnorFibres.RankTwoGraph.Gam : Set ℂ :=
@@ -4994,7 +4994,7 @@ def MilnorFibres.RankTwoGraph.Gam : Set ℂ :=
 ```
 
 <a id="def-milnorfibres-ranktwograph-g"></a>
-**`MilnorFibres.RankTwoGraph.G`** (line 35). `G(r) = r³ + r⁻³ - 3(r + r⁻¹)`.
+**`MilnorFibres.RankTwoGraph.G`** (line 38). `G(r) = r³ + r⁻³ - 3(r + r⁻¹)`.
 
 ```lean
 def MilnorFibres.RankTwoGraph.G : ℝ → ℝ :=
@@ -5002,7 +5002,7 @@ fun (r : ℝ) ↦ r ^ 3 + r⁻¹ ^ 3 - 3 * (r + r⁻¹)
 ```
 
 <a id="def-milnorfibres-ranktwograph-g-prime"></a>
-**`MilnorFibres.RankTwoGraph.G'`** (line 65). The function `G` from `[1, ∞)` to `[-4, ∞)`.
+**`MilnorFibres.RankTwoGraph.G'`** (line 68). The function `G` from `[1, ∞)` to `[-4, ∞)`.
 
 ```lean
 def MilnorFibres.RankTwoGraph.G' : ↑(Set.Ici 1) → ↑(Set.Ici (-4)) :=
@@ -5012,7 +5012,7 @@ fun (r : ↑(Set.Ici 1)) ↦ ⟨MilnorFibres.RankTwoGraph.G ↑r, MilnorFibres.R
 Uses: [`MilnorFibres.RankTwoGraph.G`](#def-milnorfibres-ranktwograph-g).
 
 <a id="def-milnorfibres-ranktwograph-gh"></a>
-**`MilnorFibres.RankTwoGraph.Gh`** (line 86). The source file has no comment on this definition; its meaning is the text below.
+**`MilnorFibres.RankTwoGraph.Gh`** (line 89). The source file has no comment on this definition; its meaning is the text below.
 
 ```lean
 def MilnorFibres.RankTwoGraph.Gh : ↑(Set.Ici 1) ≃ₜ ↑(Set.Ici (-4)) :=
@@ -5023,7 +5023,7 @@ def MilnorFibres.RankTwoGraph.Gh : ↑(Set.Ici 1) ≃ₜ ↑(Set.Ici (-4)) :=
 Uses: [`MilnorFibres.RankTwoGraph.G'`](#def-milnorfibres-ranktwograph-g-prime).
 
 <a id="def-milnorfibres-ranktwograph-r"></a>
-**`MilnorFibres.RankTwoGraph.R`** (line 87). `R(u)` is the number `r ≥ 1` with `G(r) = -4u`, for `u ≤ 1`.
+**`MilnorFibres.RankTwoGraph.R`** (line 90). `R(u)` is the number `r ≥ 1` with `G(r) = -4u`, for `u ≤ 1`.
 
 ```lean
 def MilnorFibres.RankTwoGraph.R : ℝ → ℝ :=
@@ -5033,7 +5033,7 @@ fun (u : ℝ) ↦ ↑(MilnorFibres.RankTwoGraph.Gh.symm ⟨max (-4) (-4 * u), Mi
 Uses: [`MilnorFibres.RankTwoGraph.Gh`](#def-milnorfibres-ranktwograph-gh).
 
 <a id="def-milnorfibres-ranktwograph-e"></a>
-**`MilnorFibres.RankTwoGraph.E`** (line 192). `E(x) = exp(2πi x/3)`.
+**`MilnorFibres.RankTwoGraph.E`** (line 195). `E(x) = exp(2πi x/3)`.
 
 ```lean
 def MilnorFibres.RankTwoGraph.E : ℝ → ℂ :=
@@ -5041,7 +5041,7 @@ fun (x : ℝ) ↦ Complex.exp (↑(2 * Real.pi * x / 3) * Complex.I)
 ```
 
 <a id="def-milnorfibres-ranktwograph-rad"></a>
-**`MilnorFibres.RankTwoGraph.rad`** (line 284). The radii `1`, `R` and `1/R`.
+**`MilnorFibres.RankTwoGraph.rad`** (line 287). The radii `1`, `R` and `1/R`.
 
 ```lean
 def MilnorFibres.RankTwoGraph.rad : Fin 3 → ℝ → ℝ :=
@@ -5051,7 +5051,7 @@ fun (j : Fin 3) (u : ℝ) ↦ ![1, MilnorFibres.RankTwoGraph.R u, (MilnorFibres.
 Uses: [`MilnorFibres.RankTwoGraph.R`](#def-milnorfibres-ranktwograph-r).
 
 <a id="def-milnorfibres-ranktwograph-gam"></a>
-**`MilnorFibres.RankTwoGraph.gam`** (line 312). The arc with the radius `j` in the sector `k`.
+**`MilnorFibres.RankTwoGraph.gam`** (line 315). The arc with the radius `j` in the sector `k`.
 
 ```lean
 def MilnorFibres.RankTwoGraph.gam : Fin 3 × Fin 3 → ℝ → ℂ :=
@@ -5064,7 +5064,7 @@ Uses: [`MilnorFibres.RankTwoGraph.E`](#def-milnorfibres-ranktwograph-e), [`Milno
 ### File `MilnorFibres/ShortProofs/RankTwoQuotient.lean`
 
 <a id="def-milnorfibres-ranktwoquotient-v2"></a>
-**`MilnorFibres.RankTwoQuotient.V2`** (line 36). The space `V_ℂ` with the coordinates `(z_1, z_2)`.
+**`MilnorFibres.RankTwoQuotient.V2`** (line 39). The space `V_ℂ` with the coordinates `(z_1, z_2)`.
 
 ```lean
 @[reducible] def MilnorFibres.RankTwoQuotient.V2 : Type :=
@@ -5072,7 +5072,7 @@ Uses: [`MilnorFibres.RankTwoGraph.E`](#def-milnorfibres-ranktwograph-e), [`Milno
 ```
 
 <a id="def-milnorfibres-ranktwoquotient-q"></a>
-**`MilnorFibres.RankTwoQuotient.q`** (line 38). The map `q = (z_1⁴ + 2 z_1 z_2³, z_2⁴ + 2 z_1³ z_2)`.
+**`MilnorFibres.RankTwoQuotient.q`** (line 41). The map `q = (z_1⁴ + 2 z_1 z_2³, z_2⁴ + 2 z_1³ z_2)`.
 
 ```lean
 def MilnorFibres.RankTwoQuotient.q : MilnorFibres.RankTwoQuotient.V2 → MilnorFibres.RankTwoQuotient.V2 :=
@@ -5082,7 +5082,7 @@ fun (z : MilnorFibres.RankTwoQuotient.V2) ↦ (z.1 ^ 4 + 2 * z.1 * z.2 ^ 3, z.2 
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2).
 
 <a id="def-milnorfibres-ranktwoquotient-v"></a>
-**`MilnorFibres.RankTwoQuotient.V`** (line 40). The real space `V`: `z_2` is the conjugate of `z_1`.
+**`MilnorFibres.RankTwoQuotient.V`** (line 43). The real space `V`: `z_2` is the conjugate of `z_1`.
 
 ```lean
 def MilnorFibres.RankTwoQuotient.V : Set MilnorFibres.RankTwoQuotient.V2 :=
@@ -5092,7 +5092,7 @@ def MilnorFibres.RankTwoQuotient.V : Set MilnorFibres.RankTwoQuotient.V2 :=
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2).
 
 <a id="def-milnorfibres-ranktwoquotient-refl"></a>
-**`MilnorFibres.RankTwoQuotient.refl`** (line 42). The reflections of `W = S_3`.
+**`MilnorFibres.RankTwoQuotient.refl`** (line 45). The reflections of `W = S_3`.
 
 ```lean
 def MilnorFibres.RankTwoQuotient.refl : ℂ → MilnorFibres.RankTwoQuotient.V2 → MilnorFibres.RankTwoQuotient.V2 :=
@@ -5102,7 +5102,7 @@ fun (ξ : ℂ) (z : MilnorFibres.RankTwoQuotient.V2) ↦ (ξ * z.2, ξ⁻¹ * z.
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2).
 
 <a id="def-milnorfibres-ranktwoquotient-p"></a>
-**`MilnorFibres.RankTwoQuotient.P`** (line 44). The form `⟨q, q⟩`; the bilinear form is `⟨z, w⟩ = (c/2)(z_1 w_2 + z_2 w_1)` with a positive number `c`.
+**`MilnorFibres.RankTwoQuotient.P`** (line 47). The form `⟨q, q⟩`; the bilinear form is `⟨z, w⟩ = (c/2)(z_1 w_2 + z_2 w_1)` with a positive number `c`.
 
 ```lean
 def MilnorFibres.RankTwoQuotient.P : ℝ → MilnorFibres.RankTwoQuotient.V2 → ℂ :=
@@ -5113,7 +5113,7 @@ fun (c : ℝ) (z : MilnorFibres.RankTwoQuotient.V2) ↦
 Uses: [`MilnorFibres.RankTwoQuotient.q`](#def-milnorfibres-ranktwoquotient-q), [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2).
 
 <a id="def-milnorfibres-ranktwoquotient-fib"></a>
-**`MilnorFibres.RankTwoQuotient.Fib`** (line 160). The Milnor fibre `{P = 1}`.
+**`MilnorFibres.RankTwoQuotient.Fib`** (line 163). The Milnor fibre `{P = 1}`.
 
 ```lean
 @[reducible] def MilnorFibres.RankTwoQuotient.Fib : ℝ → Type :=
@@ -5123,7 +5123,7 @@ fun (c : ℝ) ↦ { z : MilnorFibres.RankTwoQuotient.V2 // MilnorFibres.RankTwoQ
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.RankTwoQuotient.P`](#def-milnorfibres-ranktwoquotient-p).
 
 <a id="def-milnorfibres-ranktwoquotient-orb"></a>
-**`MilnorFibres.RankTwoQuotient.orb`** (line 162). The orbits of `μ_8`.
+**`MilnorFibres.RankTwoQuotient.orb`** (line 165). The orbits of `μ_8`.
 
 ```lean
 def MilnorFibres.RankTwoQuotient.orb : (c : ℝ) → Setoid (MilnorFibres.RankTwoQuotient.Fib c) :=
@@ -5135,7 +5135,7 @@ fun (c : ℝ) ↦
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.RankTwoQuotient.P`](#def-milnorfibres-ranktwoquotient-p), [`MilnorFibres.RankTwoQuotient.Fib`](#def-milnorfibres-ranktwoquotient-fib).
 
 <a id="def-milnorfibres-ranktwoquotient-ratio"></a>
-**`MilnorFibres.RankTwoQuotient.ratio`** (line 170). The ratio `t = z_1/z_2` of a point `≠ 0`, in the sphere `ℂ ∪ {∞}`.
+**`MilnorFibres.RankTwoQuotient.ratio`** (line 173). The ratio `t = z_1/z_2` of a point `≠ 0`, in the sphere `ℂ ∪ {∞}`.
 
 ```lean
 def MilnorFibres.RankTwoQuotient.ratio : MilnorFibres.RankTwoQuotient.V2 → OnePoint ℂ :=
@@ -5145,7 +5145,7 @@ fun (z : MilnorFibres.RankTwoQuotient.V2) ↦ if z.2 = 0 then OnePoint.infty els
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2).
 
 <a id="def-milnorfibres-ranktwoquotient-zer"></a>
-**`MilnorFibres.RankTwoQuotient.Zer`** (line 172). The points `0`, `∞` and the solutions of `t³ = -2` and `t³ = -1/2`.
+**`MilnorFibres.RankTwoQuotient.Zer`** (line 175). The points `0`, `∞` and the solutions of `t³ = -2` and `t³ = -1/2`.
 
 ```lean
 def MilnorFibres.RankTwoQuotient.Zer : Set (OnePoint ℂ) :=
@@ -5153,7 +5153,7 @@ insert OnePoint.infty ((fun (t : ℂ) ↦ ↑t) '' {t : ℂ | t = 0 ∨ t ^ 3 = 
 ```
 
 <a id="def-milnorfibres-ranktwoquotient-tm"></a>
-**`MilnorFibres.RankTwoQuotient.tm`** (line 242). The map of the fibre to the sphere without the zeros of `P`.
+**`MilnorFibres.RankTwoQuotient.tm`** (line 245). The map of the fibre to the sphere without the zeros of `P`.
 
 ```lean
 def MilnorFibres.RankTwoQuotient.tm : {c : ℝ} →
@@ -5167,7 +5167,7 @@ Uses: [`MilnorFibres.RankTwoQuotient.ratio`](#def-milnorfibres-ranktwoquotient-r
 ### File `MilnorFibres/ShortProofs/RealGoodForms.lean`
 
 <a id="def-milnorfibres-realgoodforms-invforms"></a>
-**`MilnorFibres.RealGoodForms.InvForms`** (line 30). The real vector space of the invariant forms of degree `D` with real coefficients.
+**`MilnorFibres.RealGoodForms.InvForms`** (line 33). The real vector space of the invariant forms of degree `D` with real coefficients.
 
 ```lean
 def MilnorFibres.RealGoodForms.InvForms : {B W : Type} →
@@ -5188,7 +5188,7 @@ Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.gC`](VERIFY.md#def-linez
 ### File `MilnorFibres/ShortProofs/RealHypersurface.lean`
 
 <a id="def-milnorfibres-realhypersurface-onlyzero"></a>
-**`MilnorFibres.RealHypersurface.OnlyZero`** (line 25). The only critical point of the real form `P` in `ℂ^n` is `0`.
+**`MilnorFibres.RealHypersurface.OnlyZero`** (line 29). The only critical point of the real form `P` in `ℂ^n` is `0`.
 
 ```lean
 def MilnorFibres.RealHypersurface.OnlyZero : {B : Type} → [Fintype B] → MvPolynomial B ℝ → Prop :=
@@ -5197,7 +5197,7 @@ fun {B : Type} [Fintype B] (P : MvPolynomial B ℝ) ↦
 ```
 
 <a id="def-milnorfibres-realhypersurface-lin"></a>
-**`MilnorFibres.RealHypersurface.lin`** (line 84). The form with the coefficient vector `c`.
+**`MilnorFibres.RealHypersurface.lin`** (line 88). The form with the coefficient vector `c`.
 
 ```lean
 def MilnorFibres.RealHypersurface.lin : {B ι : Type} →
@@ -5208,7 +5208,7 @@ fun {B ι : Type} [Fintype ι] (b : ι → MvPolynomial B ℝ) (c : ι → ℝ) 
 ### File `MilnorFibres/ShortProofs/RealQuadric.lean`
 
 <a id="def-milnorfibres-realquadric-quad"></a>
-**`MilnorFibres.RealQuadric.Quad`** (line 38). `{x : ⟨x, x⟩ = 1}`.
+**`MilnorFibres.RealQuadric.Quad`** (line 41). `{x : ⟨x, x⟩ = 1}`.
 
 ```lean
 def MilnorFibres.RealQuadric.Quad : {B : Type} → [Fintype B] → CoxeterMatrix B → Set (B → ℂ) :=
@@ -5218,7 +5218,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) ↦ {x : B → ℂ | 2 * (LOC6Z
 Uses: [`LOC6Z.bil`](VERIFY-DEFINITIONS.md#def-loc6z-bil).
 
 <a id="def-milnorfibres-realquadric-realsphere"></a>
-**`MilnorFibres.RealQuadric.RealSphere`** (line 41). The unit sphere of `V`.
+**`MilnorFibres.RealQuadric.RealSphere`** (line 44). The unit sphere of `V`.
 
 ```lean
 def MilnorFibres.RealQuadric.RealSphere : {B : Type} → [Fintype B] → CoxeterMatrix B → Set (B → ℂ) :=
@@ -5228,7 +5228,7 @@ fun {B : Type} [Fintype B] (M : CoxeterMatrix B) ↦ {x : B → ℂ | x ∈ Miln
 Uses: [`MilnorFibres.RealQuadric.Quad`](#def-milnorfibres-realquadric-quad), [`MILROT.cjv`](VERIFY.md#def-milrot-cjv).
 
 <a id="def-milnorfibres-realquadric-rev"></a>
-**`MilnorFibres.RealQuadric.reV`** (line 44). The vector of `V` of the real parts of the coordinates.
+**`MilnorFibres.RealQuadric.reV`** (line 47). The vector of `V` of the real parts of the coordinates.
 
 ```lean
 def MilnorFibres.RealQuadric.reV : {B : Type} → [Fintype B] → (B → ℂ) → B →₀ ℝ :=
@@ -5236,7 +5236,7 @@ fun {B : Type} [Fintype B] (x : B → ℂ) ↦ Finsupp.equivFunOnFinite.symm fun
 ```
 
 <a id="def-milnorfibres-realquadric-imv"></a>
-**`MilnorFibres.RealQuadric.imV`** (line 46). The vector of `V` of the imaginary parts of the coordinates.
+**`MilnorFibres.RealQuadric.imV`** (line 49). The vector of `V` of the imaginary parts of the coordinates.
 
 ```lean
 def MilnorFibres.RealQuadric.imV : {B : Type} → [Fintype B] → (B → ℂ) → B →₀ ℝ :=
@@ -5246,7 +5246,7 @@ fun {B : Type} [Fintype B] (x : B → ℂ) ↦ Finsupp.equivFunOnFinite.symm fun
 ### File `MilnorFibres/ShortProofs/RotationQuotient.lean`
 
 <a id="def-projq-cpl"></a>
-**`PROJQ.Cpl`** (line 46). The complement of the hypersurface `{Q = 0}` in the projective space of `V_ℂ`, with the topology of a subspace.
+**`PROJQ.Cpl`** (line 49). The complement of the hypersurface `{Q = 0}` in the projective space of `V_ℂ`, with the topology of a subspace.
 
 ```lean
 @[reducible] def PROJQ.Cpl : {B : Type} → MvPolynomial B ℂ → Type :=
@@ -5256,7 +5256,7 @@ fun {B : Type} (Q : MvPolynomial B ℂ) ↦ { l : Projectivization ℂ (B → �
 ### File `MilnorFibres/ShortProofs/SThreeAnnulus.lean`
 
 <a id="def-milnorfibres-typeatwo-l1"></a>
-**`MilnorFibres.TypeATwo.l1`** (line 39). The first coordinate as a polynomial.
+**`MilnorFibres.TypeATwo.l1`** (line 42). The first coordinate as a polynomial.
 
 ```lean
 def MilnorFibres.TypeATwo.l1 : {B : Type} → B → B → MvPolynomial B ℂ :=
@@ -5267,7 +5267,7 @@ fun {B : Type} (a b : B) ↦
 Uses: [`MilnorFibres.TypeATwo.om`](#def-milnorfibres-typeatwo-om).
 
 <a id="def-milnorfibres-typeatwo-l2"></a>
-**`MilnorFibres.TypeATwo.l2`** (line 41). The second coordinate as a polynomial.
+**`MilnorFibres.TypeATwo.l2`** (line 44). The second coordinate as a polynomial.
 
 ```lean
 def MilnorFibres.TypeATwo.l2 : {B : Type} → B → B → MvPolynomial B ℂ :=
@@ -5278,7 +5278,7 @@ fun {B : Type} (a b : B) ↦
 Uses: [`MilnorFibres.TypeATwo.om`](#def-milnorfibres-typeatwo-om).
 
 <a id="def-milnorfibres-typeatwo-q0"></a>
-**`MilnorFibres.TypeATwo.Q0`** (line 43). The form `P` of Example 1.3 in the coordinates of the simple roots.
+**`MilnorFibres.TypeATwo.Q0`** (line 46). The form `P` of Example 1.3 in the coordinates of the simple roots.
 
 ```lean
 def MilnorFibres.TypeATwo.Q0 : {B : Type} → B → B → MvPolynomial B ℂ :=
@@ -5292,7 +5292,7 @@ fun {B : Type} (a b : B) ↦
 Uses: [`MilnorFibres.TypeATwo.l2`](#def-milnorfibres-typeatwo-l2), [`MilnorFibres.TypeATwo.l1`](#def-milnorfibres-typeatwo-l1).
 
 <a id="def-milnorfibres-typeatwo-ann"></a>
-**`MilnorFibres.TypeATwo.Ann`** (line 282). The open annulus.
+**`MilnorFibres.TypeATwo.Ann`** (line 285). The open annulus.
 
 ```lean
 @[reducible] def MilnorFibres.TypeATwo.Ann : Type :=
@@ -5302,7 +5302,7 @@ Uses: [`MilnorFibres.TypeATwo.l2`](#def-milnorfibres-typeatwo-l2), [`MilnorFibre
 ### File `MilnorFibres/ShortProofs/ShapesOfSThree.lean`
 
 <a id="def-milnorfibres-typeatwo-statement"></a>
-**`MilnorFibres.TypeATwo.Statement`** (line 169). The statement of Example 10.4 for the degree `D`, with the actions `A` on the complex.
+**`MilnorFibres.TypeATwo.Statement`** (line 172). The statement of Example 10.4 for the degree `D`, with the actions `A` on the complex.
 
 ```lean
 def MilnorFibres.TypeATwo.Statement : {B W : Type} →
@@ -5367,7 +5367,7 @@ Uses: [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdi
 ### File `MilnorFibres/ShortProofs/ShearProduct.lean`
 
 <a id="def-milnorfibres-shearproduct-isshearr"></a>
-**`MilnorFibres.ShearProduct.IsShearR`** (line 652). **the shears** `σ'_t`: `Q^A(σ'_t z) = Q^A(z) + i t Re Q^A(z)` on `St(A)`, for each facet `A` at `z`.
+**`MilnorFibres.ShearProduct.IsShearR`** (line 655). **the shears** `σ'_t`: `Q^A(σ'_t z) = Q^A(z) + i t Re Q^A(z)` on `St(A)`, for each facet `A` at `z`.
 
 ```lean
 structure MilnorFibres.ShearProduct.IsShearR {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W]
@@ -5405,7 +5405,7 @@ Uses: [`FLATCHARTS.vtop`](VERIFY-DEFINITIONS.md#def-flatcharts-vtop), [`FLATCHAR
 ### File `MilnorFibres/ShortProofs/SingularPoints.lean`
 
 <a id="def-milnorfibres-singularpoints-a3point"></a>
-**`MilnorFibres.SingularPoints.A3Point`** (line 44). `F` has an `A₃` point at `x`, for the complement `T` of the line `ℂx`: there are holomorphic coordinates `z_1, …, z_k` of `T` at `0` (`k = dim T ≥ 2` analytic functions, `0` at `0`, with linearly independent differentials at `0`) with `F(x + y) = z_j ^ 4 + ∑_{i ≠ j} z_i ^ 2` for `y ∈ T` near `0`; `j` is the coordinate with the number 1 of the text.
+**`MilnorFibres.SingularPoints.A3Point`** (line 47). `F` has an `A₃` point at `x`, for the complement `T` of the line `ℂx`: there are holomorphic coordinates `z_1, …, z_k` of `T` at `0` (`k = dim T ≥ 2` analytic functions, `0` at `0`, with linearly independent differentials at `0`) with `F(x + y) = z_j ^ 4 + ∑_{i ≠ j} z_i ^ 2` for `y ∈ T` near `0`; `j` is the coordinate with the number 1 of the text.
 
 ```lean
 def MilnorFibres.SingularPoints.A3Point : {V : Type} →
@@ -5422,7 +5422,7 @@ fun {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] (T : Submodule ℂ V) 
 ### File `MilnorFibres/ShortProofs/SphereQuotient.lean`
 
 <a id="def-milnorfibres-spherequotient-sec"></a>
-**`MilnorFibres.SphereQuotient.sec`** (line 49). A vector with the ratio `s`.
+**`MilnorFibres.SphereQuotient.sec`** (line 52). A vector with the ratio `s`.
 
 ```lean
 def MilnorFibres.SphereQuotient.sec : OnePoint ℂ → MilnorFibres.RankTwoQuotient.V2 :=
@@ -5432,7 +5432,7 @@ fun (s : OnePoint ℂ) ↦ s.elim (1, 0) fun (t : ℂ) ↦ (t, 1)
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2).
 
 <a id="def-milnorfibres-spherequotient-ac"></a>
-**`MilnorFibres.SphereQuotient.ac`** (line 75). The action on the coordinates `(z_1, z_2)`.
+**`MilnorFibres.SphereQuotient.ac`** (line 78). The action on the coordinates `(z_1, z_2)`.
 
 ```lean
 def MilnorFibres.SphereQuotient.ac : {B W : Type} →
@@ -5451,7 +5451,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] {a 
 Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`MilnorFibres.TypeATwo.T`](#def-milnorfibres-typeatwo-t).
 
 <a id="def-milnorfibres-spherequotient-sphereact"></a>
-**`MilnorFibres.SphereQuotient.sphereAct`** (line 89). The action of `W` on the sphere of the lines of `V_ℂ`, in the coordinate `t = z_1/z_2`.
+**`MilnorFibres.SphereQuotient.sphereAct`** (line 92). The action of `W` on the sphere of the lines of `V_ℂ`, in the coordinate `t = z_1/z_2`.
 
 ```lean
 @[reducible] def MilnorFibres.SphereQuotient.sphereAct : {B W : Type} →
@@ -5473,7 +5473,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MilnorFibres.RankTwoQuotient.ratio`](#def-milnorfibres-ranktwoquotient-ratio), [`MilnorFibres.SphereQuotient.ac`](#def-milnorfibres-spherequotient-ac), [`MilnorFibres.SphereQuotient.sec`](#def-milnorfibres-spherequotient-sec).
 
 <a id="def-milnorfibres-spherequotient-sq"></a>
-**`MilnorFibres.SphereQuotient.SQ`** (line 368). The quotient of a set of the sphere by `W`.
+**`MilnorFibres.SphereQuotient.SQ`** (line 371). The quotient of a set of the sphere by `W`.
 
 ```lean
 @[reducible] def MilnorFibres.SphereQuotient.SQ : {B W : Type} →
@@ -5492,7 +5492,7 @@ Uses: [`MilnorFibres.SphereQuotient.sphereAct`](#def-milnorfibres-spherequotient
 ### File `MilnorFibres/ShortProofs/SpheresAndClusters.lean`
 
 <a id="def-milnorfibres-spheresandclusters-nu"></a>
-**`MilnorFibres.SpheresAndClusters.nu`** (line 58). The numbering of the nodes.
+**`MilnorFibres.SpheresAndClusters.nu`** (line 64). The numbering of the nodes.
 
 ```lean
 @[reducible] def MilnorFibres.SpheresAndClusters.nu : {B : Type} → [inst : Fintype B] → B ≃ Fin (Fintype.card B) :=
@@ -5500,7 +5500,7 @@ fun {B : Type} [Fintype B] ↦ Fintype.equivFin B
 ```
 
 <a id="def-milnorfibres-spheresandclusters-lin"></a>
-**`MilnorFibres.SpheresAndClusters.lin`** (line 61). The action of `w` on `V_ℂ` in the numbered coordinates.
+**`MilnorFibres.SpheresAndClusters.lin`** (line 67). The action of `w` on `V_ℂ` in the numbered coordinates.
 
 ```lean
 def MilnorFibres.SpheresAndClusters.lin : {B W : Type} →
@@ -5515,7 +5515,7 @@ fun {B W : Type} [Fintype B] {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem
 Uses: [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`MilnorFibres.SpheresAndClusters.nu`](#def-milnorfibres-spheresandclusters-nu).
 
 <a id="def-milnorfibres-spheresandclusters-mathom"></a>
-**`MilnorFibres.SpheresAndClusters.matHom`** (line 66). The matrices of the elements of `W`.
+**`MilnorFibres.SpheresAndClusters.matHom`** (line 72). The matrices of the elements of `W`.
 
 ```lean
 def MilnorFibres.SpheresAndClusters.matHom : {B W : Type} →
@@ -5533,7 +5533,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MilnorFibres.SpheresAndClusters.lin`](#def-milnorfibres-spheresandclusters-lin).
 
 <a id="def-milnorfibres-spheresandclusters-rep"></a>
-**`MilnorFibres.SpheresAndClusters.rep`** (line 79). `W` as a group of complex matrices: the homomorphism `W → GL_n(ℂ)` of the complexified reflection representation.
+**`MilnorFibres.SpheresAndClusters.rep`** (line 85). `W` as a group of complex matrices: the homomorphism `W → GL_n(ℂ)` of the complexified reflection representation.
 
 ```lean
 @[irreducible] def MilnorFibres.SpheresAndClusters.rep : {B W : Type} →
@@ -5547,7 +5547,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MilnorFibres.SpheresAndClusters.matHom`](#def-milnorfibres-spheresandclusters-mathom).
 
 <a id="def-milnorfibres-spheresandclusters-gr"></a>
-**`MilnorFibres.SpheresAndClusters.Gr`** (line 86). The group of matrices.
+**`MilnorFibres.SpheresAndClusters.Gr`** (line 92). The group of matrices.
 
 ```lean
 @[reducible] def MilnorFibres.SpheresAndClusters.Gr : {B W : Type} →
@@ -5562,7 +5562,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Fi
 Uses: [`MilnorFibres.SpheresAndClusters.rep`](#def-milnorfibres-spheresandclusters-rep).
 
 <a id="def-milnorfibres-spheresandclusters-cxinv"></a>
-**`MilnorFibres.SpheresAndClusters.cxInv`** (line 188). The complex invariants in the numbered coordinates.
+**`MilnorFibres.SpheresAndClusters.cxInv`** (line 194). The complex invariants in the numbered coordinates.
 
 ```lean
 def MilnorFibres.SpheresAndClusters.cxInv : {B W : Type} →
@@ -5581,7 +5581,7 @@ Uses: [`MilnorFibres.SpheresAndClusters.nu`](#def-milnorfibres-spheresandcluster
 ### File `MilnorFibres/ShortProofs/StageEmbedding.lean`
 
 <a id="def-milnorfibres-stageembedding-fixc"></a>
-**`MilnorFibres.StageEmbedding.FixC`** (line 36). The chains of the faces that `H` fixes.
+**`MilnorFibres.StageEmbedding.FixC`** (line 39). The chains of the faces that `H` fixes.
 
 ```lean
 def MilnorFibres.StageEmbedding.FixC : {G V : Type} →
@@ -5598,7 +5598,7 @@ fun {G V : Type} [Group G] [Fintype V] [DecidableEq V] [MulAction G V] (K : Fins
 Uses: [`N3REC.Fc`](VERIFY-DEFINITIONS.md#def-n3rec-fc), [`N3REC.chK`](VERIFY-DEFINITIONS.md#def-n3rec-chk), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`N3REC.instMulActionFcOfGInv`](VERIFY-DEFINITIONS.md#def-n3rec-instmulactionfcofginv), [`N3REC.instFintypeFc`](VERIFY-DEFINITIONS.md#def-n3rec-instfintypefc), [`N3REC.instLinearOrderFc`](VERIFY-DEFINITIONS.md#def-n3rec-instlinearorderfc).
 
 <a id="def-milnorfibres-stageembedding-emb"></a>
-**`MilnorFibres.StageEmbedding.emb`** (line 112). The printed map `∑ t_v v ↦ Ψ(∑ t_v ρ_1(v))`.
+**`MilnorFibres.StageEmbedding.emb`** (line 115). The printed map `∑ t_v v ↦ Ψ(∑ t_v ρ_1(v))`.
 
 ```lean
 def MilnorFibres.StageEmbedding.emb : {B W : Type} →
@@ -5620,7 +5620,7 @@ Uses: [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw-coord), [`MILROT.instFintypeVT
 ### File `MilnorFibres/ShortProofs/StarProjection.lean`
 
 <a id="def-plz5-stardata"></a>
-**`PLZ5.StarData`** (line 47). **The data of Lemma A.6.** `κ c` sends the places of the component `W_c` of `W'` to the places of `W` (the inverse of `x ↦ x'`), and `τ c x'` is the coefficient of `ω_i` that the projection onto `V'` forgets.
+**`PLZ5.StarData`** (line 50). **The data of Lemma A.6.** `κ c` sends the places of the component `W_c` of `W'` to the places of `W` (the inverse of `x ↦ x'`), and `τ c x'` is the coefficient of `ω_i` that the projection onto `V'` forgets.
 
 ```lean
 def PLZ5.StarData : {B W : Type} →
@@ -5652,7 +5652,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 Uses: [`PLZ5.BKX`](VERIFY-DEFINITIONS.md#def-plz5-bkx), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`PLZ5.BLK`](VERIFY-DEFINITIONS.md#def-plz5-blk), [`LINKM.LABELS`](#def-linkm-labels), [`LINKM.CLUSTERS`](#def-linkm-clusters), [`LINKM.WALLS`](#def-linkm-walls), [`LINKM.FACETS`](#def-linkm-facets), [`PLZ5.DV`](VERIFY-DEFINITIONS.md#def-plz5-dv), [`PLZ5.NEXT`](VERIFY-DEFINITIONS.md#def-plz5-next), [`PLZ5.ST1`](VERIFY-DEFINITIONS.md#def-plz5-st1).
 
 <a id="def-plz5-linkfacet"></a>
-**`PLZ5.LinkFacet`** (line 53). **`F = (A ∖ v)'`**: `F` is a family of facets `F c` of the complexes of the components of `W'`, and the isomorphism of Lemma A.6 (5), read from the complex of `W'` to the link of `v`, sends `F` to `A ∖ v`; that is, `A` is `v` with the images of the vertices of `F`.
+**`PLZ5.LinkFacet`** (line 56). **`F = (A ∖ v)'`**: `F` is a family of facets `F c` of the complexes of the components of `W'`, and the isomorphism of Lemma A.6 (5), read from the complex of `W'` to the link of `v`, sends `F` to `A ∖ v`; that is, `A` is `v` with the images of the vertices of `F`.
 
 ```lean
 def PLZ5.LinkFacet : {B W : Type} →
@@ -5682,7 +5682,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 Uses: [`F13.parabolic`](#def-f13-parabolic), [`F13.restrictMatrix`](#def-f13-restrictmatrix), [`VIII11M.Fcs`](VERIFY.md#def-viii11m-fcs), [`FUSSLINK.pchi`](#def-fusslink-pchi), [`FUSSLINK.setFin`](#def-fusslink-setfin), [`FUSSLINK.pcs`](#def-fusslink-pcs), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`TUBE.Vx`](VERIFY-DEFINITIONS.md#def-tube-vx), [`LINKM.Star`](#def-linkm-star).
 
 <a id="def-plz5-isstarproj"></a>
-**`PLZ5.IsStarProj`** (line 59). **The definition of `P_v` in the paper**, for the star data `(κ, τ)`: for `z ∈ St(A) ∩ St(v)` the point `P_v(z)` lies in `St((A ∖ v)')`, and `Q^((A ∖ v)')(P_v(z)) = Q^A(z)|_(A ∖ v)`, where a vertex of `(A ∖ v)'` is matched with its image `ph κ τ` in `A ∖ v`.
+**`PLZ5.IsStarProj`** (line 62). **The definition of `P_v` in the paper**, for the star data `(κ, τ)`: for `z ∈ St(A) ∩ St(v)` the point `P_v(z)` lies in `St((A ∖ v)')`, and `Q^((A ∖ v)')(P_v(z)) = Q^A(z)|_(A ∖ v)`, where a vertex of `(A ∖ v)'` is matched with its image `ph κ τ` in `A ∖ v`.
 
 ```lean
 def PLZ5.IsStarProj : {B W : Type} →
@@ -5720,7 +5720,7 @@ fun {B W : Type} [Fintype B] [Group W] [Finite W] {M : CoxeterMatrix B} (cs : Co
 Uses: [`LINKM.ph`](#def-linkm-ph), [`FLATCHARTS.QU`](VERIFY-DEFINITIONS.md#def-flatcharts-qu), [`F13.parabolic`](#def-f13-parabolic), [`PLZ5.StV`](VERIFY-DEFINITIONS.md#def-plz5-stv), [`F13.restrictMatrix`](#def-f13-restrictmatrix), [`PLZ5.LinkFacet`](#def-plz5-linkfacet), [`FLATCHARTS.Stc`](VERIFY-DEFINITIONS.md#def-flatcharts-stc), [`FUSSLINK.pchi`](#def-fusslink-pchi), [`FUSSLINK.setFin`](#def-fusslink-setfin), [`FUSSLINK.pcs`](#def-fusslink-pcs), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`TUBE.Vx`](VERIFY-DEFINITIONS.md#def-tube-vx).
 
 <a id="def-plz5-iswall"></a>
-**`PLZ5.IsWall`** (line 185). **The functions of the wall lemma, with one free common scale**: `p` has the properties of the functions `p_l` of Lemma 5.3 on the tube of the chamber `C` (for `l` of colour 1 the function `q_l` is `i^m p_l`): real and positive on `C`, zero on the wall `H_l`, `α_l^(m+1)` times a unit near the open wall, and the monodromy of the half turns.
+**`PLZ5.IsWall`** (line 188). **The functions of the wall lemma, with one free common scale**: `p` has the properties of the functions `p_l` of Lemma 5.3 on the tube of the chamber `C` (for `l` of colour 1 the function `q_l` is `i^m p_l`): real and positive on `C`, zero on the wall `H_l`, `α_l^(m+1)` times a unit near the open wall, and the monodromy of the half turns.
 
 ```lean
 structure PLZ5.IsWall {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {M : CoxeterMatrix B}
@@ -5770,7 +5770,7 @@ Uses: [`BOUNDM.BVm`](VERIFY.md#def-boundm-bvm), [`CLFOLDOPP.pr`](VERIFY.md#def-c
 ### File `MilnorFibres/ShortProofs/Translations.lean`
 
 <a id="def-milnorfibres-translations-tr"></a>
-**`MilnorFibres.Translations.Tr`** (line 39). The points `z` with `ψ_a(z) > 0` and `ψ_a(z) + Re u_a > 0` for `a` in `A₀`.
+**`MilnorFibres.Translations.Tr`** (line 42). The points `z` with `ψ_a(z) > 0` and `ψ_a(z) + Re u_a > 0` for `a` in `A₀`.
 
 ```lean
 def MilnorFibres.Translations.Tr : {B W : Type} →
@@ -5791,7 +5791,7 @@ Uses: [`FLATCHARTS.psiV`](VERIFY-DEFINITIONS.md#def-flatcharts-psiv), [`F16.Bico
 ### File `MilnorFibres/ShortProofs/TrivialActions.lean`
 
 <a id="def-milnorfibres-trivialactions-nm"></a>
-**`MilnorFibres.TrivialActions.Nm`** (line 95). The group `N_W(W_X)`.
+**`MilnorFibres.TrivialActions.Nm`** (line 99). The group `N_W(W_X)`.
 
 ```lean
 @[reducible] def MilnorFibres.TrivialActions.Nm : {B W : Type} →
@@ -5803,7 +5803,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (X : S
 Uses: [`CONN.WX`](VERIFY.md#def-conn-wx).
 
 <a id="def-milnorfibres-trivialactions-wx1"></a>
-**`MilnorFibres.TrivialActions.WX1`** (line 97). `W_X × 1` in `N_W(W_X) × μ_D`.
+**`MilnorFibres.TrivialActions.WX1`** (line 101). `W_X × 1` in `N_W(W_X) × μ_D`.
 
 ```lean
 def MilnorFibres.TrivialActions.WX1 : {B W : Type} →
@@ -5819,7 +5819,7 @@ fun {B W : Type} {M : CoxeterMatrix B} [Group W] (cs : CoxeterSystem M W) (D : �
 Uses: [`MilnorFibres.TrivialActions.Nm`](#def-milnorfibres-trivialactions-nm), [`CONN.WX`](VERIFY.md#def-conn-wx).
 
 <a id="def-milnorfibres-trivialactions-triv"></a>
-**`MilnorFibres.TrivialActions.Triv`** (line 99). The elements of `N_W(W_X) × μ_D` that act trivially on the shape space of `P_X`.
+**`MilnorFibres.TrivialActions.Triv`** (line 103). The elements of `N_W(W_X) × μ_D` that act trivially on the shape space of `P_X`.
 
 ```lean
 def MilnorFibres.TrivialActions.Triv : {B W : Type} →
@@ -5847,7 +5847,7 @@ Uses: [`MilnorFibres.TrivialActions.Nm`](#def-milnorfibres-trivialactions-nm), [
 ### File `MilnorFibres/ShortProofs/TypeATwo.lean`
 
 <a id="def-milnorfibres-typeatwo-om"></a>
-**`MilnorFibres.TypeATwo.om`** (line 45). `ω = exp(2πi/3)`.
+**`MilnorFibres.TypeATwo.om`** (line 48). `ω = exp(2πi/3)`.
 
 ```lean
 def MilnorFibres.TypeATwo.om : ℂ :=
@@ -5855,7 +5855,7 @@ def MilnorFibres.TypeATwo.om : ℂ :=
 ```
 
 <a id="def-milnorfibres-typeatwo-tt"></a>
-**`MilnorFibres.TypeATwo.TT`** (line 72). The coordinates: `α_a ↦ (i, -i)`, `α_b ↦ (iω, -iω²)`.
+**`MilnorFibres.TypeATwo.TT`** (line 75). The coordinates: `α_a ↦ (i, -i)`, `α_b ↦ (iω, -iω²)`.
 
 ```lean
 def MilnorFibres.TypeATwo.TT : {B : Type} → B → B → (B → ℂ) →ₗ[ℂ] MilnorFibres.RankTwoQuotient.V2 :=
@@ -5869,7 +5869,7 @@ fun {B : Type} (a b : B) ↦
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.TypeATwo.om`](#def-milnorfibres-typeatwo-om).
 
 <a id="def-milnorfibres-typeatwo-ts"></a>
-**`MilnorFibres.TypeATwo.TS`** (line 77). The inverse coordinates.
+**`MilnorFibres.TypeATwo.TS`** (line 80). The inverse coordinates.
 
 ```lean
 def MilnorFibres.TypeATwo.TS : {B : Type} → [DecidableEq B] → B → B → MilnorFibres.RankTwoQuotient.V2 →ₗ[ℂ] B → ℂ :=
@@ -5886,7 +5886,7 @@ fun {B : Type} [DecidableEq B] (a b : B) ↦
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.TypeATwo.om`](#def-milnorfibres-typeatwo-om).
 
 <a id="def-milnorfibres-typeatwo-t"></a>
-**`MilnorFibres.TypeATwo.T`** (line 104). The coordinates as a linear homeomorphism.
+**`MilnorFibres.TypeATwo.T`** (line 107). The coordinates as a linear homeomorphism.
 
 ```lean
 def MilnorFibres.TypeATwo.T : {B : Type} →
@@ -5900,7 +5900,7 @@ fun {B : Type} [Fintype B] [DecidableEq B] {a b : B} (hB : ∀ (i : B), i = a �
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`MilnorFibres.TypeATwo.TS`](#def-milnorfibres-typeatwo-ts), [`MilnorFibres.TypeATwo.TT`](#def-milnorfibres-typeatwo-tt).
 
 <a id="def-milnorfibres-typeatwo-rot"></a>
-**`MilnorFibres.TypeATwo.rot`** (line 189). The rotation `(z_1, z_2) ↦ (ξ z_1, ξ⁻¹ z_2)`.
+**`MilnorFibres.TypeATwo.rot`** (line 192). The rotation `(z_1, z_2) ↦ (ξ z_1, ξ⁻¹ z_2)`.
 
 ```lean
 def MilnorFibres.TypeATwo.rot : ℂ → MilnorFibres.RankTwoQuotient.V2 → MilnorFibres.RankTwoQuotient.V2 :=
@@ -5910,7 +5910,7 @@ fun (ξ : ℂ) (z : MilnorFibres.RankTwoQuotient.V2) ↦ (ξ * z.1, ξ⁻¹ * z.
 Uses: [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2).
 
 <a id="def-milnorfibres-typeatwo-rf"></a>
-**`MilnorFibres.TypeATwo.Rf`** (line 191). `w` acts in the coordinates `(z_1, z_2)` as the reflection `refl ξ`.
+**`MilnorFibres.TypeATwo.Rf`** (line 194). `w` acts in the coordinates `(z_1, z_2)` as the reflection `refl ξ`.
 
 ```lean
 def MilnorFibres.TypeATwo.Rf : {B W : Type} →
@@ -5928,7 +5928,7 @@ fun {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] {a 
 Uses: [`MilnorFibres.RankTwoQuotient.refl`](#def-milnorfibres-ranktwoquotient-refl), [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`MilnorFibres.RankTwoQuotient.V2`](#def-milnorfibres-ranktwoquotient-v2), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`MilnorFibres.TypeATwo.T`](#def-milnorfibres-typeatwo-t).
 
 <a id="def-milnorfibres-typeatwo-rt"></a>
-**`MilnorFibres.TypeATwo.Rt`** (line 193). `w` acts in the coordinates `(z_1, z_2)` as the rotation `rot ξ`.
+**`MilnorFibres.TypeATwo.Rt`** (line 196). `w` acts in the coordinates `(z_1, z_2)` as the rotation `rot ξ`.
 
 ```lean
 def MilnorFibres.TypeATwo.Rt : {B W : Type} →
@@ -5948,7 +5948,7 @@ Uses: [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`MilnorFibres.RankTwoQuotient.V
 ### File `MilnorFibres/ShortProofs/LinkedLifts.lean`
 
 <a id="def-milnorfibres-linkedlifts-islift"></a>
-**`MilnorFibres.LinkedLifts.IsLift`** (line 30). The place `x` is a lift of the label of the vertex `v`: `v = [x; y]` for some vector `y`.
+**`MilnorFibres.LinkedLifts.IsLift`** (line 33). The place `x` is a lift of the label of the vertex `v`: `v = [x; y]` for some vector `y`.
 
 ```lean
 def MilnorFibres.LinkedLifts.IsLift : {B W : Type} →
@@ -5964,7 +5964,7 @@ fun {B W : Type} [Fintype B] [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem
 Uses: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`FUSSPL.IsPl`](VERIFY.md#def-fusspl-ispl), [`VIII11M.cl`](VERIFY.md#def-viii11m-cl).
 
 <a id="def-milnorfibres-linkedlifts-linkat"></a>
-**`MilnorFibres.LinkedLifts.LinkAt`** (line 34). The printed condition on two vertices `v`, `v'` for the given lifts `x`, `x'`: there is `w` in `W` with `v = [x; w l_x]` and `v' = [x'; w l_x']`, and `t_x' - t_x ≤ h` or `⟨x|x'⟩ = 0`.
+**`MilnorFibres.LinkedLifts.LinkAt`** (line 37). The printed condition on two vertices `v`, `v'` for the given lifts `x`, `x'`: there is `w` in `W` with `v = [x; w l_x]` and `v' = [x'; w l_x']`, and `t_x' - t_x ≤ h` or `⟨x|x'⟩ = 0`.
 
 ```lean
 def MilnorFibres.LinkedLifts.LinkAt : {B W : Type} →

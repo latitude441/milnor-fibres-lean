@@ -2,14 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HeqOfHomotopic
-import Library.MilnorTools.PathConnOfNull
-import Library.MilnorTools.ConeDense
-import Library.MilnorTools.SphereNotContr
-import Library.MilnorTools.CRootInj
-import Library.MilnorTools.EvalSmul
-import Library.ThirdParty.AlgebraicTopology.FundamentalGroup.WedgeSum
-import Library.MilnorTools.InnerSmulSmul
+module
+
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+import all Library.ThirdParty.Extra.AlgebraicTopology.Sphere.BouquetCohomology
+import all Library.ThirdParty.Topology.WedgeSum
+public import Library.MilnorTools.HeqOfHomotopic
+public import Library.MilnorTools.PathConnOfNull
+public import Library.MilnorTools.ConeDense
+public import Library.MilnorTools.SphereNotContr
+public import Library.MilnorTools.CRootInj
+public import Library.MilnorTools.EvalSmul
+public import Library.ThirdParty.AlgebraicTopology.FundamentalGroup.WedgeSum
+public import Library.MilnorTools.InnerSmulSmul
+
+@[expose] public section
 
 /-!
 # The arc of the period map and the rotations of the period cone (Section 4.1)
@@ -29,7 +36,6 @@ Differences: (4.1) is read through the inverse of `Ψ`, and the point `z = 0`, w
 The readers' verdicts are in CORRESPONDENCE.md at Section 4.1.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

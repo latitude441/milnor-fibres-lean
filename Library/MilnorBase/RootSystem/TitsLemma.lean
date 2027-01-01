@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.Interfaces
-import Library.MilnorBase.RootSystem.Bridge
-import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+module
+
+public import Library.MilnorBase.RootSystem.Interfaces
+public import Library.MilnorBase.RootSystem.Bridge
+public import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+
+@[expose] public section
 
 /-!
 # The sign of a root

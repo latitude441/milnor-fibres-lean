@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.ExistsSplitTop
-import Library.MilnorTools.ValLeftSub
+module
+
+public import Mathlib
+public import Library.MilnorTools.ExistsSplitTop
+public import Library.MilnorTools.ValLeftSub
+
+@[expose] public section
 
 /-!
 # Laws for the degrees of a finite reflection group, and their duality

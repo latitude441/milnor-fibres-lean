@@ -8,10 +8,17 @@ The upstream copyright and author notices are retained below.
 Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Authors: Álvaro Begué
 -/
-import Library.ThirdParty.Schoenflies.PolygonBridge
-import Library.ThirdParty.Schoenflies.StripLocal
-import Library.ThirdParty.Schoenflies.CrosscutCells
-import Library.ThirdParty.Schoenflies.Bounded
+module
+
+public import Library.ThirdParty.Schoenflies.PolygonBridge
+public import Library.ThirdParty.Schoenflies.StripLocal
+public import Library.ThirdParty.Schoenflies.CrosscutCells
+public import Library.ThirdParty.Schoenflies.Bounded
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 /-! Changed copy of a file of github.com/plby/lean-proofs (src/latest/Wikipedia/SchoenfliesTheorem/PolygonalJordan.lean, commit 8822f7ddef30fadbd92e1c6ab4ed897af356af5e). Changes: module names, options, small repairs for this version of Mathlib. -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit false

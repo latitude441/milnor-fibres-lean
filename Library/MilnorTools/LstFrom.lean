@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.NamesUniq
-import Library.MilnorTools.TwistAt
+module
+
+public import Library.MilnorTools.NamesUniq
+public import Library.MilnorTools.TwistAt
+
+@[expose] public section
 
 /-!
 # The spherical twists act on the labelled facets as elements of `W`

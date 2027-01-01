@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.NxtShift
+module
+
+public import Library.MilnorSteps.NxtShift
+
+@[expose] public section
 
 /-!
 # Lemma A.12
@@ -44,7 +48,6 @@ The Lean statement:
 A cluster is the set of all lifts of its labels, so `O` is the set of the shifts of the places `(0,i)`, `(-1,k)`, and `O ∖ {v_k}` is `Rem O (-1,k)`. `Prev N b p S e c` says: `p` is the previous complement of `b` for `N`, and `d_p + d_b = ∑ c_i d_(e i)`, `l_p + l_b = ∑ c_i l_(e i)`, `i ∈ S`; the vectors `d_e` of a facet are independent, so the lifts that are not named have the number `0`. `dn`, `up` are `x ↦ x[-1]`, `x ↦ x[1]`; `Γ_ik = -⟨α_i, α_k⟩` is `Gam`; `shk (-1)` is `sh⁻¹`.
 Clause 1: `O` is an `m`-cluster. Clause 2 is part (1), clause 3 is part (2) of the lemma, in the order of the print, with `(-2,i)[-m] = sh⁻¹(0,i)` at the end. `W` is any finite irreducible Coxeter group and `m ≥ 1` (print: `m ≥ 2`). The relation is given for the vectors `d` and also for the vectors `l`. No difference in content. No theorem is cited.
 -/
-set_option linter.all false
 
 namespace MilnorFibres.BaseComplements
 open F1 F16 FUSSPL VIII11M FIVEFLIPS PERC
@@ -309,5 +312,4 @@ theorem base_new {B W : Type} [Fintype B] [DecidableEq B] [Group W] [Finite W] {
     · have h6 := h2 (m - (j + 1)) (by omega)
       rwa [← e1 (j + 1) (by omega), show m - (j + 1) + 1 = m - j by omega, ← e1 j (by omega)] at h6
 
-#print axioms base_new
 end MilnorFibres.BaseComplements

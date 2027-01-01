@@ -2,186 +2,190 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.EvenRetraction
-import Library.MilnorTools.RayC
-import Library.MilnorTools.HopfGeTwo
-import Library.MilnorTools.FacesOne
-import Mathlib
-import Library.MilnorTools.ExistsSplitTop
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.ParkingComplex.Step56.Rot
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step52.Shared
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step56.Base
-import Library.ParkingComplex.Step16.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step62.Main
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.CosNonnegOfNeOne
-import Library.ParkingComplex.Step13.Para
-import Library.ParkingComplex.Step26.Basic
-import Library.ParkingComplex.Step26.Glue
-import Library.ParkingComplex.Step25.Main
-import Mathlib.Algebra.Module.Submodule.Union
-import Mathlib.LinearAlgebra.Finsupp.Supported
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Group.Submonoid.Membership
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Tactic.Ring
-import Library.MilnorTools.BrOfLe
-import Library.ParkingComplex.Step44.Bridge
-import Library.ParkingComplex.Step60.Rot
-import Library.ParkingComplex.Step61.RankApi
-import Mathlib.Geometry.Convex.Cone.Face.Basic
-import Mathlib.Geometry.Convex.Cone.Simplicial
-import Mathlib.Tactic
-import Library.ParkingComplex.Step16.Opt
-import Library.ParkingComplex.Step9.Bic
-import Library.ParkingComplex.Step81.MainOpt
-import Library.ParkingComplex.Step60.Gamma
-import Library.ParkingComplex.Step39.Shared
-import Library.ParkingComplex.Step39.SxSign
-import Library.ParkingComplex.Tool90.Main
-import Library.MilnorTools.DualExtCobOnFace
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.BasisFromLinkCycles
-import Library.MilnorTools.TauImageLabels
-import Library.MilnorTools.ExtendPartnerOfFolds
-import Library.MilnorTools.ZeroPairingForCompat
-import Library.MilnorTools.UniqueClusterOfCardEq
-import Library.MilnorTools.ActVertexInjective
-import Library.MilnorTools.IncidenceInOrder
-import Library.ParkingComplex.Step49.ProdApi
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Logic.Relation
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Library.ParkingComplex.Step2.Basic
-import Library.ParkingComplex.Step6.Basic
-import Library.ParkingComplex.Step10.Basic
-import Library.ParkingComplex.Step11.Basic
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step1.Main
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.DirectSum.Finsupp
-import Library.ParkingComplex.Step4.TopUct
-import Library.ParkingComplex.Step11.Main
-import Library.ParkingComplex.Step4.RelChain
-import Library.ParkingComplex.Step44.JvS
-import Library.ParkingComplex.Step44.JvSR
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step44.RLift
-import Library.ParkingComplex.Step44.OptApi
-import Library.MilnorTools.RankOfShelling
-import Library.MilnorTools.RankFromShelling
-import Library.MilnorTools.IsgnImageInvolution
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.RootFixedOfCommute
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Library.MilnorTools.ClusterSpanOfWallZero
-import Library.MilnorTools.LayerCounts
-import Library.MilnorBase.RootSystem.Main
-import Library.ParkingComplex.Step49.StabApi
-import Library.ParkingComplex.Step59.BaseApi
-import Library.MilnorTools.ExistsPolyChoose
-import Library.ParkingComplex.Step62.Shared
-import Library.MilnorTools.ListOfFace
-import Library.ParkingComplex.Step48.Main
-import Library.ParkingComplex.Step47.Shared
-import Library.ParkingComplex.Step49.Main
-import Library.ParkingComplex.Step47.BlkApi
-import Library.MilnorTools.ZpwImageZero
-import Library.MilnorTools.ForkAltProdZero
-import Library.MilnorTools.RfReflOfNotMem
-import Library.MilnorTools.MemFacFalse
-import Library.MilnorTools.ImageCones
-import Library.ParkingComplex.Step79.Kit
-import Library.ParkingComplex.Step84.Plugs
-import Library.ParkingComplex.Tool77.Main
-import Library.ParkingComplex.Tool80.Main
-import Library.ParkingComplex.Tool191.Main
-import Library.MilnorTools.SheetMemFacets
-import Library.ParkingComplex.Step79.MainOpt
-import Library.ParkingComplex.Step84.Main
-import Library.ParkingComplex.Step84.Opt
-import Library.MilnorTools.WindowMatrixEqShear
-import Library.ParkingComplex.Step24.Glue
-import Library.ParkingComplex.Step8.BR
-import Library.MilnorTools.SignFan
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.Linarith
-import Library.MilnorTools.NonnegIff
-import Library.MilnorTools.MulAp
-import Library.MilnorTools.BasisUnique
-import Library.ParkingComplex.Tool198.Main
-import Library.ParkingComplex.Step28.Glue
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.Maps.Proper.Basic
-import Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Invariance
-import Library.ThirdParty.AlgebraicTopology.Singular.Excision
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Library.ThirdParty.AlgebraicTopology.FundamentalGroupoid.Glue
-import Library.ThirdParty.AlgebraicTopology.Singular.LocalHomology.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Defs
-import Mathlib.Topology.PartialHomeomorph.Defs
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Library.ThirdParty.Algebra.Group.ZMultiples
-import Library.ThirdParty.AlgebraicTopology.Singular.DirectedUnion
-import Mathlib.Order.Filter.Basic
-import Library.ThirdParty.Algebra.Homology.ShortComplex.ShortExact
-import Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
-import Library.ThirdParty.CategoryTheory.Limits.Shapes.Biproduct
-import Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Basic
-import Library.ThirdParty.AlgebraicTopology.Singular.Relative
-import Library.ThirdParty.Topology.Category.TopPair
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
-import Library.ThirdParty.CategoryTheory.Abelian.Projective.Dimension
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Library.ThirdParty.Algebra.Module.Equiv.SpanSingleton
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Topology.Homotopy.Affine
-import Library.MilnorTools.ZtZtNe
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.InvOfBase
-import Library.MilnorTools.ImrOneAdd
-import Library.MilnorTools.SumNonposZero
-import Library.MilnorTools.LdChartSymm
-import Library.MilnorTools.MemClTube
-import Library.MilnorTools.OmegaUnique
-import Library.MilnorTools.OrientBelongs
-import Library.MilnorTools.AddIso
-import Library.MilnorTools.ExpSmulSmul
-import Library.MilnorTools.AllOfHol
-import Library.MilnorTools.VMSimples
+module
+
+public import Library.MilnorSteps.EvenRetraction
+public import Library.MilnorTools.RayC
+public import Library.MilnorTools.HopfGeTwo
+public import Library.MilnorTools.FacesOne
+public import Mathlib
+public import Library.MilnorTools.ExistsSplitTop
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.ParkingComplex.Step56.Rot
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step52.Shared
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step56.Base
+public import Library.ParkingComplex.Step16.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step62.Main
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.CosNonnegOfNeOne
+public import Library.ParkingComplex.Step13.Para
+public import Library.ParkingComplex.Step26.Basic
+public import Library.ParkingComplex.Step26.Glue
+public import Library.ParkingComplex.Step25.Main
+public import Mathlib.Algebra.Module.Submodule.Union
+public import Mathlib.LinearAlgebra.Finsupp.Supported
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Algebra.Group.Submonoid.Membership
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Tactic.Ring
+public import Library.MilnorTools.BrOfLe
+public import Library.ParkingComplex.Step44.Bridge
+public import Library.ParkingComplex.Step60.Rot
+public import Library.ParkingComplex.Step61.RankApi
+public import Mathlib.Geometry.Convex.Cone.Face.Basic
+public import Mathlib.Geometry.Convex.Cone.Simplicial
+public import Mathlib.Tactic
+public import Library.ParkingComplex.Step16.Opt
+public import Library.ParkingComplex.Step9.Bic
+public import Library.ParkingComplex.Step81.MainOpt
+public import Library.ParkingComplex.Step60.Gamma
+public import Library.ParkingComplex.Step39.Shared
+public import Library.ParkingComplex.Step39.SxSign
+public import Library.ParkingComplex.Tool90.Main
+public import Library.MilnorTools.DualExtCobOnFace
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.BasisFromLinkCycles
+public import Library.MilnorTools.TauImageLabels
+public import Library.MilnorTools.ExtendPartnerOfFolds
+public import Library.MilnorTools.ZeroPairingForCompat
+public import Library.MilnorTools.UniqueClusterOfCardEq
+public import Library.MilnorTools.ActVertexInjective
+public import Library.MilnorTools.IncidenceInOrder
+public import Library.ParkingComplex.Step49.ProdApi
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Logic.Relation
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Library.ParkingComplex.Step2.Basic
+public import Library.ParkingComplex.Step6.Basic
+public import Library.ParkingComplex.Step10.Basic
+public import Library.ParkingComplex.Step11.Basic
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.DirectSum.Finsupp
+public import Library.ParkingComplex.Step4.TopUct
+public import Library.ParkingComplex.Step11.Main
+public import Library.ParkingComplex.Step4.RelChain
+public import Library.ParkingComplex.Step44.JvS
+public import Library.ParkingComplex.Step44.JvSR
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step44.RLift
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.MilnorTools.RankOfShelling
+public import Library.MilnorTools.RankFromShelling
+public import Library.MilnorTools.IsgnImageInvolution
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.RootFixedOfCommute
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Library.MilnorTools.ClusterSpanOfWallZero
+public import Library.MilnorTools.LayerCounts
+public import Library.MilnorBase.RootSystem.Main
+public import Library.ParkingComplex.Step49.StabApi
+public import Library.ParkingComplex.Step59.BaseApi
+public import Library.MilnorTools.ExistsPolyChoose
+public import Library.ParkingComplex.Step62.Shared
+public import Library.MilnorTools.ListOfFace
+public import Library.ParkingComplex.Step48.Main
+public import Library.ParkingComplex.Step47.Shared
+public import Library.ParkingComplex.Step49.Main
+public import Library.ParkingComplex.Step47.BlkApi
+public import Library.MilnorTools.ZpwImageZero
+public import Library.MilnorTools.ForkAltProdZero
+public import Library.MilnorTools.RfReflOfNotMem
+public import Library.MilnorTools.MemFacFalse
+public import Library.MilnorTools.ImageCones
+public import Library.ParkingComplex.Step79.Kit
+public import Library.ParkingComplex.Step84.Plugs
+public import Library.ParkingComplex.Tool77.Main
+public import Library.ParkingComplex.Tool80.Main
+public import Library.ParkingComplex.Tool191.Main
+public import Library.MilnorTools.SheetMemFacets
+public import Library.ParkingComplex.Step79.MainOpt
+public import Library.ParkingComplex.Step84.Main
+public import Library.ParkingComplex.Step84.Opt
+public import Library.MilnorTools.WindowMatrixEqShear
+public import Library.ParkingComplex.Step24.Glue
+public import Library.ParkingComplex.Step8.BR
+public import Library.MilnorTools.SignFan
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Tactic.Linarith
+public import Library.MilnorTools.NonnegIff
+public import Library.MilnorTools.MulAp
+public import Library.MilnorTools.BasisUnique
+public import Library.ParkingComplex.Tool198.Main
+public import Library.ParkingComplex.Step28.Glue
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Invariance
+public import Library.ThirdParty.AlgebraicTopology.Singular.Excision
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Library.ThirdParty.AlgebraicTopology.FundamentalGroupoid.Glue
+public import Library.ThirdParty.AlgebraicTopology.Singular.LocalHomology.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+public import Mathlib.Topology.PartialHomeomorph.Defs
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Library.ThirdParty.Algebra.Group.ZMultiples
+public import Library.ThirdParty.AlgebraicTopology.Singular.DirectedUnion
+public import Mathlib.Order.Filter.Basic
+public import Library.ThirdParty.Algebra.Homology.ShortComplex.ShortExact
+public import Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
+public import Library.ThirdParty.CategoryTheory.Limits.Shapes.Biproduct
+public import Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Basic
+public import Library.ThirdParty.AlgebraicTopology.Singular.Relative
+public import Library.ThirdParty.Topology.Category.TopPair
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+public import Library.ThirdParty.CategoryTheory.Abelian.Projective.Dimension
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Library.ThirdParty.Algebra.Module.Equiv.SpanSingleton
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Topology.Homotopy.Affine
+public import Library.MilnorTools.ZtZtNe
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.InvOfBase
+public import Library.MilnorTools.ImrOneAdd
+public import Library.MilnorTools.SumNonposZero
+public import Library.MilnorTools.LdChartSymm
+public import Library.MilnorTools.MemClTube
+public import Library.MilnorTools.OmegaUnique
+public import Library.MilnorTools.OrientBelongs
+public import Library.MilnorTools.AddIso
+public import Library.MilnorTools.ExpSmulSmul
+public import Library.MilnorTools.AllOfHol
+public import Library.MilnorTools.VMSimples
+
+@[expose] public section
 
 /-!
 # The values of the even level map at the conjugate point

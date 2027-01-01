@@ -2,35 +2,39 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.ShellingOrder
-import Library.ParkingComplex.Step61.RankApi
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.GroupTheory.Perm.Basic
-import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
-import Library.ParkingComplex.Step25.Main
-import Library.ParkingComplex.Step19.Main
-import Library.ParkingComplex.Step13.MainOpt
-import Library.MilnorBase.RootSystem.Main
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Tactic.Group
-import Library.ParkingComplex.Step2.Basic
-import Library.MilnorTools.CardLeOfShelling
+module
+
+public import Library.MilnorTools.ShellingOrder
+public import Library.ParkingComplex.Step61.RankApi
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.GroupTheory.Perm.Basic
+public import Library.MilnorBase.CoxeterGroups.GeometricRepresentation
+public import Library.ParkingComplex.Step25.Main
+public import Library.ParkingComplex.Step19.Main
+public import Library.ParkingComplex.Step13.MainOpt
+public import Library.MilnorBase.RootSystem.Main
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Tactic.Group
+public import Library.ParkingComplex.Step2.Basic
+public import Library.MilnorTools.CardLeOfShelling
+
+@[expose] public section
 
 /-!
 # The geometric representation of a Coxeter group with a split diagram

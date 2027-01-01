@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.CWComplex.Classical.Basic
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.PartialHomeomorph.Basic
-public import Library.ThirdParty.Analysis.Normed.Module.Ball.Retraction
+public import Library.ThirdParty.Analysis.Normed.Module.BallParts.Retraction
 public import Library.ThirdParty.Topology.CWComplex.Classical.Skeleton.Basic
 
 /-! Changed copy of a file of github.com/TauCetiProject/TauCeti (TauCeti/Topology/CWComplex/Classical/OpenCells.lean). -/

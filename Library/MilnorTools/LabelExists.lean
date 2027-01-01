@@ -2,94 +2,98 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LateNonpos
-import Library.MilnorTools.FwalkRun
-import Library.MilnorTools.DetOneSubSmul
-import Library.MilnorTools.MapMemFacesPush
-import Library.ParkingComplex.Step74.Main
-import Library.MilnorTools.NumberEqAbs
-import Library.ParkingComplex.Step44.Bridge
-import Library.ParkingComplex.Step60.Rot
-import Library.ParkingComplex.Step61.RankApi
-import Mathlib.Geometry.Convex.Cone.Face.Basic
-import Mathlib.Geometry.Convex.Cone.Simplicial
-import Mathlib.Tactic
-import Mathlib
-import Library.ParkingComplex.Step16.Opt
-import Library.ParkingComplex.Step9.Bic
-import Library.ParkingComplex.Step81.MainOpt
-import Library.ParkingComplex.Step60.Gamma
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step39.Shared
-import Library.ParkingComplex.Step39.SxSign
-import Library.ParkingComplex.Step16.Main
-import Library.ParkingComplex.Tool90.Main
-import Library.MilnorTools.DualExtCobOnFace
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.BasisFromLinkCycles
-import Library.MilnorTools.TauImageLabels
-import Library.MilnorTools.ExtendPartnerOfFolds
-import Library.MilnorTools.ZeroPairingForCompat
-import Library.MilnorTools.UniqueClusterOfCardEq
-import Library.MilnorTools.ActVertexInjective
-import Library.MilnorTools.IncidenceInOrder
-import Library.ParkingComplex.Step49.ProdApi
-import Library.ParkingComplex.Step1.Basic
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Logic.Relation
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Library.ParkingComplex.Step2.Basic
-import Library.ParkingComplex.Step6.Basic
-import Library.ParkingComplex.Step10.Basic
-import Library.ParkingComplex.Step11.Basic
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step1.Main
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.DirectSum.Finsupp
-import Library.ParkingComplex.Step4.TopUct
-import Library.ParkingComplex.Step11.Main
-import Library.ParkingComplex.Step4.RelChain
-import Library.ParkingComplex.Step44.JvS
-import Library.ParkingComplex.Step44.JvSR
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.ParkingComplex.Step44.Vert
-import Library.ParkingComplex.Step44.RLift
-import Library.ParkingComplex.Step44.OptApi
-import Library.MilnorTools.RankOfShelling
-import Library.MilnorTools.TransUnique
-import Library.MilnorTools.MulAp
-import Library.MilnorTools.DetNeZero
-import Library.MilnorTools.MemFacFalse
-import Library.MilnorTools.ImageEraseOfInjOn
-import Library.MilnorTools.ZpwImageZero
-import Library.MilnorTools.BasisUnique
-import Library.ParkingComplex.Tool198.Main
-import Library.ParkingComplex.Step28.Glue
-import Library.MilnorTools.SVEqSpan
-import Library.MilnorTools.ForkAltProdZero
-import Library.MilnorTools.FormSimpleEmbPos
-import Library.MilnorTools.CardLeOfShelling
-import Library.ParkingComplex.Step49.Main
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.ShellingOrder
-import Library.ParkingComplex.Step56.Base
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step56.Rot
-import Library.ParkingComplex.Step60.Main
-import Library.ParkingComplex.Step74.Act
-import Library.MilnorTools.RegSmulIff
+module
+
+public import Library.MilnorTools.LateNonpos
+public import Library.MilnorTools.FwalkRun
+public import Library.MilnorTools.DetOneSubSmul
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.ParkingComplex.Step74.Main
+public import Library.MilnorTools.NumberEqAbs
+public import Library.ParkingComplex.Step44.Bridge
+public import Library.ParkingComplex.Step60.Rot
+public import Library.ParkingComplex.Step61.RankApi
+public import Mathlib.Geometry.Convex.Cone.Face.Basic
+public import Mathlib.Geometry.Convex.Cone.Simplicial
+public import Mathlib.Tactic
+public import Mathlib
+public import Library.ParkingComplex.Step16.Opt
+public import Library.ParkingComplex.Step9.Bic
+public import Library.ParkingComplex.Step81.MainOpt
+public import Library.ParkingComplex.Step60.Gamma
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step39.Shared
+public import Library.ParkingComplex.Step39.SxSign
+public import Library.ParkingComplex.Step16.Main
+public import Library.ParkingComplex.Tool90.Main
+public import Library.MilnorTools.DualExtCobOnFace
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.BasisFromLinkCycles
+public import Library.MilnorTools.TauImageLabels
+public import Library.MilnorTools.ExtendPartnerOfFolds
+public import Library.MilnorTools.ZeroPairingForCompat
+public import Library.MilnorTools.UniqueClusterOfCardEq
+public import Library.MilnorTools.ActVertexInjective
+public import Library.MilnorTools.IncidenceInOrder
+public import Library.ParkingComplex.Step49.ProdApi
+public import Library.ParkingComplex.Step1.Basic
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Logic.Relation
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Library.ParkingComplex.Step2.Basic
+public import Library.ParkingComplex.Step6.Basic
+public import Library.ParkingComplex.Step10.Basic
+public import Library.ParkingComplex.Step11.Basic
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.DirectSum.Finsupp
+public import Library.ParkingComplex.Step4.TopUct
+public import Library.ParkingComplex.Step11.Main
+public import Library.ParkingComplex.Step4.RelChain
+public import Library.ParkingComplex.Step44.JvS
+public import Library.ParkingComplex.Step44.JvSR
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.ParkingComplex.Step44.Vert
+public import Library.ParkingComplex.Step44.RLift
+public import Library.ParkingComplex.Step44.OptApi
+public import Library.MilnorTools.RankOfShelling
+public import Library.MilnorTools.TransUnique
+public import Library.MilnorTools.MulAp
+public import Library.MilnorTools.DetNeZero
+public import Library.MilnorTools.MemFacFalse
+public import Library.MilnorTools.ImageEraseOfInjOn
+public import Library.MilnorTools.ZpwImageZero
+public import Library.MilnorTools.BasisUnique
+public import Library.ParkingComplex.Tool198.Main
+public import Library.ParkingComplex.Step28.Glue
+public import Library.MilnorTools.SVEqSpan
+public import Library.MilnorTools.ForkAltProdZero
+public import Library.MilnorTools.FormSimpleEmbPos
+public import Library.MilnorTools.CardLeOfShelling
+public import Library.ParkingComplex.Step49.Main
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.ShellingOrder
+public import Library.ParkingComplex.Step56.Base
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step56.Rot
+public import Library.ParkingComplex.Step60.Main
+public import Library.ParkingComplex.Step74.Act
+public import Library.MilnorTools.RegSmulIff
+
+@[expose] public section
 
 /-!
 # The product over the components, and the faces of a simplicial cone
@@ -105,7 +109,6 @@ FIDELITY. A support file. It states no printed result.
 
 open F16 F1 F74 TensorProduct
 
-set_option linter.all false
 
 attribute [local instance] F16.CPFVtx.linearOrder F16.AtomOf.linearOrder F74.XiVtx.linearOrder
 

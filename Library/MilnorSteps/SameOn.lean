@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.ChainPath
+module
+
+public import Library.MilnorSteps.ChainPath
+
+@[expose] public section
 
 /-!
 # The linear form along the turn, and continuation as a function of the coordinates of the period map
@@ -13,7 +17,6 @@ HAND PROOF. (1) `track`: the path goes through the stars of the ring of facets r
 FIDELITY. This file is a support file. It states no printed result of the paper.
 -/
 
-set_option linter.all false
 
 open Topology Filter
 

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Classes.NlSpan
-import Library.Classes.NlCaps
+module
+
+public import Library.Classes.NlSpan
+public import Library.Classes.NlCaps
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

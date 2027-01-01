@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorSteps.TwoFreeSummands
+module
+
+public import Mathlib
+public import Library.MilnorSteps.TwoFreeSummands
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -21,7 +25,7 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `PLUNI.cancel_target` (Lemma 7.9). "`F/K` is torsion free" is written out. The first pivot of the proof is that of Lemma 7.8.
-  Reader verdict: SAME as the printed statement 7.9: The same hypotheses and the same map theta from F to K'. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME as the printed statement 7.9: The same hypotheses and the same map theta from F to K'. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 set_option autoImplicit false

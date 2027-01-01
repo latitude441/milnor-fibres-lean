@@ -2,16 +2,20 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step16.CpfApi
-import Library.ParkingComplex.Step16.OrbitApi
-import Library.ParkingComplex.Step16.RkModel
-import Library.ParkingComplex.Step16.RkVertex
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step4.RelPreds
-import Library.ParkingComplex.Step4.RelChain
-import Library.ParkingComplex.Step5.CC
+module
+
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step16.CpfApi
+public import Library.ParkingComplex.Step16.OrbitApi
+public import Library.ParkingComplex.Step16.RkModel
+public import Library.ParkingComplex.Step16.RkVertex
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step4.RelPreds
+public import Library.ParkingComplex.Step4.RelChain
+public import Library.ParkingComplex.Step5.CC
+
+@[expose] public section
 
 /-!
 # The complex `CPF(W)` and the complexes of invariant faces

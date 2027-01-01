@@ -2,13 +2,46 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.RankOfShelling
-import Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+module
+
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Cell
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Cone
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Deformation
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.FaceCount
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Geometry
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Collapse.Sequence
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.ElementaryCollapse
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.IsCone
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.LinkStar
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Maps
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Pure
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.CharacteristicMap
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Finite
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Map
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Relabel.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Ball
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Simplex.Realization
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.FaceVector.Basic
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.Shellability
+import all Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+public import Mathlib
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.RankOfShelling
+public import Library.ThirdParty.Extra.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+
+@[expose] public section
 
 /-!
 # A shellable complex is homotopy equivalent to a wedge of spheres

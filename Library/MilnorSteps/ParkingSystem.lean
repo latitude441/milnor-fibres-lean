@@ -2,19 +2,23 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.RootSign
-import Library.MilnorBase.Strong.Bijection
-import Library.MilnorTools.EvalZeroOfHom
-import Library.MilnorTools.RhoSimple
-import Library.MilnorSteps.ParkingSystemTools
-import Library.MilnorBase.ComplexReflection.GroupsForParking
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Mathlib
-import Library.MilnorBase.RootSystem.Fixer
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.Noncrossing.ReflectionLength
-import Library.MilnorBase.Koszul.DeformationForParking
-import Library.MilnorBase.Koszul.DualityForParking
+module
+
+public import Library.MilnorTools.RootSign
+public import Library.MilnorBase.Strong.Bijection
+public import Library.MilnorTools.EvalZeroOfHom
+public import Library.MilnorTools.RhoSimple
+public import Library.MilnorSteps.ParkingSystemTools
+public import Library.MilnorBase.ComplexReflection.GroupsForParking
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Mathlib
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.Noncrossing.ReflectionLength
+public import Library.MilnorBase.Koszul.DeformationForParking
+public import Library.MilnorBase.Koszul.DualityForParking
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -31,8 +35,8 @@ Part (B) is Theorem 6.2.
 FIDELITY STATEMENT
 
 * `QLINK.unitProof_QLINK`, `QLINK.iso_iff_reduced` (Remark 6.4). `QLINK.unitProof_QLINK`, part (A): in orthonormal coordinates `q` is a system of degree `kh + 1`; there is an equivariant surjective map from the `k`-noncrossing parking functions to the solutions of `q(x) = x`, with as many elements over a point as its multiplicity; there is an equivariant bijection exactly if all solutions are simple, and this holds in the three small cases of the text. Part (B): `⟨q, q⟩` is a good form, and the points of `{P = 1}` with `q(x)` real are an equivariant strong deformation retract. `QLINK.iso_iff_reduced` is the equivalence for each system. `MilnorFibres.EvenLevels.two_sets` is the last part of the remark: the two sets are different, and so are the orders of the cyclic groups. In Lean `k = j + 1`. The results of the paper on the Strong Parking Conjecture that the remark cites are proved in `Library/`; none is a hypothesis. The sentence "We do not know whether it holds for all W and k" states nothing.
-  Reader verdict for `QLINK.unitProof_QLINK`: it contains the sentences of the remark on the system, the surjective map, the count, the bijection and the small cases. The Lean statement was read alone, and later it was compared with the printed text; at this comparison the reader knew the print.
-  Reader verdict for `QLINK.iso_iff_reduced`: the equivalence of the remark for each system, read and compared in the same way.
+  AI reader verdict for `QLINK.unitProof_QLINK`: it contains the sentences of the remark on the system, the surjective map, the count, the bijection and the small cases. The Lean statement was read alone, and later it was compared with the printed text; at this comparison the reader knew the print.
+  AI reader verdict for `QLINK.iso_iff_reduced`: the equivalence of the remark for each system, read and compared in the same way.
 -/
 
 set_option linter.unusedSectionVars false

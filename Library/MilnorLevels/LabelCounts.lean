@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.StratumTranslate
-import Library.MilnorLevels.WordFaces
-import Library.MilnorTools.TriangularOfRegions
+module
+
+public import Library.MilnorLevels.StratumTranslate
+public import Library.MilnorLevels.WordFaces
+public import Library.MilnorTools.TriangularOfRegions
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Faces of the m-cluster complex and subwords, counted by type

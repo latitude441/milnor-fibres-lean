@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.FlatHomeo
+module
+
+public import Library.MilnorTools.FlatHomeo
+
+@[expose] public section
 
 /-!
 # Lemma A.10
@@ -43,7 +47,6 @@ Differences, all to the stronger side: `Q'` is not supposed to be continuous and
 namespace MilnorFibres.FlatCoordinates
 open F1 FLATCHARTS
 open FLATCHARTS.PM (at_ex g_flip step_of chain im_eq re_eq sum_V sub_V loc_ex QF TQ Off At im re QA)
-set_option linter.all false
 
 section Abstract
 variable {X E : Type} [LinearOrder X] [AddCommGroup E] [Module ℝ E] {P : PM X E} {z0 : E}
@@ -477,5 +480,4 @@ theorem flatchart_new : UNIT_FLATCH4 := by
   intro B W _ _ _ _ M cs hM χ m hm2
   exact ⟨(FIVEFLIPS.unitProof_FIVEFLIPS2 cs hM χ m hm2).1, fun st hst => ⟨off_somewhere hM χ hm2 hst, fun _ _ hA h => off_interior hM χ hm2 hst hA h, fun z₀ hz => flat_at hM χ hm2 hst hz⟩⟩
 
-#print axioms flatchart_new
 end MilnorFibres.FlatCoordinates

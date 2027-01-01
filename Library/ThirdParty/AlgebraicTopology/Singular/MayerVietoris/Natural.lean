@@ -3,8 +3,69 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
-import Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Reduced
-import Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Invariance
+module
+
+import all Library.ThirdParty.Algebra.BigOperators.AlternatingSum
+import all Library.ThirdParty.Algebra.BigOperators.Finset.PartialSum
+import all Library.ThirdParty.Algebra.Homology.HomologicalComplex.Basic
+import all Library.ThirdParty.Algebra.Homology.HomologicalComplex.Biprod
+import all Library.ThirdParty.Algebra.Homology.HomologySequenceBiprod
+import all Library.ThirdParty.Algebra.Homology.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialObject.ChainHomotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Fiber
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.DeformationRetract
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Relative.Basic
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homology.Zero
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.InternalHom
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.Restrict
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.StdSimplex
+import all Library.ThirdParty.AlgebraicTopology.SimplicialSet.TopAdj
+import all Library.ThirdParty.AlgebraicTopology.Singular.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Contractible
+import all Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Invariance
+import all Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Reduced
+import all Library.ThirdParty.AlgebraicTopology.Singular.ModuleChains.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Reduced
+import all Library.ThirdParty.AlgebraicTopology.Singular.ReducedRelative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Relative
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.AffineChain
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Homotopy
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Basic
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Chains
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subdivision.Subcomplex
+import all Library.ThirdParty.AlgebraicTopology.Singular.Subspace
+import all Library.ThirdParty.AlgebraicTopology.TopologicalSimplex
+import all Library.ThirdParty.Analysis.Convex.StdSimplex
+import all Library.ThirdParty.Analysis.Normed.Affine.Centroid
+import all Library.ThirdParty.CategoryTheory.Limits.Shapes.Products
+import all Library.ThirdParty.Data.Set.Lattice
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Barycenter
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.ContractibleSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Dist
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.LocallyPathConnectedSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+import all Library.ThirdParty.Geometry.Convex.ConvexSpace.Topology
+import all Library.ThirdParty.LinearAlgebra.AffineSpace.Centroid
+import all Library.ThirdParty.Topology.Category.TopCat.Action
+import all Library.ThirdParty.Topology.Category.TopCat.Fiber
+import all Library.ThirdParty.Topology.Category.TopCat.Subspace
+import all Library.ThirdParty.Topology.Category.TopPair
+import all Library.ThirdParty.Topology.ContinuousMap.RestrictPreimage
+import all Library.ThirdParty.Topology.Homotopy.Contractible
+import all Library.ThirdParty.Topology.Sets.FinTwo
+public import Library.ThirdParty.AlgebraicTopology.Singular.MayerVietoris.Reduced
+public import Library.ThirdParty.AlgebraicTopology.Singular.Homotopy.Invariance
+
+@[expose] public section
 
 /-! Changed copy of lemmas of github.com/TauCetiProject/TauCeti (TauCeti/Algebra/Homology/HomologySequenceBiprod.lean, TauCeti/AlgebraicTopology/SimplicialSet/Homology/MayerVietoris.lean,
 TauCeti/AlgebraicTopology/Singular/Subdivision/Small and TauCeti/AlgebraicTopology/Singular/MayerVietoris/Basic.lean, commit cebc9b6046b14d2bd8d1c1088707109cdbac3a77): exactness of the Mayer-Vietoris sequence at the sum,

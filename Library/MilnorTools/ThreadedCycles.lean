@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.OddeqLow
-import Library.MilnorTools.FpCountZero
-import Library.MilnorTools.SixNoRotation
+module
+
+import all Library.ThirdParty.Topology.CWComplex.Classical.Subcomplex
+import all Library.ThirdParty.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
+public import Mathlib
+public import Library.MilnorTools.OddeqLow
+public import Library.MilnorTools.FpCountZero
+public import Library.MilnorTools.SixNoRotation
+
+@[expose] public section
 
 /-!
 # An equivariant homotopy equivalence of the complex with a level set, from one condition on homology

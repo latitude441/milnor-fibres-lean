@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.ThreadedCycles
-import Library.MilnorSteps.TwoFreeSummands
+module
+
+public import Mathlib
+public import Library.MilnorTools.ThreadedCycles
+public import Library.MilnorSteps.TwoFreeSummands
+
+@[expose] public section
 
 /-!
 # Stages of an equivariant map: change of the target, and the trivial subgroup
@@ -17,7 +21,6 @@ FIDELITY. The file is a support file for the stages of Section 7 (Proposition 7.
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 set_option maxHeartbeats 4000000
 

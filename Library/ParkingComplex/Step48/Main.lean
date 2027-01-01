@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step48.Basic
-import Library.ParkingComplex.Step48.Ncc
-import Library.ParkingComplex.Step48.Levels
-import Library.ParkingComplex.Step48.Ec
-import Library.ParkingComplex.Step48.Edge
-import Library.ParkingComplex.Step48.Fc
-import Library.ParkingComplex.Step48.Gamma
+module
+
+public import Library.ParkingComplex.Step48.Basic
+public import Library.ParkingComplex.Step48.Ncc
+public import Library.ParkingComplex.Step48.Levels
+public import Library.ParkingComplex.Step48.Ec
+public import Library.ParkingComplex.Step48.Edge
+public import Library.ParkingComplex.Step48.Fc
+public import Library.ParkingComplex.Step48.Gamma
+
+@[expose] public section
 
 /-!
 # The noncrossing complex and the cluster complex: collected statements

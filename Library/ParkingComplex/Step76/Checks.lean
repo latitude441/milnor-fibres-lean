@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step76.StarFork
-import Library.ParkingComplex.Step76.FanCertXi
-import Library.ParkingComplex.Step76.CertSound
+module
+
+public import Library.ParkingComplex.Step76.StarFork
+public import Library.ParkingComplex.Step76.FanCertXi
+public import Library.ParkingComplex.Step76.CertSound
+
+@[expose] public section
 
 /-!
 # The doubled complex is a complete fan if the checks hold

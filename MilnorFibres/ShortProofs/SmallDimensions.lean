@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.KeptFacets
-import Library.MilnorLevels.ParabolicShapes
+module
+
+public import Library.MilnorLevels.KeptFacets
+public import Library.MilnorLevels.ParabolicShapes
+
+@[expose] public section
 
 /-!
-# Smaller dimensions in Theorem 10.2 and Corollary 10.3 
+# Smaller dimensions in Theorem 10.2 and Corollary 10.3
 
 PRINTED TEXT (Theorem 10.2). "[...] For $H\in\mathcal H$ let $\ell(H)$ be the largest length $s$ of a chain $1=H_0\subsetneq H_1\subsetneq\dots\subsetneq H_s=H$ of subgroups. For all $H\in\mathcal H$ there are polytopes $P_H$ of dimension $d_0+\ell(H)\le d_0+\lfloor\log_2|H|\rfloor$ with more than $N$ vertices [...]"
 PRINTED TEXT (Corollary 10.3). "[...] There are polytopes $P_X$ of dimension $d+\codim X$ with the following properties. [...]"
@@ -24,7 +28,7 @@ WHAT LEAN STATES
 
 DIFFERENCES. `Sb q` is the printed set of the subgroups `H != 1` with `M(P)^H` not empty. The hypotheses are those of `CONN.subgroup_diagram` and `CONN.parabolic`.
 
-Reader verdicts:
+AI reader verdicts:
 - `CONN.Small.marked_small`: SAME, Theorem 10.2: The same hypotheses, the same index set, the parts (1) to (4) complete, the dimension d_0 + l(H), and d_0 + l(H) <= d_0 + floor(log_2 |H|). Extra: a regularity clause and l(H) >= 1.
 - `CONN.Small.parabolic_small`: SAME, Corollary 10.3: The parts (1) to (3) complete, for each flat X other than 0 and V, in the dimension d + codim X; P and its identification with the Milnor fibre are hypotheses, as in the corollary (they come from Theorem 10.1). Extra: more than N vertices.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
@@ -82,7 +86,7 @@ abbrev Kd (K : Q p) : Type := Option {H : Q p // Nonempty (Arr H.1 K.1)}
 
 theorem cd {K : Q p} (H : {H : Q p // Nonempty (Arr H.1 K.1)}) : Nat.card H.1.1.1 < Nat.card K.1.1 := H.2.elim fun a => a.2.1
 
-theorem step [Finite I] (hr : 3 ≤ r) (hq : IsPolytope q) (emb : ∀ d, r < d → ∃ ρ : combAut q →* (Ed d ≃ₗᵢ[ℝ] Ed d), Function.Injective ρ ∧ ∀ g, ¬ IsMirror (ρ g)) 
+theorem step [Finite I] (hr : 3 ≤ r) (hq : IsPolytope q) (emb : ∀ d, r < d → ∃ ρ : combAut q →* (Ed d ≃ₗᵢ[ℝ] Ed d), Function.Injective ρ ∧ ∀ g, ¬ IsMirror (ρ g))
     (h1 : ∀ K, p K → 1 ≤ δ K) (h2 : ∀ H K, p H → p K → Arr H K → δ H < δ K) (K : Q p) (x : ∀ H : Q p, Nat.card H.1.1 < Nat.card K.1.1 → Nod N δ H.1) :
     ∃ y : Nod N δ K.1, Nonempty (Fcs N δ K x y) := by
   classical
@@ -422,5 +426,3 @@ theorem parabolic_small {B W : Type} [Fintype B] [DecidableEq B] (M : CoxeterMat
 end Par
 end CONN.Small
 end
-#print axioms CONN.Small.marked_small
-#print axioms CONN.Small.parabolic_small

@@ -2,14 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.PolytopeCones.Faces
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.RCLike.Lemmas
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import Library.PolytopeCones.Faces
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.RCLike.Lemmas
+public import Mathlib.Topology.Instances.Matrix
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement

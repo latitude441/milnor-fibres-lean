@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.FaceUp
-import Library.MilnorLevels.FixedSetDiagram
-import Library.MilnorLevels.KeptFacetSteps
-import Library.MilnorLevels.ShapeFibres
+module
+
+public import Library.MilnorLevels.FaceUp
+public import Library.MilnorLevels.FixedSetDiagram
+public import Library.MilnorLevels.KeptFacetSteps
+public import Library.MilnorLevels.ShapeFibres
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -23,11 +27,11 @@ Proposition 10.5. An element `a` that keeps the set of the vertices of the facet
 FIDELITY STATEMENT
 
 * `CONN.all_levels` (Theorem 10.1 (1)). As in `ShapeFibres.lean`, for each `m ≥ 1`.
-  Reader verdict: WEAKER than the printed statement 10.1: Part (1) complete for m >= 1. Missing: part (2). The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: WEAKER than the printed statement 10.1: Part (1) complete for m >= 1. Missing: part (2). The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 * `CONN.subgroup_diagram` (Theorem 10.2). The hypothesis is the printed one: `Aut(P)` is isomorphic to a subgroup of `O(r)`, `r = d_0`; `r ≥ 3` is enough. The conclusion is that of `CONN.nodes` and is explained in `FixedSetDiagram.lean`.
-  Reader verdict: WEAKER than the printed statement 10.2: parts (1) to (4), also for a polytope of dimension 3, but the dimension of P_H is d_0 + |H| - 1 and not the printed d_0 + l(H), and the two numbers differ in general. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: WEAKER than the printed statement 10.2: parts (1) to (4), also for a polytope of dimension 3, but the dimension of P_H is d_0 + |H| - 1 and not the printed d_0 + l(H), and the two numbers differ in general. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 * `CONN.kept` (Proposition 10.5). `v` is a polytope of dimension `r + 1` and `q` is the type `F` of dimension `r`, so the marked face is a facet. `IsRes q v e res`: in each realization of `v` the list `e` is the list of the vertices of a face that is projectively a realization of `q`, and `res` takes the class of the realization to the class of this face. `A` is a subgroup of `Aut(P)` that carries each vertex of `e` to a vertex of `e`.
-  Reader verdict: SAME as the printed statement 10.5: The injective homomorphism with both formulas; facet = one dimension less. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME as the printed statement 10.5: The injective homomorphism with both formulas; facet = one dimension less. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 noncomputable section

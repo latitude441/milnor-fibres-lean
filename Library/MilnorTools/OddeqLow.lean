@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.GoodForm
+module
+
+public import Library.MilnorTools.GoodForm
+
+@[expose] public section
 
 /-!
 # Odd levels in the ranks 3, 4 and 5
@@ -17,7 +21,6 @@ FIDELITY. This is a support file. It states no printed result of the paper.  The
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

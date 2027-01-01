@@ -2,17 +2,21 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step74.Basic
-import Library.ParkingComplex.Step74.Def
-import Library.ParkingComplex.Step74.Equivar
-import Library.ParkingComplex.Step74.Fan
-import Library.ParkingComplex.Step74.Disch
-import Library.ParkingComplex.Step71.Main
-import Library.ParkingComplex.Step74.RowFaces
-import Library.ParkingComplex.Step74.RowAtoms
-import Library.ParkingComplex.Step74.RowIso
-import Library.ParkingComplex.Step74.SphPerm
-import Library.ParkingComplex.Step74.Sph
+module
+
+public import Library.ParkingComplex.Step74.Basic
+public import Library.ParkingComplex.Step74.Def
+public import Library.ParkingComplex.Step74.Equivar
+public import Library.ParkingComplex.Step74.Fan
+public import Library.ParkingComplex.Step74.Disch
+public import Library.ParkingComplex.Step71.Main
+public import Library.ParkingComplex.Step74.RowFaces
+public import Library.ParkingComplex.Step74.RowAtoms
+public import Library.ParkingComplex.Step74.RowIso
+public import Library.ParkingComplex.Step74.SphPerm
+public import Library.ParkingComplex.Step74.Sph
+
+@[expose] public section
 
 /-!
 # The doubled complex and its trace: collected statements

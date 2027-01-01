@@ -2,10 +2,29 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.FanFactsAllLevels
-import MilnorFibres.ShortProofs.RotationAllLevels
-import MilnorFibres.ShortProofs.ShearProduct
-import MilnorFibres.ShortProofs.ChartContinuation
+module
+
+import all Library.MilnorSteps.FlatSpan
+import all Library.MilnorSteps.IsRootOf
+import all Library.MilnorSteps.Tilt
+import all Library.MilnorTools.ConeClosed
+import all Library.MilnorTools.FrameSymm
+import all Library.MilnorTools.PerRegOfHolFormm
+import all Library.MilnorTools.PeriodOdd
+import all Library.MilnorTools.PfSum
+import all Library.MilnorTools.ReDual
+import all Library.MilnorTools.WaRmFix
+import all MilnorFibres.ShortProofs.ChartContinuation
+import all MilnorFibres.ShortProofs.FlatSymmetries
+import all MilnorFibres.ShortProofs.ShearMirrors
+import all MilnorFibres.ShortProofs.ShearProduct
+import all MilnorFibres.ShortProofs.Translations
+public import MilnorFibres.ShortProofs.FanFactsAllLevels
+public import MilnorFibres.ShortProofs.RotationAllLevels
+public import MilnorFibres.ShortProofs.ShearProduct
+public import MilnorFibres.ShortProofs.ChartContinuation
+
+@[expose] public section
 
 /-!
 # Section A.6 for every level `m ≥ 1`: shears, rotations and translations
@@ -25,7 +44,7 @@ A point of `𝓜` is a pair (real part, imaginary part) of vectors of `V`. `Stc 
 The text of the section needs the seven theorems together: a single one states a part only. The proof of the product formula differs from the print: the print follows the flat functions along paths in `𝓜°`, the proof here compares the product with the group that the period map gives. No cited theorem.
 -/
 set_option autoImplicit false
-set_option linter.all false
+-- No time limit in this file: `port_level` rewrites long proof terms, and the kernel checks each result.
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 port_level MilnorFibres.ShearProduct.shear_product MilnorFibres.Translations.translations MilnorFibres.ShearMirrors.shears_keep MilnorFibres.ShearMirrors.rotation_group MilnorFibres.FlatSymmetries.translation_affine MilnorFibres.FlatSymmetries.rotation_continued MilnorFibres.ChartContinuation.continued_chart
@@ -116,10 +135,3 @@ theorem translation_affine_all {B W : Type} [Fintype B] [DecidableEq B] [Group W
 
 end MilnorFibres.SymmetriesAllLevels
 end
-#print axioms MilnorFibres.SymmetriesAllLevels.shear_product_all
-#print axioms MilnorFibres.SymmetriesAllLevels.shears_keep_all
-#print axioms MilnorFibres.SymmetriesAllLevels.rotation_group_all
-#print axioms MilnorFibres.SymmetriesAllLevels.rotation_continued_all
-#print axioms MilnorFibres.SymmetriesAllLevels.continued_chart_all
-#print axioms MilnorFibres.SymmetriesAllLevels.translations_all
-#print axioms MilnorFibres.SymmetriesAllLevels.translation_affine_all

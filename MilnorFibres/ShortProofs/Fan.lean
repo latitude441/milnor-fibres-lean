@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PeriodOdd
-import Library.MilnorTools.FermatFibBouquet
-import Library.MilnorTools.ConjZp
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.LColFalse
+module
+
+public import Library.MilnorTools.PeriodOdd
+public import Library.MilnorTools.FermatFibBouquet
+public import Library.MilnorTools.ConjZp
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.LColFalse
+
+@[expose] public section
 
 /-!
 # Theorems 2.1 and 2.2: the fan of the complex, and the fixed sets of the complex
@@ -44,7 +48,6 @@ READER VERDICTS
 NOTE ON THE MAP `S_1`. Section 2.2 of the paper prints `S_1[(t,i);y] = [(-t,i);y]`. The Lean conjugation on the complex is `R^(D-m) S` with the reflection automorphism `S` of the library. `FUSSPL.unitProof_FUSSPL` (`Library/MilnorTools/ColOmOther.lean`) has places `V x y` for the vertices `[x;y]`, with the printed vectors `ρ_1` and `ρ_2`, and one of its clauses is `R^(D-m) S (V (t,i) y) = V (-t,i) y`. This is the printed map.
 -/
 set_option autoImplicit false
-set_option linter.all false
 
 noncomputable section
 namespace MilnorFibres.Fan
@@ -564,5 +567,3 @@ theorem fixcomplex : letI := vtA hM χ hm2; haveI : GInv (GG cs (m * χ.order + 
 end Fix
 end MilnorFibres.Fan
 end
-#print axioms MilnorFibres.Fan.fan
-#print axioms MilnorFibres.Fan.fixcomplex

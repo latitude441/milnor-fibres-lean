@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.PeriodCone
-import Library.MilnorSteps.PeriodBounds
+module
+
+public import MilnorFibres.ShortProofs.PeriodCone
+public import Library.MilnorSteps.PeriodBounds
+
+@[expose] public section
 
 /-!
 # Section 7.1: a subgroup and its closure have the same fixed spaces
@@ -14,12 +18,11 @@ HAND PROOF. Let `H` be the set of the elements of `G` that are the identity on `
 
 FIDELITY. `G = W × μ_D` is `GG cs (m h + 2)`, acting on `V_ℂ = B → ℂ`. `E_L` is `{x : ∀ h ∈ L, h x = x}`. `H` is given by its elements; the statement says that it is a closed subgroup, contains `L`, and has the same fixed points in `V_ℂ`, in the Milnor fibre `Y = {Q = 1}` of each good form and in the complex. The action on the complex is the one for which the embedding in the period cone is equivariant (`IsRot χ m false a`), as in Section 7.1. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `closed_subgroups`: SAME, Section 7.1, closed subgroups: E_L = E_H and equal fixed sets in the fibre and in the complex, for the action of the paper.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.ClosedSubgroups
 open F1 F16 F18 F74 CLCHART CLHALF CLFOLDOPP
@@ -81,4 +84,3 @@ theorem closed_subgroups (hM : F16.IsIrreducible M) (χ : Bicolouring cs) {m : �
     exact congrArg Ray.mk (Subtype.ext ((hE z.1).1 h1 h hh))
 end MilnorFibres.ClosedSubgroups
 end
-#print axioms MilnorFibres.ClosedSubgroups.closed_subgroups

@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.HopfGeTwo
-import Library.MilnorTools.TypeDThree
+module
+
+public import Library.MilnorTools.HopfGeTwo
+public import Library.MilnorTools.TypeDThree
+
+@[expose] public section
 
 /-!
 # A model of the root system, and an invariant form that is positive on the period cone
@@ -17,7 +21,6 @@ HAND PROOF.
 FIDELITY. This is a support file. It states no printed result: `pos_base` has the hypothesis `POSODDS` for the type of the group.
 -/
 
-set_option linter.all false
 
 set_option autoImplicit false
 

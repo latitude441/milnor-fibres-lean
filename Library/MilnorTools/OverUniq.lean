@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.JointCard
-import Library.MilnorTools.NonnegOfRay
+module
+
+public import Library.MilnorTools.JointCard
+public import Library.MilnorTools.NonnegOfRay
+
+@[expose] public section
 
 /-!
 # A family of tubes on the clusters is a family of tubes on the facets

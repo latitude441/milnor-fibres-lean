@@ -2,130 +2,134 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.SubMemMov
-import Library.ParkingComplex.Step9.Main
-import Library.MilnorTools.OsignInsertDelete
-import Library.MilnorTools.SubsingletonHomologyHigh
-import Library.MilnorTools.BrOfLe
-import Library.MilnorTools.ImageEraseOfInjOn
-import Library.MilnorTools.BasisFromLinkCycles
-import Library.MilnorTools.ZeroPairingForCompat
-import Library.MilnorTools.UniqueClusterOfCardEq
-import Library.MilnorTools.LptLinearIndependentOfFace
-import Library.MilnorTools.TauImageLabels
-import Library.MilnorTools.EqOfClusterPairings
-import Library.MilnorTools.NonnegOfReducedAppend
-import Library.MilnorTools.RankMapField
-import Library.MilnorTools.DualExtCobOnFace
-import Library.MilnorTools.ExtendPartnerOfFolds
-import Library.MilnorTools.ActVertexInjective
-import Library.MilnorTools.PropositionOfAir
-import Library.MilnorTools.NegSimpleCoord
-import Library.MilnorTools.ThetaSurjective
-import Batteries.Tactic.OpenPrivate
-import Library.MilnorTools.TriangularOfRegions
-import Library.MilnorTools.RestrictedFlatSetEq
-import Library.MilnorTools.RootPositiveOrNegative
-import Library.MilnorTools.IntervalRepresentative
-import Library.MilnorTools.CardWXNeZero
-import Library.MilnorTools.EGamGam
-import Library.MilnorTools.LayerPositivity
-import Library.MilnorTools.AlternatingWordTwoMulSucc
-import Library.MilnorTools.NotIsNonnegNegSimpleRoot
-import Library.ParkingComplex.Step48.Ncc
-import Library.ParkingComplex.Step48.RlApi
-import Library.ParkingComplex.Step48.RootApi
-import Library.MilnorTools.FacesInOppositeFrame
-import Library.MilnorTools.TakeSuccReverseProd
-import Library.MilnorTools.FinrankAddLeOfInfEqBot
-import Library.MilnorTools.OneSubSurjective
-import Library.MilnorTools.GeometricRepresentationInvApplyApply
-import Library.MilnorBase.RootSystem.FormB
-import Library.ParkingComplex.Step49.Basic
-import Library.MilnorTools.PureMinusOne
-import Library.MilnorTools.FormNonnegOfNonneg
-import Library.ParkingComplex.Step13.Para
-import Library.ParkingComplex.Step2.Basic
-import Library.MilnorTools.RotPEqRotMSwap
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step2.CsContract
-import Library.MilnorTools.RootFixedOfCommute
-import Library.MilnorTools.EqOfAbsOrdOfEqLength
-import Library.MilnorTools.ReflApply
-import Library.MilnorTools.MapMemFacesPush
-import Library.MilnorTools.PaperListExists
-import Library.MilnorTools.GammaPEqGammaMSwap
-import Library.MilnorTools.ProvedLemmaPairs
-import Library.MilnorTools.ProvedCorollaries
-import Library.MilnorTools.RootCoordinateDetSq
-import Library.ParkingComplex.Tool84.Main
-import Library.ParkingComplex.Step47.Shared
-import Library.MilnorTools.FactorOfSplitQuotient
-import Library.MilnorTools.ValLeftSub
-import Library.ParkingComplex.Step25.TVGraph
-import Library.MilnorTools.LColFalse
-import Library.MilnorTools.ZtZtNe
-import Library.MilnorTools.ColOmOther
-import Library.MilnorTools.ForkAltProdZero
-import Library.MilnorTools.SignFan
-import Library.MilnorTools.FiniteOfFan
-import Library.ParkingComplex.Tool5.Main
-import Library.ParkingComplex.Step75.Basic
-import Library.ParkingComplex.Tool6.Main
-import Library.ParkingComplex.Tool8.Main
-import Library.ParkingComplex.Tool11.Main
-import Library.ParkingComplex.Tool12.Main
-import Library.ParkingComplex.Tool13.Main
-import Library.ParkingComplex.Tool14.Main
-import Library.ParkingComplex.Tool15.Main
-import Library.ParkingComplex.Step2.Main
-import Library.ParkingComplex.Step16.Main
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step37.Glue
-import Library.ParkingComplex.Tool22.Main
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-import Library.ParkingComplex.Step18.RkPiece
-import Library.ParkingComplex.Step39.Basic
-import Library.ParkingComplex.Step56.Base
-import Library.ParkingComplex.Step18.Main
-import Library.ParkingComplex.Step39.Main
-import Library.ParkingComplex.Step56.Rot
-import Library.ParkingComplex.Step59.Basic
-import Library.ParkingComplex.Step13.Main
-import Library.ParkingComplex.Step13.Glue
-import Library.ParkingComplex.Step44.Main
-import Library.ParkingComplex.Step44.MainOpt
-import Library.ParkingComplex.Step47.Main
-import Library.ParkingComplex.Step47.MainOpt
-import Library.ParkingComplex.Step59.Orb
-import Library.ParkingComplex.Step59.BaseApi
-import Library.ParkingComplex.Step25.Main
-import Mathlib.LinearAlgebra.Trace
-import Library.ParkingComplex.Step59.OppAux
-import Library.ParkingComplex.Tool34.Main
-import Library.ParkingComplex.Step52.Shared
-import Library.ParkingComplex.Step72.Main
-import Library.ParkingComplex.Step1.Sphere
-import Library.ParkingComplex.Step43.Main
-import Library.ParkingComplex.Step7.Main
-import Library.MilnorTools.WeightImageEqIffCosetEq
-import Library.ParkingComplex.Tool38.Main
-import Library.MilnorTools.IsgInsert
-import Library.ParkingComplex.Step78.Main
-import Library.MilnorBase.Noncrossing.InvariantTheory
-import Library.MilnorBase.RootSystem.Fixer
-import Library.MilnorBase.RootSystem.Main
-import Library.MilnorBase.Noncrossing.ReflectionLength
-import Library.MilnorTools.LayerCounts
-import Library.MilnorTools.EvalZeroOfHom
-import Library.MilnorTools.OpenSumCongr
-import Library.MilnorTools.MutMMutM
+module
+
+public import Mathlib
+public import Library.MilnorTools.SubMemMov
+public import Library.ParkingComplex.Step9.Main
+public import Library.MilnorTools.OsignInsertDelete
+public import Library.MilnorTools.SubsingletonHomologyHigh
+public import Library.MilnorTools.BrOfLe
+public import Library.MilnorTools.ImageEraseOfInjOn
+public import Library.MilnorTools.BasisFromLinkCycles
+public import Library.MilnorTools.ZeroPairingForCompat
+public import Library.MilnorTools.UniqueClusterOfCardEq
+public import Library.MilnorTools.LptLinearIndependentOfFace
+public import Library.MilnorTools.TauImageLabels
+public import Library.MilnorTools.EqOfClusterPairings
+public import Library.MilnorTools.NonnegOfReducedAppend
+public import Library.MilnorTools.RankMapField
+public import Library.MilnorTools.DualExtCobOnFace
+public import Library.MilnorTools.ExtendPartnerOfFolds
+public import Library.MilnorTools.ActVertexInjective
+public import Library.MilnorTools.PropositionOfAir
+public import Library.MilnorTools.NegSimpleCoord
+public import Library.MilnorTools.ThetaSurjective
+public import Batteries.Tactic.OpenPrivate
+public import Library.MilnorTools.TriangularOfRegions
+public import Library.MilnorTools.RestrictedFlatSetEq
+public import Library.MilnorTools.RootPositiveOrNegative
+public import Library.MilnorTools.IntervalRepresentative
+public import Library.MilnorTools.CardWXNeZero
+public import Library.MilnorTools.EGamGam
+public import Library.MilnorTools.LayerPositivity
+public import Library.MilnorTools.AlternatingWordTwoMulSucc
+public import Library.MilnorTools.NotIsNonnegNegSimpleRoot
+public import Library.ParkingComplex.Step48.Ncc
+public import Library.ParkingComplex.Step48.RlApi
+public import Library.ParkingComplex.Step48.RootApi
+public import Library.MilnorTools.FacesInOppositeFrame
+public import Library.MilnorTools.TakeSuccReverseProd
+public import Library.MilnorTools.FinrankAddLeOfInfEqBot
+public import Library.MilnorTools.OneSubSurjective
+public import Library.MilnorTools.GeometricRepresentationInvApplyApply
+public import Library.MilnorBase.RootSystem.FormB
+public import Library.ParkingComplex.Step49.Basic
+public import Library.MilnorTools.PureMinusOne
+public import Library.MilnorTools.FormNonnegOfNonneg
+public import Library.ParkingComplex.Step13.Para
+public import Library.ParkingComplex.Step2.Basic
+public import Library.MilnorTools.RotPEqRotMSwap
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step2.CsContract
+public import Library.MilnorTools.RootFixedOfCommute
+public import Library.MilnorTools.EqOfAbsOrdOfEqLength
+public import Library.MilnorTools.ReflApply
+public import Library.MilnorTools.MapMemFacesPush
+public import Library.MilnorTools.PaperListExists
+public import Library.MilnorTools.GammaPEqGammaMSwap
+public import Library.MilnorTools.ProvedLemmaPairs
+public import Library.MilnorTools.ProvedCorollaries
+public import Library.MilnorTools.RootCoordinateDetSq
+public import Library.ParkingComplex.Tool84.Main
+public import Library.ParkingComplex.Step47.Shared
+public import Library.MilnorTools.FactorOfSplitQuotient
+public import Library.MilnorTools.ValLeftSub
+public import Library.ParkingComplex.Step25.TVGraph
+public import Library.MilnorTools.LColFalse
+public import Library.MilnorTools.ZtZtNe
+public import Library.MilnorTools.ColOmOther
+public import Library.MilnorTools.ForkAltProdZero
+public import Library.MilnorTools.SignFan
+public import Library.MilnorTools.FiniteOfFan
+public import Library.ParkingComplex.Tool5.Main
+public import Library.ParkingComplex.Step75.Basic
+public import Library.ParkingComplex.Tool6.Main
+public import Library.ParkingComplex.Tool8.Main
+public import Library.ParkingComplex.Tool11.Main
+public import Library.ParkingComplex.Tool12.Main
+public import Library.ParkingComplex.Tool13.Main
+public import Library.ParkingComplex.Tool14.Main
+public import Library.ParkingComplex.Tool15.Main
+public import Library.ParkingComplex.Step2.Main
+public import Library.ParkingComplex.Step16.Main
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step37.Glue
+public import Library.ParkingComplex.Tool22.Main
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+public import Library.ParkingComplex.Step18.RkPiece
+public import Library.ParkingComplex.Step39.Basic
+public import Library.ParkingComplex.Step56.Base
+public import Library.ParkingComplex.Step18.Main
+public import Library.ParkingComplex.Step39.Main
+public import Library.ParkingComplex.Step56.Rot
+public import Library.ParkingComplex.Step59.Basic
+public import Library.ParkingComplex.Step13.Main
+public import Library.ParkingComplex.Step13.Glue
+public import Library.ParkingComplex.Step44.Main
+public import Library.ParkingComplex.Step44.MainOpt
+public import Library.ParkingComplex.Step47.Main
+public import Library.ParkingComplex.Step47.MainOpt
+public import Library.ParkingComplex.Step59.Orb
+public import Library.ParkingComplex.Step59.BaseApi
+public import Library.ParkingComplex.Step25.Main
+public import Mathlib.LinearAlgebra.Trace
+public import Library.ParkingComplex.Step59.OppAux
+public import Library.ParkingComplex.Tool34.Main
+public import Library.ParkingComplex.Step52.Shared
+public import Library.ParkingComplex.Step72.Main
+public import Library.ParkingComplex.Step1.Sphere
+public import Library.ParkingComplex.Step43.Main
+public import Library.ParkingComplex.Step7.Main
+public import Library.MilnorTools.WeightImageEqIffCosetEq
+public import Library.ParkingComplex.Tool38.Main
+public import Library.MilnorTools.IsgInsert
+public import Library.ParkingComplex.Step78.Main
+public import Library.MilnorBase.Noncrossing.InvariantTheory
+public import Library.MilnorBase.RootSystem.Fixer
+public import Library.MilnorBase.RootSystem.Main
+public import Library.MilnorBase.Noncrossing.ReflectionLength
+public import Library.MilnorTools.LayerCounts
+public import Library.MilnorTools.EvalZeroOfHom
+public import Library.MilnorTools.OpenSumCongr
+public import Library.MilnorTools.MutMMutM
+
+@[expose] public section
 
 /-!
 # The quotient of the complexified space by the group, in the coordinates of an exchange atlas

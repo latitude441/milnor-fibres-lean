@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.TwoOfCos
+module
+
+public import Library.MilnorTools.TwoOfCos
+
+@[expose] public section
 
 /-!
 # The base lift near an end
@@ -35,7 +39,6 @@ FIDELITY. This is a support file; no theorem of it is in the list `MilnorFibres/
 data are hypotheses.
 -/
 
-set_option linter.all false
 
 set_option maxHeartbeats 1000000
 

@@ -2,13 +2,17 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step2.CsContract
-import Library.ParkingComplex.Step2.Defs
-import Library.ParkingComplex.Step1.Main
-import Library.ParkingComplex.Step2.MorseAlg
-import Library.ParkingComplex.Step2.MorseComb
-import Library.ParkingComplex.Step2.CoxGeom
-import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+module
+
+public import Library.ParkingComplex.Step2.CsContract
+public import Library.ParkingComplex.Step2.Defs
+public import Library.ParkingComplex.Step1.Main
+public import Library.ParkingComplex.Step2.MorseAlg
+public import Library.ParkingComplex.Step2.MorseComb
+public import Library.ParkingComplex.Step2.CoxGeom
+public import Library.MilnorBase.CoxeterGroups.ParabolicMembership
+
+@[expose] public section
 
 /-!
 # Two tools for the homology of a complex

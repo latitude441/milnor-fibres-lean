@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.HalfPlanesLift
-import Library.MilnorSteps.UpComplNull
+module
+
+public import MilnorFibres.ShortProofs.HalfPlanesLift
+public import Library.MilnorSteps.UpComplNull
+
+@[expose] public section
 
 /-!
 # Lemma 8.8, part A: the vertical flow
@@ -41,7 +45,6 @@ for a potential with given lines at the poles; the printed lemma is not stated h
 
 Lemma 8.8, part A: the vertical flow on {u > 0} between arbitrary positive heights.
 -/
-set_option linter.all false
 namespace MilnorFibres.HalfPlanes
 open Complex Set MeasureTheory Filter Topology Metric
 open PLZ1

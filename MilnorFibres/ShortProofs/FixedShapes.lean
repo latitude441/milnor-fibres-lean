@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.SmallDimensions
-import Library.MilnorLevels.KeptFacets
-import Library.MilnorSteps.MainLevels
+module
+
+public import MilnorFibres.ShortProofs.SmallDimensions
+public import Library.MilnorLevels.KeptFacets
+public import Library.MilnorSteps.MainLevels
+
+@[expose] public section
 
 /-!
 # The text after Theorem 10.2: the shape spaces of the `P_H` are the fixed sets of the Milnor fibre
@@ -15,13 +19,12 @@ HAND PROOF. Let `P` be a polytope of Theorem 10.1 of dimension `d`, with the iso
 
 FIDELITY STATEMENT. `GG cs D` is `W × μ_D`, `D = mh + 2`. `Cls v` is `M(P)` for the polytope with the vertex list `v`, `combAut v` is `Aut(P)`. `DimOK cs d` is the condition on the dimension in Theorem 10.1. `Sb v` is the set `𝓗` of the subgroups `H ≠ 1` of `Aut(P)` with `M(P)^H ≠ ∅`, `Nod N (len) K` is a polytope `P_K` of dimension `d + ℓ(K)` with more than `N` vertices, with `s_K` and with the closed embedding `res = ρ_K`, and `Fcs` lists its marked faces: the conclusion of Theorem 10.2 as in `CONN.Small.marked_small`.
 `fixed_shapes`: for `W` irreducible, `m ≥ 1`, `d ≥ 4` as in Theorem 10.1 there are a polytope `P` of dimension `d` as in Theorem 10.1 and polytopes `P_K` as in Theorem 10.2 for ALL `K` in `𝓗` such that: (1) for each good form `Q` and EACH equivariant homeomorphism `Θ` of `M(P)` with `{Q = 1}` the map `Θ ρ_K` is a homeomorphism of `M(P_K)` onto the set of the points of `{Q = 1}` that are fixed by the `g` with `s(g)` in `K`; (2) for `m ≥ 2` and both directions `b` of the rotation `M(P_K)` is homotopy equivalent to the fixed set of the same group in the complex `R (Kx χ m)`. No cited theorem.
-Reader verdicts:
+AI reader verdicts:
 - `CONN.Small.fixed_shapes`: SAME, the text after Theorem 10.2: M(P_H) is homeomorphic to {Q=1}^H for each good Q, and for m >= 2 homotopy equivalent to the fixed set of the complex. It is stated for the polytopes P and P_H that it constructs.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace CONN.Small
 open F1 F16 Module
@@ -77,4 +80,3 @@ theorem fixed_shapes (cs : CoxeterSystem M W) (hM : F16.IsIrreducible M) (χ : B
   exact ⟨E.toHomotopyEquiv.trans u⟩
 end CONN.Small
 end
-#print axioms CONN.Small.fixed_shapes

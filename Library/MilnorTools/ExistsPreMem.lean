@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import Library.MilnorTools.DvdDetOfComb
-import Library.MilnorBase.Koszul.Deformation
-import Library.MilnorTools.RankMapField
+module
+
+public import Mathlib
+public import Library.MilnorTools.DvdDetOfComb
+public import Library.MilnorBase.Koszul.Deformation
+public import Library.MilnorTools.RankMapField
+
+@[expose] public section
 
 /-!
 # The differential of an equivariant flat map keeps the flats of the arrangement

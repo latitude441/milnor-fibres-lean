@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.EvenMapRemarks
-import Library.MilnorTools.WindowMatrixEqShear
+module
+
+public import MilnorFibres.ShortProofs.EvenMapRemarks
+public import Library.MilnorTools.WindowMatrixEqShear
+
+@[expose] public section
 
 /-!
 # Remark 6.9: in type `A` at level two the degree and the double critical points on the mirrors determine the map of the projective space
@@ -17,13 +21,12 @@ THE MAP OF CRASS. This file does not name his map: the theorem below is on each 
 FIDELITY. `CoxeterMatrix.A n` is the Coxeter matrix of `S_N`, `N = n + 1`, `n ≥ 1`; `cs` any Coxeter system of this type, so `V_ℂ = Fin n → ℂ` in the coordinates of the simple roots is the space of the vectors with sum `0`; the mirrors are the kernels of `pr M b`, `b` in `roots cs`; `NFEXP.lf (pr M b)` is the linear form `b` as a polynomial. `EVEN.IsQ cs χ 2` is the list of the properties of the map `q` of Proposition 6.1 for `m = 2`.
 `type_a`: there is such a `q` with components homogeneous of degree `N + 1`; `b ∘ q = b³ r` with `b` not a divisor of `r`; and each `θ ≠ 0` with components homogeneous of degree `N + 1` and `b³ | b ∘ θ` for all roots `b` is `c q` with `c ≠ 0`, is not `0` outside `0`, and `[θ(x)] = [q(x)]` for each point `[x]`. For `n = 1` the projective space is a point. The last printed sentence ("extend his family") is history.
 
-Reader verdicts:
+AI reader verdicts:
 - `MilnorFibres.TypeAMap.type_a`: SAME, Remark 6.9, "So this is the map that q induces for m=2": Type A_n, n = N-1, degree n+2 = N+1: each nonzero theta of this degree with b^3 dividing b o theta for all roots b is c q, c not 0, and gives the same map of the projective space. The theorem does not name the map of Crass; that his map has this degree and is doubly critical on each mirror, read as this divisibility, is in `MilnorFibres.CrassMap.crass_map`.
 - `MilnorFibres.TypeAMap.type_a`, second reading, by a separate AI reader: SAME, for the second paragraph of Remark 6.9: the degree N+1, the exact order 3 on each mirror, and the uniqueness as a map of the projective space. The map of Crass is identified by the uniqueness only, not by name.
 The Lean statements and their definitions were read alone, without the printed text and the proofs, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
 open MvPolynomial (eval pderiv X C homogeneousComponent)
@@ -84,4 +87,3 @@ theorem type_a {n : ℕ} (hn : 1 ≤ n) {W : Type} [Group W] [Finite W] (cs : Co
     exact (Projectivization.mk_eq_mk_iff' ℂ _ _ _ _).2 ⟨c, (eθ x).symm⟩
 end MilnorFibres.TypeAMap
 end
-#print axioms MilnorFibres.TypeAMap.type_a

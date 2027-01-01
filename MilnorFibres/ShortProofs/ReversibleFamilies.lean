@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.IterateRetraction
+module
+
+public import MilnorFibres.ShortProofs.IterateRetraction
+
+@[expose] public section
 
 /-!
 # Section 6.2, the text before Lemma 6.12: reversible families keep the regular points
@@ -13,13 +17,12 @@ HAND PROOF. For `u = 1` the second relation is `T'_1 T_s = T_0 = id`, and with `
 
 FIDELITY. `V_ℂ = ℂ^n`, `W` is a finite group of orthogonal matrices of `ℝ^n`, and `Fam W T` is the printed definition of a reversible family (`T'` is `R`, and `u ↦ (1-u)s` is `σ u * s`). `Reg W` is the set of the points that no reflection of `W` fixes; the statement is proved for it. `family_regular` has all clauses of the two sentences on `T_s` and `T'_u`, with "onto" as the equality of the image with `Reg W`. `sigma_family` is the last sentence, with the printed `T'`. No cited theorem.
 
-Reader verdicts:
+AI reader verdicts:
 - `family_regular`: STRONGER, Section 6.2, the text before Lemma 6.12, T_s and T'_u: T_s is bijective, commutes with W and maps the regular points onto themselves; the same onto-statement for each reverse map; for every subgroup of the isometries of R^n.
 - `sigma_family`: STRONGER, Section 6.2, the text before Lemma 6.12, sigma_t: sigma_t is a reversible family with the printed factor (1-(1-u)s)/(1-s), for every subgroup of the isometries of R^n.
 The statements and their definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.ReversibleFamilies
 open ITRETRACT EVRETRACT
@@ -87,5 +90,3 @@ theorem sigma_family (W : Subgroup (NCL.EV n ≃ₗᵢ[ℝ] NCL.EV n)) :
     · funext j; simp
 end MilnorFibres.ReversibleFamilies
 end
-#print axioms MilnorFibres.ReversibleFamilies.family_regular
-#print axioms MilnorFibres.ReversibleFamilies.sigma_family

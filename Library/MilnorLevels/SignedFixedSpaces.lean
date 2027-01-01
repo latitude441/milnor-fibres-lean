@@ -2,10 +2,18 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.MobiusExists
-import Library.MilnorLevels.SubtypeSums
-import Library.MilnorTools.MonicDegreeOfUniqueTop
-import Library.MilnorTools.ReflApply
+module
+
+import all Library.MilnorLevels.MobiusExists
+import all Library.MilnorLevels.SubtypeSums
+public import Library.MilnorLevels.MobiusExists
+public import Library.MilnorLevels.SubtypeSums
+public import Library.MilnorTools.MonicDegreeOfUniqueTop
+public import Library.MilnorTools.ReflApply
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The characteristic polynomial of the arrangement as a sum over the group

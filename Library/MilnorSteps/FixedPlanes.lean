@@ -2,9 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.DiffConst
-import Library.MilnorTools.PeriodOdd
-import Library.MilnorSteps.StageLemma
+module
+
+public import Library.MilnorTools.DiffConst
+public import Library.MilnorTools.PeriodOdd
+public import Library.MilnorSteps.StageLemma
+
+@[expose] public section
 
 /-!
 # Hand proof and fidelity statement
@@ -63,18 +67,17 @@ The Lean proof was not compared with this proof step by step.
 FIDELITY STATEMENT
 
 * `Z3Planes.lem_onezero` (Lemma 7.3). The number `D` of the faces is a part of the conclusion. A face is a component of the set of the nonzero vectors on the lines that do not meet the period cone. `H` need not be closed.
-  Reader verdict: SAME as the printed statement 7.3: One zero in each face gives a form of degree D with a continuous argument, constant on rays; it also states that there are D faces. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME as the printed statement 7.3: One zero in each face gives a form of degree D with a continuous argument, constant on rays; it also states that there are D faces. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 * `Z3Planes.lem_special` (Lemma 7.4). `SpL H x` says that `ℂx` is special, `InX x` that this line meets the period cone.
-  Reader verdict: SAME as the printed statement 7.4: Both parts. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME as the printed statement 7.4: Both parts. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 * `Z3Planes.prop_plane` (Proposition 7.5). `H` need not be closed, and each good form is allowed.
-  Reader verdict: STRONGER than the printed statement 7.5: The same equivalence for s = 2; H need not be closed. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: STRONGER than the printed statement 7.5: The same equivalence for s = 2; H need not be closed. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 * `Z3Planes.lem_planestage` (Lemma 7.6). The conclusion is `Z3Stage.StP`, the condition of Lemma 7.2 in the form of the theorem there. `FreeZero f H` says that the form has on `E` a zero that is not special.
-  Reader verdict: SAME as the printed statement 7.6: Alternative (i) is a zero that is not special, (ii) is at most one orbit of special lines, conclusion the condition of 7.2. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
+  AI reader verdict: SAME as the printed statement 7.6: Alternative (i) is a zero that is not special, (ii) is at most one orbit of special lines, conclusion the condition of 7.2. The Lean statement was read without the proof and compared with the printed text; `MilnorFibres/CORRESPONDENCE.md` has the record.
 -/
 
 set_option autoImplicit false
 
-set_option linter.all false
 
 noncomputable section
 

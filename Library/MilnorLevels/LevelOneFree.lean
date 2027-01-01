@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorLevels.LevelOneReduction
-import Library.MilnorTools.FermatFibBouquet
+module
+
+public import Library.MilnorLevels.LevelOneReduction
+public import Library.MilnorTools.FermatFibBouquet
+
+@[expose] public section
 
 /-!
 # Remark 9.3 (level one), without the two cited theorems of Milnor and of Milnor and Orlik
@@ -44,7 +48,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 
 section
 noncomputable section
@@ -179,4 +182,3 @@ theorem level_one (hM : F16.IsIrreducible M) (χ : Bicolouring cs) :
     omega
 end MilnorFibres.LevelOneFree
 end
-#print axioms MilnorFibres.LevelOneFree.level_one

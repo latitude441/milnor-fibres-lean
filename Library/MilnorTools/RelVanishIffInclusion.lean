@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.PureMinusOne
-import Mathlib.LinearAlgebra.FreeModule.PID
+module
+
+public import Library.MilnorTools.PureMinusOne
+public import Mathlib.LinearAlgebra.FreeModule.PID
+
+@[expose] public section
 
 namespace RELSH
 

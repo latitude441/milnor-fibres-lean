@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorTools.LabelsRest
-import Library.MilnorTools.PlanQmap
-import Library.MilnorTools.CellsLin
-import Library.MilnorTools.OneMirror
+module
+
+public import Library.MilnorTools.LabelsRest
+public import Library.MilnorTools.PlanQmap
+public import Library.MilnorTools.CellsLin
+public import Library.MilnorTools.OneMirror
+
+@[expose] public section
 
 /-!
 # The even levels: assembly of the steps

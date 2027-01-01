@@ -2,11 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingComplex.Step72.Basic
-import Library.ParkingComplex.Step16.MainOpt
-import Library.MilnorBase.RootSystem.FormBBridge
-import Library.ParkingComplex.Step59.BaseApi
-import Library.ParkingComplex.Step70.Ncp
+module
+
+public import Library.ParkingComplex.Step72.Basic
+public import Library.ParkingComplex.Step16.MainOpt
+public import Library.MilnorBase.RootSystem.FormBBridge
+public import Library.ParkingComplex.Step59.BaseApi
+public import Library.ParkingComplex.Step70.Ncp
+
+@[expose] public section
 
 /-!
 # Products of one colour on a set of nodes, and the levels

@@ -2,10 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.MilnorSteps.LocalClasses
-import Library.MilnorTools.SpringerEigen
-import Library.MilnorSteps.FixedPlanes
-import MilnorFibres.ShortProofs.InvariantForms
+module
+
+public import Library.MilnorSteps.LocalClasses
+public import Library.MilnorTools.SpringerEigen
+public import Library.MilnorSteps.FixedPlanes
+public import MilnorFibres.ShortProofs.InvariantForms
+
+@[expose] public section
 
 /-!
 # Propositions 7.10 and 7.11: two free summands and the condition of Lemma 7.2
@@ -44,13 +48,12 @@ FIDELITY STATEMENT
 READER VERDICTS
 
 * `high_stage` (Proposition 7.10)
-  Reader verdict: SAME as the printed Proposition 7.10: the two free summands are the printed hypothesis, and the conclusion is the condition of 7.2 for H; the generator acts by the inverse rotation on both sides, which is the printed action after k -> -k. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Proposition 7.10: the two free summands are the printed hypothesis, and the conclusion is the condition of 7.2 for H; the generator acts by the inverse rotation on both sides, which is the printed action after k -> -k. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `local_summand` (Proposition 7.11)
-  Reader verdict: STRONGER than the printed Proposition 7.11: all printed hypotheses and the printed conclusion; it also allows m = 0, 1 and reducible W; s >= 3 comes from the A_3 point. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: STRONGER than the printed Proposition 7.11: all printed hypotheses and the printed conclusion; it also allows m = 0, 1 and reducible W; s >= 3 comes from the A_3 point. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.HighStages
 open N3REC N3CANC Fr1G3 N3RATL Fr1Q Fr1M Z3Stage Z3Planes Topology Set N3LAT

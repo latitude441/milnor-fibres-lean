@@ -2,8 +2,12 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.SingularPoints
-import Library.MilnorSteps.MinorEx
+module
+
+public import MilnorFibres.ShortProofs.SingularPoints
+public import Library.MilnorSteps.MinorEx
+
+@[expose] public section
 
 /-!
 # Lemma 7.14 and Proposition 7.15: irreducible forms, and an invariant form with an `A₃` point
@@ -36,13 +40,12 @@ FIDELITY STATEMENT
 READER VERDICTS
 
 * `irreducible_form` (Lemma 7.14)
-  Reader verdict: SAME as the printed Lemma 7.14: s >= 3, degree >= 2, only critical point 0, so irreducible; E = C^s in coordinates. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Lemma 7.14: s >= 3, degree >= 2, only critical point 0, so irreducible; E = C^s in coordinates. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `invariant_form` (Proposition 7.15)
-  Reader verdict: SAME as the printed Proposition 7.15: F is W-invariant of degree D, f(x) is not 0, the line of x is kept only by scalars, and F on E has an A_3 point at x (for each complement T). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+  AI reader verdict: SAME as the printed Proposition 7.15: F is W-invariant of degree D, f(x) is not 0, the line of x is kept only by scalars, and F on E has an A_3 point at x (for each complement T). The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 set_option linter.deprecated false
 noncomputable section
 namespace MilnorFibres.InvariantForms

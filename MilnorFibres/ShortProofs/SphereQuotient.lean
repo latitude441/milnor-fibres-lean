@@ -2,7 +2,11 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MilnorFibres.ShortProofs.SThreeAnnulus
+module
+
+public import MilnorFibres.ShortProofs.SThreeAnnulus
+
+@[expose] public section
 
 /-!
 # Example 10.4: the annulus as a quotient of the sphere without the 8 zeros
@@ -34,7 +38,6 @@ READER VERDICTS
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 noncomputable section
 namespace MilnorFibres.SphereQuotient
 open F1 F16 CLFOLDOPP MilnorFibres.TypeATwo
@@ -428,4 +431,3 @@ theorem annulus_over_sphere (hB : ∀ i, i = a ∨ i = b) (hab : a ≠ b) (cs : 
     exact ⟨e, fun z => ⟨_, (tl_val h3 z).1, he z⟩⟩
 end MilnorFibres.SphereQuotient
 end
-#print axioms MilnorFibres.SphereQuotient.annulus_over_sphere
