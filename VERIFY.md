@@ -1,6 +1,6 @@
 # Verification guide: *Cluster parking complexes and Milnor fibres of reflection groups*
 
-This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `milnor-fibres-v1.11` of https://github.com/latitude441/milnor-fibres-lean.
+This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `milnor-fibres-v1.12` of https://github.com/latitude441/milnor-fibres-lean.
 The paper: W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups*, an unpublished draft of December 2026.
 Lean printed the statements, the definitions and the axiom lists below from the compiled files of `milnor-fibres-v1.5`. The printed text is quoted from `MilnorFibres/CORRESPONDENCE.md`, which also compares each statement with it. After this print only comments in the Lean files changed up to `milnor-fibres-v1.5`; "Status of this release" says what changed after it. The numbers of statements in the comments quoted here are those of the paper. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper. `CORRESPONDENCE.md` has a list of the LaTeX macros in the printed text, such as `\CPF` and `\Kper`.
 
@@ -20,7 +20,9 @@ What you must trust, and what you need not:
 
 ## Status of this release
 
-In `milnor-fibres-v1.10` four published theorems were named hypotheses of five theorems. The theorem of Milnor (1968) on the wedge of spheres was a hypothesis of `PLZ4.prop_crg`, `PLZ4.prop_crg_irr`, `MilnorFibres.QuotientFibre.number_of_spheres` and `MilnorFibres.SpheresAndClusters.spheres_are_clusters` (Remark 9.1 and Proposition 9.2 (2)), and three theorems of Le were hypotheses of `MilnorFibres.QuotedCycles.cycles` (Remark 6.9). These five theorems, and three theorems of `Library/` that the first four use, lost these hypotheses; nothing else in the statements changed. No theorem in `CLAIMS.tsv` has a published theorem as a hypothesis now. A separate reader found the new form of `cycles` the same as its sentence in Remark 6.9. 25 Lean files are new (in `Library/WeightedLevel/`, `Library/PlaneBouquet/` and `Library/LeDirect/`), and nine changed; the other Lean files, among them `Challenge.lean` and `Solution.lean`, and the scripts and settings are those of `milnor-fibres-v1.10`. `milnor-fibres-v1.10` was the first release with a proof of the theorem of Milnor and Orlik (`CRGFIB.milnorOrlik`).
+This release differs from `milnor-fibres-v1.11` only in texts: `README.md`, this guide and its other parts, the licence of the text, `CITATION.cff` and `formalization.yaml`. They now say what was known before, with the article of Orlik (1990) as a source, and that some support files in `Library/` have theorems with a published theorem as a named hypothesis. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.11`, byte for byte. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is (`MilnorFibres/LICENSE-TEXT.md`).
+
+**What `milnor-fibres-v1.11` changed.** In `milnor-fibres-v1.10` four published theorems were named hypotheses of five theorems. The theorem of Milnor (1968) on the wedge of spheres was a hypothesis of `PLZ4.prop_crg`, `PLZ4.prop_crg_irr`, `MilnorFibres.QuotientFibre.number_of_spheres` and `MilnorFibres.SpheresAndClusters.spheres_are_clusters` (Remark 9.1 and Proposition 9.2 (2)), and three theorems of Le were hypotheses of `MilnorFibres.QuotedCycles.cycles` (Remark 6.9). These five theorems, and three theorems of `Library/` that the first four use, lost these hypotheses; nothing else in the statements changed. No theorem in `CLAIMS.tsv` has a published theorem as a hypothesis now. A separate reader found the new form of `cycles` the same as its sentence in Remark 6.9. 25 Lean files are new (in `Library/WeightedLevel/`, `Library/PlaneBouquet/` and `Library/LeDirect/`), and nine changed; the other Lean files, among them `Challenge.lean` and `Solution.lean`, and the scripts and settings are those of `milnor-fibres-v1.10`. `milnor-fibres-v1.10` was the first release with a proof of the theorem of Milnor and Orlik (`CRGFIB.milnorOrlik`).
 
 `milnor-fibres-v1.9` has the statements, the definitions and the proof steps of `milnor-fibres-v1.8`, with one exception: a proof step with a search command (`exact?`) is written out. It writes out the compared statements in full and compares one more theorem, `Palomar.setting_exists`; its `lake build` builds all files.
 
@@ -28,11 +30,11 @@ In `milnor-fibres-v1.10` four published theorems were named hypotheses of five t
 
 | Check | Result |
 |---|---|
-| `lake build` from an empty build folder: only the compiled Mathlib was there | no error, 23,553 jobs, 36 minutes; it covers all 2,695 Lean files: 2,477 in `Library/`, 208 in `MilnorFibres/`, 8 in `AuditExtra/`, `Challenge.lean` and `Solution.lean`. |
+| `lake build` from an empty build folder: only the compiled Mathlib was there | no error, 23,553 jobs, 55 minutes, with `LEAN_NUM_THREADS=28`, beside other builds; it covers all 2,695 Lean files: 2,477 in `Library/`, 208 in `MilnorFibres/`, 8 in `AuditExtra/`, `Challenge.lean` and `Solution.lean`. |
 | `bash check.sh MilnorFibres`, after this build | `CHECK PASS: MilnorFibres`, 393 theorems. `WLevel.milnorBouquet` uses only the same three axioms. |
-| `lake comparator --config comparator.json`, with the further kernels `nanoda` and `con-ron` of this Lean version added to a copy of `comparator.json` | `Your solution is okay!` Each of the three kernels accepted the solution: the default kernel of Lean, `nanoda` and `con-ron`. The run took 19 minutes, after this build. |
+| `lake comparator --config comparator.json`, with the further kernels `nanoda` and `con-ron` of this Lean version added to a copy of `comparator.json` | `Your solution is okay!` Each of the three kernels accepted the solution: the default kernel of Lean, `nanoda` and `con-ron`. The run took 29 minutes, after this build. |
 | `lake comparator --config comparator.json` with a changed `Challenge.lean` (`1 ≤ m` in place of `2 ≤ m` in Theorem 1.1) | refused, as it must be |
-| `leanchecker` on the 25 new and the 9 changed modules, one call for each module, after this build | it passes on all 34 |
+| `leanchecker` on the 34 modules that were new or changed in `milnor-fibres-v1.11`, one call for each module, after this build | it passes on all 34 |
 | `sorry` | four, all in `Challenge.lean`, in the place of the proofs that `Solution.lean` gives |
 | Axioms (`milnor-fibres-v1.8`) | the 135,206 constants of the 2,630 files in the three folders use only `propext`, `Classical.choice` and `Quot.sound`, and no file declares an axiom |
 | `lake comparator --config comparator.json --paranoid` (an earlier state of `milnor-fibres-v1.8`) | `Your solution is okay!` Each of the six kernels accepted the solution: the paranoid and the default kernel of Lean, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. The run took 62 minutes. It was made on an earlier state of the files and was not repeated. After it, 11 of the 1,602 files of this repository that the comparison uses moved to the folders with the ending `Parts`, the import lines that name them changed, and the first comments of four files got notices for third-party parts; a script found no other change in them. |
@@ -8357,7 +8359,7 @@ Uses: [`MilnorFibres.StrongRetraction.IsSDR`](#def-milnorfibres-strongretraction
 
 | What | Value |
 |---|---|
-| Release tag | `milnor-fibres-v1.11` |
+| Release tag | `milnor-fibres-v1.12` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 
@@ -8380,13 +8382,13 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If the paper or an archive record of the release prints a hash, compare the two:
 
 ```bash
-git rev-parse 'milnor-fibres-v1.11^{commit}'
+git rev-parse 'milnor-fibres-v1.12^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the three folders of Lean files, so it can hold their hashes. The command must print exactly the eleven lines below:
 
 ```bash
-for f in check.sh replay-three.sh lakefile.toml lake-manifest.json lean-toolchain Library MilnorFibres AuditExtra Challenge.lean Solution.lean comparator.json; do echo "$(git rev-parse "milnor-fibres-v1.11:$f")  $f"; done
+for f in check.sh replay-three.sh lakefile.toml lake-manifest.json lean-toolchain Library MilnorFibres AuditExtra Challenge.lean Solution.lean comparator.json; do echo "$(git rev-parse "milnor-fibres-v1.12:$f")  $f"; done
 ```
 
 ```text
@@ -8396,7 +8398,7 @@ f8323898fbdb6fd99635ccfa17ce828c4e8185d0  check.sh
 da0698d092ddb2acf46b3fb10f36f3e121713bf4  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 ccad4947a8d58b0a34bc82bb55b438c0b4df038e  Library
-3dab7cc4ec15a6653155519e97791f39047c1391  MilnorFibres
+ed37aff3b238ad6880897e40104feb950ce49ce3  MilnorFibres
 70b598be3971fe6f9e63c7e072e566ee94b8146c  AuditExtra
 1999b3b8b322b7418f5e76a0c8daebbc3d4e87d4  Challenge.lean
 da86d9fcff7748f6a89b6210b3975cf0191fcec6  Solution.lean
@@ -8406,11 +8408,11 @@ da86d9fcff7748f6a89b6210b3975cf0191fcec6  Solution.lean
 These hashes do not cover this guide and its other parts, `README.md`, `CITATION.cff`, `formalization.yaml` and the licences; only the commit hash covers them.
 
 If step 2 agrees, the Lean files, the settings and the two scripts are the ones that this guide describes, whatever the commit is. Run it before you build. If only step 1 fails, the tag was moved
-or a different revision was cited; `git log --oneline milnor-fibres-v1.11` and the changes of this file show what is new. A later revision gets a new tag (`-v1.12`, `-v2`); a published tag is not moved.
+or a different revision was cited; `git log --oneline milnor-fibres-v1.12` and the changes of this file show what is new. A later revision gets a new tag (`-v1.13`, `-v2`); a published tag is not moved.
 
 What is new in this release is in the first paragraph of "Status of this release".
 
-What was new in `milnor-fibres-v1.10`, `milnor-fibres-v1.9`, `milnor-fibres-v1.8` and `milnor-fibres-v1.5` is there too and in `README.md` (the sections "Statements for the Palomar registry" and "What is proved, and what is not").
+What was new in `milnor-fibres-v1.11`, `milnor-fibres-v1.10`, `milnor-fibres-v1.9`, `milnor-fibres-v1.8` and `milnor-fibres-v1.5` is there too and in `README.md` (the section "History of the releases").
 
 ## 5. How to repeat the check
 
@@ -8421,7 +8423,7 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # installs ela
 . "$HOME/.elan/env"                                                # puts lake and lean on the PATH
 git clone https://github.com/latitude441/milnor-fibres-lean
 cd milnor-fibres-lean
-git checkout milnor-fibres-v1.11
+git checkout milnor-fibres-v1.12
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
 bash check.sh MilnorFibres
@@ -8429,11 +8431,11 @@ bash check.sh MilnorFibres
 
 The last line must be `CHECK PASS: MilnorFibres`. The script builds the paper and its library, lists the axioms of the 393 Lean names in `CLAIMS.tsv`, and compares the list with `MilnorFibres/AXIOMS.txt`.
 
-The build compiles all 2,693 Lean files of `Library/`, `MilnorFibres/` and `AuditExtra/`. On 1 January 2027 all files of this release, with `Challenge.lean` and `Solution.lean`, were built from an empty build folder in 36 minutes, on 16 processors of a shared Linux machine with `LEAN_NUM_THREADS=16`; only the compiled Mathlib was there before. Memory and disk were measured on 28 December 2026 for the release `milnor-fibres-v1.1`, which had fewer files, from an empty home folder and an empty build folder, on a shared Linux machine with 32 processors and `LEAN_NUM_THREADS=16`: elan and the toolchain 18 seconds, the compiled Mathlib 69 seconds, the build 45 minutes. The largest single Lean process had 8.9 GB of resident memory (`MilnorFibres/ShortProofs/RankTwoComplex.lean`), and all Lean processes together at most 60 GB (shared pages are counted once for each process). Disk: 26.0 GB in all: toolchain 3.0 GB, Mathlib and its packages 7.2 GB, download cache 0.5 GB, build folder 15.3 GB.
+The build compiles all 2,693 Lean files of `Library/`, `MilnorFibres/` and `AuditExtra/`. On 1 January 2027 all Lean files of this release (with `Challenge.lean` and `Solution.lean`) were built from an empty build folder in 55 minutes, on a shared Linux machine with `LEAN_NUM_THREADS=28`; only the compiled Mathlib was there before. Memory and disk were measured on 28 December 2026 for the release `milnor-fibres-v1.1`, which had fewer files, from an empty home folder and an empty build folder, on a shared Linux machine with 32 processors and `LEAN_NUM_THREADS=16`: elan and the toolchain 18 seconds, the compiled Mathlib 69 seconds, the build 45 minutes. The largest single Lean process had 8.9 GB of resident memory (`MilnorFibres/ShortProofs/RankTwoComplex.lean`), and all Lean processes together at most 60 GB (shared pages are counted once for each process). Disk: 26.0 GB in all: toolchain 3.0 GB, Mathlib and its packages 7.2 GB, download cache 0.5 GB, build folder 15.3 GB.
 
 To use less memory, limit the number of Lean processes: `LEAN_NUM_THREADS=4 bash check.sh MilnorFibres`. Without this, `lake` starts one process for each processor. Only the setting of 16 was measured.
 
-`leanchecker`, which runs the kernel again on compiled files, was run on 31 December 2026 on all 2,632 modules of `milnor-fibres-v1.8`, with one call for each module. It passes on all of them. On this release it was run on the 34 new and changed modules, and it passes on them; it was not run again on the others.
+`leanchecker`, which runs the kernel again on compiled files, was run on 31 December 2026 on all 2,632 modules of `milnor-fibres-v1.8`, with one call for each module. It passes on all of them. On this release it was run on the 34 modules that were new or changed in `milnor-fibres-v1.11`, and it passes on them; it was not run again on the others.
 
 Do not give `leanchecker` a name that stands for many modules, such as `Library`. `leanchecker NAME` checks `NAME` and all modules `NAME.*` in one process, and in Lean 4.36.0-rc1 it can then stop with a segmentation fault (exit code 139). The cause is a fault in Lean, not in the files that it checks. When the check of the first module ends, `leanchecker` releases the compiled files of this module, but a list of module names in Lean (`oleanRootCacheRef`, which the function `findOLean` uses) still points into them, and the next import reads the released memory. `LEAN_NUM_THREADS=1 leanchecker Lean.Data.Json` shows the same crash without any file of this repository. Before `milnor-fibres-v1.8` was complete, eight files of `Library/` had a folder of the same name beside them, for example `JordanCurve.lean` and `JordanCurve/`, and `leanchecker` crashed on these eight. So the 16 files in such folders are now in folders with the ending `Parts`, for example `JordanCurveParts/`, and no module of this release has submodules.
 
@@ -8506,7 +8508,7 @@ We ran this on 29 December 2026 on the files of the release `milnor-fibres-v1.2`
 
 **Who read the statements.** The reader verdicts in `CORRESPONDENCE.md` (SAME, STRONGER, WEAKER, DIFFERENT) are those of AI systems that compared the Lean statement with the printed text without the proof. For Theorems 1.1 and 1.2 the folder `AuditExtra/readers/` has the reports of two AI readers from different families. Each judged twelve items, without the proofs and without a hint which items were altered: the two statements, four rewordings and six altered statements. Both accepted the statements and the rewordings and refused the six altered ones. One more AI reader judged thirteen theorems in the same way, each as it is, altered and reworded: the ten that `milnor-fibres-v1.2` added in `TwoTermAllLevels`, `LinkedLifts` and `SymmetriesAllLevels`, and `schoenflies_faces`, `curve_homology` and the present form of `face_disc`, which `milnor-fibres-v1.3` added. It accepted the 13 statements and the 13 rewordings and refused the 13 altered ones. This is one reader, and it judged only the part of the printed text that a line of ours names; `AuditExtra/readers/README.md` has the details and the limits. One more AI reader read the two theorems that `milnor-fibres-v1.5` added, `periodic_points_printed` and `subgroup_counts_printed`: first the Lean statements and their definitions, without the proofs, and then the printed text. It found the first stronger than the print and the second the same. It had the real names of the definitions and no altered statements, and it compared the definition of `Park_c` with the standard one from memory, because the paper only cites it. On 31 December 2026 one more AI reader wrote down in words what the three statements of the top file `Challenge.lean` say, without the paper and the proofs, and another AI agent compared this with the printed theorems and found them the same. That was the file of `milnor-fibres-v1.8`; since then only its comments and the form of the statements changed (they were written as names of definitions), and `setting_exists` was added, which that reader did not see. On 1 January 2027 another AI reader wrote down in words what the four statements of the present `Challenge.lean` say, without its comments, the paper and the proofs, and another AI agent compared this with the paper. Theorems 1.1 and 1.2 say the same as the print. `theorem_1_1_colouring` says, as the print does, that a two-colouring exists, and it leaves out the printed reason that the diagram is a tree. `setting_exists` has no numbered statement in the paper; it says that the data that Section 2.1 takes as given exist. No separate reader has read `AuditExtra/ChallengeFaces.lean`. On 1 January 2027 an AI reader put the four changed theorems for Remark 9.1 and Proposition 9.2 and `WLevel.planeBouquet` into words, without the paper, the real names, the comments and the proofs, and another AI agent compared this with the paper. Proposition 9.2 is proved as printed, with no cited theorem. In Remark 9.1 the number of the spheres, both products and the number of the `(m-1)`-clusters are proved as printed, with no cited theorem. `README.md` has the limits. `cycles` was read in the same way; it says the same as its sentence in Remark 6.9. This repository does not record a comparison by a person, and nobody outside has repeated the check as far as we know. Compare the statements yourself. The last section of `CORRESPONDENCE.md` lists each theorem with the verdict WEAKER or DIFFERENT and names the theorem that has the missing part.
 
-**Published theorems that are assumed.** None. Earlier releases assumed some, for Examples 1.3 and 10.4, the text of Section 7.2, Remarks 6.9 and 9.1 and Proposition 9.2 (2). The theorems of Le that Remark 6.9 quotes are for all post-critically finite maps; they are not proved here, and `cycles` proves the sentence of the remark for the map that `q` induces.
+**Published theorems that are assumed.** None. Earlier releases assumed some, for Examples 1.3 and 10.4, the text of Section 7.2, Remarks 6.9 and 9.1 and Proposition 9.2 (2). The theorems of Le that Remark 6.9 quotes are for all post-critically finite maps; they are not proved here, and `cycles` proves the sentence of the remark for the map that `q` induces. This is about the theorems of `CLAIMS.tsv`. Some support files in `Library/` have theorems with a published theorem as a named hypothesis; no theorem of `CLAIMS.tsv` has one.
 
 **Weaker theorems in the list.** No row of `CLAIMS.tsv` has the status "proved in part". But a single theorem of a row can say less than the print. For example `PLUF.odd_level` (Theorems 1.1 and 7.1) is for odd `m ≥ 3` and the action by `R` only; the full statements are `MilnorFibres.MainTheorem.main` and `MilnorFibres.OddUniform.uniform`. The last section of `CORRESPONDENCE.md` lists all such theorems.
 

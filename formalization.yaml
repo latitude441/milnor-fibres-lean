@@ -2,7 +2,7 @@ version: "v0.4"
 
 project:
   name: "Cluster parking complexes and Milnor fibres of reflection groups"
-  description: "Douvropoulos and Josuat-Vergès attached to each finite irreducible real reflection group W and each level m a simplicial complex of cluster parking functions, and asked for a cyclic symmetry of order D = mh+2 that is compatible with W, where h is the Coxeter number. Josuat-Vergès constructed one. This Lean 4 formalization identifies the complex, with both symmetries, with a classical object of singularity theory on which they act by linear maps. Theorem 1.1: for every level m >= 2 there are W-invariant forms of degree D whose only critical point is 0, and for every such form Q the complex is homotopy equivalent to the Milnor fibre {Q = 1}, equivariantly for W and for the cyclic group of order D. Theorem 1.2: for even m >= 2 one such form is the square <q,q> of a W-equivariant polynomial map q of the complexified reflection representation to itself; the inverse image of the real unit sphere under q is equivariantly homeomorphic to the complex, and the Milnor fibre retracts onto it, compatibly with W, the rotation and complex conjugation. The comparison makes no claim for m = 1. Two standard facts are compared too, because the theorems take a colouring of the Coxeter diagram and the reflection representation as given: the diagram has a two-colouring, and the representation exists."
+  description: "Douvropoulos and Josuat-Vergès attached to each finite irreducible real reflection group W and each level m a simplicial complex of cluster parking functions, and asked for a cyclic symmetry of order D = mh+2 that is compatible with W, where h is the Coxeter number. Josuat-Vergès constructed one. This Lean 4 formalization identifies the complex, with both symmetries, with a classical object of singularity theory on which they act by linear maps. Theorem 1.1: for every level m >= 2 there are W-invariant forms of degree D whose only critical point is 0, and for every such form Q the complex is homotopy equivalent to the Milnor fibre {Q = 1}, equivariantly for W and for the cyclic group of order D. Without the symmetries the two spaces were known to be homotopy equivalent: each of them is homotopy equivalent to a wedge of (mh+1)^n spheres of dimension n-1, where n is the rank of W, by Douvropoulos and Josuat-Vergès for the complex and by Milnor for the fibre. New are the equivalences that respect the symmetries. Theorem 1.2: for even m >= 2 one such form is the square <q,q> of a W-equivariant polynomial map q of the complexified reflection representation to itself; the inverse image of the real unit sphere under q is equivariantly homeomorphic to the complex, and the Milnor fibre retracts onto it, compatibly with W, the rotation and complex conjugation. The model for this retraction is a theorem of Orlik on Shephard groups. The comparison makes no claim for m = 1. Two standard facts are compared too, because the theorems take a colouring of the Coxeter diagram and the reflection representation as given: the diagram has a two-colouring, and the representation exists."
   authors:
     - "W. J. Cahill"
   license: "Apache-2.0"
@@ -29,7 +29,7 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/2402.03052"
     relationship: "background"
-    note: "Defines the complex of cluster parking functions at each level, and raises the question of a cyclic symmetry of order mh + 2 that is compatible with W (Open problem 10.3). No compared theorem has a result of it as a hypothesis."
+    note: "Defines the complex of cluster parking functions at each level, proves that it is homotopy equivalent to a wedge of (mh+1)^n spheres of dimension n-1, and raises the question of a cyclic symmetry of order mh + 2 that is compatible with W (Open problem 10.3). No compared theorem has a result of it as a hypothesis."
   - title: "Cluster parking functions II: q,t-dihedral sieving via diagonal coinvariants"
     authors:
       - "Matthieu Josuat-Vergès"
@@ -43,7 +43,14 @@ sources:
       - "John Milnor"
     type: "book"
     relationship: "background"
-    note: "Annals of Mathematics Studies 61 (1968). The fibration of an isolated singularity, from which the Milnor fibre has its name. No compared theorem has a result of it as a hypothesis."
+    note: "Annals of Mathematics Studies 61 (1968). The fibration of an isolated singularity, from which the Milnor fibre has its name, and the theorem that this fibre is homotopy equivalent to a wedge of spheres of dimension n-1. No compared theorem has a result of it as a hypothesis."
+  - title: "Milnor fiber complexes for Shephard groups"
+    authors:
+      - "Peter Orlik"
+    id: "doi:10.1016/0001-8708(90)90076-Y"
+    type: "paper"
+    relationship: "background"
+    note: "Adv. Math. 83 (1990), 135-154. For the invariant of least degree of a Shephard group, the Milnor fibre has an equivariant strong deformation retraction onto a simplicial complex. This is the model for the retraction in Theorem 1.2. No compared theorem has a result of it as a hypothesis."
 
 related_formalizations:
   - id: "https://github.com/latitude441/cluster-fan-lean"
