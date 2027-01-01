@@ -3693,7 +3693,7 @@ Heading in `CORRESPONDENCE.md`: Remark 6.9
 >
 > For type $A$ and $m=2$ the map itself was known. For $\mathfrak S_N$ acting on the vectors with sum $0$, Crass [Crass2005, Theorems 4.1 to 4.3] constructed an equivariant map of degree $N+1$ of $\PP^{N-2}$ that maps each mirror to itself and is doubly critical on it, and he proved that it is the only one. By Remark 6.10 this is the map that $q$ induces for $m=2$. For type $A$ and all even levels the maps occur in [BuffEpsteinKoch2012, Section 3]. There a point $x$ with sum $0$ goes to the vector of the values $f(x_1),\dots,f(x_N)$ of the polynomial $f$ that has the critical points $x_i$ and for which these values have the sum $0$. Such maps preserve the subspaces on which the coordinates in given blocks are equal, and the restrictions are post-critically finite [BuffEpsteinKoch2012, Proposition 3]. The differentials at their fixed points are described in [BuffEpsteinKoch2012, Proposition 4]. If there are $N$ blocks of $k$ points, then the restriction has the degree $kN+1$, and the difference of two components is divisible by $(x_i-x_j)^{2k+1}$. So it is $q$ for $\mathfrak S_N$ and $m=2k$, up to a constant factor, again by Remark 6.10. What we add for these maps is the relation with the clusters and with the other types.
 
-**Status:** proved. **Assumptions:** none.
+**Status:** proved. **Assumptions:** none. The claims on the maps of Buff, Epstein and Koch in the second paragraph have no Lean theorem; `CORRESPONDENCE.md` says what is there.
 
 `MilnorFibres.EvenMapRemarks.projective_map`, file `MilnorFibres/ShortProofs/EvenMapRemarks.lean`
 

@@ -20,7 +20,7 @@ What you must trust, and what you need not:
 
 ## Status of this release
 
-This release differs from `milnor-fibres-v1.12` only in texts: `README.md`, this guide and its other parts, `CITATION.cff` and `formalization.yaml`. They now say how the definition of the complex in `Challenge.lean` is related to the published one (`README.md`, "The definition of the complex"), and which of the two proofs of Theorem 1.1 is compared; the sentences on what was known before are more exact. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.12`, byte for byte.
+This release differs from `milnor-fibres-v1.12` only in texts: `README.md`, this guide and its other parts, `MilnorFibres/CORRESPONDENCE.md`, `CITATION.cff` and `formalization.yaml`. `CORRESPONDENCE.md` said that all mathematical claims of Remark 6.9 have a Lean theorem; this is corrected, and the entries of Remarks 6.9 and 6.10 now say what is not in Lean. The pages now say how the definition of the complex in `Challenge.lean` is related to the published one (`README.md`, "The definition of the complex"), and which of the two proofs of Theorem 1.1 is compared; the sentences on what was known before are more exact. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.12`, byte for byte.
 
 **What `milnor-fibres-v1.12` changed.** It differs from `milnor-fibres-v1.11` only in texts: `README.md`, this guide and its other parts, `MilnorFibres/CORRESPONDENCE.md`, the licence of the text, `CITATION.cff` and `formalization.yaml`. They now give January 2027 as the date of the paper, and the present title of the paper on parking functions; they say what was known before, with the article of Orlik (1990) as a source, and that some support files in `Library/` have theorems with a published theorem as a named hypothesis. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.11`, byte for byte. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is (`MilnorFibres/LICENSE-TEXT.md`).
 
@@ -8400,7 +8400,7 @@ f8323898fbdb6fd99635ccfa17ce828c4e8185d0  check.sh
 da0698d092ddb2acf46b3fb10f36f3e121713bf4  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 ccad4947a8d58b0a34bc82bb55b438c0b4df038e  Library
-ac8c845b94e055c624304569900cc7e7cb8497bd  MilnorFibres
+abc10c8dca3037443f9b60ea858655024d2a20b8  MilnorFibres
 70b598be3971fe6f9e63c7e072e566ee94b8146c  AuditExtra
 1999b3b8b322b7418f5e76a0c8daebbc3d4e87d4  Challenge.lean
 da86d9fcff7748f6a89b6210b3975cf0191fcec6  Solution.lean
@@ -8518,6 +8518,6 @@ We ran this on 29 December 2026 on the files of the release `milnor-fibres-v1.2`
 
 **Results of other papers.** `Library/` also has theorems that belong to other papers of the author, because the proofs here use them. They are results of those papers; `README.md` names the papers.
 
-**Text without a Lean statement.** Credits to other papers, open questions and the steps inside a printed proof have no entry, except those in the second part of this guide.
+**Text without a Lean statement.** Credits to other papers, open questions and the steps inside a printed proof have no entry, except those in the second part of this guide. In Remark 6.9 the claims on the maps of Buff, Epstein and Koch have no Lean theorem, and the theorem of Terao that Remark 6.10 quotes has no Lean statement; `CORRESPONDENCE.md` says under these two remarks what is there and what is not.
 
 **What the check of the proofs trusts.** The kernel of Lean, the three standard axioms, the definitions of Mathlib, and the compiled Mathlib files that `lake exe cache get` downloads. To remove the last point, build Mathlib yourself (`lake build` without the cache step; this takes hours).
