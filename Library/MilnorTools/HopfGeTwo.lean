@@ -2907,7 +2907,7 @@ variable (hst : ∀ i, F16.CoxeterSystem.geometricRepresentation cs (Fw χ χ.or
 
 variable {Φ' : VC cs ≃ₜ VC cs} (hH : EXTENDM.IsHolForm cs χ st m Φ')
 
-variable (hMB : CRGFIB.MilnorBouquet) (hMO : CRGFIB.MilnorOrlik) {P : MvPolynomial B ℂ} (hP : IsGood cs (m * χ.order + 2) P)
+variable {P : MvPolynomial B ℂ} (hP : IsGood cs (m * χ.order + 2) P)
 
 /-- **(i) gives (ii) in rank at least three** -/
 theorem red_i (h3 : 3 ≤ Fintype.card B) (P : MvPolynomial B ℂ) (h0 : ∀ z ∈ SETCMP.KC cs χ st m Φ', eval z P ≠ 0) :

@@ -14,7 +14,7 @@ public import Library.MilnorTools.MilnorOrlikCount
 
 HAND PROOF. The function `grad g` has the components `eval x (pderiv i g)`, so the hypothesis of `MilnorOrlik` is the hypothesis of `MilnorOrlikCount.count`, and `milnorNumber g` is the dimension in that theorem, by definition.
 
-FIDELITY. `milnorOrlik` is the statement `CRGFIB.MilnorOrlik` of `Library/MilnorTools/SphereNotContr.lean` as it stands (Milnor and Orlik 1970, Theorem 1, for the polynomial ring). It removes the hypothesis `hMO` of each theorem that has it. The hypothesis `MilnorBouquet` stays.
+FIDELITY. `milnorOrlik` is the statement `CRGFIB.MilnorOrlik` of `Library/MilnorTools/SphereNotContr.lean` as it stands (Milnor and Orlik 1970, Theorem 1, for the polynomial ring). The statement `CRGFIB.MilnorBouquet` of the same file is proved in `Library/PlaneBouquet/Plane.lean` (`WLevel.milnorBouquet`).
 -/
 
 section

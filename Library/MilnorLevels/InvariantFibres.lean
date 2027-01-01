@@ -15,6 +15,7 @@ module
 public import Library.MilnorBase.ComplexReflection.GroupsForParking
 public import Library.MilnorTools.MilnorOrlikProved
 public import Library.MilnorTools.SphereNotContr
+public import Library.PlaneBouquet.Plane
 
 @[expose] public section
 
@@ -254,7 +255,7 @@ theorem exists_mono {G : MvPolynomial (Fin n) ℂ} (hc : ∀ z, grad G z = 0 →
   exact ⟨k, i, hk⟩
 
 /-- **clause (b), the space `{G = 1}`** for a weighted homogeneous `G` with no critical point other than 0 -/
-theorem base_wedge (hM : MilnorBouquet) (hn : 0 < n) {d : Fin n → ℕ} (hd : ∀ i, 0 < d i) {G : MvPolynomial (Fin n) ℂ}
+theorem base_wedge (hn : 0 < n) {d : Fin n → ℕ} (hd : ∀ i, 0 < d i) {G : MvPolynomial (Fin n) ℂ}
     (hG : IsWeightedHomogeneous d G N) (hc : ∀ z, grad G z = 0 → z = 0) :
     ∃ μ : ℕ, (μ : ℚ) = ∏ i, ((N : ℚ) - d i) / d i ∧ HomotopyEquivalent (Fib G) (SphereWedge (n - 1) μ) ∧ (μ = 0 ↔ ∃ i, d i = N) := by
   by_cases hdeg : ∃ j, d j = N
@@ -319,7 +320,7 @@ theorem base_wedge (hM : MilnorBouquet) (hn : 0 < n) {d : Fin n → ℕ} (hd : �
     · have h3 : (milnorNumber G : ℚ) = ∏ i, ((N : ℚ) - d i) / d i := by
         rw [milnorOrlik n N d G h2 hd hG hc']
         exact Finset.prod_congr rfl fun i _ => by rw [sub_div, div_self (hq i)]
-      exact ⟨milnorNumber G, h3, hM n N d G h2 hd hG hc', hfin _ h3⟩
+      exact ⟨milnorNumber G, h3, WLevel.milnorBouquet n N d G h2 hd hG hc', hfin _ h3⟩
 
 theorem aeval_mono_hom {f : Fin n → MvPolynomial (Fin n) ℂ} {d : Fin n → ℕ} (hf : ∀ i, (f i).IsHomogeneous (d i)) (m : Fin n →₀ ℕ) (a : ℂ) :
     (aeval f (monomial m a)).IsHomogeneous (Finsupp.weight d m) := by
@@ -833,14 +834,14 @@ theorem n_pos (hW : IsCRG W) : 0 < n := by
   · exact h
 
 /-- **clause (b)**: the orbit space of `{F = 1}` -/
-theorem clause_b (hM : MilnorBouquet) (hn : 0 < n) (hfin : Finite W) {d : Fin n → ℕ} (hd : IsDegrees W d) {F : MvPolynomial (Fin n) ℂ} (hF : F.IsHomogeneous N)
+theorem clause_b (hn : 0 < n) (hfin : Finite W) {d : Fin n → ℕ} (hd : IsDegrees W d) {F : MvPolynomial (Fin n) ℂ} (hF : F.IsHomogeneous N)
     (hinv : IsInvForm W F) (hcrit : ∀ v, grad F v = 0 → v = 0) :
     ∃ μ : ℕ, (μ : ℚ) = ∏ i, ((N : ℚ) - d i) / d i ∧ HomotopyEquivalent (Quotient (orb W F)) (SphereWedge (n - 1) μ) ∧ (μ = 0 ↔ ∃ i, d i = N) := by
   obtain ⟨f, hf⟩ := hd
   have hd := deg_pos hfin hf
   obtain ⟨G0, hG0⟩ := hf.gen F hinv
   obtain ⟨G, hG, hFG⟩ := exists_G hf.hom hF hG0
-  obtain ⟨μ, h1, h2, h3⟩ := base_wedge hM hn hd hG (G_crit hfin hf hFG hcrit)
+  obtain ⟨μ, h1, h2, h3⟩ := base_wedge hn hd hG (G_crit hfin hf hFG hcrit)
   obtain ⟨e⟩ := base_homeo hf.hom hd (basic_zero hfin hf hd) (basic_surj hfin hf) hFG (orb W F) fun v v' =>
     ⟨fun ⟨w, h⟩ i => by rw [← h, hf.inv], fun h => ComplexParking.orbit_inv hfin hf h⟩
   exact ⟨μ, h1, he_left e h2, h3⟩
@@ -890,12 +891,12 @@ theorem contr_of_zero {X : Type} [TopologicalSpace X] {e : ℕ} (h : HomotopyEqu
   obtain ⟨g⟩ := he_iff.mp h
   exact g.contractibleSpace
 
-/-- **clause (b), for each finite reflection group**, relative to Milnor: the orbit space of `{F = 1}` -/
-theorem fibre_base (hM : MilnorBouquet) (hn : 0 < n) (hW : IsReflGroup W) {d : Fin n → ℕ} (hd : IsDegrees W d) {F : MvPolynomial (Fin n) ℂ}
+/-- **clause (b), for each finite reflection group**: the orbit space of `{F = 1}` -/
+theorem fibre_base (hn : 0 < n) (hW : IsReflGroup W) {d : Fin n → ℕ} (hd : IsDegrees W d) {F : MvPolynomial (Fin n) ℂ}
     (hF : IsCritForm W N F) :
     (∃ μ : ℕ, (μ : ℚ) = ∏ i, ((N : ℚ) - d i) / d i ∧ IsWedge (Quotient (orb W F)) n μ ∧ (μ = 0 ↔ ∃ i, d i = N)) ∧
     (ContractibleSpace (Quotient (orb W F)) ↔ ∃ i, d i = N) := by
-  obtain ⟨μ, h1, h2, h3⟩ := clause_b hM hn hW.finite hd hF.hom hF.inv hF.crit
+  obtain ⟨μ, h1, h2, h3⟩ := clause_b hn hW.finite hd hF.hom hF.inv hF.crit
   refine ⟨⟨μ, h1, ⟨fun h => absurd h hn.ne', fun _ => h2⟩, h3⟩, fun h => h3.mp ?_, fun h => contr_of_zero (h3.mpr h ▸ h2)⟩
   by_contra h0
   obtain ⟨g⟩ := he_iff.mp h2

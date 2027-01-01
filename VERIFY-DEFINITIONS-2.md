@@ -1,6 +1,6 @@
 # Verification guide, third part, continued: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.10`. Lean printed the definitions for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The file names and the line numbers are those of this release. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 724 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.11`. Lean printed the definitions for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The file names and the line numbers are those of this release. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 719 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
 
 ### File `Library/MilnorTools/RightForm.lean`
 
@@ -877,30 +877,6 @@ fun {A N : Type} [Group N] [MulAction N A] (y : A) ↦ ∃ (n : N), n ≠ 1 ∧ 
 @[reducible] def CRGFIB.Fib : {m : ℕ} → MvPolynomial (Fin m) ℂ → Type :=
 fun {m : ℕ} (g : MvPolynomial (Fin m) ℂ) ↦ { x : Fin m → ℂ // (MvPolynomial.eval x) g = 1 }
 ```
-
-<a id="def-crgfib-milnornumber"></a>
-**`CRGFIB.milnorNumber`** (line 38). The Milnor number: the length of `ℂ[x]` modulo the partial derivatives of `g`.
-
-```lean
-def CRGFIB.milnorNumber : {m : ℕ} → MvPolynomial (Fin m) ℂ → ℕ :=
-fun {m : ℕ} (g : MvPolynomial (Fin m) ℂ) ↦
-  Module.finrank ℂ (MvPolynomial (Fin m) ℂ ⧸ Ideal.span (Set.range fun (i : Fin m) ↦ (MvPolynomial.pderiv i) g))
-```
-
-<a id="def-crgfib-milnorbouquet"></a>
-**`CRGFIB.MilnorBouquet`** (line 42). **cited: Milnor 1968, Theorem 6.5 with 7.2, and Lemma 9.4**; that the number of spheres is the length of a ring: V.
-
-```lean
-def CRGFIB.MilnorBouquet : Prop :=
-∀ (m N : ℕ) (w : Fin m → ℕ) (g : MvPolynomial (Fin m) ℂ),
-  2 ≤ m →
-    (∀ (i : Fin m), 0 < w i) →
-      MvPolynomial.IsWeightedHomogeneous w g N →
-        (∀ (x : Fin m → ℂ), NCL.Dat.grad g x = 0 ↔ x = 0) →
-          PaperIV.HomotopyEquivalent (CRGFIB.Fib g) (PaperIV.SphereWedge (m - 1) (CRGFIB.milnorNumber g))
-```
-
-Uses: [`PaperIV.wedgeRelation`](#def-paperiv-wedgerelation), [`PaperIV.UnitSphere`](#def-paperiv-unitsphere), [`PaperIV.SphereWedge`](#def-paperiv-spherewedge), [`CRGFIB.milnorNumber`](#def-crgfib-milnornumber), [`CRGFIB.Fib`](#def-crgfib-fib), [`NCL.Dat.grad`](VERIFY-DEFINITIONS.md#def-ncl-dat-grad), [`PaperIV.HomotopyEquivalent`](#def-paperiv-homotopyequivalent).
 
 ### File `Library/MilnorTools/StSumZeroOfLt.lean`
 
@@ -3996,7 +3972,7 @@ fun {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimen
 ### File `MilnorFibres/ShortProofs/QuotedCycles.lean`
 
 <a id="def-milnorfibres-quotedcycles-crit"></a>
-**`MilnorFibres.QuotedCycles.Crit`** (line 51). The vectors `x ≠ 0` whose points `[x]` are critical points of the map `[x] ↦ [f(x)]`: its differential `V/ℂx → V/ℂf(x)` at `[x]` is not surjective.
+**`MilnorFibres.QuotedCycles.Crit`** (line 49). The vectors `x ≠ 0` whose points `[x]` are critical points of the map `[x] ↦ [f(x)]`: its differential `V/ℂx → V/ℂf(x)` at `[x]` is not surjective.
 
 ```lean
 def MilnorFibres.QuotedCycles.Crit : {ι : Type} →
@@ -4009,7 +3985,7 @@ fun {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι ℂ} {
 Uses: [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.EvenMapRemarks.Dq`](#def-milnorfibres-evenmapremarks-dq).
 
 <a id="def-milnorfibres-quotedcycles-postcrit"></a>
-**`MilnorFibres.QuotedCycles.PostCrit`** (line 54). The vectors over the post-critical set `⋃_{j ≥ 1} F^j(C_F)` of the map `F[x] = [f(x)]`.
+**`MilnorFibres.QuotedCycles.PostCrit`** (line 52). The vectors over the post-critical set `⋃_{j ≥ 1} F^j(C_F)` of the map `F[x] = [f(x)]`.
 
 ```lean
 def MilnorFibres.QuotedCycles.PostCrit : {ι : Type} →
@@ -4022,7 +3998,7 @@ fun {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι ℂ} {
 Uses: [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.QuotedCycles.Crit`](#def-milnorfibres-quotedcycles-crit).
 
 <a id="def-milnorfibres-quotedcycles-pcf"></a>
-**`MilnorFibres.QuotedCycles.PCF`** (line 57). `F` is post-critically finite: the post-critical set is a proper algebraic subset of the projective space, the zero set of homogeneous polynomials.
+**`MilnorFibres.QuotedCycles.PCF`** (line 55). `F` is post-critically finite: the post-critical set is a proper algebraic subset of the projective space, the zero set of homogeneous polynomials.
 
 ```lean
 def MilnorFibres.QuotedCycles.PCF : {ι : Type} →
@@ -4037,7 +4013,7 @@ fun {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι ℂ} {
 Uses: [`MilnorFibres.QuotedCycles.PostCrit`](#def-milnorfibres-quotedcycles-postcrit).
 
 <a id="def-milnorfibres-quotedcycles-dcyc"></a>
-**`MilnorFibres.QuotedCycles.Dcyc`** (line 69). The differential of `F^a` at the point `[p]`, where `f^a(p) = p`: the map of `V/ℂp` that `d(f^a)_p` induces.
+**`MilnorFibres.QuotedCycles.Dcyc`** (line 67). The differential of `F^a` at the point `[p]`, where `f^a(p) = p`: the map of `V/ℂp` that `d(f^a)_p` induces.
 
 ```lean
 def MilnorFibres.QuotedCycles.Dcyc : {ι : Type} →
@@ -4054,60 +4030,6 @@ fun {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomial ι ℂ} {
 ```
 
 Uses: [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf).
-
-<a id="def-milnorfibres-quotedcycles-leall"></a>
-**`MilnorFibres.QuotedCycles.LeAll`** (line 73). **CITED HYPOTHESIS.** V.
-
-```lean
-def MilnorFibres.QuotedCycles.LeAll : Prop :=
-∀ (ι : Type) [inst : Fintype ι] [inst_1 : DecidableEq ι] (d : ℕ) (f : ι → MvPolynomial ι ℂ)
-  (hf : ∀ (i : ι), (f i).IsHomogeneous d),
-  2 ≤ Fintype.card ι →
-    2 ≤ d →
-      (∀ (x : ι → ℂ), MilnorFibres.EvenMapRemarks.Qf f x = 0 → x = 0) →
-        MilnorFibres.QuotedCycles.PCF hf →
-          ∀ (a : ℕ) (p : ι → ℂ) (hp : (MilnorFibres.EvenMapRemarks.Qf f)^[a] p = p),
-            1 ≤ a → p ≠ 0 → ∀ (μ : ℂ), (MilnorFibres.QuotedCycles.Dcyc hf hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖
-```
-
-Uses: [`MilnorFibres.QuotedCycles.Dcyc`](#def-milnorfibres-quotedcycles-dcyc), [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.QuotedCycles.PCF`](#def-milnorfibres-quotedcycles-pcf).
-
-<a id="def-milnorfibres-quotedcycles-leplane"></a>
-**`MilnorFibres.QuotedCycles.LePlane`** (line 78). **CITED HYPOTHESIS.** V.
-
-```lean
-def MilnorFibres.QuotedCycles.LePlane : Prop :=
-∀ (ι : Type) [inst : Fintype ι] [inst_1 : DecidableEq ι] (d : ℕ) (f : ι → MvPolynomial ι ℂ)
-  (hf : ∀ (i : ι), (f i).IsHomogeneous d),
-  Fintype.card ι = 3 →
-    2 ≤ d →
-      (∀ (x : ι → ℂ), MilnorFibres.EvenMapRemarks.Qf f x = 0 → x = 0) →
-        MilnorFibres.QuotedCycles.PCF hf →
-          ∀ (a : ℕ) (p : ι → ℂ) (hp : (MilnorFibres.EvenMapRemarks.Qf f)^[a] p = p),
-            1 ≤ a → p ≠ 0 → ∀ (μ : ℂ), (MilnorFibres.QuotedCycles.Dcyc hf hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖
-```
-
-Uses: [`MilnorFibres.QuotedCycles.Dcyc`](#def-milnorfibres-quotedcycles-dcyc), [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.QuotedCycles.PCF`](#def-milnorfibres-quotedcycles-pcf).
-
-<a id="def-milnorfibres-quotedcycles-leoutside"></a>
-**`MilnorFibres.QuotedCycles.LeOutside`** (line 83). **CITED HYPOTHESIS.** The same paper of Le (2022), Theorem 2: "Let `f` be a post-critically algebraic endomorphism of `CP^n` of degree `d ≥ 2` and `λ` be an eigenvalue of `f` along a periodic cycle outside the post-critical set.
-
-```lean
-def MilnorFibres.QuotedCycles.LeOutside : Prop :=
-∀ (ι : Type) [inst : Fintype ι] [inst_1 : DecidableEq ι] (d : ℕ) (f : ι → MvPolynomial ι ℂ)
-  (hf : ∀ (i : ι), (f i).IsHomogeneous d),
-  2 ≤ Fintype.card ι →
-    2 ≤ d →
-      (∀ (x : ι → ℂ), MilnorFibres.EvenMapRemarks.Qf f x = 0 → x = 0) →
-        MilnorFibres.QuotedCycles.PCF hf →
-          ∀ (a : ℕ) (p : ι → ℂ) (hp : (MilnorFibres.EvenMapRemarks.Qf f)^[a] p = p),
-            1 ≤ a →
-              p ≠ 0 →
-                (∀ (j : ℕ), (MilnorFibres.EvenMapRemarks.Qf f)^[j] p ∉ MilnorFibres.QuotedCycles.PostCrit hf) →
-                  ∀ (μ : ℂ), (MilnorFibres.QuotedCycles.Dcyc hf hp).HasEigenvalue μ → 1 < ‖μ‖
-```
-
-Uses: [`MilnorFibres.QuotedCycles.Dcyc`](#def-milnorfibres-quotedcycles-dcyc), [`MilnorFibres.EvenMapRemarks.Qf`](#def-milnorfibres-evenmapremarks-qf), [`MilnorFibres.QuotedCycles.PostCrit`](#def-milnorfibres-quotedcycles-postcrit), [`MilnorFibres.QuotedCycles.PCF`](#def-milnorfibres-quotedcycles-pcf).
 
 ### File `MilnorFibres/ShortProofs/QuotientByW.lean`
 

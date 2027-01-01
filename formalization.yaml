@@ -60,13 +60,13 @@ related_formalizations:
     note: "134 files of Library/ThirdParty/ are changed copies: the theorem of Jordan and Schoenflies (128 of them by Álvaro Begué), under the Apache License 2.0."
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: "adapts"
-    note: "21 files of Library/ThirdParty/ and parts of 3 other files are changed copies from this library, under the Apache License 2.0."
+    note: "21 files of Library/ThirdParty/ and parts of 4 other files are changed copies from this library, under the Apache License 2.0."
   - id: "https://github.com/google-deepmind/formal-papers-2026"
     relationship: "adapts"
     note: "Library/SemialgProj/Qea.lean and Library/SemialgProj/Qeb.lean are changed copies, by Yu Wang and contributors, under the Apache License 2.0."
 
 status:
-  scope: "Compared: Theorems 1.1 (with the statement that a two-colouring exists, without the remark that the diagram is a tree) and 1.2, for the levels m >= 2 and the even levels, and the existence of the data that they take as given, as stated from Mathlib alone in Challenge.lean, the module that the comparator checks. Nothing is claimed for m = 1: there the second part of Theorem 1.1 is open for the types E_6, E_7, E_8, F_4 and H_4. The other numbered statements of the paper have Lean theorems elsewhere in the repository and are not part of the comparison. Remark 6.9, Remark 9.1 and Proposition 9.2 (2) have published theorems as named hypotheses; no compared theorem uses them. The proofs use only the axioms propext, Quot.sound and Classical.choice."
+  scope: "Compared: Theorems 1.1 (with the statement that a two-colouring exists, without the remark that the diagram is a tree) and 1.2, for the levels m >= 2 and the even levels, and the existence of the data that they take as given, as stated from Mathlib alone in Challenge.lean, the module that the comparator checks. Nothing is claimed for m = 1: there the second part of Theorem 1.1 is open for the types E_6, E_7, E_8, F_4 and H_4. The other numbered statements of the paper have Lean theorems elsewhere in the repository and are not part of the comparison. No theorem that MilnorFibres/CLAIMS.tsv lists has a published theorem as a hypothesis. The proofs use only the axioms propext, Quot.sound and Classical.choice."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

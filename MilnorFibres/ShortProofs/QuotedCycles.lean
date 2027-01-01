@@ -6,37 +6,35 @@ module
 
 public import MilnorFibres.ShortProofs.EvenMapRemarks
 public import Library.MilnorBase.Koszul.DeformationForParking
+public import Library.LeDirect.Cone
 
 @[expose] public section
 
 /-!
-# Remark 6.9: the eigenvalues along the cycles of the induced map, relative to the quoted theorems of Le
+# Remark 6.9: the eigenvalues along the cycles of the induced map
 
 PRINTED TEXT (Remark 6.9). "The map $q$ induces a holomorphic map of $\PP(\VC)$. [...] So it is a post-critically finite map, and the periodic points of such maps have a general theory. [...] The statement itself also follows from the general theory: for the cycles off the mirrors, and for all cycles if $n=3$, from two theorems of Le [Le2022, Theorems 1 and 2], and for all cycles and all $n$ from his recent preprint [Le2026]. These results say that each eigenvalue of the differential along the cycle is zero or has an absolute value greater than one, and $dq^r_p(p)=\kappa^rp$ at a fixed point $p$ of $q^r$."
 
-CITED HYPOTHESES (named, never axioms; none of them is proved here).
-`LeOutside`: V. T. Le, Periodic points of post-critically algebraic holomorphic endomorphisms, Ergodic Theory Dynam. Systems 42 (2022), no. 7, 2382-2414, doi 10.1017/etds.2021.48, Theorem 2 in arXiv:1906.04097v2.
-`LePlane`: the same paper, Theorem 1.
-`LeAll`: V. T. Le, Periodic cycles of post-critically finite endomorphisms are either super-saddle or repelling, preprint, arXiv:2611.35828v1, 26 November 2026, Main Theorem. This is a preprint, not a refereed paper.
+THE QUOTED THEOREMS. The printed text infers the sentence on the eigenvalues from three theorems of Le: V. T. Le, Periodic points of post-critically algebraic holomorphic endomorphisms, Ergodic Theory Dynam. Systems 42 (2022), no. 7, 2382-2414, doi 10.1017/etds.2021.48, Theorems 1 and 2 in arXiv:1906.04097v2; and V. T. Le, Periodic cycles of post-critically finite endomorphisms are either super-saddle or repelling, preprint, arXiv:2611.35828v1, 26 November 2026, Main Theorem. They are for all post-critically finite maps. They are not proved here, and they are not hypotheses: for the map that `q` induces, `cycles` is proved directly, in (5) below.
 
-HAND PROOF of the part that is proved here.
+HAND PROOF.
 (1) A homogeneous polynomial map `f` of `ℂ^n` of a degree `D ≥ 1` that is zero only at `0` is onto (`onto`). Let `c ≠ 0`, `c_k ≠ 0`. If no `x ≠ 0` has `f(x) ∈ ℂc`, then the forms `c_k f_i - c_i f_k` have no common zero but `0`. So these `n` forms are a regular sequence. But the form with `i = k` is `0`, and `0` is not regular modulo a proper ideal. So some `x ≠ 0` has `f(x) = μc`; here `μ ≠ 0`, and a multiple of `x` has the value `c`.
 (2) `q` maps each mirror `H = {u = 0}` onto itself (`mirror_onto`). Let `π` be a linear projection to `H` along a vector `e`. The map `f(z) = q(π z) + u(z)^κ e` is homogeneous of the degree `κ`. As `q(H) ⊂ H`, `u(f(z)) = u(z)^κ u(e)`. So `f(z) ∈ H` only for `z ∈ H`, and there `f = q`. So `f` is zero only at `0`. By (1) `f` is onto, and each point of `H` is a value of `q` on `H`.
 (3) The critical points of the induced map `F` are the points of the mirrors (`crit_eq`). Off the mirrors the differential is bijective (`projective_map`). At a point `x` of the mirror of `u` the image of `dq_x` is in the mirror, because `u^(m+1)` divides `u ∘ q`, and `q(x)` is in the mirror. So `dq_x` is not onto modulo `q(x)`.
 (4) By (2) and (3) `⋃_{j≥1} F^j(C_F)` is the union of the mirrors (`postcrit_eq`). This is the zero set of the product of the linear forms of the positive roots. So `F` is post-critically finite (`induced_pcf`).
-(5) `cycles`: apply the hypothesis to `F` and to `a = r`. If `p` is on no mirror, then no `q^j(p)` is on a mirror, since otherwise `p = q^(rj)(p)` is on it. If `n = 1`, the projective space is a point and there is no eigenvalue. An eigenvalue `1` of `d(q^r)_p` on `V_C` gives the eigenvalue `1` on `V_C/ℂp`, since `d(q^r)_p(p) = κ^r p` and `κ^r ≠ 1` (`iterate_euler`); but `1` is not `0`, and `|1| > 1` is false.
+(5) `cycles`. Let `H` be the set of the linear forms of the positive roots. By Proposition 6.1 and the facts of the module EvenMap, `q` is homogeneous of the degree `κ ≥ 2` and zero only at `0`, `u^(m+1)` divides `u ∘ q` for `u ∈ H`, and `dq_x` is bijective on `Y_x`, the intersection of the mirrors through `x` (`isReflMap`). For each such map there is one `s > 1` for all `r ≥ 1` and all `p ≠ 0` with `q^r(p) = p`: each eigenvalue of the map of `V/ℂp` that `d(q^r)_p` induces is `0` or has an absolute value `≥ s^r`, and its kernel has the dimension `n - dim Y_p`. The proof lifts holomorphic disks along the cycle and uses the estimate of Cauchy; it is in words in `Library/LeDirect/` (the modules Expansion, Bounds and Cone). If `p` is on no mirror, then `Y_p = V`, so the kernel is `0` and `0` is no eigenvalue (`cycle_expansion`). An eigenvalue `1` of `d(q^r)_p` on `V_C` gives the eigenvalue `1` on `V_C/ℂp`, since `d(q^r)_p(p) = κ^r p` and `κ^r ≠ 1` (`iterate_euler`); but `1` is not `0`, and `|1| > 1` is false.
 
 FIDELITY. A holomorphic endomorphism of `P^N` of the degree `d` is given by `N + 1` forms `f_i` of the degree `d` in `N + 1` variables without a common zero but `0`; `ι` is the set of the variables, so `N + 1 = card ι`. `Dq hf x` is the linear map `V/ℂx → V/ℂf(x)` of `df_x`, the differential at `[x]`.
-`Crit`: the vectors over the critical set, where the differential is not surjective (the definition of Le 2022). `PostCrit`: the vectors over `⋃_{j≥1} F^j(C_F)`. `PCF`: this set is the zero set of homogeneous polynomials that are not all zero on the whole space. Le 2022 asks that the set is algebraic of codimension one, Le 2026 that its closure is a proper algebraic set. The condition `PCF` implies both: an algebraic set is closed; and `C_F` is a hypersurface for `d ≥ 2`, `F` is finite, so the set is a union of hypersurfaces. So the three hypotheses do not say more than the theorems of Le.
-A periodic point `[x]` with `F^a[x] = [x]` has a representative `p` with `f^a(p) = p` (`lift_periodic`, proved). For this `p` the differential of `F^a` at `[p]` is the map `Dcyc` of `V/ℂp` that `d(f^a)_p` induces, without a factor. So "eigenvalue along the cycle" is an eigenvalue of `Dcyc`. The quoted theorems are for all periods `a ≥ 1` (`LeAll`), or for the smallest period (Le 2022). An eigenvalue for a multiple `a = s a_0` of the smallest period `a_0` is a power `λ^s` of an eigenvalue `λ` for `a_0`, so `λ = 0` or `|λ| > 1` gives the same for `λ^s`.
-`q` is any polynomial map with the properties `EVEN.IsQ` of Proposition 6.1 and components of the degree `κ = (m/2)h + 1`; `m ≥ 2` is even. `CLHREAL.PR cs` are the positive roots, `pr M u` is the form `⟨u, ·⟩`. `cycles` has the three cases of the printed text as three clauses, each with its own hypothesis, and in each clause also the conclusion for statement (1) of Theorem 6.8. That statement has a proof without a cited theorem in the module PeriodicPoints. `induced_pcf`, `postcrit_eq` and `lift_periodic` have no cited hypothesis.
+`Crit`: the vectors over the critical set, where the differential is not surjective (the definition of Le 2022). `PostCrit`: the vectors over `⋃_{j≥1} F^j(C_F)`. `PCF`: this set is the zero set of homogeneous polynomials that are not all zero on the whole space. Le 2022 asks that the set is algebraic of codimension one, Le 2026 that its closure is a proper algebraic set. The condition `PCF` implies both: an algebraic set is closed; and `C_F` is a hypersurface for `d ≥ 2`, `F` is finite, so the set is a union of hypersurfaces.
+A periodic point `[x]` with `F^a[x] = [x]` has a representative `p` with `f^a(p) = p` (`lift_periodic`, proved). For this `p` the differential of `F^a` at `[p]` is the map `Dcyc` of `V/ℂp` that `d(f^a)_p` induces, without a factor. So "eigenvalue along the cycle" is an eigenvalue of `Dcyc`. `cycles` is for all periods `r ≥ 1`, not only for the smallest one.
+`q` is any polynomial map with the properties `EVEN.IsQ` of Proposition 6.1 and components of the degree `κ = (m/2)h + 1`; `m ≥ 2` is even. `CLHREAL.PR cs` are the positive roots, `pr M u` is the form `⟨u, ·⟩`. `cycles` has the three cases of the printed text as three clauses, and in each clause also the conclusion for statement (1) of Theorem 6.8, which has another proof in the module PeriodicPoints. The second clause is a part of the third one. No theorem of this file has a cited hypothesis.
 
 AI reader verdicts:
-- `MilnorFibres.QuotedCycles.cycles`: SAME as its part of Remark 6.9, the eigenvalues along the cycles: the three printed cases (off all mirrors; n = 3; all n), each relative to its cited theorem of Le, give 0 or |mu| > 1 and that 1 is no eigenvalue. Off the mirrors |mu| > 1. The printed formula dq^r_p(p) = kappa^r p is not in it; it is in `MilnorFibres.EvenMapRemarks.iterate_euler`.
+- `MilnorFibres.QuotedCycles.cycles` (the verdict is on the earlier form, in which each of the three cases had its theorem of Le as a hypothesis; the three hypotheses are removed, and nothing else changed): SAME as its part of Remark 6.9, the eigenvalues along the cycles: the three printed cases (off all mirrors; n = 3; all n), each relative to its cited theorem of Le, give 0 or |mu| > 1 and that 1 is no eigenvalue. Off the mirrors |mu| > 1. The printed formula dq^r_p(p) = kappa^r p is not in it; it is in `MilnorFibres.EvenMapRemarks.iterate_euler`.
 - `MilnorFibres.QuotedCycles.induced_pcf`: SAME as its part of Remark 6.9, "So it is a post-critically finite map": the post-critical set is a proper closed algebraic cone. No cited theorem is used. The paper prints no definition of the term.
 - `MilnorFibres.QuotedCycles.postcrit_eq`: DIFFERENT from the printed text, a supporting result: the paper says only that the singular points are on the mirrors and that q maps each mirror to itself. The theorem says that the post-critical set is equal to the union of the mirrors, which is more than the paper infers, but it states neither printed fact; both are in `MilnorFibres.EvenMapRemarks.projective_map`.
 - `MilnorFibres.QuotedCycles.lift_periodic`: DIFFERENT from the printed text, a supporting result: it turns a cycle of the map of the projective space into a fixed vector of q^r, which the remark uses without saying so.
-The reader is a separate AI reader. It read the Lean statements and their definitions without the printed text and without the proofs, and its reading was then compared with the printed text. The reader did not compare the three cited hypotheses with the papers of Le. The quotations above were compared with the cited arXiv versions.
+The reader is a separate AI reader. It read the Lean statements and their definitions without the printed text and without the proofs, and its reading was then compared with the printed text.
 -/
 set_option autoImplicit false
 noncomputable section
@@ -44,7 +42,7 @@ open MvPolynomial (eval X C rename)
 namespace MilnorFibres.QuotedCycles
 open MilnorFibres.EvenMapRemarks (Qf Dq ev_ana Qf_diff Qf_hom euler_of_scale iter_facts projective_map iterate_euler)
 
-/-! ### The quoted theorems of Le -/
+/-! ### Post-critically finite maps and the differential along a cycle -/
 section Cited
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
@@ -69,21 +67,6 @@ theorem iter_span {f : ι → MvPolynomial ι ℂ} {d : ℕ} (hf : ∀ i, (f i).
 /-- the differential of `F^a` at the point `[p]`, where `f^a(p) = p`: the map of `V/ℂp` that `d(f^a)_p` induces -/
 def Dcyc {f : ι → MvPolynomial ι ℂ} {d : ℕ} (hf : ∀ i, (f i).IsHomogeneous d) {a : ℕ} {p : ι → ℂ} (hp : (Qf f)^[a] p = p) :
     Module.End ℂ ((ι → ℂ) ⧸ Submodule.span ℂ {p}) := Submodule.mapQ _ _ (fderiv ℂ ((Qf f)^[a]) p).toLinearMap (iter_span hf hp)
-
-/-- **CITED HYPOTHESIS.** V. T. Le, Periodic cycles of post-critically finite endomorphisms are either super-saddle or repelling, preprint, arXiv:2611.35828v1 (2026), Main Theorem:
-"Let `f : P^N → P^N` be a post-critically finite endomorphism of degree `d ≥ 2`. If `f^a(p) = p` for some `a ≥ 1`, then every eigenvalue of `D_p f^a` is zero or has modulus greater than one." -/
-def LeAll : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (d : ℕ) (f : ι → MvPolynomial ι ℂ) (hf : ∀ i, (f i).IsHomogeneous d), 2 ≤ Fintype.card ι → 2 ≤ d → (∀ x, Qf f x = 0 → x = 0) → PCF hf →
-  ∀ (a : ℕ) (p : ι → ℂ) (hp : (Qf f)^[a] p = p), 1 ≤ a → p ≠ 0 → ∀ μ : ℂ, (Dcyc hf hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖
-
-/-- **CITED HYPOTHESIS.** V. T. Le, Periodic points of post-critically algebraic holomorphic endomorphisms, Ergodic Theory Dynam. Systems 42 (2022), 2382-2414, Theorem 1 (numbers of arXiv:1906.04097):
-"Let `f` be a post-critically algebraic endomorphism of `CP²` of degree `d ≥ 2` and `λ` be an eigenvalue of `f` along a periodic cycle. Then either `λ = 0` or `|λ| > 1`." -/
-def LePlane : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (d : ℕ) (f : ι → MvPolynomial ι ℂ) (hf : ∀ i, (f i).IsHomogeneous d), Fintype.card ι = 3 → 2 ≤ d → (∀ x, Qf f x = 0 → x = 0) → PCF hf →
-  ∀ (a : ℕ) (p : ι → ℂ) (hp : (Qf f)^[a] p = p), 1 ≤ a → p ≠ 0 → ∀ μ : ℂ, (Dcyc hf hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖
-
-/-- **CITED HYPOTHESIS.** The same paper of Le (2022), Theorem 2:
-"Let `f` be a post-critically algebraic endomorphism of `CP^n` of degree `d ≥ 2` and `λ` be an eigenvalue of `f` along a periodic cycle outside the post-critical set. Then `|λ| > 1`." -/
-def LeOutside : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (d : ℕ) (f : ι → MvPolynomial ι ℂ) (hf : ∀ i, (f i).IsHomogeneous d), 2 ≤ Fintype.card ι → 2 ≤ d → (∀ x, Qf f x = 0 → x = 0) → PCF hf →
-  ∀ (a : ℕ) (p : ι → ℂ) (hp : (Qf f)^[a] p = p), 1 ≤ a → p ≠ 0 → (∀ j, (Qf f)^[j] p ∉ PostCrit hf) → ∀ μ : ℂ, (Dcyc hf hp).HasEigenvalue μ → 1 < ‖μ‖
 
 /-- each periodic point of `F` is `[p]` with `f^a(p) = p`: a vector `x ≠ 0` with `f^a(x) ∈ ℂx` has a multiple that `f^a` fixes -/
 theorem lift_periodic {f : ι → MvPolynomial ι ℂ} {d : ℕ} (hf : ∀ i, (f i).IsHomogeneous d) (hd : 2 ≤ d) (h0 : ∀ x, Qf f x = 0 → x = 0) {a : ℕ} (ha : 1 ≤ a) {x : ι → ℂ} (hx : x ≠ 0)
@@ -171,6 +154,7 @@ theorem onto {ι : Type} [Fintype ι] [DecidableEq ι] {D : ℕ} (hD : 1 ≤ D) 
 /-! ### The map `q` -/
 open F1 F16 F18 F74 CLJUMP CLSTAB CLCHART VIII10A CLHALF CLFOLDOPP
 open MilnorFibres.EvenMap
+open LeDirect (IsReflMap meet projReturn)
 attribute [local instance] FLATFORM.fin_refl
 variable {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B} [Group W] [Finite W] {cs : CoxeterSystem M W} {χ : Bicolouring cs} {m : ℕ}
 
@@ -313,60 +297,78 @@ theorem induced_pcf (hM : F16.IsIrreducible M) (hm : 1 ≤ m) (he : Even m) {q :
     simp only [Set.mem_singleton_iff, forall_eq, Set.mem_setOf_eq, hev]
     exact and_iff_right hy
 
-/-- **Remark 6.9, the sentence on the eigenvalues, relative to the quoted theorems of Le.** For a fixed point `p ≠ 0` of `q^r`: each eigenvalue of the differential of the induced map along the cycle of `[p]` is `0` or has an absolute value `> 1`
-(1) if `[p]` is on no mirror (then it is `> 1`), by Theorem 2 of Le 2022; (2) if `n = 3`, by Theorem 1 of Le 2022; (3) always, by the Main Theorem of Le 2026. In each case `1` is not an eigenvalue of `d(q^r)_p`. -/
-theorem cycles (hM : F16.IsIrreducible M) (hm : 2 ≤ m) (he : Even m) {q : B → MvPolynomial B ℂ} (hq : ∀ i, (q i).IsHomogeneous (m / 2 * χ.order + 1)) (hQ : EVEN.IsQ cs χ m fun z i => eval z (q i))
-    {r : ℕ} (hr : 1 ≤ r) {p : B → ℂ} (hp0 : p ≠ 0) (hp : (Qf q)^[r] p = p) :
-    (LeOutside → (∀ u ∈ CLHREAL.PR cs, pr M u p ≠ 0) → (∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → 1 < ‖μ‖) ∧ ∀ v, fderiv ℂ ((Qf q)^[r]) p v = v → v = 0) ∧
-    (LePlane → Fintype.card B = 3 → (∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖) ∧ ∀ v, fderiv ℂ ((Qf q)^[r]) p v = v → v = 0) ∧
-    (LeAll → (∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖) ∧ ∀ v, fderiv ℂ ((Qf q)^[r]) p v = v → v = 0) := by
-  have hm1 : 1 ≤ m := by omega
-  have h0 : ∀ x, Qf q x = 0 → x = 0 := fun x hx => zero_only hM hm1 he hq hQ fun i => congrFun hx i
-  have hmir := (projective_map hM hm1 he hq hQ).2.2.2.1
-  have hpcf := induced_pcf hM hm1 he hq hQ
+open Classical in
+/-- the map `q` has the three properties that the direct proof uses; the forms are the positive roots -/
+theorem isReflMap (hM : F16.IsIrreducible M) (hm : 1 ≤ m) (he : Even m) {q : B → MvPolynomial B ℂ} (hq : ∀ i, (q i).IsHomogeneous (m / 2 * χ.order + 1))
+    (hQ : EVEN.IsQ cs χ m fun z i => eval z (q i)) : IsReflMap ((CLHREAL.PR cs).image (pr M)) m (m / 2 * χ.order + 1) (Qf q) where
+  smooth := contDiff_pi.2 fun i => contDiff_iff_contDiffAt.2 fun z => (ev_ana q z i).contDiffAt
+  homog := fun t x => Qf_hom hq t x
+  dvd := by
+    intro b hb
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.1 hb
+    obtain ⟨r, hr⟩ := dvd_all_roots hM hm he hQ ((CLHREAL.mem_PR cs).1 hu).1
+    refine ⟨fun z => eval z r, fun z => (ev_ana (fun _ : B => r) z hM.1.some).differentiableAt, fun z => ?_⟩
+    have h2 := congrArg (eval z) hr
+    rw [map_sum, map_mul, map_pow, NFEXP.eval_lf] at h2
+    rw [pr_exp, ← h2]; exact Finset.sum_congr rfl fun j _ => by rw [map_mul, MvPolynomial.eval_C]
+  zero := fun x hx => zero_only hM hm he hq hQ fun i => congrFun hx i
+  inj := by
+    intro x v hv h0
+    refine (Yx_bij hM hm he hq hQ x).injOn (fun u hu hx => hv (pr M u) (Finset.mem_image_of_mem _ hu) hx) (fun u _ _ => map_zero _) ?_
+    rw [map_zero]; exact h0
+
+/-- **The eigenvalues along the cycles, with a uniform constant and no cited theorem.** One `s > 1` serves for all `r ≥ 1` and all `p ≠ 0` with
+`q^r(p) = p`: each eigenvalue of the differential of the induced map along the cycle of `[p]` is `0` or has an absolute value at least `s ^ r`, and
+it is not `0` if `p` is on no mirror. -/
+theorem cycle_expansion (hM : F16.IsIrreducible M) (hm : 1 ≤ m) (he : Even m) {q : B → MvPolynomial B ℂ} (hq : ∀ i, (q i).IsHomogeneous (m / 2 * χ.order + 1))
+    (hQ : EVEN.IsQ cs χ m fun z i => eval z (q i)) :
+    ∃ s : ℝ, 1 < s ∧ ∀ (r : ℕ) (p : B → ℂ) (hp : (Qf q)^[r] p = p), 1 ≤ r → p ≠ 0 →
+      ∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → (μ = 0 ∨ s ^ r ≤ ‖μ‖) ∧ ((∀ u ∈ CLHREAL.PR cs, pr M u p ≠ 0) → s ^ r ≤ ‖μ‖) := by
+  classical
+  have hm2 : 2 ≤ m := by obtain ⟨k, hk⟩ := he; omega
   have hd : 2 ≤ m / 2 * χ.order + 1 := by
     have ho := SGINST.two_le_order cs χ hM
     have := Nat.mul_pos (show 0 < m / 2 by omega) (show 0 < χ.order by omega); omega
-  -- `1` is no eigenvalue on `V`, if it is none on `V/ℂp`
-  have fin : (∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖) → ∀ v, fderiv ℂ ((Qf q)^[r]) p v = v → v = 0 := fun h => by
-    obtain ⟨-, hle, h1⟩ := iterate_euler hM hm hq hr hp
-    refine h1 hp0 fun v hv => ?_
+  have h := isReflMap hM hm he hq hQ
+  obtain ⟨s, hs, h1⟩ := h.projective hm hd
+  refine ⟨s, hs, fun r p hp hr hp0 μ hμ => ?_⟩
+  obtain ⟨h2, -, -, h5⟩ := h1 r p (by omega) hp0 hp
+  have h6 : Dcyc hq hp = projReturn h hp := rfl
+  rw [h6] at hμ
+  refine ⟨h5 μ hμ, fun hreg => (h5 μ hμ).resolve_left ?_⟩
+  rintro rfl
+  have htop : meet ((CLHREAL.PR cs).image (pr M)) p = ⊤ := by
+    rw [eq_top_iff]
+    intro v _ b hb hx
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.1 hb
+    exact absurd hx (hreg u hu)
+  rw [htop, finrank_top] at h2
+  have h7 : LinearMap.ker (projReturn h hp) = ⊥ := Submodule.finrank_eq_zero.1 (by omega)
+  obtain ⟨x, hx⟩ := hμ.exists_hasEigenvector
+  have h8 : x ∈ LinearMap.ker (projReturn h hp) := by rw [LinearMap.mem_ker, hx.apply_eq_smul, zero_smul]
+  rw [h7] at h8
+  exact hx.2 ((Submodule.mem_bot ℂ).1 h8)
+
+/-- **Remark 6.9, the sentence on the eigenvalues.** For a fixed point `p ≠ 0` of `q^r`: each eigenvalue of the differential of the induced map along the cycle of `[p]` is `0` or has an absolute value `> 1`
+(1) if `[p]` is on no mirror (then it is `> 1`); (2) if `n = 3`; (3) always. These are the three cases of the printed text, which infers them from three theorems of Le. Here they are proved without a cited theorem, and (2) is a
+part of (3). In each case `1` is not an eigenvalue of `d(q^r)_p`. -/
+theorem cycles (hM : F16.IsIrreducible M) (hm : 2 ≤ m) (he : Even m) {q : B → MvPolynomial B ℂ} (hq : ∀ i, (q i).IsHomogeneous (m / 2 * χ.order + 1)) (hQ : EVEN.IsQ cs χ m fun z i => eval z (q i))
+    {r : ℕ} (hr : 1 ≤ r) {p : B → ℂ} (hp0 : p ≠ 0) (hp : (Qf q)^[r] p = p) :
+    ((∀ u ∈ CLHREAL.PR cs, pr M u p ≠ 0) → (∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → 1 < ‖μ‖) ∧ ∀ v, fderiv ℂ ((Qf q)^[r]) p v = v → v = 0) ∧
+    (Fintype.card B = 3 → (∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖) ∧ ∀ v, fderiv ℂ ((Qf q)^[r]) p v = v → v = 0) ∧
+    ((∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖) ∧ ∀ v, fderiv ℂ ((Qf q)^[r]) p v = v → v = 0) := by
+  obtain ⟨s, hs, h1⟩ := cycle_expansion hM (by omega) he hq hQ
+  have hsr : 1 < s ^ r := one_lt_pow₀ hs (by omega)
+  have h2 : ∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖ := fun μ hμ => (h1 r p hp hr hp0 μ hμ).1.imp_right hsr.trans_le
+  -- `1` is no eigenvalue on `V`, because it is none on `V/ℂp`
+  have h3 : ∀ v, fderiv ℂ ((Qf q)^[r]) p v = v → v = 0 := by
+    obtain ⟨-, _, h4⟩ := iterate_euler hM hm hq hr hp
+    refine h4 hp0 fun v hv => ?_
     by_contra hv0
-    have h2 : (Dcyc hq hp).HasEigenvalue 1 := Module.End.hasEigenvalue_of_hasEigenvector (x := v) ⟨Module.End.mem_eigenspace_iff.2 (by rw [one_smul]; exact hv), hv0⟩
-    rcases h 1 h2 with h3 | h3
-    · exact one_ne_zero h3
-    · rw [norm_one] at h3; exact lt_irrefl _ h3
-  -- in rank one the projective space is a point
-  have rank1 : ¬ 2 ≤ Fintype.card B → ∀ μ : ℂ, ¬ (Dcyc hq hp).HasEigenvalue μ := fun hB μ hμ => by
-    obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector
-    obtain ⟨w, rfl⟩ := Submodule.Quotient.mk_surjective _ v
-    refine hv.2 ((Submodule.Quotient.mk_eq_zero _).2 ?_)
-    obtain ⟨k, hk⟩ : ∃ k, p k ≠ 0 := by by_contra h; push Not at h; exact hp0 (funext h)
-    have : Subsingleton B := Fintype.card_le_one_iff_subsingleton.1 (by omega)
-    refine Submodule.mem_span_singleton.2 ⟨w k / p k, funext fun i => ?_⟩
-    rw [Subsingleton.elim i k, Pi.smul_apply, smul_eq_mul, div_mul_cancel₀ _ hk]
-  refine ⟨fun H hreg => ?_, fun H h3 => ?_, fun H => ?_⟩
-  · have h1 : ∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → 1 < ‖μ‖ := fun μ hμ => by
-      by_cases hB : 2 ≤ Fintype.card B
-      · refine H B _ q hq hB hd h0 hpcf r p hp hr hp0 (fun j hj => ?_) μ hμ
-        rw [postcrit_eq hM hm1 he hq hQ] at hj
-        obtain ⟨-, u, hu, h2⟩ := hj
-        have h3 : ∀ s : ℕ, pr M u ((Qf q)^[s] ((Qf q)^[j] p)) = 0 := fun s => by
-          induction s with
-          | zero => exact h2
-          | succ s ih => rw [Function.iterate_succ_apply']; exact hmir u hu _ ih
-        obtain ⟨s, hs⟩ : ∃ s, s + j = r * j := ⟨r * j - j, Nat.sub_add_cancel (Nat.le_mul_of_pos_left _ (by omega))⟩
-        have h4 := h3 s
-        rw [← Function.iterate_add_apply, hs, Function.iterate_mul, Function.iterate_fixed hp] at h4
-        exact hreg u hu h4
-      · exact absurd hμ (rank1 hB μ)
-    exact ⟨h1, fin fun μ hμ => Or.inr (h1 μ hμ)⟩
-  · have h1 := H B _ q hq h3 hd h0 hpcf r p hp hr hp0
-    exact ⟨h1, fin h1⟩
-  · have h1 : ∀ μ : ℂ, (Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖ := fun μ hμ => by
-      by_cases hB : 2 ≤ Fintype.card B
-      · exact H B _ q hq hB hd h0 hpcf r p hp hr hp0 μ hμ
-      · exact absurd hμ (rank1 hB μ)
-    exact ⟨h1, fin h1⟩
+    have h5 : (Dcyc hq hp).HasEigenvalue 1 := Module.End.hasEigenvalue_of_hasEigenvector (x := v) ⟨Module.End.mem_eigenspace_iff.2 (by rw [one_smul]; exact hv), hv0⟩
+    rcases h2 1 h5 with h6 | h6
+    · exact one_ne_zero h6
+    · rw [norm_one] at h6; exact lt_irrefl _ h6
+  exact ⟨fun hreg => ⟨fun μ hμ => hsr.trans_le ((h1 r p hp hr hp0 μ hμ).2 hreg), h3⟩, fun _ => ⟨h2, h3⟩, h2, h3⟩
 end MilnorFibres.QuotedCycles
 end

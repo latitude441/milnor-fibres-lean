@@ -38,13 +38,13 @@ FIDELITY STATEMENT
 the wedge of `N` spheres of dimension `n-1`, where `N` is the number of the `(m-1)`-clusters (`P1OF.IsCl χ (m-1)`). The complex of the `m`-clusters (`R (Clus χ m)`) has the same type. Basic invariants of `W`
 exist, and for each system of them the degrees are positive, `d_i ↦ h+2-d_i` permutes them, and `N` is each of the two printed products.
 `matrix_group`: the link between the Coxeter group and the matrix group, steps 1 to 3, for each system of basic invariants of a finite Coxeter group.
-CITED HYPOTHESIS of `spheres_are_clusters`: `MilnorBouquet` (Milnor 1968, Theorem 6.5 with Section 9). The printed proof of Proposition 9.2 cites it, and also Milnor and Orlik 1970, Theorem 1; that theorem is proved
-(`CRGFIB.milnorOrlik`) and is not a hypothesis. `matrix_group` has no hypothesis of this kind.
+NO CITED HYPOTHESIS. The printed proof of Proposition 9.2 cites Milnor 1968, Theorem 6.5 with Section 9, and Milnor and Orlik 1970, Theorem 1; both are proved (`WLevel.milnorBouquet`,
+`CRGFIB.milnorOrlik`).
 NOT IN THIS FILE: the equivalence for the action of `μ_D` on the quotients, and the orbits of the faces; these are the theorems of `QuotientByW`.
 
 READER VERDICTS
 
-* `spheres_are_clusters`: WEAKER than the printed statement 9.1: Number of spheres, both products, d_i -> h+2-d_i and the count of (m-1)-clusters are all there. Missing: the mu_D-homotopy equivalence of cluster complex and {P=1}/W (only one common wedge type is given), and |Delta|/W = cluster complex. Conditional on two cited theorems (Milnor 1968; Milnor-Orlik 1970), which the paper cites too. This is the verdict on the earlier form; the second theorem is now proved and is no longer a hypothesis, and nothing else changed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
+* `spheres_are_clusters`: WEAKER than the printed statement 9.1: Number of spheres, both products, d_i -> h+2-d_i and the count of (m-1)-clusters are all there. Missing: the mu_D-homotopy equivalence of cluster complex and {P=1}/W (only one common wedge type is given), and |Delta|/W = cluster complex. Conditional on two cited theorems (Milnor 1968; Milnor-Orlik 1970), which the paper cites too. This is the verdict on the earlier form; both theorems are now proved and are no longer hypotheses, and nothing else changed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 * `matrix_group`: WEAKER than the printed statement 9.1: {P=1}/W and {Pbar=1} are homeomorphic, but the map is not named: missing that it is induced by (p_1,...,p_n), and that it respects mu_D. Wider than the paper: any D, reducible W allowed. The Lean statement and its definitions were read alone, without the printed text and the proof, and then compared with the printed text.
 -/
 
@@ -316,7 +316,7 @@ theorem he_homeo {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [Topol
   exact ⟨v.toFun, v.invFun, v.left_inv, v.right_inv⟩
 
 /-- **Remark 9.1: the number of the spheres is the number of the `(m-1)`-clusters.** Hand proof and fidelity: the head of the file. -/
-theorem spheres_are_clusters (hMB : MilnorBouquet) (hM : IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (hm : 2 ≤ m) :
+theorem spheres_are_clusters (hM : IsIrreducible M) (χ : Bicolouring cs) {m : ℕ} (hm : 2 ≤ m) :
     -- a good form exists; for each good form `Q` the quotient `{Q = 1}/W` is a wedge of as many spheres of dimension `n - 1` as there are `(m-1)`-clusters
     (∃ Q : MvPolynomial B ℂ, IsGood cs (m * χ.order + 2) Q) ∧
     (∀ (Q : MvPolynomial B ℂ) (hQ : IsGood cs (m * χ.order + 2) Q),
@@ -339,7 +339,7 @@ theorem spheres_are_clusters (hMB : MilnorBouquet) (hM : IsIrreducible M) (χ : 
   have main : ∀ (Q : MvPolynomial B ℂ) (hQ : IsGood cs (m * χ.order + 2) Q),
       HomotopyEquivalent (QW cs (m * χ.order + 2) hQ.Lev) (SphereWedge (Fintype.card B - 1) {C : Finset ((B →₀ ℝ) × ℕ) | P1OF.IsCl χ (m - 1) C}.ncard) := fun Q hQ => by
     obtain ⟨f⟩ := hne
-    obtain ⟨N, -, h2, h3⟩ := QuotientFibre.number_of_spheres hMB Fintype.card_pos (isReflGroup cs) ⟨_, basicInv f⟩ (h := χ.order) (m := m) (by omega) (hsym f) (critForm hQ)
+    obtain ⟨N, -, h2, h3⟩ := QuotientFibre.number_of_spheres Fintype.card_pos (isReflGroup cs) ⟨_, basicInv f⟩ (h := χ.order) (m := m) (by omega) (hsym f) (critForm hQ)
     have : N = {C : Finset ((B →₀ ℝ) × ℕ) | P1OF.IsCl χ (m - 1) C}.ncard := by exact_mod_cast h2.trans (hcl f).symm
     rw [this] at h3
     exact he_homeo (quot_same hQ).some h3

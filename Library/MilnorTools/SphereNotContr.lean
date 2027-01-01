@@ -13,13 +13,13 @@ public import Library.ThirdParty.AlgebraicTopology.Singular.Sphere
 @[expose] public section
 
 /-!
-# Milnor fibres of weighted homogeneous polynomials: the cited theorems and the case of one variable
+# Milnor fibres of weighted homogeneous polynomials: the theorems of Milnor and of Milnor and Orlik as statements, and the case of one variable
 
 HAND PROOF. `one_var`: let `g(x) = a x^k` with `a ≠ 0`, `k > 0`, in one variable. Let `z₀^k = 1/a` and let `ζ` be a primitive `k`-th root of 1. The solutions of `g = 1` are the `k` different points `z₀ ζ^i`. The wedge of `k - 1` spheres of dimension 0 has `k` points: the base point and one more for each sphere (`card_wedge0`), because the sphere of dimension 0 has only the two points `1` and `-1` (`sph0`, `south_ne`). Both spaces are finite and discrete. Two such spaces with the same number of points are homeomorphic (`he_disc`), so they are homotopy equivalent.
 `hom_zero`: the partial derivatives of a homogeneous polynomial of degree `N ≥ 2` are homogeneous of degree `N - 1 ≥ 1`, so they are 0 at the origin.
 `he_iff` and `he_left` say that this notion of homotopy equivalence is that of the library and that it can be moved along a homeomorphism.
 
-FIDELITY. This is a support file. It proves no printed result of a paper. It names two published theorems as statements, not as axioms: `MilnorBouquet` (Milnor 1968, Theorem 6.5 with 7.2 and Lemma 9.4: the fibre is a wedge of spheres, and their number is the length of the ring modulo the partial derivatives) and `MilnorOrlik` (Milnor and Orlik 1970, Theorem 1: the formula for this number by the weights). A theorem that uses one of them has it as a hypothesis. `milnorNumber` uses the polynomial ring; the difference from the ring of the power series is explained at `MilnorBouquet`.
+FIDELITY. This is a support file. It proves no printed result of a paper. It names two published theorems as statements, not as axioms: `MilnorBouquet` (Milnor 1968, Theorem 6.5 with 7.2 and Lemma 9.4: the fibre is a wedge of spheres, and their number is the length of the ring modulo the partial derivatives) and `MilnorOrlik` (Milnor and Orlik 1970, Theorem 1: the formula for this number by the weights). Both are proved in this library, `WLevel.milnorBouquet` in `Library/PlaneBouquet/Plane.lean` and `CRGFIB.milnorOrlik` in `Library/MilnorTools/MilnorOrlikProved.lean`, and no theorem has one of them as a hypothesis. `milnorNumber` uses the polynomial ring; the difference from the ring of the power series is explained at `MilnorBouquet`.
 -/
 
 section
@@ -39,15 +39,15 @@ abbrev Fib {m : ℕ} (g : MvPolynomial (Fin m) ℂ) : Type := {x : Fin m → ℂ
 noncomputable def milnorNumber {m : ℕ} (g : MvPolynomial (Fin m) ℂ) : ℕ :=
   finrank ℂ (MvPolynomial (Fin m) ℂ ⧸ Ideal.span (Set.range fun i => pderiv i g))
 
-/-- **cited: Milnor 1968, Theorem 6.5 with 7.2, and Lemma 9.4**; that the number of spheres is the length of a ring:
-V. P. Palamodov, Multiplicity of holomorphic mappings, Funct. Anal. Appl. 1 (1967), 218-226. The cited length is that of the ring of
+/-- **Milnor 1968, Theorem 6.5 with 7.2, and Lemma 9.4**, as a statement; it is proved in `WLevel.milnorBouquet`. That the number of spheres is the length of a ring:
+V. P. Palamodov, Multiplicity of holomorphic mappings, Funct. Anal. Appl. 1 (1967), 218-226. The length in the literature is that of the ring of
 convergent power series at 0 modulo the partial derivatives; `milnorNumber` uses the polynomial ring. The two lengths are equal here,
 because 0 is the only common zero of the partial derivatives. -/
 def MilnorBouquet : Prop :=
   ∀ (m N : ℕ) (w : Fin m → ℕ) (g : MvPolynomial (Fin m) ℂ), 2 ≤ m → (∀ i, 0 < w i) → IsWeightedHomogeneous w g N →
     (∀ x, grad g x = 0 ↔ x = 0) → HomotopyEquivalent (Fib g) (SphereWedge (m - 1) (milnorNumber g))
 
-/-- **cited: Milnor-Orlik 1970, Theorem 1** -/
+/-- **Milnor-Orlik 1970, Theorem 1**, as a statement; it is proved in `CRGFIB.milnorOrlik` -/
 def MilnorOrlik : Prop :=
   ∀ (m N : ℕ) (w : Fin m → ℕ) (g : MvPolynomial (Fin m) ℂ), 2 ≤ m → (∀ i, 0 < w i) → IsWeightedHomogeneous w g N →
     (∀ x, grad g x = 0 ↔ x = 0) → (milnorNumber g : ℚ) = ∏ i, ((N : ℚ) / w i - 1)

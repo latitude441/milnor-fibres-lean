@@ -1,6 +1,6 @@
 # Verification guide, second part: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.10`. Lean printed the statements for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.11`. Lean printed the statements for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 1.1 (after), text
 
@@ -3693,7 +3693,7 @@ Heading in `CORRESPONDENCE.md`: Remark 6.9
 >
 > For type $A$ and $m=2$ the map itself was known. For $\mathfrak S_N$ acting on the vectors with sum $0$, Crass [Crass2005, Theorems 4.1 to 4.3] constructed an equivariant map of degree $N+1$ of $\PP^{N-2}$ that maps each mirror to itself and is doubly critical on it, and he proved that it is the only one. By Remark 6.10 this is the map that $q$ induces for $m=2$. For type $A$ and all even levels the maps occur in [BuffEpsteinKoch2012, Section 3]. There a point $x$ with sum $0$ goes to the vector of the values $f(x_1),\dots,f(x_N)$ of the polynomial $f$ that has the critical points $x_i$ and for which these values have the sum $0$. Such maps preserve the subspaces on which the coordinates in given blocks are equal, and the restrictions are post-critically finite [BuffEpsteinKoch2012, Proposition 3]. The differentials at their fixed points are described in [BuffEpsteinKoch2012, Proposition 4]. If there are $N$ blocks of $k$ points, then the restriction has the degree $kN+1$, and the difference of two components is divisible by $(x_i-x_j)^{2k+1}$. So it is $q$ for $\mathfrak S_N$ and $m=2k$, up to a constant factor, again by Remark 6.10. What we add for these maps is the relation with the clusters and with the other types.
 
-**Status:** proved relative to a cited hypothesis. **Assumptions:** none, but cycles, which has one hypothesis for each of the three printed cases: Le 2022, Theorem 2 of arXiv:1906.04097v2, for the cycles off the mirrors (LeOutside); Theorem 1 of the same paper for n = 3 (LePlane); and the Main Theorem of the preprint Le 2026, arXiv:2611.35828v1, which is not refereed, for all cycles and all n (LeAll).
+**Status:** proved. **Assumptions:** none.
 
 `MilnorFibres.EvenMapRemarks.projective_map`, file `MilnorFibres/ShortProofs/EvenMapRemarks.lean`
 
@@ -3861,26 +3861,21 @@ theorem MilnorFibres.QuotedCycles.cycles {B W : Type} [Fintype B] [DecidableEq B
   {q : B → MvPolynomial B ℂ} (hq : ∀ (i : B), (q i).IsHomogeneous (m / 2 * χ.order + 1))
   (hQ : EVEN.IsQ cs χ m fun (z : B → ℂ) (i : B) ↦ (MvPolynomial.eval z) (q i)) {r : ℕ} (hr : 1 ≤ r) {p : B → ℂ}
   (hp0 : p ≠ 0) (hp : (MilnorFibres.EvenMapRemarks.Qf q)^[r] p = p) :
-  (MilnorFibres.QuotedCycles.LeOutside →
-      (∀ u ∈ CLHREAL.PR cs, (CLFOLDOPP.pr M u) p ≠ 0) →
-        (∀ (μ : ℂ), (MilnorFibres.QuotedCycles.Dcyc hq hp).HasEigenvalue μ → 1 < ‖μ‖) ∧
-          ∀ (v : B → ℂ), (fderiv ℂ (MilnorFibres.EvenMapRemarks.Qf q)^[r] p) v = v → v = 0) ∧
-    (MilnorFibres.QuotedCycles.LePlane →
-        Fintype.card B = 3 →
-          (∀ (μ : ℂ), (MilnorFibres.QuotedCycles.Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖) ∧
-            ∀ (v : B → ℂ), (fderiv ℂ (MilnorFibres.EvenMapRemarks.Qf q)^[r] p) v = v → v = 0) ∧
-      (MilnorFibres.QuotedCycles.LeAll →
+  ((∀ u ∈ CLHREAL.PR cs, (CLFOLDOPP.pr M u) p ≠ 0) →
+      (∀ (μ : ℂ), (MilnorFibres.QuotedCycles.Dcyc hq hp).HasEigenvalue μ → 1 < ‖μ‖) ∧
+        ∀ (v : B → ℂ), (fderiv ℂ (MilnorFibres.EvenMapRemarks.Qf q)^[r] p) v = v → v = 0) ∧
+    (Fintype.card B = 3 →
         (∀ (μ : ℂ), (MilnorFibres.QuotedCycles.Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖) ∧
-          ∀ (v : B → ℂ), (fderiv ℂ (MilnorFibres.EvenMapRemarks.Qf q)^[r] p) v = v → v = 0)
+          ∀ (v : B → ℂ), (fderiv ℂ (MilnorFibres.EvenMapRemarks.Qf q)^[r] p) v = v → v = 0) ∧
+      (∀ (μ : ℂ), (MilnorFibres.QuotedCycles.Dcyc hq hp).HasEigenvalue μ → μ = 0 ∨ 1 < ‖μ‖) ∧
+        ∀ (v : B → ℂ), (fderiv ℂ (MilnorFibres.EvenMapRemarks.Qf q)^[r] p) v = v → v = 0
 ```
 
 ```text
 'MilnorFibres.QuotedCycles.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `MilnorFibres.QuotedCycles.LeOutside`. Source: V. T. Le (2022), Theorem 2 of arXiv:1906.04097v2.
-- **Published theorem, assumed and not proved here:** `MilnorFibres.QuotedCycles.LePlane`. Source: V. T. Le (2022), Theorem 1 of arXiv:1906.04097v2.
-- **Published theorem, assumed and not proved here:** `MilnorFibres.QuotedCycles.LeAll`. Source: V. T. Le (2026), Main Theorem of arXiv:2611.35828v1, a preprint that is not refereed.
+- Cited theorems: **none**.
 - Conditions of the statement itself:
   - `Finite W` (instance)
   - `F16.IsIrreducible M` (named `hM`)
@@ -3960,7 +3955,7 @@ theorem MilnorFibres.QuotedCycles.lift_periodic {ι : Type} [Fintype ι] [Decida
   - `x ≠ 0` (named `hx`)
   - `(MilnorFibres.EvenMapRemarks.Qf f)^[a] x = c • x` (named `h`)
 
-Definitions of the project in these statements: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`EVEN.IsQ`](VERIFY.md#def-even-isq), [`MilnorFibres.EvenMapRemarks.Qf`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-evenmapremarks-qf), [`CLHREAL.PR`](VERIFY-DEFINITIONS-2.md#def-clhreal-pr), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`MilnorFibres.EvenMapRemarks.Dq`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-evenmapremarks-dq), [`F16.roots`](VERIFY.md#def-f16-roots), [`NFEXP.lf`](VERIFY-DEFINITIONS.md#def-nfexp-lf), [`MilnorFibres.CrassMap.crass`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-crassmap-crass), [`MilnorFibres.CrassMap.uc`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-crassmap-uc), [`MilnorFibres.QuotedCycles.LeOutside`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-leoutside), [`MilnorFibres.QuotedCycles.Dcyc`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-dcyc), [`MilnorFibres.QuotedCycles.LePlane`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-leplane), [`MilnorFibres.QuotedCycles.LeAll`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-leall), [`MilnorFibres.QuotedCycles.PCF`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-pcf), [`MilnorFibres.QuotedCycles.PostCrit`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-postcrit).
+Definitions of the project in these statements: [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`EVEN.IsQ`](VERIFY.md#def-even-isq), [`MilnorFibres.EvenMapRemarks.Qf`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-evenmapremarks-qf), [`CLHREAL.PR`](VERIFY-DEFINITIONS-2.md#def-clhreal-pr), [`CLFOLDOPP.pr`](VERIFY.md#def-clfoldopp-pr), [`MilnorFibres.EvenMapRemarks.Dq`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-evenmapremarks-dq), [`F16.roots`](VERIFY.md#def-f16-roots), [`NFEXP.lf`](VERIFY-DEFINITIONS.md#def-nfexp-lf), [`MilnorFibres.CrassMap.crass`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-crassmap-crass), [`MilnorFibres.CrassMap.uc`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-crassmap-uc), [`MilnorFibres.QuotedCycles.Dcyc`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-dcyc), [`MilnorFibres.QuotedCycles.PCF`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-pcf), [`MilnorFibres.QuotedCycles.PostCrit`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotedcycles-postcrit).
 
 ### 6.10, remark
 
