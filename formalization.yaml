@@ -19,7 +19,7 @@ sources:
       - "W. J. Cahill"
     type: "paper"
     relationship: "formalizes"
-    note: "The paper of which this is the formalization; same author. It is an unpublished draft and has no public identifier yet."
+    note: "The paper of which this is the formalization; same author, January 2027. It had no public identifier when this file was written."
     author_endorsement: "participated"
   - title: "Cluster parking functions"
     authors:
@@ -55,10 +55,10 @@ sources:
 related_formalizations:
   - id: "https://github.com/latitude441/cluster-fan-lean"
     relationship: "builds-on"
-    note: "Lean proofs by the same author. Library/ has proofs of theorems of the draft \"Cluster parking functions and the doubled cluster fan\". Lean checks them here again."
+    note: "Lean proofs by the same author. Library/ has proofs of theorems of the paper \"Cluster parking functions and the doubled cluster fan\" (January 2027). Lean checks them here again."
   - id: "https://github.com/latitude441/strong-parking-lean"
     relationship: "builds-on"
-    note: "Lean proofs by the same author. Library/ has a theorem of the draft \"The Strong Parking Conjecture for reflection groups\". Lean checks it here again."
+    note: "Lean proofs by the same author. Library/ has a theorem of the paper \"Parking functions and fixed points for real reflection groups\" (January 2027). Lean checks it here again."
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "adapts"
     note: "465 of the 620 files of Library/ThirdParty/, the 2 files of Library/MilnorBase/ThirdParty/, and parts of 32 other files are changed copies from this project, under the Apache License 2.0."

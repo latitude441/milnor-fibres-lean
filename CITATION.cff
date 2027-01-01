@@ -10,10 +10,11 @@ authors:
   - family-names: Cahill
     given-names: "W. J."
 preferred-citation:
-  type: unpublished
+  type: article
   title: "Cluster parking complexes and Milnor fibres of reflection groups"
-  year: 2026
-  month: 12
+  status: preprint
+  year: 2027
+  month: 1
   authors:
     - family-names: Cahill
       given-names: "W. J."
