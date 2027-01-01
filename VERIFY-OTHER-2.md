@@ -1,6 +1,6 @@
 # Verification guide, second part, continued: the other statements
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.9`. Lean printed the statements for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.10`. Lean printed the statements for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The two files `VERIFY-OTHER.md` and `VERIFY-OTHER-2.md` have one entry for each of the 116 other rows of `MilnorFibres/CLAIMS.tsv`: printed text, Lean names, exact statements, axioms and hypotheses. The notes on each statement and the differences from the print are in `MilnorFibres/CORRESPONDENCE.md`, under the heading that the entry names. Commit and toolchain: Section 4 of `VERIFY.md`. Reproduction: Section 5 there. A Lean theorem that serves more than one entry is printed at the first one.
 
 ### 8.9, proposition
 
@@ -354,7 +354,7 @@ Heading in `CORRESPONDENCE.md`: Remark 9.1
 >
 > *The quotient by the rotation.* We can also divide by $\mu_D$. The map $x\mapsto\C x$ induces a homeomorphism of $\{Q=1\}/\mu_D$ onto the complement of the hypersurface $\{Q=0\}$ in $\PP(\VC)$. Indeed, if $Q(z)\ne0$, then $Q(tz)=1$ for exactly $D$ numbers $t$, which form an orbit of $\mu_D$, and near each $z$ we can choose $t$ as a continuous function of $z$. So by Theorem 1.1, for $m\ge2$ and each good form $Q$, the quotient of $|\CPF^{(m)}(W)|$ by the group that the rotation $R$ generates is $W$-homotopy equivalent to this complement. Example 1.3 shows this for $\mathfrak S_3$ and $m=2$, where the hypersurface consists of $8$ points of the sphere.
 
-**Status:** proved relative to a cited hypothesis. **Assumptions:** none, but number_of_spheres and spheres_are_clusters: Milnor 1968, Theorem 6.5 and Section 9 (MilnorBouquet) and Milnor and Orlik 1970, Theorem 1 (MilnorOrlik).
+**Status:** proved relative to a cited hypothesis. **Assumptions:** none, but number_of_spheres and spheres_are_clusters: Milnor 1968, Theorem 6.5 and Section 9 (MilnorBouquet).
 
 `MilnorFibres.QuotientByW.quotient_equivalence`, file `MilnorFibres/ShortProofs/QuotientByW.lean`
 
@@ -467,10 +467,9 @@ theorem MilnorFibres.QuotientFibre.fibre_mod_W {n : ℕ} {W : Subgroup (GL (Fin 
 
 ```lean
 theorem MilnorFibres.QuotientFibre.number_of_spheres {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hM : CRGFIB.MilnorBouquet)
-  (hMO : CRGFIB.MilnorOrlik) (hn : 0 < n) (hW : CRGFIB.IsReflGroup W) {d : Fin n → ℕ}
-  (hd : ComplexParking.IsDegrees W d) {h m : ℕ} (hh : 2 ≤ m * h + 2)
-  (hσ : ∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + d (σ i) = h + 2) {P : MvPolynomial (Fin n) ℂ}
-  (hP : CRGFIB.IsCritForm W (m * h + 2) P) :
+  (hn : 0 < n) (hW : CRGFIB.IsReflGroup W) {d : Fin n → ℕ} (hd : ComplexParking.IsDegrees W d) {h m : ℕ}
+  (hh : 2 ≤ m * h + 2) (hσ : ∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + d (σ i) = h + 2)
+  {P : MvPolynomial (Fin n) ℂ} (hP : CRGFIB.IsCritForm W (m * h + 2) P) :
   ∃ (μ : ℕ),
     ↑μ = ∏ i : Fin n, (↑(m * h + 2) - ↑(d i)) / ↑(d i) ∧
       ↑μ = ∏ i : Fin n, ((↑m - 1) * ↑h + ↑(d i)) / ↑(d i) ∧
@@ -482,7 +481,6 @@ theorem MilnorFibres.QuotientFibre.number_of_spheres {n : ℕ} {W : Subgroup (GL
 ```
 
 - **Published theorem, assumed and not proved here:** `CRGFIB.MilnorBouquet`. Source: J. Milnor, *Singular points of complex hypersurfaces* (1968), Theorem 6.5 and Section 9.
-- **Published theorem, assumed and not proved here:** `CRGFIB.MilnorOrlik`. Source: J. Milnor and P. Orlik (1970), Theorem 1.
 - Conditions of the statement itself:
   - `0 < n` (named `hn`)
   - `CRGFIB.IsReflGroup W` (named `hW`)
@@ -572,8 +570,8 @@ theorem MilnorFibres.ClusterCount.number_of_clusters {B W : Type} [Fintype B] [D
 
 ```lean
 theorem MilnorFibres.SpheresAndClusters.spheres_are_clusters {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMatrix B}
-  [Group W] [Finite W] {cs : CoxeterSystem M W} (hMB : CRGFIB.MilnorBouquet) (hMO : CRGFIB.MilnorOrlik)
-  (hM : F16.IsIrreducible M) (χ : F16.Bicolouring cs) {m : ℕ} (hm : 2 ≤ m) :
+  [Group W] [Finite W] {cs : CoxeterSystem M W} (hMB : CRGFIB.MilnorBouquet) (hM : F16.IsIrreducible M)
+  (χ : F16.Bicolouring cs) {m : ℕ} (hm : 2 ≤ m) :
   (∃ (Q : MvPolynomial B ℂ), MILROT.IsGood cs (m * χ.order + 2) Q) ∧
     (∀ (Q : MvPolynomial B ℂ) (hQ : MILROT.IsGood cs (m * χ.order + 2) Q),
         PaperIV.HomotopyEquivalent (MilnorFibres.QuotientByW.QW cs (m * χ.order + 2) ↥hQ.Lev)
@@ -596,7 +594,6 @@ theorem MilnorFibres.SpheresAndClusters.spheres_are_clusters {B W : Type} [Finty
 ```
 
 - **Published theorem, assumed and not proved here:** `CRGFIB.MilnorBouquet`. Source: J. Milnor, *Singular points of complex hypersurfaces* (1968), Theorem 6.5 and Section 9.
-- **Published theorem, assumed and not proved here:** `CRGFIB.MilnorOrlik`. Source: J. Milnor and P. Orlik (1970), Theorem 1.
 - Conditions of the statement itself:
   - `Finite W` (instance)
   - `F16.IsIrreducible M` (named `hM`)
@@ -800,7 +797,7 @@ theorem PROJQ.example_s3 {B W : Type} [Fintype B] [DecidableEq B] {M : CoxeterMa
   - `a ≠ b` (named `hab`)
   - `M.M a b = 3` (named `h3`)
 
-Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r), [`MilnorFibres.QuotientByW.Lab`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-lab), [`MilnorFibres.QuotientByW.Clus`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-clus), [`P1OF.gammaP`](VERIFY.md#def-p1of-gammap), [`MilnorFibres.QuotientByW.rotL`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-rotl), [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw-coord), [`N3REC.GEquiv`](VERIFY.md#def-n3rec-gequiv), [`MilnorFibres.QuotientByW.QW`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-qw), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`MilnorFibres.QuotientByW.W1`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-w1), [`MilnorFibres.QuotientByW.qAct`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-qact), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`MILROT.IsRot`](VERIFY.md#def-milrot-isrot), [`MILROT.Kx`](VERIFY.md#def-milrot-kx), [`MilnorFibres.QuotientByW.instDecidableEqLab`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-instdecidableeqlab), [`MilnorFibres.QuotientByW.lab`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-lab-2), [`MILROT.instDecidableEqVT`](VERIFY.md#def-milrot-instdecidableeqvt), [`N3REC.ractR`](VERIFY.md#def-n3rec-ractr), [`MILROT.instFintypeVT`](VERIFY.md#def-milrot-instfintypevt), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`ComplexParking.BasicInv`](VERIFY-DEFINITIONS.md#def-complexparking-basicinv), [`CRGFIB.Fib`](VERIFY-DEFINITIONS-2.md#def-crgfib-fib), [`CRGFIB.orb`](VERIFY-DEFINITIONS.md#def-crgfib-orb), [`CRGFIB.MilnorBouquet`](VERIFY-DEFINITIONS-2.md#def-crgfib-milnorbouquet), [`CRGFIB.MilnorOrlik`](VERIFY-DEFINITIONS-2.md#def-crgfib-milnororlik), [`CRGFIB.IsReflGroup`](VERIFY-DEFINITIONS.md#def-crgfib-isreflgroup), [`ComplexParking.IsDegrees`](VERIFY-DEFINITIONS.md#def-complexparking-isdegrees), [`CRGFIB.IsCritForm`](VERIFY-DEFINITIONS.md#def-crgfib-iscritform), [`PaperIV.HomotopyEquivalent`](VERIFY-DEFINITIONS-2.md#def-paperiv-homotopyequivalent), [`PaperIV.SphereWedge`](VERIFY-DEFINITIONS-2.md#def-paperiv-spherewedge), [`PaperIV.UnitSphere`](VERIFY-DEFINITIONS-2.md#def-paperiv-unitsphere), [`PaperIV.wedgeRelation`](VERIFY-DEFINITIONS-2.md#def-paperiv-wedgerelation), [`SIGROWS.DegreesOf`](VERIFY-DEFINITIONS.md#def-sigrows-degreesof), [`PaperII.BasicInvariants`](VERIFY-DEFINITIONS.md#def-paperii-basicinvariants), [`PaperII.BasicInvariants.degree`](VERIFY-DEFINITIONS.md#def-paperii-basicinvariants-degree), [`P1OF.IsCl`](VERIFY-DEFINITIONS.md#def-p1of-iscl), [`MilnorFibres.SpheresAndClusters.rep`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-spheresandclusters-rep), [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`MilnorFibres.SpheresAndClusters.nu`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-spheresandclusters-nu), [`MilnorFibres.SpheresAndClusters.Gr`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-spheresandclusters-gr), [`MilnorFibres.SpheresAndClusters.cxInv`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-spheresandclusters-cxinv), [`MilnorFibres.FibreByInvariants.pC`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-fibrebyinvariants-pc), [`PROJQ.NZ`](VERIFY-DEFINITIONS-2.md#def-projq-nz), [`PROJQ.pAct`](VERIFY-DEFINITIONS-2.md#def-projq-pact), [`PROJQ.QM`](VERIFY-DEFINITIONS-2.md#def-projq-qm), [`PROJQ.PC`](VERIFY-DEFINITIONS-2.md#def-projq-pc), [`PROJQ.mu`](VERIFY-DEFINITIONS-2.md#def-projq-mu), [`PROJQ.wAct`](VERIFY-DEFINITIONS-2.md#def-projq-wact), [`PROJQ.Cpl`](VERIFY-DEFINITIONS-2.md#def-projq-cpl).
+Definitions of the project in these statements: [`F16.IsIrreducible`](VERIFY.md#def-f16-isirreducible), [`F16.Bicolouring`](VERIFY.md#def-f16-bicolouring), [`MILROT.IsGood`](VERIFY.md#def-milrot-isgood), [`F16.Bicolouring.order`](VERIFY.md#def-f16-bicolouring-order), [`HXP3T95HT.R`](VERIFY.md#def-hxp3t95ht-r), [`MilnorFibres.QuotientByW.Lab`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-lab), [`MilnorFibres.QuotientByW.Clus`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-clus), [`P1OF.gammaP`](VERIFY.md#def-p1of-gammap), [`MilnorFibres.QuotientByW.rotL`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-rotl), [`HXP3T95HW.Coord`](VERIFY.md#def-hxp3t95hw-coord), [`N3REC.GEquiv`](VERIFY.md#def-n3rec-gequiv), [`MilnorFibres.QuotientByW.QW`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-qw), [`MILROT.GG`](VERIFY.md#def-milrot-gg), [`MILROT.instGroupGG`](VERIFY.md#def-milrot-instgroupgg), [`MILROT.instDistribMulActionGGForallComplex`](VERIFY.md#def-milrot-instdistribmulactionggforallcomplex), [`MILROT.IsGood.Lev`](VERIFY.md#def-milrot-isgood-lev), [`MilnorFibres.QuotientByW.W1`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-w1), [`MilnorFibres.QuotientByW.qAct`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-qact), [`MILROT.VT`](VERIFY.md#def-milrot-vt), [`MILROT.IsRot`](VERIFY.md#def-milrot-isrot), [`MILROT.Kx`](VERIFY.md#def-milrot-kx), [`MilnorFibres.QuotientByW.instDecidableEqLab`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-instdecidableeqlab), [`MilnorFibres.QuotientByW.lab`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-quotientbyw-lab-2), [`MILROT.instDecidableEqVT`](VERIFY.md#def-milrot-instdecidableeqvt), [`N3REC.ractR`](VERIFY.md#def-n3rec-ractr), [`MILROT.instFintypeVT`](VERIFY.md#def-milrot-instfintypevt), [`N3REC.GInv`](VERIFY.md#def-n3rec-ginv), [`ComplexParking.BasicInv`](VERIFY-DEFINITIONS.md#def-complexparking-basicinv), [`CRGFIB.Fib`](VERIFY-DEFINITIONS-2.md#def-crgfib-fib), [`CRGFIB.orb`](VERIFY-DEFINITIONS.md#def-crgfib-orb), [`CRGFIB.MilnorBouquet`](VERIFY-DEFINITIONS-2.md#def-crgfib-milnorbouquet), [`CRGFIB.IsReflGroup`](VERIFY-DEFINITIONS.md#def-crgfib-isreflgroup), [`ComplexParking.IsDegrees`](VERIFY-DEFINITIONS.md#def-complexparking-isdegrees), [`CRGFIB.IsCritForm`](VERIFY-DEFINITIONS.md#def-crgfib-iscritform), [`PaperIV.HomotopyEquivalent`](VERIFY-DEFINITIONS-2.md#def-paperiv-homotopyequivalent), [`PaperIV.SphereWedge`](VERIFY-DEFINITIONS-2.md#def-paperiv-spherewedge), [`PaperIV.UnitSphere`](VERIFY-DEFINITIONS-2.md#def-paperiv-unitsphere), [`PaperIV.wedgeRelation`](VERIFY-DEFINITIONS-2.md#def-paperiv-wedgerelation), [`SIGROWS.DegreesOf`](VERIFY-DEFINITIONS.md#def-sigrows-degreesof), [`PaperII.BasicInvariants`](VERIFY-DEFINITIONS.md#def-paperii-basicinvariants), [`PaperII.BasicInvariants.degree`](VERIFY-DEFINITIONS.md#def-paperii-basicinvariants-degree), [`P1OF.IsCl`](VERIFY-DEFINITIONS.md#def-p1of-iscl), [`MilnorFibres.SpheresAndClusters.rep`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-spheresandclusters-rep), [`LINEZ.EndV`](VERIFY.md#def-linez-endv), [`LINEZ.gC`](VERIFY.md#def-linez-gc), [`MilnorFibres.SpheresAndClusters.nu`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-spheresandclusters-nu), [`MilnorFibres.SpheresAndClusters.Gr`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-spheresandclusters-gr), [`MilnorFibres.SpheresAndClusters.cxInv`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-spheresandclusters-cxinv), [`MilnorFibres.FibreByInvariants.pC`](VERIFY-DEFINITIONS-2.md#def-milnorfibres-fibrebyinvariants-pc), [`PROJQ.NZ`](VERIFY-DEFINITIONS-2.md#def-projq-nz), [`PROJQ.pAct`](VERIFY-DEFINITIONS-2.md#def-projq-pact), [`PROJQ.QM`](VERIFY-DEFINITIONS-2.md#def-projq-qm), [`PROJQ.PC`](VERIFY-DEFINITIONS-2.md#def-projq-pc), [`PROJQ.mu`](VERIFY-DEFINITIONS-2.md#def-projq-mu), [`PROJQ.wAct`](VERIFY-DEFINITIONS-2.md#def-projq-wact), [`PROJQ.Cpl`](VERIFY-DEFINITIONS-2.md#def-projq-cpl).
 
 ### 9.2, proposition
 
@@ -814,7 +811,7 @@ Heading in `CORRESPONDENCE.md`: Proposition 9.2
 > \item The quotient $\{F=1\}/W$ is homotopy equivalent to a wedge of $\prod_i(N-d_i)/d_i$ spheres of dimension $n-1$. It is contractible if and only if $N$ is one of the degrees.
 > \end{enumerate}
 
-**Status:** proved relative to a cited hypothesis. **Assumptions:** part (1) none; part (2): Milnor 1968, Theorem 6.5 and Section 9 (MilnorBouquet) and Milnor and Orlik 1970, Theorem 1 (MilnorOrlik).
+**Status:** proved relative to a cited hypothesis. **Assumptions:** part (1) none; part (2): Milnor 1968, Theorem 6.5 and Section 9 (MilnorBouquet).
 
 `PLZ4.prop_crg`, file `Library/MilnorLevels/ReflectionFibres.lean`
 
@@ -827,11 +824,10 @@ theorem PLZ4.prop_crg {n N : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hn : 0 < n) (
           (Module.finrank ℂ ↥(Module.End.eigenspace (ComplexParking.mat w).mulVecLin z))
           ((N - 1) ^ Module.finrank ℂ ↥(Module.End.eigenspace (ComplexParking.mat w).mulVecLin z))) ∧
     (CRGFIB.MilnorBouquet →
-      CRGFIB.MilnorOrlik →
-        (∃ (μ : ℕ),
-            ↑μ = ∏ i : Fin n, (↑N - ↑(d i)) / ↑(d i) ∧
-              PaperIV.HomotopyEquivalent (Quotient (CRGFIB.orb W F)) (PaperIV.SphereWedge (n - 1) μ)) ∧
-          (ContractibleSpace (Quotient (CRGFIB.orb W F)) ↔ ∃ (i : Fin n), d i = N))
+      (∃ (μ : ℕ),
+          ↑μ = ∏ i : Fin n, (↑N - ↑(d i)) / ↑(d i) ∧
+            PaperIV.HomotopyEquivalent (Quotient (CRGFIB.orb W F)) (PaperIV.SphereWedge (n - 1) μ)) ∧
+        (ContractibleSpace (Quotient (CRGFIB.orb W F)) ↔ ∃ (i : Fin n), d i = N))
 ```
 
 ```text
@@ -839,7 +835,6 @@ theorem PLZ4.prop_crg {n N : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hn : 0 < n) (
 ```
 
 - **Published theorem, assumed and not proved here:** `CRGFIB.MilnorBouquet`. Source: J. Milnor, *Singular points of complex hypersurfaces* (1968), Theorem 6.5 and Section 9.
-- **Published theorem, assumed and not proved here:** `CRGFIB.MilnorOrlik`. Source: J. Milnor and P. Orlik (1970), Theorem 1.
 - Conditions of the statement itself:
   - `0 < n` (named `hn`)
   - `CRGFIB.IsReflGroup W` (named `hW`)
@@ -858,11 +853,10 @@ theorem PLZ4.prop_crg_irr {n N : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hW : Comp
           (Module.finrank ℂ ↥(Module.End.eigenspace (ComplexParking.mat w).mulVecLin z))
           ((N - 1) ^ Module.finrank ℂ ↥(Module.End.eigenspace (ComplexParking.mat w).mulVecLin z))) ∧
     (CRGFIB.MilnorBouquet →
-      CRGFIB.MilnorOrlik →
-        (∃ (μ : ℕ),
-            ↑μ = ∏ i : Fin n, (↑N - ↑(d i)) / ↑(d i) ∧
-              PaperIV.HomotopyEquivalent (Quotient (CRGFIB.orb W F)) (PaperIV.SphereWedge (n - 1) μ)) ∧
-          (ContractibleSpace (Quotient (CRGFIB.orb W F)) ↔ ∃ (i : Fin n), d i = N))
+      (∃ (μ : ℕ),
+          ↑μ = ∏ i : Fin n, (↑N - ↑(d i)) / ↑(d i) ∧
+            PaperIV.HomotopyEquivalent (Quotient (CRGFIB.orb W F)) (PaperIV.SphereWedge (n - 1) μ)) ∧
+        (ContractibleSpace (Quotient (CRGFIB.orb W F)) ↔ ∃ (i : Fin n), d i = N))
 ```
 
 ```text
@@ -870,14 +864,13 @@ theorem PLZ4.prop_crg_irr {n N : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hW : Comp
 ```
 
 - **Published theorem, assumed and not proved here:** `CRGFIB.MilnorBouquet`. Source: J. Milnor, *Singular points of complex hypersurfaces* (1968), Theorem 6.5 and Section 9.
-- **Published theorem, assumed and not proved here:** `CRGFIB.MilnorOrlik`. Source: J. Milnor and P. Orlik (1970), Theorem 1.
 - Conditions of the statement itself:
   - `ComplexParking.IsCRG W` (named `hW`)
   - `ComplexParking.IsDegrees W d` (named `hd`)
   - `2 ≤ N` (named `hN`)
   - `CRGFIB.IsCritForm W N F` (named `hF`)
 
-Definitions of the project in these statements: [`CRGFIB.IsReflGroup`](VERIFY-DEFINITIONS.md#def-crgfib-isreflgroup), [`ComplexParking.IsDegrees`](VERIFY-DEFINITIONS.md#def-complexparking-isdegrees), [`CRGFIB.IsCritForm`](VERIFY-DEFINITIONS.md#def-crgfib-iscritform), [`CRGFIB.IsWedge`](VERIFY-DEFINITIONS.md#def-crgfib-iswedge), [`ComplexParking.mat`](VERIFY-DEFINITIONS.md#def-complexparking-mat), [`CRGFIB.MilnorBouquet`](VERIFY-DEFINITIONS-2.md#def-crgfib-milnorbouquet), [`CRGFIB.MilnorOrlik`](VERIFY-DEFINITIONS-2.md#def-crgfib-milnororlik), [`PaperIV.HomotopyEquivalent`](VERIFY-DEFINITIONS-2.md#def-paperiv-homotopyequivalent), [`CRGFIB.Fib`](VERIFY-DEFINITIONS-2.md#def-crgfib-fib), [`CRGFIB.orb`](VERIFY-DEFINITIONS.md#def-crgfib-orb), [`PaperIV.SphereWedge`](VERIFY-DEFINITIONS-2.md#def-paperiv-spherewedge), [`PaperIV.UnitSphere`](VERIFY-DEFINITIONS-2.md#def-paperiv-unitsphere), [`PaperIV.wedgeRelation`](VERIFY-DEFINITIONS-2.md#def-paperiv-wedgerelation), [`ComplexParking.IsCRG`](VERIFY-DEFINITIONS.md#def-complexparking-iscrg).
+Definitions of the project in these statements: [`CRGFIB.IsReflGroup`](VERIFY-DEFINITIONS.md#def-crgfib-isreflgroup), [`ComplexParking.IsDegrees`](VERIFY-DEFINITIONS.md#def-complexparking-isdegrees), [`CRGFIB.IsCritForm`](VERIFY-DEFINITIONS.md#def-crgfib-iscritform), [`CRGFIB.IsWedge`](VERIFY-DEFINITIONS.md#def-crgfib-iswedge), [`ComplexParking.mat`](VERIFY-DEFINITIONS.md#def-complexparking-mat), [`CRGFIB.MilnorBouquet`](VERIFY-DEFINITIONS-2.md#def-crgfib-milnorbouquet), [`PaperIV.HomotopyEquivalent`](VERIFY-DEFINITIONS-2.md#def-paperiv-homotopyequivalent), [`CRGFIB.Fib`](VERIFY-DEFINITIONS-2.md#def-crgfib-fib), [`CRGFIB.orb`](VERIFY-DEFINITIONS.md#def-crgfib-orb), [`PaperIV.SphereWedge`](VERIFY-DEFINITIONS-2.md#def-paperiv-spherewedge), [`PaperIV.UnitSphere`](VERIFY-DEFINITIONS-2.md#def-paperiv-unitsphere), [`PaperIV.wedgeRelation`](VERIFY-DEFINITIONS-2.md#def-paperiv-wedgerelation), [`ComplexParking.IsCRG`](VERIFY-DEFINITIONS.md#def-complexparking-iscrg).
 
 ### 9.3, remark
 
