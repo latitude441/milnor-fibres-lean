@@ -1,6 +1,6 @@
 # Verification guide: *Cluster parking complexes and Milnor fibres of reflection groups*
 
-This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `milnor-fibres-v1.12` of https://github.com/latitude441/milnor-fibres-lean.
+This guide says, for each theorem of the paper, what Lean has proved and how you can check it yourself. It is for release `milnor-fibres-v1.13` of https://github.com/latitude441/milnor-fibres-lean.
 The paper: W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups*, January 2027.
 Lean printed the statements, the definitions and the axiom lists below from the compiled files of `milnor-fibres-v1.5`. The printed text is quoted from `MilnorFibres/CORRESPONDENCE.md`, which also compares each statement with it. After this print only comments in the Lean files changed up to `milnor-fibres-v1.5`; "Status of this release" says what changed after it. The numbers of statements in the comments quoted here are those of the paper. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper. `CORRESPONDENCE.md` has a list of the LaTeX macros in the printed text, such as `\CPF` and `\Kper`.
 
@@ -20,7 +20,9 @@ What you must trust, and what you need not:
 
 ## Status of this release
 
-This release differs from `milnor-fibres-v1.11` only in texts: `README.md`, this guide and its other parts, `MilnorFibres/CORRESPONDENCE.md`, the licence of the text, `CITATION.cff` and `formalization.yaml`. They now give January 2027 as the date of the paper, and the present title of the paper on parking functions; they say what was known before, with the article of Orlik (1990) as a source, and that some support files in `Library/` have theorems with a published theorem as a named hypothesis. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.11`, byte for byte. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is (`MilnorFibres/LICENSE-TEXT.md`).
+This release differs from `milnor-fibres-v1.12` only in texts: `README.md`, this guide and its other parts, `CITATION.cff` and `formalization.yaml`. They now say how the definition of the complex in `Challenge.lean` is related to the published one (`README.md`, "The definition of the complex"), and which of the two proofs of Theorem 1.1 is compared; the sentences on what was known before are more exact. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.12`, byte for byte.
+
+**What `milnor-fibres-v1.12` changed.** It differs from `milnor-fibres-v1.11` only in texts: `README.md`, this guide and its other parts, `MilnorFibres/CORRESPONDENCE.md`, the licence of the text, `CITATION.cff` and `formalization.yaml`. They now give January 2027 as the date of the paper, and the present title of the paper on parking functions; they say what was known before, with the article of Orlik (1990) as a source, and that some support files in `Library/` have theorems with a published theorem as a named hypothesis. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.11`, byte for byte. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is (`MilnorFibres/LICENSE-TEXT.md`).
 
 **What `milnor-fibres-v1.11` changed.** In `milnor-fibres-v1.10` four published theorems were named hypotheses of five theorems. The theorem of Milnor (1968) on the wedge of spheres was a hypothesis of `PLZ4.prop_crg`, `PLZ4.prop_crg_irr`, `MilnorFibres.QuotientFibre.number_of_spheres` and `MilnorFibres.SpheresAndClusters.spheres_are_clusters` (Remark 9.1 and Proposition 9.2 (2)), and three theorems of Le were hypotheses of `MilnorFibres.QuotedCycles.cycles` (Remark 6.9). These five theorems, and three theorems of `Library/` that the first four use, lost these hypotheses; nothing else in the statements changed. No theorem in `CLAIMS.tsv` has a published theorem as a hypothesis now. A separate reader found the new form of `cycles` the same as its sentence in Remark 6.9. 25 Lean files are new (in `Library/WeightedLevel/`, `Library/PlaneBouquet/` and `Library/LeDirect/`), and nine changed; the other Lean files, among them `Challenge.lean` and `Solution.lean`, and the scripts and settings are those of `milnor-fibres-v1.10`. `milnor-fibres-v1.10` was the first release with a proof of the theorem of Milnor and Orlik (`CRGFIB.milnorOrlik`).
 
@@ -8359,7 +8361,7 @@ Uses: [`MilnorFibres.StrongRetraction.IsSDR`](#def-milnorfibres-strongretraction
 
 | What | Value |
 |---|---|
-| Release tag | `milnor-fibres-v1.12` |
+| Release tag | `milnor-fibres-v1.13` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 
@@ -8382,13 +8384,13 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If the paper or an archive record of the release prints a hash, compare the two:
 
 ```bash
-git rev-parse 'milnor-fibres-v1.12^{commit}'
+git rev-parse 'milnor-fibres-v1.13^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the three folders of Lean files, so it can hold their hashes. The command must print exactly the eleven lines below:
 
 ```bash
-for f in check.sh replay-three.sh lakefile.toml lake-manifest.json lean-toolchain Library MilnorFibres AuditExtra Challenge.lean Solution.lean comparator.json; do echo "$(git rev-parse "milnor-fibres-v1.12:$f")  $f"; done
+for f in check.sh replay-three.sh lakefile.toml lake-manifest.json lean-toolchain Library MilnorFibres AuditExtra Challenge.lean Solution.lean comparator.json; do echo "$(git rev-parse "milnor-fibres-v1.13:$f")  $f"; done
 ```
 
 ```text
@@ -8408,7 +8410,7 @@ da86d9fcff7748f6a89b6210b3975cf0191fcec6  Solution.lean
 These hashes do not cover this guide and its other parts, `README.md`, `CITATION.cff`, `formalization.yaml` and the licences; only the commit hash covers them.
 
 If step 2 agrees, the Lean files, the settings and the two scripts are the ones that this guide describes, whatever the commit is. Run it before you build. If only step 1 fails, the tag was moved
-or a different revision was cited; `git log --oneline milnor-fibres-v1.12` and the changes of this file show what is new. A later revision gets a new tag (`-v1.13`, `-v2`); a published tag is not moved.
+or a different revision was cited; `git log --oneline milnor-fibres-v1.13` and the changes of this file show what is new. A later revision gets a new tag (`-v1.14`, `-v2`); a published tag is not moved.
 
 What is new in this release is in the first paragraph of "Status of this release".
 
@@ -8423,7 +8425,7 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # installs ela
 . "$HOME/.elan/env"                                                # puts lake and lean on the PATH
 git clone https://github.com/latitude441/milnor-fibres-lean
 cd milnor-fibres-lean
-git checkout milnor-fibres-v1.12
+git checkout milnor-fibres-v1.13
 # now compare the hashes of Section 4
 lake exe cache get                          # compiled Mathlib
 bash check.sh MilnorFibres
