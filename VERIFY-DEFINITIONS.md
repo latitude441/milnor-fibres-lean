@@ -1,6 +1,6 @@
 # Verification guide, third part: the other definitions
 
-This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.13`. Lean printed the definitions for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The file names and the line numbers are those of this release. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 719 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
+This file belongs to [VERIFY.md](VERIFY.md), release `milnor-fibres-v1.14`. Lean printed the definitions for `milnor-fibres-v1.5`; "Status of this release" in `VERIFY.md` says how they were compared with the present files. The file names and the line numbers are those of this release. The two files `VERIFY-DEFINITIONS.md` and `VERIFY-DEFINITIONS-2.md` have the 719 definitions of the project that only the statements in [VERIFY-OTHER.md](VERIFY-OTHER.md) and [VERIFY-OTHER-2.md](VERIFY-OTHER-2.md) use. Some comments of the Lean files that are quoted here name numbers of older working texts, such as "(Z1)" or "Lemma 1.2 (a)"; they are not numbers of the paper.
 
 ### File `Library/MilnorBase/ComplexReflection/Groups.lean`
 

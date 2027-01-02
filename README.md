@@ -2,7 +2,7 @@
 
 Lean 4 proofs of the theorems of the paper *Cluster parking complexes and Milnor fibres of reflection groups* by W. J. Cahill. The files that belong to the statements of the paper are in `MilnorFibres/`. They use `Library/`, which has 2,477 more Lean files. `AuditExtra/` has eight files: Theorems 1.1 and 1.2 and two theorems on faces and on homology stated again from Mathlib alone, their proofs, and tests of the definitions.
 
-**Paper.** W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups*, January 2027. It had no public identifier when this page was written. **Release:** `milnor-fibres-v1.13`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Paper.** W. J. Cahill, *Cluster parking complexes and Milnor fibres of reflection groups*, January 2027. It had no public identifier when this page was written. **Release:** `milnor-fibres-v1.14`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **What was known.** Without the symmetries the two spaces of Theorem 1.1 were known to be homotopy equivalent: each of them is homotopy equivalent to a wedge of `(mh+1)^n` spheres of dimension `n-1`, where `n` is the rank of `W`, by Douvropoulos and Josuat-Vergès (*Cluster parking functions*, arXiv:2402.03052) for the complex and by Milnor (*Singular points of complex hypersurfaces*, 1968) for the fibre. The equivalences here respect the symmetries; the author knows of no earlier proof of this, and cannot exclude one. The model for the retraction in Theorem 1.2 is a theorem of Orlik on Shephard groups (*Milnor fiber complexes for Shephard groups*, Adv. Math. 83 (1990), 135-154).
 
@@ -68,7 +68,7 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # installs ela
 . "$HOME/.elan/env"                                                # puts lake and lean on the PATH
 git clone https://github.com/latitude441/milnor-fibres-lean
 cd milnor-fibres-lean
-git checkout milnor-fibres-v1.13
+git checkout milnor-fibres-v1.14
 # now compare the hashes: Section 4 of VERIFY.md has the command and the eleven lines
 lake exe cache get    # compiled Mathlib, for the commit in lake-manifest.json
 bash check.sh MilnorFibres
@@ -133,7 +133,7 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `milnor-fibres-v1.13`. `git rev-parse 'milnor-fibres-v1.13^{commit}'` prints its commit.
+- This repository: the tag `milnor-fibres-v1.14`. `git rev-parse 'milnor-fibres-v1.14^{commit}'` prints its commit.
 
 ## Citation
 
@@ -155,6 +155,7 @@ The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text 
 
 This section is not needed to judge the claims.
 
+- **From `milnor-fibres-v1.13` to `milnor-fibres-v1.14`** (1 January 2027). Only `README.md`, `VERIFY.md` with its other parts, `CITATION.cff` and `formalization.yaml` changed. The texts now say that the author compared the formal statements of the main theorems with the printed ones. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.13`, byte for byte.
 - **From `milnor-fibres-v1.12` to `milnor-fibres-v1.13`.** Only `README.md`, `VERIFY.md` with its other parts, `MilnorFibres/CORRESPONDENCE.md`, `MilnorFibres/CLAIMS.tsv`, `CITATION.cff` and `formalization.yaml` changed. `CORRESPONDENCE.md` said that all mathematical claims of Remark 6.9 have a Lean theorem; this is corrected, and the entries of Remarks 6.9 and 6.10 now say what is not in Lean. The pages now say how the definition of the complex in `Challenge.lean` is related to the published one, and which of the two proofs of Theorem 1.1 is compared. The sentences on what was known before, and the description in `formalization.yaml`, are more exact. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.12`, byte for byte.
 - **From `milnor-fibres-v1.11` to `milnor-fibres-v1.12`.** Only text pages, the licence of the text, `CITATION.cff` and `formalization.yaml` changed. The pages now give January 2027 as the date of the paper, and the present title of the paper on parking functions. The comments inside the `.lean` files are now under the Apache License 2.0, as the code is; before, the licence text put those that are not copied under CC BY 4.0. The pages now say what was known before, with the article of Orlik (1990) as a source, and that some support files in `Library/` have theorems with a published theorem as a named hypothesis; and this section is new. All Lean files, the settings and the scripts are those of `milnor-fibres-v1.11`, byte for byte.
 - **From `milnor-fibres-v1.10` to `milnor-fibres-v1.11`.** In `milnor-fibres-v1.10` four published theorems were named hypotheses of five theorems. The theorem of Milnor (1968) on the wedge of spheres was a hypothesis of `PLZ4.prop_crg`, `PLZ4.prop_crg_irr`, `MilnorFibres.QuotientFibre.number_of_spheres` and `MilnorFibres.SpheresAndClusters.spheres_are_clusters` (Remark 9.1 and Proposition 9.2 (2)), and three theorems of Le were hypotheses of `MilnorFibres.QuotedCycles.cycles` (Remark 6.9). These five theorems, and three theorems of `Library/` that the first four use, lost these hypotheses; nothing else in the statements changed. No theorem in `CLAIMS.tsv` has a published theorem as a hypothesis now. An AI reader has read the new form of `cycles` from the Lean text alone, and it says the same as the sentence of Remark 6.9 on the eigenvalues; the next entry has the details. 25 Lean files are new (in `Library/WeightedLevel/`, `Library/PlaneBouquet/` and `Library/LeDirect/`), and nine changed; the other Lean files, among them `Challenge.lean` and `Solution.lean`, and the scripts and settings are those of `milnor-fibres-v1.10`. `milnor-fibres-v1.10` was the first release with a proof of the theorem of Milnor and Orlik (1970, Theorem 1) on the number of the spheres (`CRGFIB.milnorOrlik`), which was a hypothesis of the first four of these theorems before. `milnor-fibres-v1.9` and `milnor-fibres-v1.8` are `milnor-fibres-v1.5`, rewritten in the module system of Lean for the Palomar registry, with corrections after an audit.
